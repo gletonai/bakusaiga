@@ -14,9 +14,8 @@ SRC_URI="https://files.pythonhosted.org/packages/c2/d8/e43a8bfcb03ff036119d098a7
 
 LICENSE="AGPL-3"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64"
-
 S="${WORKDIR}/ultralytics_thop-${PV}"
+KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	sci-ml/pytorch

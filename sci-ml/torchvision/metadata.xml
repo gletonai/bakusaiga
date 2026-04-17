@@ -13,4 +13,7 @@
     <remote-id type="github">pytorch/vision</remote-id>
     <remote-id type="pypi">torchvision</remote-id>
   </upstream>
+  <use>
+    <flag name="rocm">Enable ROCm support for AMD GPUs</flag>
+  </use>
 </pkgmetadata>

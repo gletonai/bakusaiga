@@ -14,7 +14,6 @@
     <remote-id type="pypi">ultralytics</remote-id>
   </upstream>
   <use>
-    <flag name="export">Enable model export functionality (ONNX)</flag>
     <flag name="extra">Install extra dependencies for data analysis (pandas, seaborn)</flag>
   </use>
 </pkgmetadata>

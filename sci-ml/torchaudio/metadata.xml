@@ -13,4 +13,10 @@
     <remote-id type="github">pytorch/audio</remote-id>
     <remote-id type="pypi">torchaudio</remote-id>
   </upstream>
+  <use>
+    <flag name="rnnt">Build RNN transducer support</flag>
+    <flag name="rocm">Enable ROCm support for AMD GPUs</flag>
+    <flag name="ffmpeg">Enable FFmpeg audio backend</flag>
+    <flag name="openmp">Enable OpenMP parallelization</flag>
+  </use>
 </pkgmetadata>
