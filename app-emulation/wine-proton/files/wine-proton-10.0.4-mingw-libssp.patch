@@ -1,0 +1,32 @@
+From: Your Name <your.email@example.com>
+Date: Sun, 23 Mar 2025 00:00:00 +0000
+Subject: [PATCH] Fix MinGW-w64 stack protector linking with GCC 15
+
+GCC 15 enables stack protection by default (-fstack-protector), but
+MinGW-w64 doesn't automatically link against libssp. This causes
+undefined reference errors for __stack_chk_fail and __stack_chk_guard
+when building Windows PE DLLs.
+
+Add -lssp to the MinGW linker flags to provide the SSP runtime.
+
+Signed-off-by: Your Name <your.email@example.com>
+---
+ configure.ac | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/configure.ac b/configure.ac
+index 1234567..abcdefg 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1234,6 +1234,11 @@ case $host in
+       esac
+       WINE_CHECK_MINGW_CFLAG([-Werror=format])
+       WINE_CHECK_MINGW_CFLAG([-Werror=format-security])
++
++      dnl Link with libssp for stack protector support (GCC 15+)
++      dnl Required for __stack_chk_fail and __stack_chk_guard symbols
++      WINE_MINGW_PE_LDFLAGS([-lssp])
++
+       saved_cflags="$CFLAGS"
+       CFLAGS="$CFLAGS -Werror -fvisibility=hidden"
+       AC_CACHE_CHECK([whether cross-compiling with MinGW],wine_cv_mingw,
