@@ -1,0 +1,11 @@
+diff -Naur a/crazydiskinfo-1.0.2/CMakeLists.txt b/crazydiskinfo-1.0.2/CMakeLists.txt
+--- a/crazydiskinfo-1.0.2/CMakeLists.txt	2017-01-26 03:44:28.000000000 +0100
++++ b/crazydiskinfo-1.0.2/CMakeLists.txt	2018-02-13 22:27:29.775980495 +0100
+@@ -4,5 +4,6 @@
+ set(CMAKE_CXX_FLAGS "-Wall -std=c++11")
+ SET_TARGET_PROPERTIES(CrazyDiskInfo PROPERTIES OUTPUT_NAME crazy)
+ target_link_libraries(CrazyDiskInfo atasmart)
+-target_link_libraries(CrazyDiskInfo ncursesw)
++target_link_libraries(CrazyDiskInfo ncurses)
++target_link_libraries(CrazyDiskInfo tinfo)
+ INSTALL(TARGETS CrazyDiskInfo RUNTIME DESTINATION /usr/sbin)
