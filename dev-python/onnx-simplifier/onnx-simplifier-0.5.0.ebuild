@@ -30,16 +30,15 @@ BDEPEND="
 	dev-build/cmake
 "
 
-# Use system onnx-optimizer instead of bundled
+# Only fetch pybind11
 EGIT_SUBMODULES=( 'third_party/pybind11' )
 
 src_prepare() {
-	# Remove bundled onnx-optimizer, use system package
-	rm -rf third_party/onnx-optimizer || die
+	# Remove bundled deps
+	rm -rf third_party/onnx-optimizer third_party/onnx || die
 
-	# Patch CMakeLists.txt to use system onnx-optimizer
+	# Use system pybind11
 	sed -i \
-		-e 's|add_subdirectory(third_party/onnx-optimizer)|find_package(onnxoptimizer REQUIRED)|' \
 		-e 's|add_subdirectory(third_party/pybind11)|find_package(pybind11 REQUIRED)|' \
 		CMakeLists.txt || die
 

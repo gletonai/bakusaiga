@@ -29,17 +29,22 @@ BDEPEND="
 	dev-libs/protobuf
 "
 
-# Fetch all submodules including protobuf
-EGIT_SUBMODULES=( '*' )
+# Only fetch pybind11
+EGIT_SUBMODULES=( 'third_party/pybind11' )
 
 src_prepare() {
-	# Use system pybind11 instead of bundled
+	# Remove bundled onnx
+	rm -rf third_party/onnx || die
+
+	# Use system pybind11
 	sed -i \
 		-e 's|add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/pybind11)|find_package(pybind11 REQUIRED)|' \
 		CMakeLists.txt || die
 
-	# Patch to skip protobuf submodule and use system
+	# Use system ONNX and protobuf
 	sed -i \
+		-e 's|add_subdirectory(third_party/onnx)||' \
+		-e 's|include_directories(${ONNX_ROOT})|find_package(ONNX REQUIRED)\ninclude_directories(${ONNX_INCLUDE_DIR})|' \
 		-e 's|add_subdirectory_if_no_target(third_party/protobuf)||' \
 		cmake/utils.cmake || die
 
@@ -48,6 +53,5 @@ src_prepare() {
 }
 
 python_configure_all() {
-	# Use system protobuf and set CMake policy minimum for bundled deps
-	export CMAKE_ARGS="-DONNX_USE_LITE_PROTO=OFF -DONNX_OPT_USE_SYSTEM_PROTOBUF=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+	export CMAKE_ARGS="-DONNX_USE_LITE_PROTO=OFF -DONNX_OPT_USE_SYSTEM_PROTOBUF=ON"
 }

@@ -18,7 +18,6 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="export extra"
 
-# NOTE: openvino is optional for export but not yet in Gentoo
 RDEPEND="
 	>=dev-python/numpy-1.23.0[${PYTHON_USEDEP}]
 	>=dev-python/matplotlib-3.3.0[${PYTHON_USEDEP}]
@@ -46,7 +45,6 @@ DEPEND="
 
 python_install() {
 	distutils-r1_python_install
-	# Remove stray tests directory from site-packages
 	local sitedir="${D}$(python_get_sitedir)"
 	if [[ -d "${sitedir}/tests" ]]; then
 		rm -rf "${sitedir}/tests" || die
@@ -67,7 +65,7 @@ pkg_postinst() {
 	elog "Models are downloaded automatically on first use."
 	elog ""
 	if use export; then
-		elog "USE=export enabled: ONNX export is available with onnx-simplifier support."
+		elog "USE=export enabled: ONNX export with simplification is available."
 		elog "For openvino export, install via pip:"
 		elog "  pip install openvino"
 	fi
