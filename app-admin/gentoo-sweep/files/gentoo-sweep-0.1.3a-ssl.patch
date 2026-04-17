@@ -1,0 +1,12 @@
+diff -urN gentoo-sweep.orig/CMakeLists.txt gentoo-sweep/CMakeLists.txt
+--- gentoo-sweep.orig/CMakeLists.txt	2007-01-13 19:20:41.000000000 +0100
++++ gentoo-sweep/CMakeLists.txt	2017-02-18 16:53:24.000000000 +0100
+@@ -14,7 +14,7 @@
+ FILE(MAKE_DIRECTORY build)
+ #MAIN TARGETS
+ ADD_EXECUTABLE(build/gentoo-sweep src/gentoo-sweep.c src/db-build.c src/helpers.c)
+-TARGET_LINK_LIBRARIES(build/gentoo-sweep sqlite3 ssl)
++TARGET_LINK_LIBRARIES(build/gentoo-sweep sqlite3 ssl crypto)
+ INSTALL(PROGRAMS build/gentoo-sweep
+ 	DESTINATION /usr/bin)
+ INSTALL(FILES README ChangeLog COPYING INSTALL NEWS
