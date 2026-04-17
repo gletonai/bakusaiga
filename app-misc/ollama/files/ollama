@@ -17,7 +17,7 @@ start() {
 	ebegin "Starting $description"
 	exec >> >(logger -t "$RC_SVCNAME Start daemon" -p daemon.info)
 	start-stop-daemon --start --background --user "$command_user" --group "$command_group" \
-			--pidfile "$pidfile" --make-pidfile --exec $command $command_args -1 $log -2 $log
+			--pidfile "$pidfile" --make-pidfile -e EPYTHON=python3.11 --exec $command $command_args -1 $log -2 $log
 	eend $?
 }
 
