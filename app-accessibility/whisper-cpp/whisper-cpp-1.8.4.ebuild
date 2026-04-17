@@ -60,23 +60,9 @@ src_configure() {
 src_install() {
 	cmake_src_install
 
-	# Install binaries
-	dobin "${BUILD_DIR}/bin/main"
-	dobin "${BUILD_DIR}/bin/stream"
-	dobin "${BUILD_DIR}/bin/command"
-	dobin "${BUILD_DIR}/bin/quantize"
-	dobin "${BUILD_DIR}/bin/server"
-	dobin "${BUILD_DIR}/bin/bench"
-
-	# Rename main to whisper-cpp
-	mv "${ED}/usr/bin/main" "${ED}/usr/bin/whisper-cpp" || die
-
-	# Install headers
-	insinto /usr/include
-	doins include/whisper.h
-
-	# Install library
-	dolib.so "${BUILD_DIR}/libwhisper.so"
+	# Binaries are already installed by cmake with whisper- prefix
+	# Just create compatibility symlinks
+	dosym whisper-cli /usr/bin/whisper-cpp
 
 	# Install examples and docs
 	dodoc README.md
@@ -85,7 +71,12 @@ src_install() {
 }
 
 pkg_postinst() {
-	elog "whisper.cpp has been installed as 'whisper-cpp'"
+	elog "whisper.cpp has been installed with binaries:"
+	elog "  whisper-cli - Main transcription tool (also available as 'whisper-cpp')"
+	elog "  whisper-stream - Real-time transcription from microphone"
+	elog "  whisper-server - HTTP API server"
+	elog "  whisper-bench - Benchmark tool"
+	elog "  whisper-quantize - Model quantization tool"
 	elog ""
 	elog "To download models, install:"
 	elog "  app-accessibility/whisper-ggml-models"
