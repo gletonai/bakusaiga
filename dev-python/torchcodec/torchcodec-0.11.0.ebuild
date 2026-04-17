@@ -35,16 +35,12 @@ DEPEND="
 
 BDEPEND="
 	dev-build/cmake
+	virtual/pkgconfig
 "
 
-src_prepare() {
-	distutils-r1_src_prepare
-
-	# Set FFmpeg path
-	sed -i \
-		-e "s|ffmpeg_root, \"lib\"|ffmpeg_root, \"$(get_libdir)\"|" \
-		setup.py || die
-}
+PATCHES=(
+	"${FILESDIR}/${P}-use-system-ffmpeg.patch"
+)
 
 src_compile() {
 	export BUILD_AGAINST_ALL_FFMPEG_FROM_S3=0
