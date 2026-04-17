@@ -15,9 +15,9 @@ SLOT="0"
 KEYWORDS="~x86 ~amd64"
 IUSE=""
 
-DEPEND="
-	amd64? ( app-emulation/emul-linux-x86-baselibs )
-"
+#DEPEND="
+#	amd64? ( app-emulation/emul-linux-x86-baselibs )
+#"
 
 src_install() {
 	insinto opt/fasm
