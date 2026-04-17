@@ -26,6 +26,7 @@ IUSE="custom-optimization doc"
 
 DEPEND="
 	dev-libs/libtracecmd
+	dev-util/trace-cmd
 	dev-libs/json-c:=
 	dev-qt/qtbase:6=[network,opengl,widgets]
 	dev-qt/qtscxml:6=
