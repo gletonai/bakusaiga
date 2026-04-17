@@ -36,6 +36,8 @@ DEPEND="${RDEPEND}
 # side-directory of the draco sources, therefore we restrict test for now.
 RESTRICT="test"
 
+PATCHES=("${FILESDIR}/numeric_limits.patch")
+
 DOCS=( AUTHORS CONTRIBUTING.md README.md )
 CMAKE_BUILD_TYPE=Release
 
