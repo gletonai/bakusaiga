@@ -137,20 +137,20 @@ src_install() {
 	dobin bin/godot.*
 	if [[ "${ARCH}" == "amd64" ]]; then
 		if use llvm; then
-			make_desktop_entry godot.x11.tools.64.llvm Godot
+			make_desktop_entry godot.x11.tools.64.llvm Godot godot Development
 			with_desktop_entry=1
 		else
-			make_desktop_entry godot.x11.tools.64 Godot
+			make_desktop_entry godot.x11.tools.64 Godot godot Development
 			with_desktop_entry=1
 		fi
 	fi
 
 	if [[ "${ARCH}" == "x86" ]]; then
 		if use llvm; then
-			make_desktop_entry godot.x11.tools.32.llvm Godot
+			make_desktop_entry godot.x11.tools.32.llvm Godot godot Development
 			with_desktop_entry=1
 		else
-			make_desktop_entry godot.x11.tools.32 Godot
+			make_desktop_entry godot.x11.tools.32 Godot godot Development
 			with_desktop_entry=1
 		fi
 	fi
