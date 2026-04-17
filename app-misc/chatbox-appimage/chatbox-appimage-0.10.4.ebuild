@@ -14,16 +14,16 @@ RESTRICT="strip"
 inherit xdg-utils
 
 SRC_URI="
-  arm64? ( https://github.com/Bin-Huang/chatbox/releases/download/v0.10.4/Chatbox.CE-${PV}-arm64.AppImage -> ${P}-Chatbox-${PV}-arm64.AppImage )
-  amd64? ( https://github.com/Bin-Huang/chatbox/releases/download/v0.10.4/Chatbox.CE-${PV}-x86_64.AppImage -> ${P}-Chatbox-${PV}-x86_64.AppImage )
+  arm64? ( https://github.com/Bin-Huang/chatbox/releases/download/v${PV}/Chatbox.CE-${PV}-arm64.AppImage -> ${P}-Chatbox-${PV}-arm64.AppImage )
+  amd64? ( https://github.com/Bin-Huang/chatbox/releases/download/v${PV}/Chatbox.CE-${PV}-x86_64.AppImage -> ${P}-Chatbox-${PV}-x86_64.AppImage )
 "
 
 src_unpack() {
   if use amd64; then
-    cp "${DISTDIR}/${P}-Chatbox.CE-${PV}-x86_64.AppImage" "chatbox.AppImage"  || die "Can't copy downloaded file"
+    cp "${DISTDIR}/${P}-Chatbox-${PV}-x86_64.AppImage" "chatbox.AppImage"  || die "Can't copy downloaded file"
   fi
   if use arm64; then
-    cp "${DISTDIR}/${P}-Chatbox.CE-${PV}-arm64.AppImage" "chatbox.AppImage"  || die "Can't copy downloaded file"
+    cp "${DISTDIR}/${P}-Chatbox-${PV}-arm64.AppImage" "chatbox.AppImage"  || die "Can't copy downloaded file"
   fi
   chmod a+x "chatbox.AppImage"  || die "Can't chmod archive file"
   "./chatbox.AppImage" --appimage-extract "xyz.chatboxapp.app.desktop" || die "Failed to extract .desktop from appimage"
@@ -52,4 +52,3 @@ src_install() {
 pkg_postinst() {
   xdg_desktop_database_update
 }
-
