@@ -1,13 +1,13 @@
 # Copyright 2020 Letonai Gáspár
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=6
+EAPI=7
 
-inherit unpacker versionator
+inherit unpacker
 
 DESCRIPTION="Professional A/V post-production software suite"
 HOMEPAGE="https://www.blackmagicdesign.com/"
-MAJOR_VER="$(get_version_component_range 1-2)"
+MAJOR_VER="$(ver_cut 1-2)"
 BASE_NAME="DaVinci_Resolve_${MAJOR_VER}_Linux"
 ARC_NAME="${BASE_NAME}.zip"
 SRC_URI="https://www.blackmagicdesign.com/products/davinciresolve/${ARC_NAME}"
@@ -20,6 +20,50 @@ LICENSE="DavinciResolve"
 
 IUSE="panels braw"
 BDEPEND="dev-libs/libisoburn"
+RDEPEND="
+	app-arch/bzip2
+	app-arch/xz-utils
+	dev-libs/expat
+	dev-libs/fribidi
+	dev-libs/glib
+	dev-libs/icu
+	dev-libs/libbsd
+	dev-libs/libcroco
+	dev-libs/libffi
+	dev-libs/libltdl
+	dev-libs/libpcre
+	dev-libs/libxml2
+	gnome-base/librsvg
+	media-gfx/graphite2
+	media-libs/alsa-lib
+	media-libs/fontconfig
+	media-libs/freetype
+	media-libs/harfbuzz
+	media-libs/libpng
+	sys-apps/util-linux
+	sys-devel/gcc
+	sys-libs/zlib
+	virtual/glu
+	virtual/libc
+	virtual/opencl
+	virtual/opengl
+	x11-libs/cairo
+	x11-libs/gdk-pixbuf
+	x11-libs/libICE
+	x11-libs/libSM
+	x11-libs/libX11
+	x11-libs/libXau
+	x11-libs/libXdmcp
+	x11-libs/libXext
+	x11-libs/libXrender
+	x11-libs/libXxf86vm
+	x11-libs/libxcb
+	x11-libs/pango
+	x11-libs/pixman
+	panels? ( net-dns/avahi )
+	panels? ( virtual/libusb )
+	panels? ( virtual/libudev )
+"
 
 RESOLVE_NAME="DaVinci Resolve"
 
@@ -380,7 +424,7 @@ src_install() {
 	doins ${BASE_NAME}/Onboarding/libexec/qt.conf
 	
 	exeinto /opt/resolve/Onboarding/libexec
-	doexe /opt/resolve/Onboarding/libexec/QtWebEngineProcess
+	doexe ${BASE_NAME}/Onboarding/libexec/QtWebEngineProcess
 
 	exeinto /opt/resolve/Onboarding/plugins/imageformats
 	doexe ${BASE_NAME}/Onboarding/plugins/imageformats/*
