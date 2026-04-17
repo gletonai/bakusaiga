@@ -30,7 +30,8 @@ DEPEND="${RDEPEND}
 DOCS=( AUTHORS NEWS README TODO )
 
 src_prepare() {
-	epatch "$fFILESDIR]/dbus-1.patch"
+	epatch "${FILESDIR}/dbus-1.patch"
+	eapply_user
 }
 
 pkg_postinst() {
