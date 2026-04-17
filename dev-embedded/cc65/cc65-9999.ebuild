@@ -1,24 +1,31 @@
-EAPI=6
+# Copyright 2020-2022 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
 
-inherit git-r3
+EAPI=8
 
-DESCRIPTION="Aa freeware C compiler for 6502 based systems"
-HOMEPAGE="https://cc65.github.io/cc65/"
-EGIT_REPO_URI="https://github.com/cc65/cc65.git"
+if [[ ${PV} == 9999 ]]; then
+	inherit git-r3
+	EGIT_REPO_URI="https://github.com/cc65/cc65.git"
+else
+	SRC_URI="https://github.com/cc65/cc65/archive/V${PV}.tar.gz  -> ${P}.tar.gz"
+	KEYWORDS="~amd64"
+fi
 
-LICENSE="zlib"
-SLOT="0"
-KEYWORDS="~amd64 ~x86"
+DESCRIPTION="A C compiler for 6502-based systems"
+HOMEPAGE="https://cc65.github.io/"
+LICENSE="ZLIB"
 IUSE="doc"
+SLOT="0"
 
-DEPEND="doc? ( app-text/linuxdoc-tools )"
-RDEPEND=""
+DEPEND=""
+RDEPEND="${DEPEND}"
+BDEPEND="doc? ( app-text/linuxdoc-tools )"
 
 src_compile() {
-    PREFIX=/usr emake
-    use doc && emake -C doc 
+	emake PREFIX="/usr"
+	use doc && emake -C doc
 }
 
 src_install() {
-    PREFIX=/usr DESTDIR=${D} emake install
+	emake DESTDIR="${D}" PREFIX="/usr" DESTPACKAGE_SUFFIX="-${PV}" install
 }

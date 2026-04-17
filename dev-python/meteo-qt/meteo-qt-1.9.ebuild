@@ -23,6 +23,7 @@ RDEPEND="
 "
 DEPEND="
 	dev-python/setuptools[${PYTHON_USEDEP}]
+	dev-qt/qtchooser
 "
 
 S="${WORKDIR}/${PN}-${PV}"
