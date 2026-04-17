@@ -15,7 +15,7 @@ HOMEPAGE="http://fixounet.free.fr/avidemux"
 
 # Multiple licenses because of all the bundled stuff.
 LICENSE="GPL-1 GPL-2 MIT PSF-2 public-domain"
-IUSE="debug opengl nls qt4 qt5 sdl vaapi vdpau video_cards_fglrx xv"
+IUSE="debug opengl nls qt5 sdl vaapi vdpau xv"
 KEYWORDS="~amd64 ~x86"
 
 if [[ ${PV} == *9999* ]] ; then
@@ -31,19 +31,12 @@ else
 fi
 
 DEPEND="
-	~media-libs/avidemux-core-${PV}:${SLOT}[nls?,sdl?,vaapi?,vdpau?,video_cards_fglrx?,xv?]
+	~media-libs/avidemux-core-${PV}:${SLOT}[nls?,sdl?,vaapi?,vdpau?,xv?]
 	opengl? ( virtual/opengl:0 )
-	qt4? ( >=dev-qt/qtgui-4.8.3:4 )
 	qt5? ( dev-qt/qtgui:5 )
-	vaapi? ( x11-libs/libva:0 )
-	video_cards_fglrx? (
-		|| ( >=x11-drivers/ati-drivers-14.12-r3
-			x11-libs/xvba-video:0 )
-		)"
+	vaapi? ( x11-libs/libva:0 )"
 RDEPEND="$DEPEND"
-PDEPEND="~media-libs/avidemux-plugins-${PV}:${SLOT}[opengl?,qt4?,qt5?]"
-
-REQUIRED_USE="qt5? ( !qt4 ) "
+PDEPEND="~media-libs/avidemux-plugins-${PV}:${SLOT}[opengl?,qt5?]"
 
 S="${WORKDIR}/${MY_P}"
 
@@ -81,7 +74,6 @@ src_configure() {
 		-DSDL="$(usex sdl)"
 		-DLIBVA="$(usex vaapi)"
 		-DVDPAU="$(usex vdpau)"
-		-DXVBA="$(usex video_cards_fglrx)"
 		-DXVIDEO="$(usex xv)"
 	)
 	processes="buildCLI:avidemux/cli"
@@ -90,11 +82,6 @@ src_configure() {
 		export QT_SELECT=5
 		processes+=" buildQt5:avidemux/qt4"
 		append-cxxflags $(test-flags-CXX -std=gnu++11)
-	elif use qt4 ; then
-		export QT_SELECT=4
-		processes+=" buildQt4:avidemux/qt4"
-		# Needed for gcc-6
-		append-cxxflags $(test-flags-CXX -std=gnu++98)
 	fi
 
 	if use debug ; then
@@ -145,10 +132,6 @@ src_install() {
 	cd "${S}" || die "Can't enter source folder."
 	newicon ${PN}_icon.png ${PN}-2.6.png
 
-	if use qt4; then
-		fperms +x /usr/bin/avidemux3_qt4
-		domenu ${PN}-2.6.desktop
-	fi
 	if use qt5; then
 		fperms +x /usr/bin/avidemux3_qt5
 		domenu ${PN}-2.6.desktop
