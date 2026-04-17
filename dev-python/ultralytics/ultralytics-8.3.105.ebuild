@@ -44,6 +44,15 @@ DEPEND="
 	${RDEPEND}
 "
 
+python_install() {
+	distutils-r1_python_install
+	# Remove stray tests directory from site-packages
+	local sitedir="${D}$(python_get_sitedir)"
+	if [[ -d "${sitedir}/tests" ]]; then
+		rm -rf "${sitedir}/tests" || die
+	fi
+}
+
 pkg_postinst() {
 	elog "Ultralytics YOLO has been installed."
 	elog ""
