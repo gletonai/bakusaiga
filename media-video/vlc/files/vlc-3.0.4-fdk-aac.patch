@@ -1,0 +1,15 @@
+diff -Naur a/modules/codec/fdkaac.c b/modules/codec/fdkaac.c
+--- a/modules/codec/fdkaac.c	2017-12-11 00:14:54.000000000 +0100
++++ b/modules/codec/fdkaac.c	2018-12-05 22:24:49.558792266 +0100
+@@ -288,7 +288,11 @@
+     p_sys->i_maxoutputsize = 768*p_enc->fmt_in.audio.i_channels;
+     p_enc->fmt_in.audio.i_bitspersample = 16;
+     p_sys->i_frame_size = info.frameLength;
++#if AACENCODER_LIB_VL0 >= 4
++    p_sys->i_encoderdelay = info.nDelay;
++#else
+     p_sys->i_encoderdelay = info.encoderDelay;
++#endif
+ 
+     p_enc->fmt_out.i_extra = info.confSize;
+     if (p_enc->fmt_out.i_extra) {
