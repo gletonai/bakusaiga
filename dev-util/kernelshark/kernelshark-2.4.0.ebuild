@@ -26,15 +26,15 @@ IUSE="custom-optimization doc"
 
 DEPEND="
 	dev-libs/libtracecmd
-	dev-util/trace-cmd
 	dev-libs/json-c:=
 	dev-qt/qtbase:6=[network,opengl,widgets]
 	dev-qt/qtscxml:6=
-	>=media-libs/freeglut-3.0.0:=
-	x11-libs/libXmu:=
-	x11-libs/libXi:=
 	>=dev-libs/libtracefs-1.3
 	>=dev-libs/libtraceevent-1.5
+	>=media-libs/freeglut-3.0.0:=
+	sys-devel/gcc:=[openmp]
+	x11-libs/libXmu:=
+	x11-libs/libXi:=
 	media-fonts/freefont
 "
 RDEPEND="${DEPEND}"
