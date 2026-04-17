@@ -1,0 +1,12 @@
+diff -Naur a/src/Base/CMakeLists.txt b/src/Base/CMakeLists.txt
+--- a/src/Base/CMakeLists.txt	2022-02-28 02:28:48.000000000 +0100
++++ b/src/Base/CMakeLists.txt	2022-04-24 09:46:06.226983689 +0200
+@@ -74,7 +74,7 @@
+ 
+ # needed for OpenSUSE
+ if(${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
+-    list(APPEND FreeCADBase_LIBS -lutil -ldl)
++    list(APPEND FreeCADBase_LIBS -lutil)
+ endif()
+ 
+ generate_from_xml(TypePy)
