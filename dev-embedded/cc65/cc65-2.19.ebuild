@@ -1,6 +1,4 @@
-# $Header: $
-
-EAPI="2"
+EAPI="6"
 
 inherit eutils toolchain-funcs multilib
 
