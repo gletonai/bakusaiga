@@ -2,6 +2,10 @@
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
+EAPI=2
+
+inherit eutils
+
 DESCRIPTION="Check your gentoo instalation for unwanted,cruft,forgotten files"
 HOMEPAGE="http://sourceforge.net/projects/gentoo-sweep/"
 SRC_URI="https://downloads.sourceforge.net/project/gentoo-sweep/gentoo-sweep/${PVR}/${PF}.tar.gz"
@@ -13,12 +17,17 @@ IUSE=""
 DEPEND=">=sys-libs/glibc-2.4
 	>=dev-db/sqlite-3.3.6
 	>=dev-util/cmake-2.4.5
+	dev-libs/openssl
 	sys-devel/autoconf
 	sys-devel/automake"
 
 src_unpack() {
 	unpack ${A}
 	cd "${WORKDIR}/${PN}"
+}
+
+src_prepare() {
+	epatch "${FILESDIR}/${PF}-ssl.patch"
 }
 
 src_compile() {
