@@ -108,13 +108,8 @@ categories:
     - wikidata
     - pubmed
 
-# Plugins
+# Plugins - configure as dict (empty or with plugin-specific settings)
 plugins:
-  - "searx.plugins.ahmia_filter"  # Filter Ahmia results
-  - "searx.plugins.hostnames"      # Rewrite hostnames
-  - "searx.plugins.oa_doi_rewrite" # Open Access DOI rewrite
-  - "searx.plugins.tor_check"      # Tor exit node check
-  - "searx.plugins.tracker_url_remover"  # Remove tracking params
 
 # Branding
 brand:
