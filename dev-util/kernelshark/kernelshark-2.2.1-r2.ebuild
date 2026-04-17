@@ -1,4 +1,4 @@
-# Copyright 2019-2023 Gentoo Authors
+# Copyright 2019-2024 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -25,11 +25,12 @@ SLOT="0"
 IUSE="custom-optimization doc"
 
 DEPEND="
-	>=dev-util/trace-cmd-3.0.2
+	|| ( >=dev-libs/libtracecmd-1.1.2 <dev-util/trace-cmd-3.2 )
 	dev-libs/json-c:=
 	dev-qt/qtcore:5=
 	dev-qt/qtnetwork:5=
 	dev-qt/qtwidgets:5=
+	dev-util/trace-cmd
 	>=media-libs/freeglut-3.0.0:=
 	x11-libs/libXmu:=
 	x11-libs/libXi:=
@@ -41,12 +42,12 @@ RDEPEND="${DEPEND}"
 BDEPEND="
 	doc? (
 		media-gfx/graphviz
-		app-doc/doxygen
+		app-text/doxygen
 	)"
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-2.1.0-no-ldconfig.patch
 	"${FILESDIR}"/${PN}-2.2.0-cmake_find_program.patch
+	"${FILESDIR}"/${PN}-2.1.0-no-ldconfig.patch
 )
 
 src_configure() {
