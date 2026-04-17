@@ -4,6 +4,10 @@
 
 pidfile="/var/run/nvidia-persistenced/nvidia-persistenced.pid"
 
+depend() {
+    after modules
+}
+
 start() {
 	if ! [ "${NVPD_USER}x" = x ]; then
 		ebegin "Starting nvidia-persistenced for ${NVPD_USER}"

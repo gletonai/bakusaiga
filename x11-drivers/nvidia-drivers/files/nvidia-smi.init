@@ -6,6 +6,8 @@ pidfile="/run/nvidia-smi.pid"
 
 depend() {
     after modules
+    after nvidia-persistenced
+    before xdm
 }
 
 start() {
