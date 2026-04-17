@@ -1,52 +1,41 @@
-# Copyright 1999-2015 Gentoo Foundation
+# Copyright 1999-2019 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
-# $Header: $
 
-EAPI="5"
+# Based off of https://bugs.gentoo.org/show_bug.cgi?id=547236
 
-PYTHON_COMPAT=( python2_7 )
-
-inherit python-single-r1
+EAPI="7"
 
 DESCRIPTION="A free, fast, portable and uncomplicated API for roguelike developers."
 HOMEPAGE="http://roguecentral.org/doryen/libtcod/"
-SRC_URI="amd64? ( http://doryen.eptalys.net/wp-content/plugins/downloads-manager/upload/libtcod-1.5.1-linux64.tar.gz ) x86? ( http://doryen.eptalys.net/wp-content/plugins/downloads-manager/upload/libtcod-1.5.1-linux.tar.gz )"
+SRC_URI="https://github.com/libtcod/libtcod/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="BSD"
-SLOT="0"
-KEYWORDS="~amd64 ~x86"
-IUSE="python"
-REQUIRED_USE="python? ( ${PYTHON_REQUIRED_USE} )"
+SLOT="1/5"
+KEYWORDS="-* ~amd64 ~x86"
+IUSE=""
 
-RDEPEND="python? ( ${PYTHON_DEPS} )
-         media-libs/libsdl
-		 =media-libs/libpng-1.2.52
+RDEPEND="media-libs/libsdl
+		 media-libs/libpng:0
 		 sys-libs/zlib"
-DEPEND="${RDEPEND}
-		app-arch/upx-ucl"
+DEPEND="${RDEPEND}"
 
 src_prepare() {
 	sed -i s'/\.\/libtcod\.so/libtcod\.so/' libtcodpy.py
+	eapply "${FILESDIR}/${P}-library-version.patch"
+	eapply_user
+}
+
+src_compile() {
+	# Fails on parallel build.
+	if use amd64; then
+		emake -f makefiles/makefile-linux64 release -j1 TEMP="$WORKDIR/temp"
+	elif use x86; then
+		emake -f makefiles/makefile-linux release -j1 TEMP="$WORKDIR/tmp"
+	fi
 }
 
 src_install() {
-	if use amd64; then
-		emake -f makefiles/makefile-linux64 clean release -j1
-	elif use x86; then
-		emake -f makefiles/makefile-linux clean release -j1
-	fi
-
-	dolib.so libtcod.so libtcodgui.so libtcodxx.so
-	doheader -r include
-	dodoc -r doc
-	insinto ${ROOT}/usr/share/libtcod/
-	doins -r data terminal.png
-
-	if use python; then
-		python_domodule libtcodpy.py
-	fi
-}
-
-pkg_postinst() {
-	elog "Additional files have been installed to /usr/share/libtcod/"
+	dolib.so libtcod.so.${PV} libtcodgui.so.${PV} libtcodxx.so.${PV}
+	insinto /usr/include/${P}
+	doins include/*
 }

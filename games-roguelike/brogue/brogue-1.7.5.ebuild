@@ -11,11 +11,9 @@ LICENSE="AGPL-3"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 
-RDEPEND="
-	dev-games/libtcod
-	sys-libs/ncurses:0
-	media-libs/libsdl
-	"
+RDEPEND="dev-games/libtcod:1/5
+sys-libs/ncurses:0
+media-libs/libsdl"
 
 DEPEND="${RDEPEND}"
 
