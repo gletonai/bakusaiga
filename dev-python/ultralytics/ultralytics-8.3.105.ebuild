@@ -16,7 +16,7 @@ S="${WORKDIR}/${P}"
 LICENSE="AGPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="export extra"
+IUSE="extra"
 
 RDEPEND="
 	>=dev-python/numpy-1.23.0[${PYTHON_USEDEP}]
@@ -30,10 +30,6 @@ RDEPEND="
 	>=sci-ml/torchvision-0.9.0
 	>=dev-python/psutil-5.8.0[${PYTHON_USEDEP}]
 	>=dev-python/ultralytics-thop-2.0.0
-	export? (
-		>=sci-ml/onnx-1.12.0[${PYTHON_USEDEP}]
-		dev-python/onnx-simplifier[${PYTHON_USEDEP}]
-	)
 	extra? (
 		dev-python/pandas[${PYTHON_USEDEP}]
 		dev-python/seaborn[${PYTHON_USEDEP}]
@@ -63,14 +59,4 @@ pkg_postinst() {
 	elog "  yolo predict model=yolo11n.pt source='image.jpg'"
 	elog ""
 	elog "Models are downloaded automatically on first use."
-	elog ""
-	if use export; then
-		elog "USE=export enabled: Basic ONNX export is available."
-		elog ""
-		elog "For ONNX simplification (recommended), install via pip:"
-		elog "  pip install onnx-simplifier"
-		elog ""
-		elog "For OpenVINO export:"
-		elog "  pip install openvino"
-	fi
 }
