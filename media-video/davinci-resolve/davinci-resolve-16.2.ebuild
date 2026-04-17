@@ -468,7 +468,6 @@ src_install() {
 		doins 75-davincipanel.rules
 		doins 75-sdx.rules
 
-		into /usr/lib64
 		dolib.so libDaVinciPanelAPI.so
 	fi
 
