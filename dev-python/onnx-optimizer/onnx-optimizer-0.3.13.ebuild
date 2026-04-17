@@ -33,20 +33,20 @@ BDEPEND="
 EGIT_SUBMODULES=( 'third_party/pybind11' )
 
 src_prepare() {
-	# Remove bundled onnx
-	rm -rf third_party/onnx || die
+	# Remove bundled deps
+	rm -rf third_party/onnx third_party/protobuf || die
 
-	# Use system pybind11
+	# Comment out includes of bundled deps
+	sed -i 's|include(.*third_party/onnx/cmake/Utils.cmake)|# \0|' cmake/utils.cmake || die
+	sed -i 's|include(.*Utils.cmake)|# \0|' cmake/utils.cmake || die
+
+	# Patch main CMakeLists.txt
 	sed -i \
-		-e 's|add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third_party/pybind11)|find_package(pybind11 REQUIRED)|' \
+		-e 's|set(ONNX_ROOT.*)|set(ONNX_ROOT /usr)|' \
+		-e 's|add_subdirectory_if_no_target.*third_party/protobuf|# \0|' \
+		-e 's|add_subdirectory_if_no_target.*ONNX_ROOT|# \0|' \
+		-e 's|add_subdirectory.*third_party/pybind11|find_package(pybind11 REQUIRED) #|' \
 		CMakeLists.txt || die
-
-	# Use system ONNX and protobuf
-	sed -i \
-		-e 's|add_subdirectory(third_party/onnx)||' \
-		-e 's|include_directories(${ONNX_ROOT})|find_package(ONNX REQUIRED)\ninclude_directories(${ONNX_INCLUDE_DIR})|' \
-		-e 's|add_subdirectory_if_no_target(third_party/protobuf)||' \
-		cmake/utils.cmake || die
 
 	cmake_src_prepare
 	distutils-r1_src_prepare
