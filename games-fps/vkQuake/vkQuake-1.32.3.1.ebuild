@@ -29,7 +29,8 @@ DEPEND="
 	tremor? ( media-libs/tremor )
 	vorbis? ( media-libs/libvorbis )
 	mikmod? ( media-libs/libmikmod )
-	modplug? ( media-libs/libmodplug )"
+	modplug? ( media-libs/libmodplug )
+	xmp? ( media-libs/libxmp )"
 
 RDEPEND="${DEPEND}"
 
