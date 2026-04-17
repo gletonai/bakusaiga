@@ -18,7 +18,7 @@ KEYWORDS="~amd64 ~x86"
 IUSE=""
 RESTRICT="mirror"
 
-RDEPEND="dev-python/PyQt5[${PYTHON_USEDEP}]
+RDEPEND="dev-python/pyqt5[${PYTHON_USEDEP}]
 	dev-python/lxml[${PYTHON_USEDEP}]
 	dev-python/sip[${PYTHON_USEDEP}]
 	dev-python/urllib3[${PYTHON_USEDEP}]"
