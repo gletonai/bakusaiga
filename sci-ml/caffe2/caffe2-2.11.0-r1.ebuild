@@ -18,28 +18,28 @@ CK_P=composable_kernel-${CK_COMMIT:0:8}
 FLASH_PV=2.7.4
 FLASH_PN=flash-attention
 FLASH_P=${FLASH_PN}-${FLASH_PV}
-FLASH_ATT_URI="https://github.com/Dao-AILab/\${FLASH_PN}/archive/refs/tags/v\${FLASH_PV}.tar.gz -> \${FLASH_P}.gh.tar.gz"
+FLASH_ATT_URI="https://github.com/Dao-AILab/${FLASH_PN}/archive/refs/tags/v${FLASH_PV}.tar.gz -> ${FLASH_P}.gh.tar.gz"
 
 AOTRITON_PV=0.9.2b
 AOTRITON_PN=aotriton
-AOTRITON_P=\${AOTRITON_PN}-\${AOTRITON_PV}
-AOTRITON_tar=\${AOTRITON_P}-manylinux_2_28_x86_64-rocm6.3-shared.tar.gz
+AOTRITON_P=${AOTRITON_PN}-${AOTRITON_PV}
+AOTRITON_tar=${AOTRITON_P}-manylinux_2_28_x86_64-rocm6.3-shared.tar.gz
 
 DESCRIPTION="A deep learning framework"
 HOMEPAGE="https://pytorch.org/"
 SRC_URI="
-	https://github.com/pytorch/\${MYPN}/archive/refs/tags/v\${PV}.tar.gz -> \${MYP}.tar.gz
+	https://github.com/pytorch/${MYPN}/archive/refs/tags/v${PV}.tar.gz -> ${MYP}.tar.gz
 	rocm? (
-		https://github.com/ROCm/composable_kernel/archive/\${CK_COMMIT}.tar.gz
-		-> \${CK_P}.tar.gz
+		https://github.com/ROCm/composable_kernel/archive/${CK_COMMIT}.tar.gz
+		-> ${CK_P}.tar.gz
 	)
 	cuda? (
-		flash? ( \${FLASH_ATT_URI} )
-		memefficient? ( \${FLASH_ATT_URI} )
+		flash? ( ${FLASH_ATT_URI} )
+		memefficient? ( ${FLASH_ATT_URI} )
 	)
 "
 
-S="\${WORKDIR}"/\${MYP}
+S="${WORKDIR}"/${MYP}
 
 LICENSE="BSD"
 SLOT="0"
@@ -48,12 +48,12 @@ IUSE="cuda cusparselt distributed fbgemm flash gloo memefficient mimalloc mkl
 	mpi nccl nnpack +numpy onednn openblas opencl openmp qnnpack rocm xnnpack"
 RESTRICT="test"
 REQUIRED_USE="
-	\${PYTHON_REQUIRED_USE}
+	${PYTHON_REQUIRED_USE}
 	mpi? ( distributed )
 	gloo? ( distributed )
 	?? ( cuda rocm )
 	rocm? (
-		|| ( \${ROCM_REQUIRED_USE} )
+		|| ( ${ROCM_REQUIRED_USE} )
 		memefficient? ( flash )
 	)
 	cusparselt? ( || ( cuda rocm ) )
@@ -63,7 +63,7 @@ REQUIRED_USE="
 "
 
 RDEPEND="
-	\${PYTHON_DEPS}
+	${PYTHON_DEPS}
 	dev-cpp/abseil-cpp:=
 	dev-cpp/gflags:=
 	>=dev-cpp/glog-0.5.0:=
@@ -88,8 +88,8 @@ RDEPEND="
 		sci-ml/NNPACK
 		dev-libs/pthreadpool
 	)
-	numpy? ( \$(python_gen_cond_dep '
-		dev-python/numpy[\${PYTHON_USEDEP}]
+	numpy? ( $(python_gen_cond_dep '
+		dev-python/numpy[${PYTHON_USEDEP}]
 	') )
 	onednn? ( sci-ml/oneDNN )
 	opencl? ( virtual/opencl )
@@ -129,17 +129,17 @@ RDEPEND="
 "
 
 DEPEND="
-	\${RDEPEND}
+	${RDEPEND}
 	dev-cpp/nlohmann_json
 	dev-libs/flatbuffers
 	dev-libs/FXdiv
 	dev-libs/pocketfft
 	dev-libs/psimd
 	sci-ml/FP16
-	\$(python_gen_cond_dep '
-		<dev-python/pybind11-3.0.2[\${PYTHON_USEDEP}]
-		dev-python/pyyaml[\${PYTHON_USEDEP}]
-		dev-python/typing-extensions[\${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		<dev-python/pybind11-3.0.2[${PYTHON_USEDEP}]
+		dev-python/pyyaml[${PYTHON_USEDEP}]
+		dev-python/typing-extensions[${PYTHON_USEDEP}]
 	')
 	cuda? ( >=dev-libs/cutlass-3.9.2[tools(+)] )
 	onednn? ( sci-ml/ideep )
@@ -152,26 +152,26 @@ DEPEND="
 "
 
 PATCHES=(
-	"\${FILESDIR}"/\${PN}-2.5.1-unbundle_fmt.patch
-	"\${FILESDIR}"/\${PN}-2.5.1-unbundle_kineto.patch
-	"\${FILESDIR}"/\${PN}-2.8.0-unbundle_pocketfft.patch
-	"\${FILESDIR}"/\${PN}-2.5.1-cudnn_include_fix.patch
-	"\${FILESDIR}"/\${PN}-2.4.0-cpp-httplib.patch
-	"\${FILESDIR}"/\${PN}-2.5.1-glog-0.6.0.patch
-	"\${FILESDIR}"/\${P}-rocm-fix-std-cpp17.patch
-	"\${FILESDIR}"/\${PN}-2.7.0-glog-0.7.1.patch
-	"\${FILESDIR}"/\${PN}-2.7.1-aotriton-fixes.patch
-	"\${FILESDIR}"/\${PN}-2.8.0-rocm-minus-flash.patch
-	"\${FILESDIR}"/\${PN}-2.9.0-cmake.patch
-	"\${FILESDIR}"/\${PN}-2.9.0-rocm-distributed-link.patch
-	"\${FILESDIR}"/\${PN}-2.9.1-torch_cpu.patch
-	"\${FILESDIR}"/\${PN}-2.10.0-gentoo.patch
-	"\${FILESDIR}"/\${P}-mimalloc.patch
+	"${FILESDIR}"/${PN}-2.5.1-unbundle_fmt.patch
+	"${FILESDIR}"/${PN}-2.5.1-unbundle_kineto.patch
+	"${FILESDIR}"/${PN}-2.8.0-unbundle_pocketfft.patch
+	"${FILESDIR}"/${PN}-2.5.1-cudnn_include_fix.patch
+	"${FILESDIR}"/${PN}-2.4.0-cpp-httplib.patch
+	"${FILESDIR}"/${PN}-2.5.1-glog-0.6.0.patch
+	"${FILESDIR}"/${P}-rocm-fix-std-cpp17.patch
+	"${FILESDIR}"/${PN}-2.7.0-glog-0.7.1.patch
+	"${FILESDIR}"/${PN}-2.7.1-aotriton-fixes.patch
+	"${FILESDIR}"/${PN}-2.8.0-rocm-minus-flash.patch
+	"${FILESDIR}"/${PN}-2.9.0-cmake.patch
+	"${FILESDIR}"/${PN}-2.9.0-rocm-distributed-link.patch
+	"${FILESDIR}"/${PN}-2.9.1-torch_cpu.patch
+	"${FILESDIR}"/${PN}-2.10.0-gentoo.patch
+	"${FILESDIR}"/${P}-mimalloc.patch
 )
 
 src_prepare() {
 	if use cuda && ( use flash || use memefficient ); then
-		mv "\${WORKDIR}"/\${FLASH_P}/* third_party/\${FLASH_PN}/ || die
+		mv "${WORKDIR}"/${FLASH_P}/* third_party/${FLASH_PN}/ || die
 	fi
 	filter-lto #bug 862672
 
@@ -196,7 +196,7 @@ src_prepare() {
 		|| die
 	# Change libc10* path
 	sed -i \
-		-e "/EXPORT/s|DESTINATION lib)|DESTINATION \$(get_libdir))|" \
+		-e "/EXPORT/s|DESTINATION lib)|DESTINATION $(get_libdir))|" \
 		c10/cuda/CMakeLists.txt \
 		c10/CMakeLists.txt \
 		c10/hip/CMakeLists.txt \
@@ -204,8 +204,8 @@ src_prepare() {
 
 	# Change libaotriton path
 	sed -i \
-		-e "s|}/lib|}/\\\${CMAKE_INSTALL_LIBDIR}|g" \
-		-e "/set(__AOTRITON_LIB/s|lib/|\\\${CMAKE_INSTALL_LIBDIR}/|g" \
+		-e "s|}/lib|}/\${CMAKE_INSTALL_LIBDIR}|g" \
+		-e "/set(__AOTRITON_LIB/s|lib/|\${CMAKE_INSTALL_LIBDIR}/|g" \
 		cmake/External/aotriton.cmake \
 		|| die
 
@@ -213,7 +213,6 @@ src_prepare() {
 	sed -i 's/-Wextra-semi//' cmake/public/utils.cmake || die
 
 	# Fix GCC 14 support for CUDA 12.9 - NVCC supports GCC 14 but PyTorch's table is outdated
-	# https://github.com/pytorch/pytorch/issues/xxxx
 	if use cuda; then
 		sed -i "s/'12.9': ((6, 0, 0), (14, 0))/'12.9': ((6, 0, 0), (15, 0))/" torch/utils/cpp_extension.py || die
 	fi
@@ -240,16 +239,16 @@ src_prepare() {
 
 	if use rocm; then
 		sed -e "s:/opt/rocm:/usr:" \
-			-e "s:lib/cmake:\$(get_libdir)/cmake:g" \
+			-e "s:lib/cmake:$(get_libdir)/cmake:g" \
 			-i cmake/public/LoadHIP.cmake || die
 
 		# TODO: delete, when caffe2 depends on systemwide composable_kernel
-		sed -e "s:third_party/composable_kernel:../composable_kernel-\${CK_COMMIT}:g" \
+		sed -e "s:third_party/composable_kernel:../composable_kernel-${CK_COMMIT}:g" \
 			-i aten/src/ATen/CMakeLists.txt || die
 
 		# Bug 959808: fix for gfx101x targets
-		pushd "\${WORKDIR}/composable_kernel-\${CK_COMMIT}" > /dev/null || die
-		eapply "\${FILESDIR}"/composable-kernel-7fe50dc-expand-isa.patch
+		pushd "${WORKDIR}/composable_kernel-${CK_COMMIT}" > /dev/null || die
+		eapply "${FILESDIR}"/composable-kernel-7fe50dc-expand-isa.patch
 		popd > /dev/null || die
 
 		if tc-is-clang; then
@@ -263,13 +262,13 @@ src_prepare() {
 		sed -e 's/std::memcpy/memcpy/g' -i torch/headeronly/util/Half.h || die
 
 		ebegin "HIPifying cuda sources"
-		FBCODE_BUILD_TOOL="buck" \${EPYTHON} tools/amd_build/build_amd.py || die
+		FBCODE_BUILD_TOOL="buck" ${EPYTHON} tools/amd_build/build_amd.py || die
 		eend $?
 	fi
 }
 
 src_configure() {
-	if use cuda && [[ -z \${TORCH_CUDA_ARCH_LIST} ]]; then
+	if use cuda && [[ -z ${TORCH_CUDA_ARCH_LIST} ]]; then
 		ewarn "WARNING: caffe2 is being built with its default CUDA compute capabilities: 3.5 and 7.0."
 		ewarn "These may not be optimal for your GPU."
 		ewarn ""
@@ -285,34 +284,34 @@ src_configure() {
 	local mycmakeargs=(
 		-DBUILD_CUSTOM_PROTOBUF=OFF
 		-DBUILD_TEST=OFF
-		-DLIBSHM_INSTALL_LIB_SUBDIR="\${EPREFIX}"/usr/\$(get_libdir)
-		-DPython_EXECUTABLE="\${PYTHON}"
-		-DTORCH_INSTALL_LIB_DIR="\${EPREFIX}"/usr/\$(get_libdir)
+		-DLIBSHM_INSTALL_LIB_SUBDIR="${EPREFIX}"/usr/$(get_libdir)
+		-DPython_EXECUTABLE="${PYTHON}"
+		-DTORCH_INSTALL_LIB_DIR="${EPREFIX}"/usr/$(get_libdir)
 		-DUSE_CCACHE=OFF
-		-DUSE_CUDA=\$(usex cuda)
-		-DUSE_DISTRIBUTED=\$(usex distributed)
-		-DUSE_FBGEMM=\$(usex fbgemm)
-		-DUSE_FLASH_ATTENTION=\$(usex flash)
+		-DUSE_CUDA=$(usex cuda)
+		-DUSE_DISTRIBUTED=$(usex distributed)
+		-DUSE_FBGEMM=$(usex fbgemm)
+		-DUSE_FLASH_ATTENTION=$(usex flash)
 		-DUSE_GFLAGS=ON
 		-DUSE_GLOG=ON
-		-DUSE_GLOO=\$(usex gloo)
+		-DUSE_GLOO=$(usex gloo)
 		-DUSE_ITT=OFF
 		-DUSE_KINETO=ON
 		-DUSE_KLEIDIAI=OFF # TODO
 		-DUSE_MAGMA=OFF # TODO: In GURU as sci-libs/magma
-		-DUSE_MEM_EFF_ATTENTION=\$(usex memefficient)
-		-DUSE_MIMALLOC=\$(usex mimalloc)
-		-DUSE_MKLDNN=\$(usex onednn)
-		-DUSE_MPI=\$(usex mpi)
+		-DUSE_MEM_EFF_ATTENTION=$(usex memefficient)
+		-DUSE_MIMALLOC=$(usex mimalloc)
+		-DUSE_MKLDNN=$(usex onednn)
+		-DUSE_MPI=$(usex mpi)
 		-DUSE_NCCL=OFF
-		-DUSE_NNPACK=\$(usex nnpack)
+		-DUSE_NNPACK=$(usex nnpack)
 		-DUSE_NUMA=OFF
-		-DUSE_NUMPY=\$(usex numpy)
-		-DUSE_OPENCL=\$(usex opencl)
-		-DUSE_OPENMP=\$(usex openmp)
-		-DUSE_PYTORCH_QNNPACK=\$(usex qnnpack)
+		-DUSE_NUMPY=$(usex numpy)
+		-DUSE_OPENCL=$(usex opencl)
+		-DUSE_OPENMP=$(usex openmp)
+		-DUSE_PYTORCH_QNNPACK=$(usex qnnpack)
 		-DUSE_PYTORCH_METAL=OFF
-		-DUSE_ROCM=\$(usex rocm)
+		-DUSE_ROCM=$(usex rocm)
 		-DUSE_SYSTEM_CPUINFO=ON
 		-DUSE_SYSTEM_EIGEN_INSTALL=ON
 		-DUSE_SYSTEM_FP16=ON
@@ -324,11 +323,11 @@ src_configure() {
 		-DUSE_SYSTEM_PTHREADPOOL=ON
 		-DUSE_SYSTEM_PYBIND11=ON
 		-DUSE_SYSTEM_SLEEF=ON
-		-DUSE_SYSTEM_XNNPACK=\$(usex xnnpack)
-		-DUSE_TENSORPIPE=\$(usex distributed \$(usex !rocm))
+		-DUSE_SYSTEM_XNNPACK=$(usex xnnpack)
+		-DUSE_TENSORPIPE=$(usex distributed $(usex !rocm))
 		-DUSE_UCC=OFF
 		-DUSE_VALGRIND=OFF
-		-DUSE_XNNPACK=\$(usex xnnpack)
+		-DUSE_XNNPACK=$(usex xnnpack)
 		-DUSE_XPU=OFF
 		-Wno-dev
 	)
@@ -348,31 +347,31 @@ src_configure() {
 
 		mycmakeargs+=(
 			-DUSE_CUDNN=ON
-			-DTORCH_CUDA_ARCH_LIST="\${TORCH_CUDA_ARCH_LIST:-3.5 7.0}"
+			-DTORCH_CUDA_ARCH_LIST="${TORCH_CUDA_ARCH_LIST:-3.5 7.0}"
 			-DUSE_NCCL=OFF # TODO: NVIDIA Collective Communication Library
-			-DCMAKE_CUDA_FLAGS="\$(cuda_gccdir -f | tr -d \")"
-			-DUSE_CUSPARSELT=\$(usex cusparselt)
+			-DCMAKE_CUDA_FLAGS="$(cuda_gccdir -f | tr -d \")"
+			-DUSE_CUSPARSELT=$(usex cusparselt)
 		)
 
-		[[ -v CUDACXX ]] && export PYTORCH_NVCC="\${CUDACXX}"
+		[[ -v CUDACXX ]] && export PYTORCH_NVCC="${CUDACXX}"
 
 		if use flash; then
 			export FLASH_ATTENTION_FORCE_BUILD="TRUE"
-			export FLASH_ATTN_CUDA_ARCHS="\${CUDAARCHS:-\${TORCH_CUDA_ARCH_LIST:-3.5 7.0}}"
+			export FLASH_ATTN_CUDA_ARCHS="${CUDAARCHS:-${TORCH_CUDA_ARCH_LIST:-3.5 7.0}}"
 		fi
 
 	elif use rocm; then
-		export PYTORCH_ROCM_ARCH="\$(get_amdgpu_flags)"
+		export PYTORCH_ROCM_ARCH="$(get_amdgpu_flags)"
 
 		if use memefficient; then
-			export AOTRITON_INSTALLED_PREFIX="\${ESYSROOT}/usr"
+			export AOTRITON_INSTALLED_PREFIX="${ESYSROOT}/usr"
 		fi
 
 		mycmakeargs+=(
-			-DUSE_NCCL=\$(usex nccl)
+			-DUSE_NCCL=$(usex nccl)
 			-DUSE_SYSTEM_NCCL=ON
 			-DCMAKE_REQUIRE_FIND_PACKAGE_HIP=ON
-			-DCMAKE_DISABLE_FIND_PACKAGE_hipsparselt=\$(usex !cusparselt) # disable automagic
+			-DCMAKE_DISABLE_FIND_PACKAGE_hipsparselt=$(usex !cusparselt) # disable automagic
 			-DUSE_ROCM_CK_SDPA=OFF # requires flash + aiter, works only on gfx90a/gfx942/gfx950
 		)
 
@@ -384,7 +383,7 @@ src_configure() {
 		mycmakeargs+=(
 			-DMKLDNN_FOUND=ON
 			-DMKLDNN_LIBRARIES=dnnl
-			-DMKLDNN_INCLUDE_DIR="\${ESYSROOT}/usr/include/oneapi/dnnl"
+			-DMKLDNN_INCLUDE_DIR="${ESYSROOT}/usr/include/oneapi/dnnl"
 		)
 	fi
 
@@ -392,30 +391,30 @@ src_configure() {
 }
 
 src_compile() {
-	PYTORCH_BUILD_VERSION=\${PV} \
+	PYTORCH_BUILD_VERSION=${PV} \
 	PYTORCH_BUILD_NUMBER=0 \
 	cmake_src_compile
 }
 
 python_install() {
 	python_domodule python/torch
-	mkdir "\${D}"\$(python_get_sitedir)/torch/bin || die
-	mkdir "\${D}"\$(python_get_sitedir)/torch/lib || die
-	mkdir "\${D}"\$(python_get_sitedir)/torch/include || die
+	mkdir "${D}"$(python_get_sitedir)/torch/bin || die
+	mkdir "${D}"$(python_get_sitedir)/torch/lib || die
+	mkdir "${D}"$(python_get_sitedir)/torch/include || die
 	ln -s ../../../../../include/torch \
-		"\${D}\$(python_get_sitedir)"/torch/include/torch || die # bug 923269
+		"${D}$(python_get_sitedir)"/torch/include/torch || die # bug 923269
 	ln -s ../../../../../bin/torch_shm_manager \
-		"\${D}"/\$(python_get_sitedir)/torch/bin/torch_shm_manager || die
-	ln -s ../../../../../\$(get_libdir)/libtorch_global_deps.so \
-		"\${D}"/\$(python_get_sitedir)/torch/lib/libtorch_global_deps.so || die
+		"${D}"/$(python_get_sitedir)/torch/bin/torch_shm_manager || die
+	ln -s ../../../../../$(get_libdir)/libtorch_global_deps.so \
+		"${D}"/$(python_get_sitedir)/torch/lib/libtorch_global_deps.so || die
 }
 
 src_install() {
 	cmake_src_install
 
 	# Used by pytorch ebuild
-	insinto "/var/lib/\${PN}"
-	doins "\${BUILD_DIR}"/CMakeCache.txt
+	insinto "/var/lib/${PN}"
+	doins "${BUILD_DIR}"/CMakeCache.txt
 
 	rm -rf python
 	mkdir -p python/torch || die
