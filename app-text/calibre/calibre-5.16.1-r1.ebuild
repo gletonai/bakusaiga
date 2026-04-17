@@ -50,7 +50,7 @@ COMMON_DEPEND="${PYTHON_DEPS}
 	>=sys-apps/dbus-1.10.8
 	$(python_gen_cond_dep '
 		>=dev-python/apsw-3.25.2_p1[${PYTHON_USEDEP}]
-		dev-python/beautifulsoup:4[${PYTHON_USEDEP}]
+		dev-python/beautifulsoup4[${PYTHON_USEDEP}]
 		>=dev-python/chardet-3.0.3[${PYTHON_USEDEP}]
 		>=dev-python/cssselect-0.7.1[${PYTHON_USEDEP}]
 		>=dev-python/css-parser-1.0.4[${PYTHON_USEDEP}]
@@ -105,7 +105,7 @@ RDEPEND="${COMMON_DEPEND}
 DEPEND="${COMMON_DEPEND}
 	$(python_gen_cond_dep '
 		>=dev-python/setuptools-23.1.0[${PYTHON_USEDEP}]
-		<dev-python/sip-5[${PYTHON_USEDEP}]
+		dev-python/sip:5[${PYTHON_USEDEP}]
 	')
 	>=virtual/podofo-build-0.9.6_pre20171027
 	virtual/pkgconfig"
@@ -126,10 +126,10 @@ src_prepare() {
 		"${FILESDIR}/${PN}-disable_plugins.patch" \
 		"${FILESDIR}/${P}-zeroconf.patch"
 
-	if ! has_version ">=dev-python/sip-6"; then
+#	if ! has_version ">=dev-python/sip-6"; then
 		einfo "Applying SIP v4 patch because SIP v5 was not detected"
 		eapply "${WORKDIR}/${PN}-5.16.0-SIP-v4.patch"
-	fi
+#	fi
 
 	eapply_user
 
