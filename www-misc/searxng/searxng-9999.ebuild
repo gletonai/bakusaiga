@@ -46,6 +46,7 @@ RDEPEND="
 	dev-python/markupsafe[${PYTHON_USEDEP}]
 	dev-python/click[${PYTHON_USEDEP}]
 	dev-python/itsdangerous[${PYTHON_USEDEP}]
+	dev-python/whitenoise[${PYTHON_USEDEP}]
 	limiter? (
 		dev-python/flask-limiter[${PYTHON_USEDEP}]
 	)
