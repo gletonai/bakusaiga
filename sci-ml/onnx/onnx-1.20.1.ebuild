@@ -42,6 +42,7 @@ src_configure() {
 		-DONNX_USE_PROTOBUF_SHARED_LIBS=ON
 		-DONNX_USE_LITE_PROTO=ON
 		-DBUILD_SHARED_LIBS=ON
+		-DONNX_ML=OFF
 		-DONNX_DISABLE_STATIC_REGISTRATION=$(usex disableStaticReg ON OFF)
 	)
 	cmake_src_configure
@@ -65,11 +66,9 @@ src_install() {
 	cmake_src_install
 	distutils-r1_src_install
 
-	# Install protobuf headers for packages that need to build against ONNX
-	if use protobuf; then
-		insinto /usr/include/onnx
-		doins "${BUILD_DIR}/onnx/onnx.pb.h" || die
-		doins "${BUILD_DIR}/onnx/onnx-ml.pb.h" || die
-		doins "${BUILD_DIR}/onnx/onnx-operators-ml.pb.h" || die
-	fi
+	# Create symlinks for protobuf headers needed by onnx-optimizer
+	# ONNX builds with ONNX_ML=ON by default, but some packages expect onnx.pb.h
+	cd "${ED}/usr/include/onnx" || die
+	[[ -f "onnx-ml.pb.h" ]] && ln -sf onnx-ml.pb.h onnx.pb.h
+	[[ -f "onnx-operators-ml.pb.h" ]] && ln -sf onnx-operators-ml.pb.h onnx-operators.pb.h
 }
