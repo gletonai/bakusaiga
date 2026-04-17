@@ -1,0 +1,14 @@
+DEFINED_PHASES=install nofetch postinst prerm setup test unpack
+DEPEND=>=app-admin/eselect-1.4.8-r100 virtual/fortran
+DESCRIPTION=AMD Core Math Library for amd64 CPUs
+EAPI=5
+HOMEPAGE=http://developer.amd.com/tools-and-sdks/cpu-development/amd-core-math-library-acml/
+IUSE=doc examples openmp test
+KEYWORDS=-* ~amd64 ~amd64-linux
+LICENSE=ACML-EULA
+RDEPEND=>=app-admin/eselect-1.4.8-r100 !app-eselect/eselect-blas !app-eselect/eselect-cblas !app-eselect/eselect-lapack virtual/fortran
+RESTRICT=strip mirror fetch
+SLOT=0
+SRC_URI=acml-6.1.0.31-gfortran64.tgz
+_eclasses_=alternatives-2	74dc3acedc86781153a726fc81adc04c	desktop	1b286a7e7143d8c4ec89cd0d2743a097	epatch	9a5f039771f143195164a15a4faa41a1	estack	43ddf5aaffa7a8d0482df54d25a66a1f	eutils	5b8ce72259e08104b337fe28c6de5dbc	fortran-2	9e7f20c99213f0627ff7f873d4aaa25d	ltprune	607e058da37aa6dabfa408b7d61da72e	multilib	97f470f374f2e94ccab04a2fb21d811e	preserve-libs	ef207dc62baddfddfd39a164d9797648	toolchain-funcs	1e35303c63cd707f6c3422b4493d5607	vcs-clean	2a0f74a496fa2b1552c4f3398258b7bf	versionator	26ca8a8bd95d6a74122c08ba98a4ee72
+_md5_=52d57fbdd62c15b7a59887501cc6a414
