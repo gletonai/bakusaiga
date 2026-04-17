@@ -1,72 +1,117 @@
-diff -urN a/FreeCAD-0.16/cMake/UseLibPack10x.cmake b/FreeCAD-0.16/cMake/UseLibPack10x.cmake
---- a/FreeCAD-0.16/cMake/UseLibPack10x.cmake	2016-04-07 03:39:34.000000000 +0200
-+++ b/FreeCAD-0.16/cMake/UseLibPack10x.cmake	2017-01-21 17:44:42.936417122 +0100
-@@ -8,7 +8,7 @@
+diff -urN a/cMake/UseLibPack10x.cmake b/cMake/UseLibPack10x.cmake
+--- a/cMake/UseLibPack10x.cmake	2016-04-07 03:39:34.000000000 +0200
++++ b/cMake/UseLibPack10x.cmake	2017-01-21 18:23:52.598016015 +0100
+@@ -8,7 +8,9 @@
  include_directories(${FREECAD_LIBPACK_DIR}/include)
  
  # OpenGL
 -set(OPENGL_gl_LIBRARY opengl32 glu32)
-+#set(OPENGL_gl_LIBRARY opengl32 glu32)
++if(NOT LINUX)
++	set(OPENGL_gl_LIBRARY opengl32 glu32)
++endif()
  
  # Python
  set(PYTHON_LIBRARIES optimized python27.lib debug python27_d.lib)
-diff -urN a/FreeCAD-0.16/cMake/UseLibPack6x.cmake b/FreeCAD-0.16/cMake/UseLibPack6x.cmake
---- a/FreeCAD-0.16/cMake/UseLibPack6x.cmake	2016-04-07 03:39:34.000000000 +0200
-+++ b/FreeCAD-0.16/cMake/UseLibPack6x.cmake	2017-01-21 17:44:51.745128394 +0100
-@@ -8,7 +8,7 @@
+diff -urN a/cMake/UseLibPack6x.cmake b/cMake/UseLibPack6x.cmake
+--- a/cMake/UseLibPack6x.cmake	2016-04-07 03:39:34.000000000 +0200
++++ b/cMake/UseLibPack6x.cmake	2017-01-21 18:24:44.892395899 +0100
+@@ -8,7 +8,9 @@
  include_directories(${FREECAD_LIBPACK_DIR}/include)
  
  # OpenGL
 -set(OPENGL_gl_LIBRARY opengl32 glu32)
-+#set(OPENGL_gl_LIBRARY opengl32 glu32)
++if(NOT LINUX)
++	set(OPENGL_gl_LIBRARY opengl32 glu32)
++endif()
  
  # Python
  set(PYTHON_LIBRARIES optimized python25.lib debug python25_d.lib)
-diff -urN a/FreeCAD-0.16/cMake/UseLibPack7x.cmake b/FreeCAD-0.16/cMake/UseLibPack7x.cmake
---- a/FreeCAD-0.16/cMake/UseLibPack7x.cmake	2016-04-07 03:39:34.000000000 +0200
-+++ b/FreeCAD-0.16/cMake/UseLibPack7x.cmake	2017-01-21 17:44:59.024889470 +0100
-@@ -8,7 +8,7 @@
+@@ -316,10 +318,10 @@
+     TKFeat
+ )
+ set(OCC_OCAF_LIBRARIES
+-    TKCAF
+-    TKXCAF
+-    TKLCAF
+-    TKXDESTEP
+-    TKXDEIGES
++    TKCAF
++    TKXCAF
++    TKLCAF
++    TKXDESTEP
++    TKXDEIGES
+ )
+ set(OCC_FOUND TRUE) 
+diff -urN a/cMake/UseLibPack7x.cmake b/cMake/UseLibPack7x.cmake
+--- a/cMake/UseLibPack7x.cmake	2016-04-07 03:39:34.000000000 +0200
++++ b/cMake/UseLibPack7x.cmake	2017-01-21 18:24:50.611216275 +0100
+@@ -8,7 +8,9 @@
  include_directories(${FREECAD_LIBPACK_DIR}/include)
  
  # OpenGL
 -set(OPENGL_gl_LIBRARY opengl32 glu32)
-+#set(OPENGL_gl_LIBRARY opengl32 glu32)
++if(NOT LINUX)
++	set(OPENGL_gl_LIBRARY opengl32 glu32)
++endif()
  
  # Python
  set(PYTHON_LIBRARIES optimized python26.lib debug python26_d.lib)
-diff -urN a/FreeCAD-0.16/cMake/UseLibPack8x.cmake b/FreeCAD-0.16/cMake/UseLibPack8x.cmake
---- a/FreeCAD-0.16/cMake/UseLibPack8x.cmake	2016-04-07 03:39:34.000000000 +0200
-+++ b/FreeCAD-0.16/cMake/UseLibPack8x.cmake	2017-01-21 17:45:08.207587704 +0100
-@@ -8,7 +8,7 @@
+@@ -327,11 +329,11 @@
+     TKFeat
+ )
+ set(OCC_OCAF_LIBRARIES
+-    TKCAF
+-    TKXCAF
+-    TKLCAF
+-    TKXDESTEP
+-    TKXDEIGES
++    TKCAF
++    TKXCAF
++    TKLCAF
++    TKXDESTEP
++    TKXDEIGES
+ )
+ set(OCC_FOUND TRUE) 
+ 
+diff -urN a/cMake/UseLibPack8x.cmake b/cMake/UseLibPack8x.cmake
+--- a/cMake/UseLibPack8x.cmake	2016-04-07 03:39:34.000000000 +0200
++++ b/cMake/UseLibPack8x.cmake	2017-01-21 18:24:56.020046313 +0100
+@@ -8,7 +8,9 @@
  include_directories(${FREECAD_LIBPACK_DIR}/include)
  
  # OpenGL
 -set(OPENGL_gl_LIBRARY opengl32 glu32)
-+#set(OPENGL_gl_LIBRARY opengl32 glu32)
++if(NOT LINUX)
++	set(OPENGL_gl_LIBRARY opengl32 glu32)
++endif()
  
  # Python
  set(PYTHON_LIBRARIES optimized python26.lib debug python26_d.lib)
-diff -urN a/FreeCAD-0.16/cMake/UseLibPack9x.cmake b/FreeCAD-0.16/cMake/UseLibPack9x.cmake
---- a/FreeCAD-0.16/cMake/UseLibPack9x.cmake	2016-04-07 03:39:34.000000000 +0200
-+++ b/FreeCAD-0.16/cMake/UseLibPack9x.cmake	2017-01-21 17:45:19.718208840 +0100
-@@ -8,7 +8,7 @@
+diff -urN a/cMake/UseLibPack9x.cmake b/cMake/UseLibPack9x.cmake
+--- a/cMake/UseLibPack9x.cmake	2016-04-07 03:39:34.000000000 +0200
++++ b/cMake/UseLibPack9x.cmake	2017-01-21 18:25:02.363846880 +0100
+@@ -8,7 +8,9 @@
  include_directories(${FREECAD_LIBPACK_DIR}/include)
  
  # OpenGL
 -set(OPENGL_gl_LIBRARY opengl32 glu32)
-+#set(OPENGL_gl_LIBRARY opengl32 glu32)
++if(NOT LINUX)
++	set(OPENGL_gl_LIBRARY opengl32 glu32)
++endif()
  
  # Python
  set(PYTHON_LIBRARIES optimized python27.lib debug python27_d.lib)
-diff -urN a/FreeCAD-0.16/cMake/UseLibPackCustom.cmake b/FreeCAD-0.16/cMake/UseLibPackCustom.cmake
---- a/FreeCAD-0.16/cMake/UseLibPackCustom.cmake	2016-04-07 03:39:34.000000000 +0200
-+++ b/FreeCAD-0.16/cMake/UseLibPackCustom.cmake	2017-01-21 17:45:40.214532691 +0100
-@@ -8,7 +8,7 @@
+diff -urN a/cMake/UseLibPackCustom.cmake b/cMake/UseLibPackCustom.cmake
+--- a/cMake/UseLibPackCustom.cmake	2016-04-07 03:39:34.000000000 +0200
++++ b/cMake/UseLibPackCustom.cmake	2017-01-21 18:25:16.243410208 +0100
+@@ -8,7 +8,9 @@
  include_directories(${FREECAD_LIBPACK_DIR}/include)
  
  # OpenGL
 -set(OPENGL_gl_LIBRARY opengl32 glu32)
-+#set(OPENGL_gl_LIBRARY opengl32 glu32)
++if(NOT LINUX)
++	set(OPENGL_gl_LIBRARY opengl32 glu32)
++endif()
  
  # Python
  set(PYTHON_LIBRARIES optimized python26.lib debug python26_d.lib)
