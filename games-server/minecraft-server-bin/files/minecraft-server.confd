@@ -1,9 +1,0 @@
-
-# Mojang minecraft-server settings
-
-# Generic Java options - server usually takes ~100M memory
-JAVA_OPTS="-Xms1G -Xmx1G -XX:+UseConcMarkSweepGC -XX:+CMSIncrementalPacing -XX:ParallelGCThreads=2 -XX:+AggressiveOpts"
-# ... FreeBSD also requires '-Djava.nio.channels.spi.SelectorProvider=sun.nio.ch.PollSelectorProvider'
-
-# Minecraft Server options
-MS_OPTS="nogui"
