@@ -1,4 +1,4 @@
-# Copyright 1999-2023 Gentoo Authors
+# Copyright 1999-2025 Gentoo Authors
 # Distributed under the terms of the MIT License
 
 EAPI=8
@@ -6,6 +6,7 @@ EAPI=8
 DESCRIPTION="Spinning Vulkan Cube"
 HOMEPAGE="https://github.com/caramelli/vkcube"
 EGIT_REPO_URI="https://github.com/caramelli/vkcube.git"
+
 inherit git-r3 meson
 
 LICENSE="MIT"
@@ -13,8 +14,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~x86"
 IUSE="kms xcb wayland"
 
-DEPEND="|| (    sys-devel/gcc
-                sys-devel/clang )
+DEPEND="|| (	llvm-core/clang
+		sys-devel/gcc )
 	dev-build/meson
 	media-libs/libpng
 	kms? ( x11-libs/libdrm
