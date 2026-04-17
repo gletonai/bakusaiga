@@ -37,10 +37,7 @@ RDEPEND="
 
 BDEPEND="virtual/pkgconfig"
 
-PATCHES=(
-	"${FILESDIR}"/${PN}-2.2.1-default-rom.patch
-	"${FILESDIR}"/${PN}-2.2.1-joystick.patch
-)
+#PATCHES=()
 
 DOCS=(
 	readme.txt
