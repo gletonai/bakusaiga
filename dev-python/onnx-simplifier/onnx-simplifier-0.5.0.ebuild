@@ -19,19 +19,30 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	sci-ml/onnx[${PYTHON_USEDEP}]
+	dev-python/onnx-optimizer[${PYTHON_USEDEP}]
 	dev-python/rich[${PYTHON_USEDEP}]
 "
 DEPEND="
 	${RDEPEND}
+	dev-python/pybind11[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	dev-build/cmake
 "
 
-# Fetch all submodules (onnx-optimizer, pybind11)
-EGIT_SUBMODULES=( '*' )
+# Use system onnx-optimizer instead of bundled
+EGIT_SUBMODULES=( 'third_party/pybind11' )
 
 src_prepare() {
+	# Remove bundled onnx-optimizer, use system package
+	rm -rf third_party/onnx-optimizer || die
+
+	# Patch CMakeLists.txt to use system onnx-optimizer
+	sed -i \
+		-e 's|add_subdirectory(third_party/onnx-optimizer)|find_package(onnxoptimizer REQUIRED)|' \
+		-e 's|add_subdirectory(third_party/pybind11)|find_package(pybind11 REQUIRED)|' \
+		CMakeLists.txt || die
+
 	cmake_src_prepare
 	distutils-r1_src_prepare
 }
