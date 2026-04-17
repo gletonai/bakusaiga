@@ -24,6 +24,7 @@ RDEPEND="
 	>=dev-python/more-itertools-9.0.0[${PYTHON_USEDEP}]
 	>=dev-python/tiktoken-0.3.1[${PYTHON_USEDEP}]
 	>=dev-python/ffmpeg-python-0.2.0[${PYTHON_USEDEP}]
+	dev-python/numba[${PYTHON_USEDEP}]
 	>=media-video/ffmpeg-4.4
 "
 DEPEND="
