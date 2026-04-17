@@ -34,14 +34,12 @@ RDEPEND="
 DEPEND="${RDEPEND}
 	virtual/pkgconfig
 	sys-devel/automake:1.11"
-PATCHES=(
-	"${FILESDIR}/gtk-range-vs-mono-range-ambiguous.patch"
-)
 
 src_prepare() {
 	base_src_prepare
 	eautoreconf
 	libtoolize
+	eapply "${FILESDIR}/gtk-range-vs-mono-range-ambiguous.patch"
 	eapply_user
 }
 
