@@ -1,6 +1,6 @@
-diff -urN a/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGReader.cpp b/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGReader.cpp
---- a/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGReader.cpp	2014-10-20 09:58:22.000000000 +0200
-+++ b/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGReader.cpp	2016-12-22 18:45:39.954635813 +0100
+diff -urN a/intern/audaspace/ffmpeg/AUD_FFMPEGReader.cpp b/intern/audaspace/ffmpeg/AUD_FFMPEGReader.cpp
+--- a/intern/audaspace/ffmpeg/AUD_FFMPEGReader.cpp	2014-10-20 09:58:22.000000000 +0200
++++ b/intern/audaspace/ffmpeg/AUD_FFMPEGReader.cpp	2016-12-22 19:37:28.220410607 +0100
 @@ -58,9 +58,9 @@
  		got_frame = 0;
  
@@ -13,9 +13,9 @@ diff -urN a/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGReader.cpp b/blender
  
  		read_length = avcodec_decode_audio4(m_codecCtx, frame, &got_frame, &packet);
  		if(read_length < 0)
-diff -urN a/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGWriter.cpp b/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGWriter.cpp
---- a/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGWriter.cpp	2014-10-20 09:58:22.000000000 +0200
-+++ b/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGWriter.cpp	2016-12-22 18:45:39.955635782 +0100
+diff -urN a/intern/audaspace/ffmpeg/AUD_FFMPEGWriter.cpp b/intern/audaspace/ffmpeg/AUD_FFMPEGWriter.cpp
+--- a/intern/audaspace/ffmpeg/AUD_FFMPEGWriter.cpp	2014-10-20 09:58:22.000000000 +0200
++++ b/intern/audaspace/ffmpeg/AUD_FFMPEGWriter.cpp	2016-12-22 19:37:28.220410607 +0100
 @@ -202,7 +202,7 @@
  			m_frame = av_frame_alloc();
  			if (!m_frame)
@@ -25,9 +25,9 @@ diff -urN a/blender-2.72b/intern/audaspace/ffmpeg/AUD_FFMPEGWriter.cpp b/blender
  			m_frame->linesize[0]    = m_input_size * samplesize;
  			m_frame->format         = m_codecCtx->sample_fmt;
  			m_frame->nb_samples     = m_input_size;
-diff -urN a/blender-2.72b/source/blender/blenkernel/intern/writeffmpeg.c b/blender-2.72b/source/blender/blenkernel/intern/writeffmpeg.c
---- a/blender-2.72b/source/blender/blenkernel/intern/writeffmpeg.c	2014-10-20 09:58:22.000000000 +0200
-+++ b/blender-2.72b/source/blender/blenkernel/intern/writeffmpeg.c	2016-12-22 18:50:47.440113180 +0100
+diff -urN a/source/blender/blenkernel/intern/writeffmpeg.c b/source/blender/blenkernel/intern/writeffmpeg.c
+--- a/source/blender/blenkernel/intern/writeffmpeg.c	2014-10-20 09:58:22.000000000 +0200
++++ b/source/blender/blenkernel/intern/writeffmpeg.c	2016-12-22 19:37:28.221410576 +0100
 @@ -134,8 +134,8 @@
  	audio_time += (double) audio_input_samples / (double) c->sample_rate;
  
@@ -154,9 +154,9 @@ diff -urN a/blender-2.72b/source/blender/blenkernel/intern/writeffmpeg.c b/blend
  	                                 NULL, NULL, NULL);
  	return st;
  }
-diff -urN a/blender-2.72b/source/blender/imbuf/intern/anim_movie.c b/blender-2.72b/source/blender/imbuf/intern/anim_movie.c
---- a/blender-2.72b/source/blender/imbuf/intern/anim_movie.c	2014-10-20 09:58:23.000000000 +0200
-+++ b/blender-2.72b/source/blender/imbuf/intern/anim_movie.c	2016-12-22 18:45:39.957635721 +0100
+diff -urN a/source/blender/imbuf/intern/anim_movie.c b/source/blender/imbuf/intern/anim_movie.c
+--- a/source/blender/imbuf/intern/anim_movie.c	2014-10-20 09:58:23.000000000 +0200
++++ b/source/blender/imbuf/intern/anim_movie.c	2016-12-22 19:37:28.222410545 +0100
 @@ -565,12 +565,12 @@
  	anim->next_pts = -1;
  	anim->next_packet.stream_index = -1;
@@ -212,9 +212,9 @@ diff -urN a/blender-2.72b/source/blender/imbuf/intern/anim_movie.c b/blender-2.7
  
  	if (ENDIAN_ORDER == B_ENDIAN) {
  		int *dstStride   = anim->pFrameRGB->linesize;
-diff -urN a/blender-2.72b/source/blender/imbuf/intern/indexer.c b/blender-2.72b/source/blender/imbuf/intern/indexer.c
---- a/blender-2.72b/source/blender/imbuf/intern/indexer.c	2014-10-20 09:58:23.000000000 +0200
-+++ b/blender-2.72b/source/blender/imbuf/intern/indexer.c	2016-12-22 18:45:39.958635689 +0100
+diff -urN a/source/blender/imbuf/intern/indexer.c b/source/blender/imbuf/intern/indexer.c
+--- a/source/blender/imbuf/intern/indexer.c	2014-10-20 09:58:23.000000000 +0200
++++ b/source/blender/imbuf/intern/indexer.c	2016-12-22 19:37:28.222410545 +0100
 @@ -515,7 +515,7 @@
  		rv->c->pix_fmt = rv->codec->pix_fmts[0];
  	}
@@ -242,3 +242,118 @@ diff -urN a/blender-2.72b/source/blender/imbuf/intern/indexer.c b/blender-2.72b/
  
  	stream_size = avio_size(context->iFormatCtx->pb);
  
+diff -urN a/source/gameengine/VideoTexture/VideoFFmpeg.cpp b/source/gameengine/VideoTexture/VideoFFmpeg.cpp
+--- a/source/gameengine/VideoTexture/VideoFFmpeg.cpp	2014-10-20 09:58:23.000000000 +0200
++++ b/source/gameengine/VideoTexture/VideoFFmpeg.cpp	2016-12-22 19:38:10.060115684 +0100
+@@ -133,23 +133,23 @@
+ AVFrame	*VideoFFmpeg::allocFrameRGB()
+ {
+ 	AVFrame *frame;
+-	frame = avcodec_alloc_frame();
++	frame = av_frame_alloc();
+ 	if (m_format == RGBA32)
+ 	{
+ 		avpicture_fill((AVPicture*)frame, 
+ 			(uint8_t*)MEM_callocN(avpicture_get_size(
+-				PIX_FMT_RGBA,
++				AV_PIX_FMT_RGBA,
+ 				m_codecCtx->width, m_codecCtx->height),
+ 				"ffmpeg rgba"),
+-			PIX_FMT_RGBA, m_codecCtx->width, m_codecCtx->height);
++			AV_PIX_FMT_RGBA, m_codecCtx->width, m_codecCtx->height);
+ 	} else 
+ 	{
+ 		avpicture_fill((AVPicture*)frame, 
+ 			(uint8_t*)MEM_callocN(avpicture_get_size(
+-				PIX_FMT_RGB24,
++				AV_PIX_FMT_RGB24,
+ 				m_codecCtx->width, m_codecCtx->height),
+ 				"ffmpeg rgb"),
+-			PIX_FMT_RGB24, m_codecCtx->width, m_codecCtx->height);
++			AV_PIX_FMT_RGB24, m_codecCtx->width, m_codecCtx->height);
+ 	}
+ 	return frame;
+ }
+@@ -229,8 +229,8 @@
+ 	m_codecCtx = codecCtx;
+ 	m_formatCtx = formatCtx;
+ 	m_videoStream = videoStream;
+-	m_frame = avcodec_alloc_frame();
+-	m_frameDeinterlaced = avcodec_alloc_frame();
++	m_frame = av_frame_alloc();
++	m_frameDeinterlaced = av_frame_alloc();
+ 
+ 	// allocate buffer if deinterlacing is required
+ 	avpicture_fill((AVPicture*)m_frameDeinterlaced, 
+@@ -241,10 +241,10 @@
+ 		m_codecCtx->pix_fmt, m_codecCtx->width, m_codecCtx->height);
+ 
+ 	// check if the pixel format supports Alpha
+-	if (m_codecCtx->pix_fmt == PIX_FMT_RGB32 ||
+-		m_codecCtx->pix_fmt == PIX_FMT_BGR32 ||
+-		m_codecCtx->pix_fmt == PIX_FMT_RGB32_1 ||
+-		m_codecCtx->pix_fmt == PIX_FMT_BGR32_1) 
++	if (m_codecCtx->pix_fmt == AV_PIX_FMT_RGB32 ||
++		m_codecCtx->pix_fmt == AV_PIX_FMT_BGR32 ||
++		m_codecCtx->pix_fmt == AV_PIX_FMT_RGB32_1 ||
++		m_codecCtx->pix_fmt == AV_PIX_FMT_BGR32_1) 
+ 	{
+ 		// allocate buffer to store final decoded frame
+ 		m_format = RGBA32;
+@@ -255,7 +255,7 @@
+ 			m_codecCtx->pix_fmt,
+ 			m_codecCtx->width,
+ 			m_codecCtx->height,
+-			PIX_FMT_RGBA,
++			AV_PIX_FMT_RGBA,
+ 			SWS_FAST_BILINEAR,
+ 			NULL, NULL, NULL);
+ 	} else
+@@ -269,7 +269,7 @@
+ 			m_codecCtx->pix_fmt,
+ 			m_codecCtx->width,
+ 			m_codecCtx->height,
+-			PIX_FMT_RGB24,
++			AV_PIX_FMT_RGB24,
+ 			SWS_FAST_BILINEAR,
+ 			NULL, NULL, NULL);
+ 	}
+@@ -385,15 +385,15 @@
+ 					{
+ 						if (video->m_deinterlace) 
+ 						{
+-							if (avpicture_deinterlace(
++/* TODO fix this shit		if (avpicture_deinterlace(
+ 								(AVPicture*) video->m_frameDeinterlaced,
+ 								(const AVPicture*) video->m_frame,
+ 								video->m_codecCtx->pix_fmt,
+ 								video->m_codecCtx->width,
+ 								video->m_codecCtx->height) >= 0)
+-							{
++							{*/
+ 								input = video->m_frameDeinterlaced;
+-							}
++/* TODO fix this shit		}*/
+ 						}
+ 						// convert to RGB24
+ 						sws_scale(video->m_imgConvertCtx,
+@@ -1055,15 +1055,17 @@
+ 
+ 				if (m_deinterlace) 
+ 				{
++/* TODO fix this shit
+ 					if (avpicture_deinterlace(
+ 						(AVPicture*) m_frameDeinterlaced,
+ 						(const AVPicture*) m_frame,
+ 						m_codecCtx->pix_fmt,
+ 						m_codecCtx->width,
+ 						m_codecCtx->height) >= 0)
+-					{
++					{*/
+ 						input = m_frameDeinterlaced;
+-					}
++/* TODO fix this shit
++					}*/
+ 				}
+ 				// convert to RGB24
+ 				sws_scale(m_imgConvertCtx,
