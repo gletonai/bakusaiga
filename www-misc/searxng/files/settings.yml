@@ -1,7 +1,5 @@
-# Minimal SearXNG configuration for Gentoo
-# See full documentation: https://docs.searxng.org/admin/settings/settings.html
-
-use_default_settings: true
+# Minimal SearXNG - only reliable engines
+use_default_settings: false
 
 server:
   bind_address: "127.0.0.1"
@@ -9,16 +7,83 @@ server:
   secret_key: "{{SECRET_KEY}}"
   debug: false
 
-# Outgoing network settings
 outgoing:
-  request_timeout: 10.0
-  max_request_timeout: 15.0
+  request_timeout: 30.0
+  max_request_timeout: 60.0
   pool_connections: 100
   pool_maxsize: 100
-  enable_http2: true
+  enable_http2: false
+  useragent: "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
 
-# Branding
+# Minimal engines - only reliable/API-based
+engines:
+  - name: wikipedia
+    engine: wikipedia
+    shortcut: wp
+    disabled: false
+
+  - name: wikidata
+    engine: wikidata
+    shortcut: wd
+    disabled: false
+
+  - name: github
+    engine: github
+    shortcut: gh
+    disabled: false
+
+  - name: archlinux
+    engine: archlinux
+    shortcut: ar
+    disabled: false
+
+  - name: duckduckgo
+    engine: duckduckgo
+    shortcut: ddg
+    disabled: false
+
+  - name: brave
+    engine: brave
+    shortcut: br
+    disabled: false
+
+  - name: google
+    engine: google
+    shortcut: go
+    disabled: false
+
+  - name: bing
+    engine: bing
+    shortcut: bi
+    disabled: false
+
+categories:
+  general:
+    - duckduckgo
+    - brave
+
+  it:
+    - github
+    - archlinux
+
+  science:
+    - wikipedia
+    - wikidata
+
+search:
+  safe_search: 0
+
+doi_resolvers:
+  oadoi.org: 'https://oadoi.org/'
+  doi.org: 'https://doi.org/'
+
+default_doi_resolver: oadoi.org
+
 brand:
   issue_url: "https://github.com/searxng/searxng/issues"
   public_instances: "https://searx.space"
   wiki_url: "https://docs.searxng.org/"
+
+plugins:
+  searx.plugins.tracker_url_remover.SXNGPlugin:
+    active: true

@@ -12,8 +12,6 @@ HOMEPAGE="https://docs.searxng.org/ https://github.com/searxng/searxng"
 
 EGIT_REPO_URI="https://github.com/searxng/searxng.git"
 
-# git-r3 extracts to ${WORKDIR}/${P} by default
-S="${WORKDIR}/${P}"
 
 LICENSE="AGPL-3"
 SLOT="0"
@@ -47,7 +45,9 @@ RDEPEND="
 	dev-python/markupsafe[${PYTHON_USEDEP}]
 	dev-python/click[${PYTHON_USEDEP}]
 	dev-python/itsdangerous[${PYTHON_USEDEP}]
+	dev-python/typer[${PYTHON_USEDEP}]
 	dev-python/valkey[${PYTHON_USEDEP}]
+	dev-python/cloudscraper[${PYTHON_USEDEP}]
 	dev-python/whitenoise[${PYTHON_USEDEP}]
 	limiter? (
 		dev-python/flask-limiter[${PYTHON_USEDEP}]
@@ -65,14 +65,19 @@ RDEPEND="
 
 BDEPEND="
 	dev-python/setuptools[${PYTHON_USEDEP}]
+	dev-libs/openssl
 	test? (
 		dev-python/pytest[${PYTHON_USEDEP}]
 		dev-python/pytest-cov[${PYTHON_USEDEP}]
 	)
 "
 
+RDEPEND+="
+	dev-libs/openssl
+"
+
 PDEPEND="
-	www-servers/uwsgi[${PYTHON_USEDEP},python]
+	www-servers/gunicorn[${PYTHON_USEDEP}]
 "
 
 src_prepare() {
@@ -114,22 +119,42 @@ python_install_all() {
 
 	# Static and templates are under searx/ subdirectory
 	if [[ -d "${S}/searx/static" ]]; then
-		cp -r "${S}/searx/static" "${ED}/usr/share/searxng/" || die
+		insinto /usr/share/searxng
+		doins -r "${S}/searx/static"
 	else
-		cp -r "${S}/static" "${ED}/usr/share/searxng/" || die
+		insinto /usr/share/searxng
+		doins -r "${S}/static"
 	fi
 
 	if [[ -d "${S}/searx/templates" ]]; then
-		cp -r "${S}/searx/templates" "${ED}/usr/share/searxng/" || die
+		insinto /usr/share/searxng
+		doins -r "${S}/searx/templates"
 	else
-		cp -r "${S}/templates" "${ED}/usr/share/searxng/" || die
+		insinto /usr/share/searxng
+		doins -r "${S}/templates"
 	fi
 
 	dodoc AUTHORS.rst CHANGELOG.rst CONTRIBUTING.rst README.rst
 
+	# Install configs
 	insinto /usr/share/searxng
-	doins "${FILESDIR}/settings.yml"
 	doins "${FILESDIR}/limiter.toml"
+	newins "${FILESDIR}/settings.yml" settings.yml.example
+
+	# Only install settings.yml if it doesn't exist (preserves secret key)
+	if [[ ! -f "${EROOT}/etc/searxng/settings.yml" ]]; then
+		insinto /etc/searxng
+		newins "${FILESDIR}/settings.yml" settings.yml
+
+		# Generate and insert secret key
+		local secret_key=$(openssl rand -hex 32 2>/dev/null || head -c 64 /dev/urandom | xxd -p | head -c 64)
+		sed -i "s/{{SECRET_KEY}}/${secret_key}/g" "${ED}/etc/searxng/settings.yml" || die
+		sed -i "s@{{STATIC_PATH}}@/usr/share/searxng/static@g" "${ED}/etc/searxng/settings.yml" || die
+		sed -i "s@{{TEMPLATE_PATH}}@/usr/share/searxng/templates@g" "${ED}/etc/searxng/settings.yml" || die
+
+		fowners searxng:searxng /etc/searxng/settings.yml
+		fperms 640 /etc/searxng/settings.yml
+	fi
 
 	keepdir /etc/searxng
 	fowners searxng:searxng /etc/searxng
@@ -149,36 +174,32 @@ python_install_all() {
 	systemd_dounit "${FILESDIR}/searxng.service"
 }
 
+pkg_config() {
+	# CONFIG_PROTECT handles backups automatically
+	# This just updates secret key if needed
+	if [[ -f /etc/searxng/settings.yml ]]; then
+		local current_key=$(grep "^  secret_key:" /etc/searxng/settings.yml 2>/dev/null | grep -o '"[^"]*"' | tail -1 | tr -d '"')
+		if [[ -z "${current_key}" || "${current_key}" == "{{SECRET_KEY}}" ]]; then
+			local new_key=$(openssl rand -hex 32 2>/dev/null || head -c 64 /dev/urandom | xxd -p | head -c 64)
+			sed -i "s/{{SECRET_KEY}}/${new_key}/g" /etc/searxng/settings.yml
+			einfo "Generated new secret key"
+		fi
+	fi
+}
+
 pkg_postinst() {
 	if [[ ! -f /etc/searxng/settings.yml ]]; then
-		einfo "Creating default SearXNG configuration..."
-
-		local secret_key=$(openssl rand -hex 32 2>/dev/null || head -c 64 /dev/urandom | xxd -p | head -c 64)
-
-		sed \
-			-e "s/{{SECRET_KEY}}/${secret_key}/g" \
-			-e "s@{{STATIC_PATH}}@/usr/share/searxng/static@g" \
-			-e "s@{{TEMPLATE_PATH}}@/usr/share/searxng/templates@g" \
-			"${FILESDIR}/settings.yml" > /etc/searxng/settings.yml || die
-
-		chown searxng:searxng /etc/searxng/settings.yml || die
-		chmod 640 /etc/searxng/settings.yml || die
-
-		einfo "Generated secret key in /etc/searxng/settings.yml"
-		einfo "Please review and customize settings.yml before starting SearXNG"
+		einfo ""
+		einfo "No configuration found. Run: emerge --config =${PF}"
+		einfo "Or manually copy from /usr/share/searxng/settings.yml.example"
+		einfo ""
 	fi
 
-	einfo ""
 	einfo "SearXNG has been installed."
 	einfo ""
-	einfo "To configure:"
-	einfo "  1. Edit /etc/searxng/settings.yml"
-	einfo "  2. Enable and start the service:"
-	einfo "       OpenRC: rc-update add searxng default && rc-service searxng start"
-	einfo "       systemd: systemctl enable --now searxng"
+	einfo "To start:"
+	einfo "  OpenRC: rc-update add searxng default && rc-service searxng start"
+	einfo "  systemd: systemctl enable --now searxng"
 	einfo ""
-	einfo "SearXNG will listen on http://127.0.0.1:8888 by default"
-	einfo "Configure your reverse proxy (nginx/apache) to forward to this port"
-	einfo ""
-	einfo "Documentation: https://docs.searxng.org/"
+	einfo "SearXNG will listen on http://127.0.0.1:8888"
 }

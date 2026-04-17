@@ -12,10 +12,20 @@ WorkingDirectory=/var/lib/searxng
 Environment="PYTHONUNBUFFERED=1"
 Environment="SEARX_SETTINGS_PATH=/etc/searxng/settings.yml"
 
-# Get Python version for path
-Environment="PYTHONPATH=/usr/lib/python3.11/site-packages:/usr/lib/python3.12/site-packages:/usr/lib/python3.13/site-packages"
+# Gunicorn WSGI server
+ExecStart=/usr/bin/gunicorn \
+    --bind 127.0.0.1:8888 \
+    --workers 1 \
+    --threads 4 \
+    --worker-class gthread \
+    --user searxng \
+    --group searxng \
+    --access-logfile /var/log/searxng/access.log \
+    --error-logfile /var/log/searxng/error.log \
+    --chdir /usr/lib/python3.13/site-packages/searx \
+    --pythonpath /usr/lib/python3.13/site-packages \
+    webapp:app
 
-ExecStart=/usr/bin/python3 -m searx.webapp
 Restart=on-failure
 RestartSec=5
 

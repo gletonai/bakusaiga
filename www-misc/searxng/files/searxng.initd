@@ -3,8 +3,8 @@
 # Distributed under the terms of the GNU General Public License v2
 
 depend() {
-	need net
-	use redis
+    need net
+    use redis
 }
 
 description="SearXNG privacy-respecting metasearch engine"
@@ -12,68 +12,104 @@ description="SearXNG privacy-respecting metasearch engine"
 : ${SEARXNG_USER:=searxng}
 : ${SEARXNG_GROUP:=searxng}
 : ${SEARXNG_CONF:=/etc/searxng/settings.yml}
-: ${SEARXNG_HOME:=/var/lib/searxng}
 : ${SEARXNG_LOG:=/var/log/searxng/searxng.log}
 : ${SEARXNG_BIND:=127.0.0.1:8888}
-: ${SEARXNG_WORKERS:=4}
 
-command="/usr/bin/uwsgi"
-command_background=true
+# Find the highest installed Python version with searx module
+for pyver in 13 12 11; do
+    if [ -d "/usr/lib/python3.${pyver}/site-packages/searx" ]; then
+        PYVER="${pyver}"
+        break
+    fi
+done
+# Fallback to system python3 if not found
+[ -z "${PYVER}" ] && PYVER=$(python3 -c 'import sys; print(sys.version_info.minor)' 2>/dev/null || echo "13")
+PYPATH="/usr/lib/python3.${PYVER}/site-packages"
+
+command="/usr/bin/gunicorn"
 pidfile="/run/searxng/searxng.pid"
+retry="TERM/5/KILL/5"
 
 required_files="${SEARXNG_CONF}"
 
-# Set command_args in start_pre after determining Python version
-command_args=""
-
 checkconfig() {
-	if [ ! -f "${SEARXNG_CONF}" ]; then
-		eerror "Configuration file ${SEARXNG_CONF} not found"
-		eerror "Copy from /usr/share/searxng/settings.yml and customize"
-		return 1
-	fi
+    if [ ! -f "${SEARXNG_CONF}" ]; then
+        eerror "Configuration file ${SEARXNG_CONF} not found"
+        eerror "Copy from /usr/share/searxng/settings.yml.example and customize"
+        return 1
+    fi
 
-	# Check for default secret key
-	if grep -q "CHANGE_ME" "${SEARXNG_CONF}" 2>/dev/null; then
-		ewarn "Warning: Default secret key detected in ${SEARXNG_CONF}"
-		ewarn "Please generate a new secret key"
-	fi
+    if grep -q "CHANGE_ME\|{{SECRET_KEY}}" "${SEARXNG_CONF}" 2>/dev/null; then
+        ewarn "Warning: Default secret key detected in ${SEARXNG_CONF}"
+        ewarn "Generate a new one with: openssl rand -hex 32"
+    fi
 }
 
 start_pre() {
-	checkconfig || return 1
+    checkconfig || return 1
 
-	# Dynamically set Python path based on active Python version
-	local pyver=$(python3 --version 2>/dev/null | cut -d. -f2)
-	local pypath="/usr/lib/python3.${pyver}/site-packages"
+    checkpath -d -m 0755 -o "${SEARXNG_USER}:${SEARXNG_GROUP}" /run/searxng
+    checkpath -d -m 0750 -o "${SEARXNG_USER}:${SEARXNG_GROUP}" /var/log/searxng
 
-	# Build command_args - plugin name must match python version (e.g., python311, python313)
-	command_args="--plugin python3${pyver}
-    --http-socket ${SEARXNG_BIND}
-    --chdir ${pypath}/searx
-    --wsgi-file ${pypath}/searx/webapp.py
-    --callable app
-    --uid ${SEARXNG_USER}
-    --gid ${SEARXNG_GROUP}
-    --processes ${SEARXNG_WORKERS}
-    --threads 2
-    --enable-threads
-    --master
-    --die-on-term
-    --logto ${SEARXNG_LOG}"
+    # Remove stale pidfile if it exists
+    if [ -f "${pidfile}" ]; then
+        if ! pgrep -q "^$(cat "${pidfile}" 2>/dev/null)$" 2>/dev/null; then
+            rm -f "${pidfile}"
+        fi
+    fi
 
-	# Create PID directory
-	checkpath -d -m 0755 -o ${SEARXNG_USER}:${SEARXNG_GROUP} /run/searxng
+    return 0
+}
 
-	# Create log directory if needed
-	checkpath -d -m 0750 -o ${SEARXNG_USER}:${SEARXNG_GROUP} /var/log/searxng
+start() {
+    ebegin "Starting SearXNG"
 
-	# Ensure log file exists and is writable
-	if [ ! -f "${SEARXNG_LOG}" ]; then
-		touch "${SEARXNG_LOG}"
-		chown ${SEARXNG_USER}:${SEARXNG_GROUP} "${SEARXNG_LOG}"
-		chmod 640 "${SEARXNG_LOG}"
-	fi
+    # Export settings path for SearXNG
+    export SEARXNG_SETTINGS_PATH="${SEARXNG_CONF}"
 
-	return 0
+    start-stop-daemon --start \
+        --pidfile "${pidfile}" \
+        --user "${SEARXNG_USER}:${SEARXNG_GROUP}" \
+        --background \
+        --make-pidfile \
+        --exec "${command}" -- \
+            --bind "${SEARXNG_BIND}" \
+            --workers 1 \
+            --threads 4 \
+            --worker-class gthread \
+            --chdir "${PYPATH}/searx" \
+            --pythonpath "${PYPATH}" \
+            --access-logfile "${SEARXNG_LOG}" \
+            --error-logfile "${SEARXNG_LOG}" \
+            --log-level info \
+            --capture-output \
+            --enable-stdio-inheritance \
+            webapp:app
+
+    eend $?
+}
+
+stop() {
+    ebegin "Stopping SearXNG"
+    start-stop-daemon --stop \
+        --pidfile "${pidfile}" \
+        --retry "${retry}"
+    local ret=$?
+    # Clean up pidfile if process stopped successfully
+    if [ $ret -eq 0 ] && [ -f "${pidfile}" ]; then
+        rm -f "${pidfile}"
+    fi
+    eend $ret
+}
+
+status() {
+    if [ -f "${pidfile}" ]; then
+        local pid=$(cat "${pidfile}" 2>/dev/null)
+        if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then
+            einfo "status: started"
+            return 0
+        fi
+    fi
+    einfo "status: stopped"
+    return 1
 }
