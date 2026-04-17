@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{10..12} )
+PYTHON_COMPAT=( python3_{11..13} )
 inherit distutils-r1 git-r3
 
 DESCRIPTION="SAM 2: Segment Anything in Images and Videos"
@@ -24,13 +24,13 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 # Dependencies from setup.py
 RDEPEND="
 	${PYTHON_DEPS}
-	>=dev-python/torch-2.5.1[${PYTHON_USEDEP}]
-	>=dev-python/torchvision-0.20.1[${PYTHON_USEDEP}]
+	>=sci-ml/pytorch-2.5.1
+	>=sci-ml/torchvision-0.20.1
 	>=dev-python/numpy-1.24.4[${PYTHON_USEDEP}]
 	>=dev-python/tqdm-4.66.1[${PYTHON_USEDEP}]
-	>=dev-python/hydra-core-1.3.2[${PYTHON_USEDEP}]
-	>=dev-python/iopath-0.1.10[${PYTHON_USEDEP}]
-	>=dev-python/pillow-9.4.0[${PYTHON_USEDEP}]
+	>=dev-python/hydra-core-1.3.2
+	>=dev-python/iopath-0.1.10
+	>=dev-python/pillow-9.4.0
 	notebooks? (
 		dev-python/matplotlib[${PYTHON_USEDEP}]
 		dev-python/jupyter[${PYTHON_USEDEP}]
