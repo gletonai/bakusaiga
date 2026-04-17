@@ -19,7 +19,7 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=dev-python/numpy-1.21.0[${PYTHON_USEDEP}]
-	>=dev-python/torch-2.0.0[${PYTHON_USEDEP}]
+	>=sci-ml/pytorch-2.0.0
 	>=dev-python/tqdm-4.60.0[${PYTHON_USEDEP}]
 	>=dev-python/more-itertools-9.0.0[${PYTHON_USEDEP}]
 	>=dev-python/tiktoken-0.3.1[${PYTHON_USEDEP}]
