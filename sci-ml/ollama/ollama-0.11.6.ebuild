@@ -3,10 +3,11 @@
 
 EAPI=8
 
+# supports ROCM/HIP >=5.5, but we define 6.1 due to the eclass
 ROCM_VERSION=6.1
 inherit cuda rocm
 inherit cmake
-inherit go-module toolchain-funcs
+inherit go-module systemd toolchain-funcs
 
 DESCRIPTION="Get up and running with Llama 3, Mistral, Gemma, and other language models."
 HOMEPAGE="https://ollama.com"
@@ -15,6 +16,10 @@ if [[ ${PV} == *9999* ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/ollama/ollama.git"
 else
+	SRC_URI="
+		https://github.com/ollama/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
+		https://github.com/negril/gentoo-overlay-vendored/raw/refs/heads/blobs/${P}-vendor.tar.xz
+	"
 	KEYWORDS="~amd64"
 fi
 
@@ -22,21 +27,22 @@ LICENSE="MIT"
 SLOT="0"
 
 X86_CPU_FLAGS=(
+	sse4_2
 	avx
 	f16c
 	avx2
+	bmi2
 	fma3
 	avx512f
 	avx512vbmi
 	avx512_vnni
-	avx512_bf16
 	avx_vnni
-	amx_tile
-	amx_int8
 )
 CPU_FLAGS=( "${X86_CPU_FLAGS[@]/#/cpu_flags_x86_}" )
 IUSE="${CPU_FLAGS[*]} cuda blas mkl rocm"
 # IUSE+=" opencl vulkan"
+
+RESTRICT="test"
 
 COMMON_DEPEND="
 	cuda? (
@@ -51,7 +57,7 @@ COMMON_DEPEND="
 		)
 	)
 	rocm? (
-		>=sci-libs/hipBLAS-${ROCM_VERSION}:=[${ROCM_USEDEP}]
+		>=sci-libs/hipBLAS-5.5:=[${ROCM_USEDEP}]
 	)
 "
 
@@ -63,12 +69,30 @@ DEPEND="
 RDEPEND="
 	${COMMON_DEPEND}
 	acct-group/${PN}
-	acct-user/${PN}
+	>=acct-user/${PN}-3[cuda?]
 "
 
 PATCHES=(
-	"${FILESDIR}/${PN}-9999-include-cstdint.patch"
+	"${FILESDIR}/${PN}-0.6.3-use-GNUInstallDirs.patch"
 )
+
+pkg_pretend() {
+	if use amd64; then
+		if use cpu_flags_x86_f16c && use cpu_flags_x86_avx2 && use cpu_flags_x86_fma3 && ! use cpu_flags_x86_bmi2; then
+			ewarn
+			ewarn "CPU_FLAGS_X86: bmi2 not enabled."
+			ewarn "  Not building haswell runner."
+			ewarn "  Not building skylakex runner."
+			ewarn "  Not building icelake runner."
+			ewarn "  Not building alderlake runner."
+			ewarn
+			if grep bmi2 /proc/cpuinfo > /dev/null; then
+				ewarn "bmi2 found in /proc/cpuinfo"
+				ewarn
+			fi
+		fi
+	fi
+}
 
 src_unpack() {
 	if [[ "${PV}" == *9999* ]]; then
@@ -82,66 +106,88 @@ src_unpack() {
 src_prepare() {
 	cmake_src_prepare
 
-	sed -e "/set(GGML_CCACHE/s/ON/OFF/g" -i CMakeLists.txt || die
+	sed \
+		-e "/set(GGML_CCACHE/s/ON/OFF/g" \
+		-e "/PRE_INCLUDE_REGEXES.*cu/d" \
+		-e "/PRE_INCLUDE_REGEXES.*hip/d" \
+		-i CMakeLists.txt || die sed
+
+	sed \
+		-e "s/ -O3//g" \
+		-i ml/backend/ggml/ggml/src/ggml-cpu/cpu.go || die sed
+
+	# fix library location
+	sed \
+		-e "s#lib/ollama#$(get_libdir)/ollama#g" \
+		-i CMakeLists.txt || die sed
+
+	sed \
+		-e "s/\"..\", \"lib\"/\"..\", \"$(get_libdir)\"/" \
+		-e "s#\"lib/ollama\"#\"$(get_libdir)/ollama\"#" \
+		-i \
+			ml/backend/ggml/ggml/src/ggml.go \
+			discover/path.go \
+		|| die
 
 	if use amd64; then
-		if ! use cpu_flags_x86_avx; then
-			sed -e "/ggml_add_cpu_backend_variant(sandybridge/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-			# AVX)
+		if
+			! use cpu_flags_x86_sse4_2; then
+			sed -e "/ggml_add_cpu_backend_variant(sse42/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
+			# SSE42)
 		fi
 		if
+			! use cpu_flags_x86_sse4_2 ||
+			! use cpu_flags_x86_avx; then
+			sed -e "/ggml_add_cpu_backend_variant(sandybridge/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
+			# SSE42 AVX)
+		fi
+		if
+			! use cpu_flags_x86_sse4_2 ||
 			! use cpu_flags_x86_avx ||
 			! use cpu_flags_x86_f16c ||
 			! use cpu_flags_x86_avx2 ||
+			! use cpu_flags_x86_bmi2 ||
 			! use cpu_flags_x86_fma3; then
 			sed -e "/ggml_add_cpu_backend_variant(haswell/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-			# AVX F16C AVX2 FMA)
+			# SSE42 AVX F16C AVX2 BMI2 FMA)
 		fi
 		if
+			! use cpu_flags_x86_sse4_2 ||
 			! use cpu_flags_x86_avx ||
 			! use cpu_flags_x86_f16c ||
 			! use cpu_flags_x86_avx2 ||
+			! use cpu_flags_x86_bmi2 ||
 			! use cpu_flags_x86_fma3 ||
 			! use cpu_flags_x86_avx512f; then
 			sed -e "/ggml_add_cpu_backend_variant(skylakex/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt ||  die
-			# AVX F16C AVX2 FMA AVX512)
+			# SSE42 AVX F16C AVX2 BMI2 FMA AVX512)
 		fi
 		if
+			! use cpu_flags_x86_sse4_2 ||
 			! use cpu_flags_x86_avx ||
 			! use cpu_flags_x86_f16c ||
 			! use cpu_flags_x86_avx2 ||
+			! use cpu_flags_x86_bmi2 ||
 			! use cpu_flags_x86_fma3 ||
 			! use cpu_flags_x86_avx512f ||
 			! use cpu_flags_x86_avx512vbmi ||
 			! use cpu_flags_x86_avx512_vnni; then
 			sed -e "/ggml_add_cpu_backend_variant(icelake/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-			# AVX F16C AVX2 FMA AVX512 AVX512_VBMI AVX512_VNNI)
+			# SSE42 AVX F16C AVX2 BMI2 FMA AVX512 AVX512_VBMI AVX512_VNNI)
 		fi
 		if
+			! use cpu_flags_x86_sse4_2 ||
 			! use cpu_flags_x86_avx ||
 			! use cpu_flags_x86_f16c ||
 			! use cpu_flags_x86_avx2 ||
+			! use cpu_flags_x86_bmi2 ||
 			! use cpu_flags_x86_fma3 ||
 			! use cpu_flags_x86_avx_vnni; then
 			sed -e "/ggml_add_cpu_backend_variant(alderlake/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-			# AVX F16C AVX2 FMA AVX_VNNI)
+			# SSE42 AVX F16C AVX2 BMI2 FMA AVX_VNNI)
 		fi
 
-		if
-			! use cpu_flags_x86_avx ||
-			! use cpu_flags_x86_f16c ||
-			! use cpu_flags_x86_avx2 ||
-			! use cpu_flags_x86_fma3 ||
-			! use cpu_flags_x86_avx512f ||
-			! use cpu_flags_x86_avx512vbmi ||
-			! use cpu_flags_x86_avx512_vnni ||
-			! use cpu_flags_x86_avx512_bf16 ||
-			! use cpu_flags_x86_amx_tile ||
-			! use cpu_flags_x86_amx_int8 ; then
-			sed -e "/ggml_add_cpu_backend_variant(sapphirerapids/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-			#AVX F16C AVX2 FMA AVX512 AVX512_VBMI AVX512_VNNI AVX512_BF16 AMX_TILE AMX_INT8)
-		fi
-		: # ml/backend/ggml/ggml/src/CMakeLists.txt
+		# ml/backend/ggml/ggml/src/CMakeLists.txt
 	fi
 
 	# default
@@ -163,6 +209,7 @@ src_configure() {
 	local mycmakeargs=(
 		-DGGML_CCACHE="no"
 
+		# -DGGML_CPU="yes"
 		-DGGML_BLAS="$(usex blas)"
 		# -DGGML_CUDA="$(usex cuda)"
 		# -DGGML_HIP="$(usex rocm)"
@@ -195,6 +242,7 @@ src_configure() {
 		CUDAHOSTLD="$(tc-getCXX)"
 
 		cuda_add_sandbox -w
+		addpredict "/dev/char/"
 	else
 		mycmakeargs+=(
 			-DCMAKE_CUDA_COMPILER="NOTFOUND"
@@ -203,10 +251,13 @@ src_configure() {
 
 	if use rocm; then
 		mycmakeargs+=(
+			-DCMAKE_HIP_ARCHITECTURES="$(get_amdgpu_flags)"
 			-DCMAKE_HIP_PLATFORM="amd"
+			# ollama doesn't honor the default cmake options
+			-DAMDGPU_TARGETS="$(get_amdgpu_flags)"
 		)
-		local -x HIP_ARCHS=$(get_amdgpu_flags)
-		local -x HIP_PATH="/usr"
+
+		local -x HIP_PATH="${ESYSROOT}/usr"
 
 		check_amdgpu
 	else
@@ -216,48 +267,26 @@ src_configure() {
 	fi
 
 	cmake_src_configure
-
-	# if ! use cuda && ! use rocm; then
-	# 	# to configure and build only CPU variants
-	# 	set -- cmake --preset Default "${mycmakeargs[@]}"
-	# fi
-
-	# if use cuda; then
-	# 	# to configure and build only CUDA
-	# 	set -- cmake --preset CUDA "${mycmakeargs[@]}"
-	# fi
-
-	# if use rocm; then
-	# 	# to configure and build only ROCm
-	# 	set -- cmake --preset ROCm "${mycmakeargs[@]}"
-	# fi
-
-	# echo "$@" >&2
-	# "$@" || die -n "${*} failed"
 }
 
 src_compile() {
+	# export version information
+	# https://github.com/gentoo/guru/pull/205
+	# https://forums.gentoo.org/viewtopic-p-8831646.html
+	local VERSION
+	if [[ "${PV}" == *9999* ]]; then
+		VERSION=$(
+			git describe --tags --first-parent --abbrev=7 --long --dirty --always \
+			| sed -e "s/^v//g"
+		)
+	else
+		VERSION="${PVR}"
+	fi
+	GOFLAGS+=" '-ldflags=-w -s \"-X=github.com/ollama/ollama/version.Version=$VERSION\" \"-X=github.com/ollama/ollama/server.mode=release\"'"
+
 	ego build
 
 	cmake_src_compile
-
-	# if ! use cuda && ! use rocm; then
-	# 	# to configure and build only CPU variants
-	# 	set -- cmake --build --preset Default -j16
-	# fi
-
-	# if use cuda; then
-	# 	# to configure and build only CUDA
-	# 	set -- cmake --build --preset CUDA -j16
-	# fi
-
-	# if use rocm; then
-	# 	# to configure and build only ROCm
-	# 	set -- cmake --build --preset ROCm -j16
-	# fi
-
-	# echo "$@" >&2
-	# "$@" || die -n "${*} failed"
 }
 
 src_install() {
@@ -265,23 +294,29 @@ src_install() {
 
 	cmake_src_install
 
-	if use cuda; then
-		# remove the copied cuda files...
-		rm "${ED}/usr/lib/ollama"/cuda_*/libcu*.so* || die
-	fi
+	newinitd "${FILESDIR}/ollama.init" "${PN}"
+	newconfd "${FILESDIR}/ollama.confd" "${PN}"
 
-	doinitd "${FILESDIR}"/ollama.init
+	systemd_dounit "${FILESDIR}/ollama.service"
 }
 
 pkg_preinst() {
 	keepdir /var/log/ollama
-	fowners ollama:ollama /var/log/ollama
-	# fperms 777 /var/log/ollama
+	fperms 750 /var/log/ollama
+	fowners "${PN}:${PN}" /var/log/ollama
 }
 
 pkg_postinst() {
-	einfo "Quick guide:"
-	einfo "ollama serve"
-	einfo "ollama run llama3:70b"
-	einfo "See available models at https://ollama.com/library"
+	if [[ -z ${REPLACING_VERSIONS} ]] ; then
+		einfo "Quick guide:"
+		einfo "\tollama serve"
+		einfo "\tollama run llama3:70b"
+		einfo
+		einfo "See available models at https://ollama.com/library"
+	fi
+
+	if use cuda ; then
+		einfo "When using cuda the user running ${PN} has to be in the video group or it won't detect devices."
+		einfo "The ebuild ensures this for user ${PN} via acct-user/${PN}[cuda]"
+	fi
 }
