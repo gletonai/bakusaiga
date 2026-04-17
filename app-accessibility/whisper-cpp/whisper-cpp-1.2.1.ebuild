@@ -15,7 +15,7 @@ SRC_URI="https://github.com/ggerganov/whisper.cpp/archive/refs/tags/v${PV}.tar.g
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="blas examples +models sdl2 test"
+IUSE="blas examples +models sdl2 test avx avx2 fma3 f16c"
 
 DEPEND="blas? ( sci-libs/openblas:= )
 	sdl2? ( media-libs/libsdl2:= )"
@@ -28,6 +28,7 @@ S="${WORKDIR}/${MyP}"
 src_prepare() {
 	# Allow whisper-cpp to automatically find the default model if it's been installed
 	use models && eapply "${FILESDIR}/${P}-default-model-path.patch"
+	eapply "${FILESDIR}/${P}-cflags.patch"
 	eapply_user
 	cmake_src_prepare
 }
@@ -39,6 +40,10 @@ src_configure() {
 		-DWHISPER_BUILD_TESTS=$(usex test)
 		-DWHISPER_SUPPORT_OPENBLAS=$(usex blas)
 		-DWHISPER_SUPPORT_SDL2=$(usex sdl2)
+		-DWHISPER_NO_AVX=$(usex !avx)
+		-DWHISPER_NO_AVX2=$(usex !avx2)
+		-DWHISPER_NO_FMA=$(usex !fma3)
+		-DWHISPER_NO_F16C=$(usex !f16c)
 	)
 	cmake_src_configure
 }

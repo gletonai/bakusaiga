@@ -1,6 +1,54 @@
-diff --color -ru whisper.cpp-1.2.1_orig/examples/main/main.cpp whisper.cpp-1.2.1/examples/main/main.cpp
---- whisper.cpp-1.2.1_orig/examples/main/main.cpp	2023-02-28 21:29:12.000000000 +0100
-+++ whisper.cpp-1.2.1/examples/main/main.cpp	2023-03-25 19:07:17.715524942 +0100
+diff -Naur a/examples/bench/bench.cpp b/examples/bench/bench.cpp
+--- a/examples/bench/bench.cpp	2023-02-28 21:29:12.000000000 +0100
++++ b/examples/bench/bench.cpp	2023-04-11 17:41:10.933717067 +0200
+@@ -9,7 +9,7 @@
+     int32_t n_threads = std::min(4, (int32_t) std::thread::hardware_concurrency());
+     int32_t what = 0; // what to benchmark: 0 - whisper ecoder, 1 - memcpy, 2 - ggml_mul_mat
+ 
+-    std::string model = "models/ggml-base.en.bin";
++    std::string model = "/usr/share/whisper/ggml-models/base.en.bin";
+ };
+ 
+ void whisper_print_usage(int argc, char ** argv, const whisper_params & params);
+diff -Naur a/examples/command/command.cpp b/examples/command/command.cpp
+--- a/examples/command/command.cpp	2023-02-28 21:29:12.000000000 +0100
++++ b/examples/command/command.cpp	2023-04-11 17:41:57.711410395 +0200
+@@ -40,7 +40,7 @@
+     bool no_timestamps = true;
+ 
+     std::string language  = "en";
+-    std::string model     = "models/ggml-base.en.bin";
++    std::string model     = "/usr/share/whisper/ggml-models/base.en.bin";
+     std::string fname_out;
+     std::string commands;
+     std::string prompt;
+diff -Naur a/examples/generate-karaoke.sh b/examples/generate-karaoke.sh
+--- a/examples/generate-karaoke.sh	2023-02-28 21:29:12.000000000 +0100
++++ b/examples/generate-karaoke.sh	2023-04-11 17:26:17.107549099 +0200
+@@ -13,7 +13,7 @@
+ 
+ executable="./main"
+ model="base.en"
+-model_path="models/ggml-$model.bin"
++model_path="/usr/share/whisper/ggml-models/ggml-$model.bin"
+ 
+ # require sox and ffmpeg to be installed
+ if ! command -v sox &> /dev/null
+diff -Naur a/examples/livestream.sh b/examples/livestream.sh
+--- a/examples/livestream.sh	2023-02-28 21:29:12.000000000 +0100
++++ b/examples/livestream.sh	2023-04-11 17:42:31.952185818 +0200
+@@ -100,7 +100,7 @@
+         err=$(cat /tmp/whisper-live.err | wc -l)
+     done
+ 
+-    ./main -t 8 -m ./models/ggml-${model}.bin -f /tmp/whisper-live.wav --no-timestamps -otxt 2> /tmp/whispererr | tail -n 1
++    ./main -t 8 -m /usr/share/whisper/ggml-models/${model}.bin -f /tmp/whisper-live.wav --no-timestamps -otxt 2> /tmp/whispererr | tail -n 1
+ 
+     while [ $SECONDS -lt $((($i+1)*$step_s)) ]; do
+         sleep 1
+diff -Naur a/examples/main/main.cpp b/examples/main/main.cpp
+--- a/examples/main/main.cpp	2023-02-28 21:29:12.000000000 +0100
++++ b/examples/main/main.cpp	2023-04-11 17:42:55.408031937 +0200
 @@ -80,7 +80,7 @@
  
      std::string language = "en";
@@ -10,3 +58,58 @@ diff --color -ru whisper.cpp-1.2.1_orig/examples/main/main.cpp whisper.cpp-1.2.1
  
      std::vector<std::string> fname_inp = {};
      std::vector<std::string> fname_out = {};
+diff -Naur a/examples/stream/stream.cpp b/examples/stream/stream.cpp
+--- a/examples/stream/stream.cpp	2023-02-28 21:29:12.000000000 +0100
++++ b/examples/stream/stream.cpp	2023-04-11 17:43:17.607886265 +0200
+@@ -48,7 +48,7 @@
+     bool no_timestamps = false;
+ 
+     std::string language  = "en";
+-    std::string model     = "models/ggml-base.en.bin";
++    std::string model     = "/usr/share/whisper/ggml-models/base.en.bin";
+     std::string fname_out;
+ };
+ 
+diff -Naur a/examples/talk/talk.cpp b/examples/talk/talk.cpp
+--- a/examples/talk/talk.cpp	2023-02-28 21:29:12.000000000 +0100
++++ b/examples/talk/talk.cpp	2023-04-11 17:43:55.328638688 +0200
+@@ -34,8 +34,8 @@
+ 
+     std::string person    = "Santa";
+     std::string language  = "en";
+-    std::string model_wsp = "models/ggml-base.en.bin";
+-    std::string model_gpt = "models/ggml-gpt-2-117M.bin";
++    std::string model_wsp = "/usr/share/whisper/ggml-models/base.en.bin";
++    std::string model_gpt = "/usr/share/whisper/ggml-models/ggml-gpt-2-117M.bin";
+     std::string speak     = "./examples/talk/speak.sh";
+     std::string fname_out;
+ };
+diff -Naur a/examples/twitch.sh b/examples/twitch.sh
+--- a/examples/twitch.sh	2023-02-28 21:29:12.000000000 +0100
++++ b/examples/twitch.sh	2023-04-11 17:44:23.777451909 +0200
+@@ -100,7 +100,7 @@
+         err=$(cat /tmp/whisper-live.err | wc -l)
+     done
+ 
+-    ./main -t $threads -m ./models/ggml-$model.bin -f /tmp/whisper-live.wav --no-timestamps -otxt 2> /tmp/whispererr | tail -n 1
++    ./main -t $threads -m /usr/share/whisper/ggml-models/$model.bin -f /tmp/whisper-live.wav --no-timestamps -otxt 2> /tmp/whispererr | tail -n 1
+ 
+     while [ $SECONDS -lt $((($i+1)*$step)) ]; do
+         sleep 1
+diff -Naur a/extra/bench-all.sh b/extra/bench-all.sh
+--- a/extra/bench-all.sh	2023-02-28 21:29:12.000000000 +0100
++++ b/extra/bench-all.sh	2023-04-11 17:45:17.818096965 +0200
+@@ -34,11 +34,11 @@
+ 
+ for model in "${models[@]}"; do
+     # run once to heat-up the cache
+-    ./bench -m ./models/ggml-$model.bin -t $n_threads 2>/dev/null 1>/dev/null
++    ./bench -m /usr/share/whisper/ggml-models/$model.bin -t $n_threads 2>/dev/null 1>/dev/null
+ 
+     # actual run
+     # store stderr output in a variable in order to parse it later
+-    output=$(./bench -m ./models/ggml-$model.bin -t $n_threads 2>&1)
++    output=$(./bench -m /usr/share/whisper/ggml-models/$model.bin -t $n_threads 2>&1)
+ 
+     # parse the output:
+     load_time=$(echo "$output" | grep "load time" | awk '{print $5}')
