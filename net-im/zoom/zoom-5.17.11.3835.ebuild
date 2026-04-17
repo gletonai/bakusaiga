@@ -1,9 +1,9 @@
-# Copyright 1999-2022 Gentoo Authors
+# Copyright 1999-2024 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-inherit desktop readme.gentoo-r1 wrapper xdg-utils
+inherit desktop linux-info readme.gentoo-r1 xdg-utils
 
 DESCRIPTION="Video conferencing and web conferencing service"
 HOMEPAGE="https://zoom.us/"
@@ -13,18 +13,17 @@ S="${WORKDIR}/${PN}"
 LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="-* ~amd64"
-IUSE="bundled-libjpeg-turbo +bundled-qt opencl pulseaudio wayland"
+IUSE="+bundled-qt opencl pulseaudio wayland"
 RESTRICT="mirror bindist strip"
 
 RDEPEND="!games-engines/zoom
-	app-accessibility/at-spi2-atk
-	app-accessibility/at-spi2-core
-	dev-libs/atk
+	>=app-accessibility/at-spi2-core-2.46.0:2
+	app-crypt/mit-krb5
 	dev-libs/expat
 	dev-libs/glib:2
 	dev-libs/nspr
 	dev-libs/nss
-	>=dev-libs/quazip-1.0:0=
+	>=dev-libs/quazip-1.0:0=[qt5(+)]
 	media-libs/alsa-lib
 	media-libs/fdk-aac:0/2
 	media-libs/fontconfig
@@ -33,8 +32,10 @@ RDEPEND="!games-engines/zoom
 	media-sound/mpg123
 	net-print/cups
 	sys-apps/dbus
+	sys-apps/firejail
 	sys-apps/util-linux
 	sys-libs/glibc
+	sys-libs/zlib
 	virtual/opengl
 	x11-libs/cairo
 	x11-libs/libdrm
@@ -52,10 +53,11 @@ RDEPEND="!games-engines/zoom
 	x11-libs/pango
 	x11-libs/xcb-util-image
 	x11-libs/xcb-util-keysyms
+	x11-libs/xcb-util-renderutil
+	x11-libs/xcb-util-wm
 	opencl? ( virtual/opencl )
-	pulseaudio? ( media-sound/pulseaudio )
+	pulseaudio? ( media-libs/libpulse )
 	wayland? ( dev-libs/wayland )
-	!bundled-libjpeg-turbo? ( >=media-libs/libjpeg-turbo-2.0.5 )
 	!bundled-qt? (
 		dev-libs/icu
 		dev-qt/qtcore:5
@@ -71,12 +73,13 @@ RDEPEND="!games-engines/zoom
 		dev-qt/qtsvg:5
 		dev-qt/qtwidgets:5
 		dev-qt/qtx11extras:5
+		dev-qt/qtxml:5
 		wayland? ( dev-qt/qtwayland )
 	)"
 
-BDEPEND="dev-util/bbe
-	bundled-libjpeg-turbo? ( dev-util/patchelf )"
+BDEPEND="dev-util/bbe"
 
+CONFIG_CHECK="~USER_NS ~PID_NS ~NET_NS ~SECCOMP_FILTER"
 QA_PREBUILT="opt/zoom/*"
 
 src_prepare() {
@@ -94,51 +97,49 @@ src_prepare() {
 		bbe -e 's/libpulse.so/IgNoRePuLsE/' zoom >zoom.tmp || die
 		mv zoom.tmp zoom || die
 	fi
-
-	if use bundled-libjpeg-turbo; then
-		# Remove insecure RPATH from bundled lib
-		patchelf --remove-rpath libturbojpeg.so || die
-	fi
 }
 
 src_install() {
 	insinto /opt/zoom
 	exeinto /opt/zoom
-	doins -r cef json ringtone scheduler sip timezones translations
+	doins -r calendar cef email json ringtone scheduler sip timezones \
+		translations
 	doins *.pcm Embedded.properties version.txt
-	doexe zoom zopen ZoomLauncher *.sh
+	doexe zoom zopen ZoomLauncher *.sh \
+		aomhost libaomagent.so libdvf.so libmkldnn.so \
+		libavcodec.so* libavformat.so* libavutil.so* libswresample.so*
+	fperms a+x /opt/zoom/cef/chrome-sandbox
 	dosym -r {"/usr/$(get_libdir)",/opt/zoom}/libmpg123.so
 	dosym -r "/usr/$(get_libdir)/libfdk-aac.so.2" /opt/zoom/libfdkaac2.so
 	dosym -r "/usr/$(get_libdir)/libquazip1-qt5.so" /opt/zoom/libquazip.so
 
 	if use opencl; then
-		doexe aomhost libaomagent.so libclDNN64.so libmkldnn.so
+		doexe libclDNN64.so
 		dosym -r {"/usr/$(get_libdir)",/opt/zoom}/libOpenCL.so.1
 	fi
 
-	if use bundled-libjpeg-turbo; then
-		doexe libturbojpeg.so
-	else
-		dosym -r {"/usr/$(get_libdir)",/opt/zoom}/libturbojpeg.so
+	if ! use wayland; then
+		# Soname dependency on libwayland-client.so.0
+		rm "${ED}"/opt/zoom/cef/libGLESv2.so || die
 	fi
 
 	if use bundled-qt; then
-		doexe libicu*.so.56 libQt5*.so.5
-		doins qt.conf
-
-		local dirs="Qt* bearer generic iconengines imageformats \
-			platforminputcontexts platforms wayland* xcbglintegrations"
-		doins -r ${dirs}
-		find ${dirs} -type f '(' -name '*.so' -o -name '*.so.*' ')' \
+		doins -r Qt
+		find Qt -type f '(' -name '*.so' -o -name '*.so.*' ')' \
 			-printf '/opt/zoom/%p\0' | xargs -0 -r fperms 0755 || die
-
-		(	# Remove libs and plugins with unresolved soname dependencies
-			cd "${ED}"/opt/zoom || die
-			rm -r Qt/labs/location QtQuick/LocalStorage QtQuick/Particles.2 \
-				QtQuick/Scene2D QtQuick/Scene3D QtQuick/XmlListModel \
-				platforms/libqeglfs.so platforms/libqlinuxfb.so || die
-			use wayland || rm -r libQt5Wayland*.so* QtWayland wayland* \
-				platforms/libqwayland*.so || die
+		(	# Remove libs and plugins with unresolved soname dependencies.
+			# Why does the upstream package contain such garbage? :-(
+			cd "${ED}"/opt/zoom/Qt || die
+			rm -r plugins/audio plugins/egldeviceintegrations \
+				plugins/platforms/libqeglfs.so \
+				plugins/platforms/libqlinuxfb.so \
+				plugins/platformthemes/libqgtk3.so \
+				qml/QtQml/RemoteObjects \
+				qml/QtQuick/LocalStorage qml/QtQuick/Particles.2 \
+				qml/QtQuick/Scene2D qml/QtQuick/Scene3D \
+				qml/QtQuick/XmlListModel || die
+			use wayland || rm -r lib/libQt5Wayland*.so* plugins/wayland* \
+				plugins/platforms/libqwayland*.so qml/QtWayland || die
 		)
 	else
 		local qtzoom="5.12" qtver=$(best_version dev-qt/qtcore:5)
@@ -150,13 +151,18 @@ src_install() {
 		fi
 	fi
 
-	make_wrapper zoom "/opt/zoom/zoom --disable-seccomp-filter-sandbox" /opt/zoom /opt/zoom:/opt/zoom/cef
-	make_desktop_entry "zoom %U" Zoom videoconference-zoom \
-		"Network;VideoConference;" \
-		"MimeType=$(printf '%s;' \
-			x-scheme-handler/zoommtg \
-			x-scheme-handler/zoomus \
-			application/x-zoom)"
+	dosym -r /opt/zoom/ZoomLauncher /usr/bin/zoom
+#	make_desktop_entry "zoom %U" Zoom videoconference-zoom \
+#		"Network;VideoConference;" \
+#		"MimeType=$(printf '%s;' \
+#			x-scheme-handler/zoommtg \
+#			x-scheme-handler/zoomus \
+#			application/x-zoom)"
+	printf "[Desktop Entry]\nName=Zoom\nType=Application\nComment=Video conferencing and web conferencing service\nExec=firejail zoom %%U\nTryExec=zoom\nIcon=videoconference-zoom\nCategories=Network;VideoConference;\nMimeType=x-scheme-handler/zoommtg;x-scheme-handler/zoomus;application/x-zoom;\n" > "${T}/zoom.desktop"
+	insopts -m 0644
+	insinto /usr/share/applications
+	doins "${T}/zoom.desktop"
+	
 	doicon videoconference-zoom.svg
 	doicon -s scalable videoconference-zoom.svg
 
@@ -166,13 +172,6 @@ src_install() {
 		actions should help:
 		\\n- Enable compositing in your window manager if it is supported
 		\\n- Alternatively, run the xcompmgr command (from x11-misc/xcompmgr)"
-	use wayland \
-		&& DOC_CONTENTS+="\\n\\nTo enable screen sharing on GNOME Wayland,
-			edit ~/.config/zoomus.conf and change the value of
-			enableWaylandShare to true."
-	has_version ">=sys-libs/glibc-2.34[clone3(+)]" \
-		&& DOC_CONTENTS+="\\n\\nIf you encounter illegal instruction errors,
-			try disabling the clone3 use flag of sys-libs/glibc."
 	readme.gentoo_create_doc
 }
 
