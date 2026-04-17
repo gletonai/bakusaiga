@@ -9,8 +9,8 @@ MY_PN="${PN%-bin}"
 MY_PN="${MY_PN//-/_}"
 
 DESCRIPTION="Minecraft: Java Edition Multiplayer Server"
-HOMEPAGE="https://minecraft.net/en-us/download/server"
-SRC_URI="https://launcher.mojang.com/mc/game/1.12.2/server/886945bfb2b978778c3a0288fd7fab09d315b25f/server.jar"
+HOMEPAGE="https://www.minecraft.net/en-us/download/server/"
+SRC_URI="https://launcher.mojang.com/v1/objects/f1a0073671057f01aa843443fef34330281333ce/server.jar"
 RESTRICT="mirror"
 
 LICENSE="Mojang"
