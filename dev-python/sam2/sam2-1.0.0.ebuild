@@ -20,7 +20,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 # CUDA support is optional but recommended for full functionality
-IUSE="cuda notebooks"
+IUSE="cuda notebooks +huggingface"
 
 # SAM 2 requires Python >= 3.10
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
@@ -36,6 +36,9 @@ RDEPEND="
 	>=dev-python/iopath-0.1.10
 	~dev-python/antlr4-python3-runtime-4.9.3
 	>=dev-python/pillow-9.4.0
+	huggingface? (
+		>=dev-python/huggingface-hub-0.30.0
+	)
 	notebooks? (
 		dev-python/matplotlib[${PYTHON_USEDEP}]
 		dev-python/jupyter[${PYTHON_USEDEP}]
