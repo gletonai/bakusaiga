@@ -14,8 +14,6 @@ SLOT="0"
 KEYWORDS="~amd64"
 IUSE=""
 
-REQUIRED_USE=""
-
 RDEPEND="
 	dev-qt/qtbase:6[gui,opengl,widgets]
 	dev-qt/qtbase:6=[network]
@@ -24,12 +22,10 @@ RDEPEND="
 
 DEPEND="
 	${RDEPEND}
-	dev-build/cmake
 "
 
 # ImageMagick needed for icon scaling
 BDEPEND="
-	dev-build/cmake
 	media-gfx/imagemagick
 "
 
@@ -44,44 +40,22 @@ pkg_pretend() {
 		ewarn "NVIDIA device nodes not found at /dev/nvidiactl"
 		ewarn "Make sure the NVIDIA drivers are loaded"
 	fi
-
-	if [[ -z "${CUDA_PATH}" ]]; then
-		export CUDA_PATH="/opt/cuda"
-	fi
-
-	if [[ ! -d "${CUDA_PATH}" ]]; then
-		eerror "CUDA not found at ${CUDA_PATH}"
-		eerror "Please set CUDA_PATH to your CUDA installation directory"
-		die "CUDA is required to build this package"
-	fi
 }
 
 src_prepare() {
+	cuda_src_prepare
 	cmake_src_prepare
-
-	# Ensure CUDA_ARCH is set for the user's GPU
-	if [[ -z "${CUDA_ARCH}" ]]; then
-		# Detect CUDA architecture or use a reasonable default
-		einfo "CUDA_ARCH not set, using default architectures"
-		export CUDA_ARCH="sm_61;sm_70;sm_75;sm_80;sm_86;sm_89;sm_90"
-	fi
 }
 
 src_configure() {
+	# Use user-provided CUDA_ARCH or default to native (auto-detect)
+	local cuda_arch=${CUDA_ARCH:-native}
+
 	local mycmakeargs=(
-		-DCMAKE_CUDA_COMPILER="${CUDA_PATH}/bin/nvcc"
-		-DCMAKE_CUDA_ARCHITECTURES="61;70;75;80;86;89;90"
+		-DCMAKE_CUDA_ARCHITECTURES="${cuda_arch}"
 	)
 
 	cmake_src_configure
-}
-
-src_compile() {
-	# Set CUDA paths for compilation
-	export PATH="${CUDA_PATH}/bin:${PATH}"
-	export NVCCFLAGS="-ccbin $(tc-getCXX)"
-
-	cmake_src_compile
 }
 
 src_install() {
