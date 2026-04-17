@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>your-email@example.com</email>
+		<name>Local Overlay</name>
+	</maintainer>
+	<longdescription>
+		SAM 2 (Segment Anything Model 2) is a foundation model for real-time,
+		promptable object segmentation in images and videos. It builds on the
+		original SAM and extends its capabilities to video understanding with
+		state-of-the-art performance.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">facebookresearch/sam2</remote-id>
+	</upstream>
+	<use>
+		<flag name="cuda">Enable CUDA extensions for GPU acceleration (recommended for full functionality)</flag>
+		<flag name="notebooks">Install dependencies for running Jupyter notebooks</flag>
+	</use>
+</pkgmetadata>
