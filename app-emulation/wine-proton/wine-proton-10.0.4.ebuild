@@ -146,7 +146,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-8.0.4-restore-menubuilder.patch
 	"${FILESDIR}"/${PN}-9.0-rpath.patch
 	"${FILESDIR}"/${PN}-9.0.4-binutils2.44.patch
-	"${FILESDIR}"/${PN}-10.0.4-mingw-libssp.patch
+	"${FILESDIR}"/${PN}-10.0.4-mingw-nossp.patch
 )
 
 src_prepare() {

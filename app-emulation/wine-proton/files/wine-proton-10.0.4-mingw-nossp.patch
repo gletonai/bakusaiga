@@ -1,0 +1,14 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -842,6 +842,11 @@ dnl **** Cross-compilation with MinGW ****
+     CPPFLAGS=""
+     AS_VAR_SET_IF([${wine_arch}_CFLAGS],[],[AS_VAR_SET([${wine_arch}_CFLAGS],[${CROSSCFLAGS:-"-g -O2"}])])
+     AS_VAR_SET_IF([${wine_arch}_LDFLAGS],[],[AS_VAR_SET([${wine_arch}_LDFLAGS],[$CROSSLDFLAGS])])
++
++    dnl Disable stack protector for PE builds - MinGW lacks libssp
++    dnl Must prepend since GCC uses last flag when conflicting
++    AS_VAR_COPY([wine_arch_cflags_saved],[${wine_arch}_CFLAGS])
++    AS_VAR_SET([${wine_arch}_CFLAGS],["-fno-stack-protector $wine_arch_cflags_saved"])
+     AS_VAR_COPY([CC],[${wine_arch}_CC])
+     AS_VAR_COPY([CFLAGS],[${wine_arch}_CFLAGS])
+     AS_VAR_COPY([LDFLAGS],[${wine_arch}_LDFLAGS])
