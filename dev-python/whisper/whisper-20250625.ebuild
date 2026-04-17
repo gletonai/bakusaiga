@@ -17,7 +17,7 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-IUSE="+numba"
+IUSE="numba"
 
 RDEPEND="
 	>=dev-python/numpy-1.21.0[${PYTHON_USEDEP}]
