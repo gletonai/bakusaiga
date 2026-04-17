@@ -1,4 +1,4 @@
-# Copyright 2020-2025 Gentoo Authors
+# Copyright 2020-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -27,8 +27,8 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
-	=sci-ml/pytorch-2.9*[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/pytorch-2.9.1[${PYTHON_SINGLE_USEDEP}]
+	=sci-ml/pytorch-2.11*[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/pytorch-2.11.0[${PYTHON_SINGLE_USEDEP}]
 "
 BDEPEND="
 	test? (
