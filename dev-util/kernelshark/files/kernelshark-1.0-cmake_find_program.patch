@@ -1,6 +1,6 @@
 diff -Naur a/kernel-shark/src/CMakeLists.txt b/kernel-shark/src/CMakeLists.txt
---- a/kernel-shark/src/CMakeLists.txt	2019-07-26 15:40:04.000000000 +0200
-+++ b/kernel-shark/src/CMakeLists.txt	2020-11-25 22:16:14.431215102 +0100
+--- a/src/CMakeLists.txt	2019-07-26 15:40:04.000000000 +0200
++++ b/src/CMakeLists.txt	2020-11-25 22:16:14.431215102 +0100
 @@ -102,7 +102,8 @@
  
  add_subdirectory(plugins)
