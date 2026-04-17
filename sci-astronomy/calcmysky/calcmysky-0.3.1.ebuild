@@ -34,6 +34,8 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 
+PATCHES=( "${FILESDIR}/calcmysky-glm-experimental.patch" )
+
 S="${WORKDIR}/CalcMySky-${PV}"
 
 pkg_setup() {
@@ -44,7 +46,6 @@ src_configure() {
 	my_src_configure() {
 		local mycmakeargs=(
 			-DQT_VERSION="${MULTIBUILD_VARIANT/qt/}"
-			-DGLM_ENABLE_EXPERIMENTAL
 		)
 
 		cmake_src_configure
