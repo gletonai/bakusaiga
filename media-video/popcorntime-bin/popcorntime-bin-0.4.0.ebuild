@@ -10,8 +10,8 @@ DESCRIPTION="Watch torrent movies instantly"
 HOMEPAGE="https://popcorntime.sh/"
 MY_PV=$(replace_version_separator 3 '-')
 
-SRC_URI="x86?   ( http://get.popcorntime.sh/build/Popcorn-Time-${MY_PV}-Linux-32.tar.xz )
-		 amd64? ( http://get.popcorntime.sh/build/Popcorn-Time-${MY_PV}-Linux-64.tar.xz )"
+SRC_URI="x86?   ( http://get.popcorntime.sh/build/Popcorn-Time-${MY_PV}-linux32.zip )
+		 amd64? ( http://get.popcorntime.sh/build/Popcorn-Time-${MY_PV}-linux64.zip )"
 
 LICENSE="GPL-3"
 SLOT="0"
