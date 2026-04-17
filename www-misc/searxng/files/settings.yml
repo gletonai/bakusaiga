@@ -4,141 +4,21 @@
 use_default_settings: true
 
 server:
-  # Server bind address
   bind_address: "127.0.0.1"
   port: 8888
-  # Secret key - auto-generated on first install
   secret_key: "{{SECRET_KEY}}"
-  # Debug mode - NEVER enable in production
   debug: false
-  # Base URL - set if using reverse proxy
-  # base_url: "https://search.example.com"
-
-ui:
-  # Static files path
-  static_use_hash: true
-
-# Search preferences
-search:
-  # Safe search: 0 = off, 1 = moderate, 2 = strict
-  safe_search: 1
-  # Autocomplete: "", "dbpedia", "duckduckgo", "google", etc.
-  autocomplete: "duckduckgo"
-  # Default language (empty = auto)
-  default_lang: ""
-  # Query timeout
-  timeout: 10.0
 
 # Outgoing network settings
 outgoing:
-  # Request timeout
   request_timeout: 10.0
-  # Maximum retries
   max_request_timeout: 15.0
-  # Pool connections
   pool_connections: 100
   pool_maxsize: 100
-  # Enable HTTP/2
   enable_http2: true
-  # Proxies (if needed)
-  # proxies:
-  #   all://:
-  #     - http://proxy.example.com:8080
-  # Source IPs (for binding)
-  # source_ips:
-  #   - 192.168.1.1
-
-# Enabled search engines
-# Full list: https://docs.searxng.org/admin/engines/configured_engines.html
-engines:
-  - name: google
-    engine: google
-    shortcut: go
-    disabled: false
-
-  - name: bing
-    engine: bing
-    shortcut: bi
-    disabled: false
-
-  - name: duckduckgo
-    engine: duckduckgo
-    shortcut: ddg
-    disabled: false
-
-  - name: wikipedia
-    engine: wikipedia
-    shortcut: wp
-    disabled: false
-
-  - name: github
-    engine: github
-    shortcut: gh
-    disabled: false
-
-  - name: gitlab
-    engine: gitlab
-    shortcut: gl
-    disabled: false
-
-  - name: gentoo
-    engine: gentoo
-    shortcut: ge
-    disabled: false
-
-  - name: arch
-    engine: archlinux
-    shortcut: ar
-    disabled: false
-
-# Categories
-categories:
-  general:
-    - google
-    - bing
-    - duckduckgo
-
-  it:
-    - github
-    - gitlab
-    - stackoverflow
-
-  science:
-    - wikipedia
-    - wikidata
-    - pubmed
-
-# Plugins - configure as dict (empty or with plugin-specific settings)
-plugins:
 
 # Branding
 brand:
-  # Issue URL for feedback
   issue_url: "https://github.com/searxng/searxng/issues"
-  # Public instances list
   public_instances: "https://searx.space"
-  # Wiki URL
   wiki_url: "https://docs.searxng.org/"
-  # Contact email (optional)
-  # contact_url: "mailto:admin@example.com"
-
-# Limiter settings (if using limiter)
-limiter:
-  # Real IP header from reverse proxy
-  # real_ip_header: "X-Forwarded-For"
-  # Rate limits
-  # rules:
-  #   - regex: '^/search$'
-  #     rate: 5
-  #     interval: 60
-
-# Redis cache (if using redis)
-# cache:
-#   url: "redis://localhost:6379/0"
-#   expire: 86400  # 24 hours
-
-# Result proxy (for proxied results)
-# result_proxy:
-#   url: ""
-#   key: ""
-#   ttl: 3600
