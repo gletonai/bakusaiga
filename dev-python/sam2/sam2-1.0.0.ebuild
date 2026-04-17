@@ -34,6 +34,7 @@ RDEPEND="
 	>=dev-python/tqdm-4.66.1[${PYTHON_USEDEP}]
 	>=dev-python/hydra-core-1.3.2
 	>=dev-python/iopath-0.1.10
+	~dev-python/antlr4-python3-runtime-4.9.3
 	>=dev-python/pillow-9.4.0
 	notebooks? (
 		dev-python/matplotlib[${PYTHON_USEDEP}]

@@ -19,7 +19,7 @@ KEYWORDS="~amd64 ~x86"
 RDEPEND="
 	>=dev-python/omegaconf-2.2[${PYTHON_USEDEP}]
 	<dev-python/omegaconf-2.4[${PYTHON_USEDEP}]
-	dev-python/antlr4-python3-runtime[${PYTHON_USEDEP}]
+	~dev-python/antlr4-python3-runtime-4.9.3
 	dev-python/packaging[${PYTHON_USEDEP}]
 "
 BDEPEND="dev-python/setuptools[${PYTHON_USEDEP}]"
