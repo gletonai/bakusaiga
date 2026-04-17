@@ -12,13 +12,15 @@ HOMEPAGE="https://docs.searxng.org/ https://github.com/searxng/searxng"
 
 EGIT_REPO_URI="https://github.com/searxng/searxng.git"
 
-# git-r3 defaults to ${WORKDIR}/${PN}, which is correct
-S="${WORKDIR}/searxng"
+# git-r3 extracts to ${WORKDIR}/${P} by default
+S="${WORKDIR}/${P}"
 
 LICENSE="AGPL-3"
 SLOT="0"
 
-IUSE="redis limiter +plugins proxy tor"
+RESTRICT="test"
+
+IUSE="redis limiter +plugins proxy tor test"
 
 # Core dependencies from requirements.txt / pyproject.toml
 RDEPEND="
@@ -28,8 +30,9 @@ RDEPEND="
 	dev-python/certifi[${PYTHON_USEDEP}]
 	dev-python/flask[${PYTHON_USEDEP}]
 	dev-python/flask-babel[${PYTHON_USEDEP}]
-	dev-python/jinja[${PYTHON_USEDEP}]
+	dev-python/jinja2[${PYTHON_USEDEP}]
 	dev-python/lxml[${PYTHON_USEDEP}]
+	dev-python/msgspec[${PYTHON_USEDEP}]
 	dev-python/pygments[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 	dev-python/python-dateutil[${PYTHON_USEDEP}]
@@ -74,16 +77,52 @@ src_prepare() {
 
 	sed -i '1s|^#!/usr/bin/env python3|#!/usr/bin/python3|' \
 		utils/searxng.sh || die
+
+	# Create minimal settings for build time - setup.py reads brand.* URLs
+	mkdir -p "${S}/.build-settings" || die
+	cat > "${S}/.build-settings/settings.yml" <<'EOF' || die
+brand:
+  docs_url: https://docs.searxng.org/
+  issue_url: https://github.com/searxng/searxng/issues
+EOF
 }
+
+src_compile() {
+	# SearXNG needs a settings file to build - create minimal one in sandbox
+	mkdir -p "${T}/etc/searxng" || die
+	cat > "${T}/etc/searxng/settings.yml" <<'EOF' || die
+use_default_settings: true
+brand:
+  docs_url: https://docs.searxng.org/
+  issue_url: https://github.com/searxng/searxng/issues
+EOF
+
+	# Disable /etc/searxng check and use our sandboxed settings
+	export SEARXNG_DISABLE_ETC_SETTINGS=1
+	export SEARXNG_SETTINGS_PATH="${T}/etc/searxng/settings.yml"
+	distutils-r1_src_compile
+}
+
 
 python_install_all() {
 	distutils-r1_python_install_all
 
 	keepdir /usr/share/searxng
-	cp -r "${S}/static" "${ED}/usr/share/searxng/" || die
-	cp -r "${S}/templates" "${ED}/usr/share/searxng/" || die
 
-	dodoc AUTHORS.md CHANGELOG.md CONTRIBUTING.md README.md
+	# Static and templates are under searx/ subdirectory
+	if [[ -d "${S}/searx/static" ]]; then
+		cp -r "${S}/searx/static" "${ED}/usr/share/searxng/" || die
+	else
+		cp -r "${S}/static" "${ED}/usr/share/searxng/" || die
+	fi
+
+	if [[ -d "${S}/searx/templates" ]]; then
+		cp -r "${S}/searx/templates" "${ED}/usr/share/searxng/" || die
+	else
+		cp -r "${S}/templates" "${ED}/usr/share/searxng/" || die
+	fi
+
+	dodoc AUTHORS.rst CHANGELOG.rst CONTRIBUTING.rst README.rst
 
 	insinto /usr/share/searxng
 	doins "${FILESDIR}/settings.yml"
@@ -119,8 +158,8 @@ pkg_postinst() {
 			-e "s@{{TEMPLATE_PATH}}@/usr/share/searxng/templates@g" \
 			"${FILESDIR}/settings.yml" > /etc/searxng/settings.yml || die
 
-		fowners searxng:searxng /etc/searxng/settings.yml
-		fperms 640 /etc/searxng/settings.yml
+		chown searxng:searxng /etc/searxng/settings.yml || die
+		chmod 640 /etc/searxng/settings.yml || die
 
 		einfo "Generated secret key in /etc/searxng/settings.yml"
 		einfo "Please review and customize settings.yml before starting SearXNG"

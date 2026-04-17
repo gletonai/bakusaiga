@@ -47,8 +47,8 @@ start_pre() {
 	local pyver=$(python3 --version 2>/dev/null | cut -d. -f2)
 	local pypath="/usr/lib/python3.${pyver}/site-packages"
 
-	# Build command_args
-	command_args="--plugin python3
+	# Build command_args - plugin name must match python version (e.g., python311, python313)
+	command_args="--plugin python3${pyver}
     --http-socket ${SEARXNG_BIND}
     --chdir ${pypath}/searx
     --wsgi-file ${pypath}/searx/webapp.py
