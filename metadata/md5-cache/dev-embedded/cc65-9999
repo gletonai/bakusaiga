@@ -1,0 +1,12 @@
+DEFINED_PHASES=compile install unpack
+DEPEND=doc? ( app-text/linuxdoc-tools ) >=dev-vcs/git-1.8.2.1[curl]
+DESCRIPTION=Aa freeware C compiler for 6502 based systems
+EAPI=6
+HOMEPAGE=https://cc65.github.io/cc65/
+IUSE=doc
+KEYWORDS=~amd64 ~x86
+LICENSE=zlib
+PROPERTIES=live
+SLOT=0
+_eclasses_=git-r3	cc875b0c1e9b3bdac1af0f82f3ba29da
+_md5_=98173e7ee65076c1814eb9cee740824c

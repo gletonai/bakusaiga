@@ -1,9 +1,0 @@
-DEFINED_PHASES=install
-DESCRIPTION=Flat Assembler
-EAPI=2
-HOMEPAGE=http://flatassembler.net/
-KEYWORDS=~x86 ~amd64
-LICENSE=fasm
-SLOT=0
-SRC_URI=http://flatassembler.net/fasm-1.71.59.tgz
-_md5_=0325e593e4f31ca23e702f4cebd64212
