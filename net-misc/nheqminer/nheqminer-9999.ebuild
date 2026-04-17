@@ -33,7 +33,7 @@ src_prepare() {
 	#Don't really need static libs
 	epatch "${FILESDIR}/dynamic_linking.patch"
 	epatch "${FILESDIR}/add_install_target.patch"
-	sed -i 's/ADD_LIBRARY(${EXECUTABLE} STATIC ${SRC_LIST} ${HEADERS})/ADD_LIBRARY(${EXECUTABLE} SHARED ${SRC_LIST} ${HEADERS})/g' cpu_tromp/CMakeLists.txt
+	epatch "${FILESDIR}/cuda_tromp_target.patch"
 }
 
 src_configure() {
