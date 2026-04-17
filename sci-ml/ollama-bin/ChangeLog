@@ -3,8 +3,36 @@
 # ChangeLog for sci-ml/ollama-bin
 
 * ollama-bin-9999 Exp
-	(29 Aug 2025) jay <jaypeche@gmail.com>
+	(13 Oct 2025) jay <jaypeche@gmail.com>
 	+ Add ebuild 9999, at latest version
+
+* ollama-bin-0.12.5 release
+	(13 Oct 2025) jay <jaypeche@gmail.com>
+	+ Ollama version bump
+
+* ollama-bin-0.12.4 release
+	(11 Oct 2025) jay <jaypeche@gmail.com>
+	+ Ollama version bump
+
+* ollama-bin-0.12.3 release
+	(29 Sep 2025) jay <jaypeche@gmail.com>
+	+ Ollama version bump
+
+* ollama-bin-0.12.2 release
+	(25 Sep 2025) jay <jaypeche@gmail.com>
+	+ Ollama version bump
+
+* ollama-bin-0.12.0 release
+	(19 Sep 2025) jay <jaypeche@gmail.com>
+	+ Ollama version bump
+
+* ollama-bin-0.11.11 release
+	(16 Sep 2025) jay <jaypeche@gmail.com>
+	+ Ollama version bump
+
+* ollama-bin-0.11.10 release
+	(05 Sep 2025) jay <jaypeche@gmail.com>
+	+ Ollama version bump
 
 * ollama-bin-0.11.8 release
 	(29 Aug 2025) jay <jaypeche@gmail.com>
