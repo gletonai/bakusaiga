@@ -3,7 +3,7 @@
 <pkgmetadata>
   <maintainer type="person" proxied="yes">
     <email>gletonai@gmail.com</email>
-    <name>Letonai Gáspár</name>
+    <name>Letonai Gaspar</name>
   </maintainer>
   <maintainer type="project" proxied="proxy">
     <email>proxy-maint@gentoo.org</email>
@@ -14,6 +14,6 @@
     <remote-id type="pypi">openai-whisper</remote-id>
   </upstream>
   <use>
-    <flag name="numba">Enable numba JIT compilation for faster transcription</flag>
+    <flag name="numba">Enable faster transcription with numba (requires dev-python/numba)</flag>
   </use>
 </pkgmetadata>
