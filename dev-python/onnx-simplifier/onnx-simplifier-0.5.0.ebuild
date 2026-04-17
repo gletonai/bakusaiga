@@ -11,22 +11,21 @@ inherit cmake distutils-r1
 DESCRIPTION="Simplify ONNX models by constant folding and eliminating redundancies"
 HOMEPAGE="https://github.com/daquexian/onnx-simplifier https://pypi.org/project/onnx-simplifier/"
 SRC_URI="https://github.com/daquexian/onnx-simplifier/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
-S="${WORKDIR}/onnx-simplifier-${PV}"
+S="${WORKDIR}/onnxsim-${PV}"
 
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	dev-python/onnx[${PYTHON_USEDEP}]
+	sci-ml/onnx[${PYTHON_USEDEP}]
 	dev-python/rich[${PYTHON_USEDEP}]
 "
 DEPEND="
 	${RDEPEND}
 "
 BDEPEND="
-	dev-util/cmake
-	dev-python/pytest-runner[${PYTHON_USEDEP}]
+	dev-build/cmake
 "
 
 src_prepare() {
