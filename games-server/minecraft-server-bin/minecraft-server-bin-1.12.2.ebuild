@@ -10,7 +10,7 @@ MY_PN="${MY_PN//-/_}"
 
 DESCRIPTION="Minecraft: Java Edition Multiplayer Server"
 HOMEPAGE="https://minecraft.net/en-us/download/server"
-SRC_URI="https://s3.amazonaws.com/Minecraft.Download/versions/${PV}/${MY_PN}.${PV}.jar"
+SRC_URI="https://launcher.mojang.com/mc/game/1.12.2/server/886945bfb2b978778c3a0288fd7fab09d315b25f/server.jar"
 RESTRICT="mirror"
 
 LICENSE="Mojang"
@@ -35,22 +35,27 @@ src_unpack() {
 src_install() {
 	local p
 	p="/opt/${PN%-bin}-${PV}"
+	local v
+	v="/var/games/${PN%-bin}-${PV}"
 
-	dodir "${p}"/conf
-
+	dodir "${p}"
+	dodir "${v}"
+	
 	insinto "${p}"
-	newins "${DISTDIR}"/"${MY_PN}.${PV}.jar" "${PN%-bin}.jar"
-	insinto "${p}"/conf
+	newins "${DISTDIR}"/server.jar "${PN%-bin}.jar"
+	insinto "${v}"
 	doins "${FILESDIR}"/server.properties
 	doins "${FILESDIR}"/eula.txt
 
-	fowners -R minecraft:minecraft "${p}"/conf
+	fowners -R minecraft:minecraft "${v}"
 
-	echo "CONFIG_PROTECT=\"${EPREFIX}/${p}/conf\"" > "${T}/90${PN%-bin}"
+	echo "CONFIG_PROTECT=\"${EPREFIX}/${v}\"" > "${T}/90${PN%-bin}"
 
 	newconfd "${FILESDIR}"/"${PN%-bin}".confd "${PN%-bin}"
 	newinitd "${FILESDIR}"/"${PN%-bin}".initd "${PN%-bin}"
-	sed -i "s|%INST_DIR%|/opt/${PN%-bin}-${PV}|g" "${ED}"/etc/{init,conf}.d/"${PN%-bin}" || \
+	sed -i "s|%BIN_DIR%|${p}|g" "${ED}"/etc/{init,conf}.d/"${PN%-bin}" || \
+		die "Could not customise init script"
+	sed -i "s|%WORK_DIR%|${v}|g" "${ED}"/etc/{init,conf}.d/"${PN%-bin}" || \
 		die "Could not customise init script"
 
 	doenvd "${T}/90${PN%-bin}" || die "Could not configure environment"
