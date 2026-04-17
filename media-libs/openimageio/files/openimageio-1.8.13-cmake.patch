@@ -1,6 +1,6 @@
-diff -urN a/oiio-Release-1.8.13/src/cmake/externalpackages.cmake b/oiio-Release-1.8.13/src/cmake/externalpackages.cmake
---- a/oiio-Release-1.8.13/src/cmake/externalpackages.cmake	2018-08-01 07:45:19.000000000 +0200
-+++ b/oiio-Release-1.8.13/src/cmake/externalpackages.cmake	2018-10-16 22:45:44.371911526 +0200
+diff -urN a/src/cmake/externalpackages.cmake b/src/cmake/externalpackages.cmake
+--- a/src/cmake/externalpackages.cmake	2018-08-01 07:45:19.000000000 +0200
++++ b/src/cmake/externalpackages.cmake	2018-10-16 22:45:44.371911526 +0200
 @@ -65,7 +65,7 @@
  include_directories ("${OPENEXR_INCLUDE_DIR}"
                       "${ILMBASE_INCLUDE_DIR}"
