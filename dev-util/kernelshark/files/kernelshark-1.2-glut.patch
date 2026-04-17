@@ -1,0 +1,12 @@
+diff -Naur a/kernel-shark/src/CMakeLists.txt b/kernel-shark/src/CMakeLists.txt
+--- a/src/CMakeLists.txt	2020-10-06 17:28:29.000000000 +0200
++++ b/src/CMakeLists.txt	2022-04-23 09:35:02.929704466 +0200
+@@ -24,7 +24,7 @@
+                                      KsPlotTools.cpp)
+ 
+     target_link_libraries(kshark-plot  kshark
+-                                       ${GLUT_LIBRARY}
++                                       ${GLUT_LIBRARIES}
+                                        ${OPENGL_LIBRARIES})
+ 
+     set_target_properties(kshark-plot PROPERTIES  SUFFIX ".so.${KS_VERSION_STRING}")

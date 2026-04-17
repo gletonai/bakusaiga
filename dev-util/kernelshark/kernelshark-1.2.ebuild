@@ -42,6 +42,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${P}-cmake_find_program.patch
+	"${FILESDIR}"/${P}-glut.patch
 	"${FILESDIR}"/${P}-build.patch
 	"${FILESDIR}"/${P}-desktop-version.patch
 )
