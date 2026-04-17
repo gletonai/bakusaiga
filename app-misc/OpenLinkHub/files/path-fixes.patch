@@ -1,0 +1,128 @@
+--- a/src/config/config.go
++++ b/src/config/config.go
+@@ -88,9 +88,9 @@
+ 		pwd = "/etc/OpenLinkHub"
+ 		configPath = "/etc/OpenLinkHub"
+ 	} else {
+-		configPath = pwd
++		configPath = "/etc/OpenLinkHub"
+ 	}
+-	location = pwd + "/config.json"
++	location = "/etc/OpenLinkHub/config.json"
+
+ 	// Create or upgrade
+ 	upgradeFile(location)
+--- a/src/dashboard/dashboard.go
++++ b/src/dashboard/dashboard.go
+@@ -151,7 +151,8 @@
+ func loadThemes() {
+ 	dashboard.Themes = nil
+
+-	themesPath := config.GetConfig().ConfigPath + "/static/css/themes/"
++	pwd, _ := os.Getwd()
++	themesPath := pwd + "/static/css/themes/"
+ 	files, err := os.ReadDir(themesPath)
+ 	if err != nil {
+ 		logger.Log(logger.Fields{"error": err, "location": themesPath}).Fatal("Unable to read content of a folder")
+--- a/src/devices/lcd/animation.go
++++ b/src/devices/lcd/animation.go
+@@ -111,7 +111,7 @@
+ 		}
+ 	}
+
+-	animationsFolder := pwd + "/database/lcd/images/"
++	animationsFolder := images
+ 	files, err := os.ReadDir(animationsFolder)
+ 	if err != nil {
+ 		logger.Log(logger.Fields{"error": err, "location": animationsFolder}).Error("Unable to read content of a folder")
+--- a/src/devices/lcd/lcd.go
++++ b/src/devices/lcd/lcd.go
+@@ -6,6 +6,7 @@
+
+ import (
+ 	"OpenLinkHub/src/common"
++	"OpenLinkHub/src/config"
+ 	"OpenLinkHub/src/dashboard"
+ 	"OpenLinkHub/src/logger"
+ 	"OpenLinkHub/src/rgb"
+@@ -65,10 +66,8 @@
+ )
+
+ var (
+-	pwd, _       = os.Getwd()
+-	location     = pwd + "/database/lcd/background.jpg"
+-	images       = pwd + "/database/lcd/images/"
+-	fontLocation = pwd + "/static/fonts/teko.ttf"
++	fontLocation = ""
++	workDir      = ""
+ 	mutex        sync.Mutex
+ 	imgWidth            = 480
+ 	imgHeight           = 480
+@@ -85,6 +84,11 @@
+ 	lcdPresent      = false
+ )
+
++var (
++	location string
++	images   string
++)
++
+ type ImageData struct {
+ 	Name           string
+ 	Frames         int
+@@ -125,6 +129,11 @@
+ // Init will initialize LCD data
+ func Init() {
+ 	lcdDevices = make(map[string]uint16)
++	configPath := config.GetConfig().ConfigPath
++	location = configPath + "/database/lcd/background.jpg"
++	images = configPath + "/database/lcd/images/"
++	workDir, _ = os.Getwd()
++	fontLocation = workDir + "/static/fonts/teko.ttf"
+ 	lcdPresent = false
+
+ 	checkForLcd()
+--- a/src/logger/logger.go
++++ b/src/logger/logger.go
+@@ -35,7 +35,7 @@
+
+ 	logFilename := config.GetConfig().LogFile
+ 	if logFilename == "" {
+-		logFilename = config.GetConfig().ConfigPath + "/stdout.log"
++		logFilename = "/var/log/openlinkhub/openlinkhub.log"
+ 	}
+
+ 	if _, err := os.Stat(logFilename); err == nil {
+--- a/src/rgb/rgb.go
++++ b/src/rgb/rgb.go
+@@ -1,6 +1,7 @@
+ package rgb
+
+ import (
++	"OpenLinkHub/src/config"
+ 	"OpenLinkHub/src/common"
+ 	"encoding/json"
+ 	"math/rand"
+@@ -104,8 +105,8 @@
+
+ // Init will initialize RGB configuration
+ func Init() {
+-	pwd, _ := os.Getwd()
+-	cfg := pwd + "/database/rgb.json"
++	configPath := config.GetConfig().ConfigPath
++	cfg := configPath + "/database/rgb.json"
+ 	f, err := os.Open(cfg)
+ 	if err != nil {
+ 		panic(err.Error())
+--- a/src/templates/templates.go
++++ b/src/templates/templates.go
+@@ -82,7 +82,8 @@
+ // Init will parse all templates
+ func Init() {
+ 	var templateList []string
+-	htmlDirectory := config.GetConfig().ConfigPath + "/web/"
++	pwd, _ := os.Getwd()
++	htmlDirectory := pwd + "/web/"
+ 	files, err := os.ReadDir(htmlDirectory)
+ 	if err != nil {
+ 		logger.Log(logger.Fields{"error": err, "path": htmlDirectory}).Fatal("Unable to read content of a html directory")
