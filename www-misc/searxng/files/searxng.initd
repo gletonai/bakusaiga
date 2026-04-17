@@ -28,6 +28,7 @@ PYPATH="/usr/lib/python3.${PYVER}/site-packages"
 
 command="/usr/bin/gunicorn"
 pidfile="/run/searxng/searxng.pid"
+ctl_socket="/run/searxng/gunicorn.ctl"
 retry="TERM/5/KILL/5"
 
 required_files="${SEARXNG_CONF}"
@@ -58,6 +59,9 @@ start_pre() {
         fi
     fi
 
+    # Remove stale control socket
+    rm -f "${ctl_socket}"
+
     return 0
 }
 
@@ -84,6 +88,7 @@ start() {
             --log-level info \
             --capture-output \
             --enable-stdio-inheritance \
+            --control-socket "${ctl_socket}" \
             webapp:app
 
     eend $?
@@ -99,6 +104,8 @@ stop() {
     if [ $ret -eq 0 ] && [ -f "${pidfile}" ]; then
         rm -f "${pidfile}"
     fi
+    # Clean up control socket
+    rm -f "${ctl_socket}"
     eend $ret
 }
 

@@ -108,6 +108,11 @@ EOF
 	# Disable /etc/searxng check and use our sandboxed settings
 	export SEARXNG_DISABLE_ETC_SETTINGS=1
 	export SEARXNG_SETTINGS_PATH="${T}/etc/searxng/settings.yml"
+
+	# Freeze version from git so SearXNG doesn't try to call git at runtime
+	# This creates searx/version_frozen.py with the version baked in
+	cd "${S}" && python3 -m searx.version freeze || die "Failed to freeze version"
+
 	distutils-r1_src_compile
 }
 
