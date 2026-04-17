@@ -1,0 +1,44 @@
+diff -Naur a/third_party/gpus/cuda_configure.bzl b/third_party/gpus/cuda_configure.bzl
+--- a/third_party/gpus/cuda_configure.bzl	2020-09-22 03:57:17.000000000 +0200
++++ b/third_party/gpus/cuda_configure.bzl	2020-11-07 17:05:03.249002977 +0100
+@@ -529,20 +529,26 @@
+             version = None,
+             static = False,
+         ),
+-        "cudart": _check_cuda_lib_params(
+-            "cudart",
+-            cpu_value,
+-            cuda_config.config["cuda_library_dir"],
+-            cuda_config.cuda_version,
+-            static = False,
+-        ),
+-        "cudart_static": _check_cuda_lib_params(
+-            "cudart_static",
+-            cpu_value,
+-            cuda_config.config["cuda_library_dir"],
+-            cuda_config.cuda_version,
+-            static = True,
+-        ),
++        "cudart": _check_cuda_lib_params(
++            "cudart",
++            cpu_value,
++            cuda_config.config["cuda_library_dir"],
++            # Comment this out since cudart is still on 11.0 instead of
++            # the same as cuda 11.1
++            # cuda_config.cuda_version,
++            "11.0",
++            static = False,
++        ),
++        "cudart_static": _check_cuda_lib_params(
++            "cudart_static",
++            cpu_value,
++            cuda_config.config["cuda_library_dir"],
++            # Comment this out since cudart is still on 11.0 instead of
++            # the same as cuda 11.1
++            # cuda_config.cuda_version,
++            "11.0",
++            static = True,
++        ),
+         "cublas": _check_cuda_lib_params(
+             "cublas",
+             cpu_value,
