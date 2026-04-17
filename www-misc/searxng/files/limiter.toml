@@ -1,0 +1,28 @@
+# SearXNG limiter configuration
+# Protects against abuse and bots
+# Documentation: https://docs.searxng.org/admin/searx.limiter.html
+
+[real_ip]
+# Header containing real IP when behind reverse proxy
+# header = "X-Forwarded-For"
+# header = "X-Real-IP"
+
+[botdetection]
+# Enable link checker (blocks bots following links)
+link_token = true
+
+# Failed request limit (blocks after N failed requests)
+# window = 300  # 5 minutes
+# count = 20    # max failed requests
+
+# IP subnet blocking (for known bad actors)
+# ip_limit = ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+
+[useragent]
+# Block requests from certain user agents
+# blocked = ["BadBot/1.0", "Scraper"]
+
+[method]
+# Allowed HTTP methods
+# allow = ["GET", "POST"]
+# block = ["PUT", "DELETE", "PATCH"]

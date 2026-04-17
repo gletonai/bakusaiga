@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>local@gentoo.org</email>
+		<name>Local User</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">searxng/searxng</remote-id>
+	</upstream>
+	<longdescription>
+		System group for SearXNG metasearch engine.
+	</longdescription>
+</pkgmetadata>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>local@gentoo.org</email>
+		<name>Local User</name>
+</maintainer>
+	<upstream>
+		<remote-id type="github">NousResearch/hermes-agent</remote-id>
+		<doc>https://hermes-agent.nousresearch.com/docs/</doc>
+	</upstream>
+	<longdescription>
+		Hermes Agent is a self-improving AI agent that creates skills from experience,
+		improves them during use, and runs anywhere. It features persistent memory,
+		natural language cron scheduling, and can integrate with various messaging
+		platforms and APIs.
+</longdescription>
+	<use>
+		<flag name="cli">Enable interactive CLI support with prompt-toolkit</flag>
+		<flag name="daytona">Enable Daytona.dev integration for sandboxed execution</flag>
+		<flag name="matrix">Enable Matrix messaging support</flag>
+		<flag name="modal">Enable Modal.com serverless function support</flag>
+		<flag name="rl">Enable reinforcement learning features (torch/transformers)</flag>
+		<flag name="voice">Enable voice/edge-tts features</flag>
+		<flag name="whatsapp">Enable WhatsApp bridge integration</flag>
+</use>
+</pkgmetadata>

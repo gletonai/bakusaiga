@@ -1,0 +1,23 @@
+# /etc/conf.d/searxng
+# Configuration for SearXNG OpenRC service
+
+# User and group to run as
+SEARXNG_USER="searxng"
+SEARXNG_GROUP="searxng"
+
+# Path to settings.yml
+SEARXNG_CONF="/etc/searxng/settings.yml"
+
+# Working directory
+SEARXNG_HOME="/var/lib/searxng"
+
+# Log file
+SEARXNG_LOG="/var/log/searxng/searxng.log"
+
+# Bind address and port
+# Change to 0.0.0.0:8888 to listen on all interfaces (requires firewall!)
+SEARXNG_BIND="127.0.0.1:8888"
+
+# Number of uWSGI worker processes
+# Increase for high-traffic instances
+SEARXNG_WORKERS="4"

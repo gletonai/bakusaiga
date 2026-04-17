@@ -1,0 +1,35 @@
+[Unit]
+Description=SearXNG privacy-respecting metasearch engine
+After=network.target
+Wants=redis.service
+
+[Service]
+Type=simple
+User=searxng
+Group=searxng
+WorkingDirectory=/var/lib/searxng
+
+Environment="PYTHONUNBUFFERED=1"
+Environment="SEARX_SETTINGS_PATH=/etc/searxng/settings.yml"
+
+# Get Python version for path
+Environment="PYTHONPATH=/usr/lib/python3.11/site-packages:/usr/lib/python3.12/site-packages:/usr/lib/python3.13/site-packages"
+
+ExecStart=/usr/bin/python3 -m searx.webapp
+Restart=on-failure
+RestartSec=5
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/searxng /var/log/searxng
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

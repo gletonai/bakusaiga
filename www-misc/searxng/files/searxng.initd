@@ -1,0 +1,79 @@
+#!/sbin/openrc-run
+# Copyright 2025 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+depend() {
+	need net
+	use redis
+}
+
+description="SearXNG privacy-respecting metasearch engine"
+
+: ${SEARXNG_USER:=searxng}
+: ${SEARXNG_GROUP:=searxng}
+: ${SEARXNG_CONF:=/etc/searxng/settings.yml}
+: ${SEARXNG_HOME:=/var/lib/searxng}
+: ${SEARXNG_LOG:=/var/log/searxng/searxng.log}
+: ${SEARXNG_BIND:=127.0.0.1:8888}
+: ${SEARXNG_WORKERS:=4}
+
+command="/usr/bin/uwsgi"
+command_background=true
+pidfile="/run/searxng/searxng.pid"
+
+required_files="${SEARXNG_CONF}"
+
+# Set command_args in start_pre after determining Python version
+command_args=""
+
+checkconfig() {
+	if [ ! -f "${SEARXNG_CONF}" ]; then
+		eerror "Configuration file ${SEARXNG_CONF} not found"
+		eerror "Copy from /usr/share/searxng/settings.yml and customize"
+		return 1
+	fi
+
+	# Check for default secret key
+	if grep -q "CHANGE_ME" "${SEARXNG_CONF}" 2>/dev/null; then
+		ewarn "Warning: Default secret key detected in ${SEARXNG_CONF}"
+		ewarn "Please generate a new secret key"
+	fi
+}
+
+start_pre() {
+	checkconfig || return 1
+
+	# Dynamically set Python path based on active Python version
+	local pyver=$(python3 --version 2>/dev/null | cut -d. -f2)
+	local pypath="/usr/lib/python3.${pyver}/site-packages"
+
+	# Build command_args
+	command_args="--plugin python3
+    --http-socket ${SEARXNG_BIND}
+    --chdir ${pypath}/searx
+    --wsgi-file ${pypath}/searx/webapp.py
+    --callable app
+    --uid ${SEARXNG_USER}
+    --gid ${SEARXNG_GROUP}
+    --processes ${SEARXNG_WORKERS}
+    --threads 2
+    --enable-threads
+    --master
+    --die-on-term
+    --logto ${SEARXNG_LOG}"
+
+	# Create PID directory
+	checkpath -d -m 0755 -o ${SEARXNG_USER}:${SEARXNG_GROUP} /run/searxng
+
+	# Create log directory if needed
+	checkpath -d -m 0750 -o ${SEARXNG_USER}:${SEARXNG_GROUP} /var/log/searxng
+
+	# Ensure log file exists and is writable
+	if [ ! -f "${SEARXNG_LOG}" ]; then
+		touch "${SEARXNG_LOG}"
+		chown ${SEARXNG_USER}:${SEARXNG_GROUP} "${SEARXNG_LOG}"
+		chmod 640 "${SEARXNG_LOG}"
+	fi
+
+	return 0
+}

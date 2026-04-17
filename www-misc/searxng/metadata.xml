@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>local@gentoo.org</email>
+		<name>Local User</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">searxng/searxng</remote-id>
+		<doc>https://docs.searxng.org/</doc>
+	</upstream>
+	<longdescription>
+		SearXNG is a free internet metasearch engine which aggregates results from
+		more than 70 search services. Users are neither tracked nor profiled.
+		Additionally, SearXNG can be used over Tor for online anonymity.
+	</longdescription>
+	<use>
+		<flag name="redis">Enable Redis caching backend support</flag>
+		<flag name="limiter">Enable rate limiting support via flask-limiter</flag>
+		<flag name="plugins">Install additional plugins (enabled by default)</flag>
+		<flag name="proxy">Enable SOCKS proxy support via pysocks</flag>
+		<flag name="tor">Install Tor for anonymous searches</flag>
+	</use>
+</pkgmetadata>
