@@ -22,15 +22,17 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 # Lots of optional deps for different features
-IUSE="+cli daytona matrix modal rl voice whatsapp"
+# fastapi and openai split into 'api' USE flag since they're not in Gentoo yet
+# daytona-sdk, matrix-nio, modal, edge-tts not yet in Gentoo - install via pip if needed
+IUSE="+api +cli daytona matrix modal rl voice whatsapp"
 
 # Core runtime dependencies based on pyproject.toml
+# api? fastapi and openai not yet in Gentoo - install via pip if needed
+# daytona/matrix/modal/voice deps not in Gentoo yet
 RDEPEND="
 	dev-python/anthropic[${PYTHON_USEDEP}]
 	dev-python/click[${PYTHON_USEDEP}]
-	dev-python/fastapi[${PYTHON_USEDEP}]
 	dev-python/httpx[${PYTHON_USEDEP}]
-	dev-python/openai[${PYTHON_USEDEP}]
 	dev-python/pydantic[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 	dev-python/rich[${PYTHON_USEDEP}]
@@ -38,24 +40,16 @@ RDEPEND="
 	dev-python/typer[${PYTHON_USEDEP}]
 	dev-python/uvicorn[${PYTHON_USEDEP}]
 	dev-python/websockets[${PYTHON_USEDEP}]
+	api? (
+		dev-python/fastapi[${PYTHON_USEDEP}]
+		dev-python/openai[${PYTHON_USEDEP}]
+	)
 	cli? (
 		dev-python/prompt-toolkit[${PYTHON_USEDEP}]
 	)
-	daytona? (
-		dev-python/daytona-sdk[${PYTHON_USEDEP}]
-	)
-	matrix? (
-		dev-python/matrix-nio[${PYTHON_USEDEP}]
-	)
-	modal? (
-		dev-python/modal[${PYTHON_USEDEP}]
-	)
 	rl? (
 		dev-python/torch[${PYTHON_USEDEP}]
-		dev-python/transformers[${PYTHON_USEDEP}]
-	)
-	voice? (
-		dev-python/edge-tts[${PYTHON_USEDEP}]
+		sci-ml/transformers[${PYTHON_USEDEP}]
 	)
 	whatsapp? (
 		dev-python/requests[${PYTHON_USEDEP}]
@@ -100,6 +94,20 @@ pkg_postinst() {
 	einfo "  2. Copy the example config: cp /usr/share/doc/${PF}/hermes-config.yaml.example ~/.hermes/config.yaml"
 	einfo "  3. Create ~/.hermes/.env with your API keys"
 	einfo "  4. Run: hermes"
+	einfo ""
+	if use api; then
+		einfo "USE=api enabled. If OpenAI/FastAPI packages are missing:"
+		einfo "  pip install openai fastapi"
+	fi
+	if use daytona || use matrix || use modal || use voice; then
+		einfo ""
+		einfo "Optional features enabled (daytona/matrix/modal/voice) may need"
+		einfo "additional Python packages from pip:"
+		use daytona && einfo "  pip install daytona-sdk"
+		use matrix && einfo "  pip install matrix-nio"
+		use modal && einfo "  pip install modal"
+		use voice && einfo "  pip install edge-tts"
+	fi
 	einfo ""
 	einfo "For more info: https://hermes-agent.nousresearch.com/docs/"
 }

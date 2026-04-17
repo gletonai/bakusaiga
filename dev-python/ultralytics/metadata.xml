@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person" proxied="yes">
+    <email>gletonai@gmail.com</email>
+    <name>Letonai Gáspár</name>
+  </maintainer>
+  <maintainer type="project" proxied="proxy">
+    <email>proxy-maint@gentoo.org</email>
+    <name>Proxy Maintainers</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">ultralytics/ultralytics</remote-id>
+    <remote-id type="pypi">ultralytics</remote-id>
+  </upstream>
+  <use>
+    <flag name="export">Enable model export functionality (ONNX)</flag>
+    <flag name="extra">Install extra dependencies for data analysis (pandas, seaborn)</flag>
+  </use>
+</pkgmetadata>

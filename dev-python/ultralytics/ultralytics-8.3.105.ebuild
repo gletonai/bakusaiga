@@ -18,6 +18,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="export extra"
 
+# NOTE: onnxsim and openvino are optional for export but not yet in Gentoo
 RDEPEND="
 	>=dev-python/numpy-1.23.0[${PYTHON_USEDEP}]
 	>=dev-python/matplotlib-3.3.0[${PYTHON_USEDEP}]
@@ -32,8 +33,6 @@ RDEPEND="
 	>=dev-python/ultralytics-thop-2.0.0
 	export? (
 		>=sci-ml/onnx-1.12.0[${PYTHON_USEDEP}]
-		>=dev-python/onnxsim-0.4.0[${PYTHON_USEDEP}]
-		>=dev-python/openvino-2023.0[${PYTHON_USEDEP}]
 	)
 	extra? (
 		dev-python/pandas[${PYTHON_USEDEP}]
@@ -65,4 +64,10 @@ pkg_postinst() {
 	elog "  yolo predict model=yolo11n.pt source='image.jpg'"
 	elog ""
 	elog "Models are downloaded automatically on first use."
+	elog ""
+	if use export; then
+		elog "USE=export enabled: Basic ONNX export is available."
+		elog "For advanced export features (onnxsim, openvino), install via pip:"
+		elog "  pip install onnxsim openvino"
+	fi
 }

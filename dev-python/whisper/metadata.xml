@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="person">
-		<email>gletonai@gmail.com</email>
-		<name>Letonai Gáspár</name>
-	</maintainer>
-	<upstream>
-		<remote-id type="github">openai/whisper</remote-id>
-		<remote-id type="pypi">openai-whisper</remote-id>
-	</upstream>
-	<longdescription>
-		OpenAI's Whisper: Robust Speech Recognition via Large-Scale Weak Supervision.
-		A general-purpose speech recognition model trained on a large dataset of 
-		diverse audio. Supports multilingual speech recognition, speech translation,
-		and language identification.
-	</longdescription>
+  <maintainer type="person" proxied="yes">
+    <email>gletonai@gmail.com</email>
+    <name>Letonai Gáspár</name>
+  </maintainer>
+  <maintainer type="project" proxied="proxy">
+    <email>proxy-maint@gentoo.org</email>
+    <name>Proxy Maintainers</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">openai/whisper</remote-id>
+    <remote-id type="pypi">openai-whisper</remote-id>
+  </upstream>
+  <use>
+    <flag name="numba">Enable numba JIT compilation for faster transcription</flag>
+  </use>
 </pkgmetadata>

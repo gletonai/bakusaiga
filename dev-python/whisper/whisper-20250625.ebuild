@@ -17,6 +17,8 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+IUSE="+numba"
+
 RDEPEND="
 	>=dev-python/numpy-1.21.0[${PYTHON_USEDEP}]
 	>=sci-ml/pytorch-2.0.0
@@ -24,7 +26,7 @@ RDEPEND="
 	>=dev-python/more-itertools-9.0.0[${PYTHON_USEDEP}]
 	>=dev-python/tiktoken-0.3.1[${PYTHON_USEDEP}]
 	>=dev-python/ffmpeg-python-0.2.0[${PYTHON_USEDEP}]
-	dev-python/numba[${PYTHON_USEDEP}]
+	numba? ( dev-python/numba[${PYTHON_USEDEP}] )
 	>=media-video/ffmpeg-4.4
 "
 DEPEND="
@@ -48,4 +50,6 @@ pkg_postinst() {
 	elog "Models are downloaded automatically on first use."
 	elog ""
 	elog "For faster processing with GPU acceleration, ensure PyTorch is built with CUDA support."
+	elog ""
+	elog "Optional: Enable USE=numba for faster transcription (requires dev-python/numba)."
 }
