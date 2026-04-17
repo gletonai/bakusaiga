@@ -18,7 +18,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	sci-ml/onnx[${PYTHON_USEDEP}]
+	sci-ml/onnx[protobuf,${PYTHON_USEDEP}]
 "
 DEPEND="
 	${RDEPEND}

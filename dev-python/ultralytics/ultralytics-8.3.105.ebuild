@@ -32,7 +32,6 @@ RDEPEND="
 	>=dev-python/ultralytics-thop-2.0.0
 	export? (
 		>=sci-ml/onnx-1.12.0[${PYTHON_USEDEP}]
-		dev-python/onnx-simplifier[${PYTHON_USEDEP}]
 	)
 	extra? (
 		dev-python/pandas[${PYTHON_USEDEP}]
@@ -65,8 +64,12 @@ pkg_postinst() {
 	elog "Models are downloaded automatically on first use."
 	elog ""
 	if use export; then
-		elog "USE=export enabled: ONNX export with simplification is available."
-		elog "For openvino export, install via pip:"
+		elog "USE=export enabled: Basic ONNX export is available."
+		elog ""
+		elog "For ONNX simplification (recommended), install via pip:"
+		elog "  pip install onnx-simplifier"
+		elog ""
+		elog "For OpenVINO export:"
 		elog "  pip install openvino"
 	fi
 }
