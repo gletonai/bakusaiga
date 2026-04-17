@@ -2,8 +2,8 @@
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
 	<maintainer type="person">
-		<email>your-email@example.com</email>
-		<name>Local Overlay</name>
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
 	</maintainer>
 	<longdescription>
 		SAM 2 (Segment Anything Model 2) is a foundation model for real-time,
