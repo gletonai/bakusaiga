@@ -83,7 +83,7 @@ src_install() {
 		mv "${ED}/usr/$(get_libdir)/nethack/NetHack.ad" "${ED}/etc/X11/app-defaults/" || die "Failed to move NetHack.ad"
 
 		newicon nh_icon.xpm nethack.xpm
-		make_desktop_entry ${PN} Nethack Game "Terminal=true"
+		make_desktop_entry ${PN} Nethack nethack Game "Terminal=true"
 
 		# install nethack fonts
 		bdftopcf -o nh10.pcf nh10.bdf || die "Converting fonts failed"
