@@ -1,0 +1,14 @@
+BDEPEND=>=dev-lang/go-1.20:= app-arch/unzip virtual/pkgconfig virtual/pkgconfig
+DEFINED_PHASES=compile install postinst postrm unpack
+DEPEND=acct-group/openlinkhub acct-user/openlinkhub
+DESCRIPTION=Open source interface for iCUE LINK Hub and other Corsair AIOs, Hubs for Linux
+EAPI=8
+HOMEPAGE=https://github.com/jurkovic-nikola/OpenLinkHub
+INHERIT=go-module systemd udev
+KEYWORDS=amd64
+LICENSE=GPL-3 MIT Apache-2.0 BSD-2
+RDEPEND=acct-group/openlinkhub acct-user/openlinkhub virtual/udev virtual/libudev sys-apps/usbutils
+SLOT=0
+SRC_URI=https://github.com/jurkovic-nikola/OpenLinkHub/archive/0.5.6.tar.gz -> OpenLinkHub-0.5.6.tar.gz https://git.insects.institute/insects/portage-tarballs/releases/download/OpenLinkHub-0.5.6/OpenLinkHub-0.5.6-deps.tar.xz
+_eclasses_=toolchain-funcs	5195689ff6a73b0e789acfa09d4fbcb9	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	sysroot	ba2e3d2f7daad91fdef9350dc789d87f	go-env	f7f56c1e72a626b159373a2c2b89af39	go-module	1333f0eba2be11d0afeadce17a07af4d	systemd	a964c0cbe818b5729da1dbfcee5be861	udev	20c370aff0d0c108f3605c84b3f47084
+_md5_=caedd0e81d44a3149b49922738547cf4

@@ -1,0 +1,13 @@
+BDEPEND=virtual/pkgconfig >=dev-vcs/git-1.8.2.1[curl]
+DEFINED_PHASES=compile install unpack
+DEPEND=dev-libs/glib
+DESCRIPTION=Library of glib utilities
+EAPI=8
+HOMEPAGE=https://github.com/sailfishos/libglibutil
+INHERIT=git-r3
+LICENSE=BSD
+PROPERTIES=live
+RDEPEND=dev-libs/glib
+SLOT=0
+_eclasses_=git-r3	7b584b5dc33e3bc66ff5b9271bf41764
+_md5_=0fcef9b16545e0907930df44c69a97fd
