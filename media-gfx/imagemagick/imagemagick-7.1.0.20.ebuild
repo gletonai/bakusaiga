@@ -47,7 +47,7 @@ RDEPEND="
 	lcms? ( media-libs/lcms:2= )
 	lqr? ( media-libs/liblqr )
 	opencl? ( virtual/opencl )
-	openexr? ( media-libs/openexr:= )
+	openexr? ( media-libs/openexr:3= )
 	pango? ( x11-libs/pango )
 	perl? ( >=dev-lang/perl-5.8.8:0= )
 	png? ( media-libs/libpng:0= )
