@@ -123,7 +123,7 @@ RDEPEND="
 	opencl? ( virtual/opencl[${MULTILIB_USEDEP}] )
 	openexr? (
 		dev-libs/imath:=
-		media-libs/openexr:3=
+		>=media-libs/openexr-3:0=
 	)
 	opengl? (
 		virtual/opengl[${MULTILIB_USEDEP}]
