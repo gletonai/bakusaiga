@@ -93,10 +93,6 @@ DEPEND="${RDEPEND}
 
 S="${WORKDIR}/${MY_P}"
 
-PATCHES=(
-	"${FILESDIR}"/${PN}-5.4.1-cumulative.patch
-)
-
 pkg_pretend() {
 	if [[ ${MERGE_TYPE} != "binary" ]] && use openmp && [[ $(tc-getCC)$ == *gcc* ]] && ! tc-has-openmp; then
 		eerror "For USE=openmp a gcc with openmp support is required"
@@ -111,9 +107,11 @@ pkg_setup() {
 }
 
 src_prepare() {
+	epatch "${FILESDIR}"/${PN}-5.4.1-cumulative.patch
+
 	default
 	cmake-utils_src_prepare
-
+	
 	# lib64 fixes
 	sed -i \
 		-e "s:/usr/lib:${EPREFIX}/usr/$(get_libdir):g" \
