@@ -16,6 +16,8 @@ LICENSE="AGPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+S="${WORKDIR}/ultralytics_thop-${PV}"
+
 RDEPEND="
 	sci-ml/pytorch
 "
