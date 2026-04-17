@@ -3,7 +3,7 @@
 
 EAPI=6
 
-inherit cmake-utils
+inherit cmake-utils desktop
 
 if [[ "${PV}" == 9999 ]]; then
 	inherit git-r3
@@ -55,6 +55,7 @@ src_compile() {
 
 src_install() {
 	dodir "/usr/share/${PN}"
+	make_desktop_entry "RBDoom3BFG" "RBDOOM 3 BFG" "RBDoom3BFG" "Game;ActionGame"
 	cmake-utils_src_install
 }
 
