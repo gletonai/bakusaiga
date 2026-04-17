@@ -32,6 +32,7 @@ RDEPEND="
 	>=dev-python/ultralytics-thop-2.0.0
 	export? (
 		>=sci-ml/onnx-1.12.0[${PYTHON_USEDEP}]
+		dev-python/onnx-simplifier[${PYTHON_USEDEP}]
 	)
 	extra? (
 		dev-python/pandas[${PYTHON_USEDEP}]
