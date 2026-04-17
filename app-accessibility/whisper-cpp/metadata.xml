@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<use>
-		<flag name="blas">Enable support for sci-libs/openblas</flag>
-		<flag name="models">Install models</flag>
-		<flag name="sdl2">Build and install example applications that use media-libs/libsdl2</flag>
-	</use>
+	<maintainer type="person">
+		<email>your-email@example.com</email>
+		<name>Your Name</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">ggerganov/whisper.cpp</remote-id>
+	</upstream>
+	<longdescription>
+		High-performance C/C++ port of OpenAI's Whisper automatic speech recognition (ASR) model.
+		Features: C/C++ implementation, no dependencies, Apple Silicon support,
+		CPU and GPU (CUDA, OpenCL, Vulkan) acceleration, streaming capabilities,
+		and a built-in web server for REST API access.
+	</longdescription>
 </pkgmetadata>
