@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-  <maintainer type="person" proxied="yes">
-    <email>gletonai@gmail.com</email>
-    <name>Letonai Gáspár</name>
-  </maintainer>
-  <maintainer type="project" proxied="proxy">
-    <email>proxy-maint@gentoo.org</email>
-    <name>Proxy Maintainers</name>
-  </maintainer>
-  <upstream>
-    <remote-id type="github">NousResearch/hermes-agent</remote-id>
-  </upstream>
-  <use>
-    <flag name="api">Enable OpenAI and FastAPI integration</flag>
-    <flag name="cli">Install CLI dependencies (prompt-toolkit)</flag>
-    <flag name="daytona">Enable Daytona workspace integration (requires pip install)</flag>
-    <flag name="matrix">Enable Matrix chat integration (requires pip install)</flag>
-    <flag name="modal">Enable Modal cloud integration (requires pip install)</flag>
-    <flag name="rl">Install reinforcement learning dependencies (torch, transformers)</flag>
-    <flag name="voice">Enable voice synthesis (requires pip install)</flag>
-    <flag name="whatsapp">Enable WhatsApp integration</flag>
-  </use>
-  <longdescription>
-    Hermes Agent is a self-improving AI agent with persistent memory and skills.
-    It can interact with various APIs and services including OpenAI, Daytona,
-    Matrix, Modal, and WhatsApp.
-  </longdescription>
+	<maintainer type="person" proxied="yes">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<maintainer type="project" proxied="proxy">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">NousResearch/hermes-agent</remote-id>
+	</upstream>
+	<use>
+		<flag name="api">Enable OpenAI and FastAPI integration</flag>
+		<flag name="cli">Install CLI dependencies (prompt-toolkit)</flag>
+		<flag name="daytona">Enable Daytona workspace integration (requires pip install)</flag>
+		<flag name="matrix">Enable Matrix chat integration (requires pip install)</flag>
+		<flag name="modal">Enable Modal cloud integration (requires pip install)</flag>
+		<flag name="rl">Install reinforcement learning dependencies (torch, transformers)</flag>
+		<flag name="voice">Enable voice synthesis (requires pip install)</flag>
+		<flag name="whatsapp">Enable WhatsApp integration</flag>
+	</use>
+	<longdescription>
+		Hermes Agent is a self-improving AI agent with persistent memory and skills.
+		It can interact with various APIs and services including OpenAI, Daytona,
+		Matrix, Modal, and WhatsApp.
+	</longdescription>
 </pkgmetadata>

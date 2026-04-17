@@ -27,8 +27,6 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="+api +cli daytona matrix modal rl voice whatsapp"
 
 # Core runtime dependencies based on pyproject.toml
-# api? fastapi and openai not yet in Gentoo - install via pip if needed
-# daytona/matrix/modal/voice deps not in Gentoo yet
 RDEPEND="
 	dev-python/anthropic[${PYTHON_USEDEP}]
 	dev-python/click[${PYTHON_USEDEP}]
@@ -48,7 +46,7 @@ RDEPEND="
 		dev-python/prompt-toolkit[${PYTHON_USEDEP}]
 	)
 	rl? (
-		dev-python/torch[${PYTHON_USEDEP}]
+		sci-ml/pytorch[${PYTHON_USEDEP}]
 		sci-ml/transformers[${PYTHON_USEDEP}]
 	)
 	whatsapp? (
@@ -96,8 +94,7 @@ pkg_postinst() {
 	einfo "  4. Run: hermes"
 	einfo ""
 	if use api; then
-		einfo "USE=api enabled. If OpenAI/FastAPI packages are missing:"
-		einfo "  pip install openai fastapi"
+		einfo "USE=api enabled."
 	fi
 	if use daytona || use matrix || use modal || use voice; then
 		einfo ""
