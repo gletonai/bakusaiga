@@ -186,9 +186,8 @@ Index: src/libimage/gif.c
 +	    *BufferP++ = ColorMapEntry->Blue;
 +	}
 +    }
-+    int err = GIF_ERROR;
-+    DGifCloseFile(GifFile, &err);
-+    if (err == GIF_ERROR) {
++    
++    int err = GIF_ERROR; DGifCloseFile(GifFile,&err); if (err == GIF_ERROR) {
 +	return(0);
 +    }
 +
@@ -587,7 +586,7 @@ Index: src/libimage/gif.c
 +static void QuitGifError(GifFileType *GifFile)
 +{
 +    fprintf(stderr, "Error writing GIF file\n");
-+    if (GifFile != NULL) EGifCloseFile(GifFile, NULL);
++    if (GifFile != NULL) EGifCloseFile(GifFile,NULL);
 +}
 +
  int 
@@ -718,9 +717,7 @@ Index: src/libimage/gif.c
  
 -    ptr = buffer;
 -    for (i = 0; i < height; i++)
-+    int err = GIF_ERROR;
-+    EGifCloseFile(GifFile,err);
-+    if (err == GIF_ERROR)
++    int err = GIF_ERROR; DGifCloseFile(GifFile,&err); if (err == GIF_ERROR)
 +
      {
 -        if (EGifPutLine(outfile, ptr, width) == GIF_ERROR)
