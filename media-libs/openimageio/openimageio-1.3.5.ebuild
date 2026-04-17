@@ -60,6 +60,7 @@ pkg_setup() {
 
 src_prepare() {
 	epatch "${FILESDIR}"/${P}-openexr-2.x.patch
+	epatch "${FILESDIR}"/${P}-giflib-5.x.patch
 
 	# remove bundled code to make it build
 	# https://github.com/OpenImageIO/oiio/issues/403
