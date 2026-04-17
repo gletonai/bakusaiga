@@ -12,8 +12,7 @@ inherit cuda distutils-r1 multiprocessing rocm
 
 DESCRIPTION="Datasets, transforms and models specific to computer vision"
 HOMEPAGE="https://github.com/pytorch/vision"
-SRC_URI="https://github.com/pytorch/vision/archive/refs/tags/v${PV}.tar.gz
-	-> ${P}.tar.gz"
+SRC_URI="https://github.com/pytorch/vision/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 S="${WORKDIR}"/vision-${PV}
 
