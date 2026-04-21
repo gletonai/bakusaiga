@@ -21,8 +21,14 @@ SRC_URI="
 S="${WORKDIR}/${P}-alpha1"
 
 PATCHES=(
-	"${FILESDIR}/${P}-path-pycryptodome-and-gevent.patch"
+	"${FILESDIR}/${P}-path-pycryptodome.patch"
 )
+
+src_prepare() {
+	# Remove test requiring dev-python/gevent (removed from tree, bug #879011)
+	rm tests/test_core_cm.py || die
+	default
+}
 
 LICENSE="GPL-3"
 SLOT="0"

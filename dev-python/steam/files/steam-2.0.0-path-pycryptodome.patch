@@ -1,0 +1,30 @@
+From dd8334ce47dbb0c5cc5547094e9800e7789821ce Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Gon=C3=A7alo=20Negrier=20Duarte?=
+ <gonegrier.duarte@gmail.com>
+Date: Thu, 14 Aug 2025 15:30:13 +0100
+Subject: [PATCH] Use dev-python/pycryptodome instead of dev-python/pycryptodomex
+
+pycryptodome uses the Crypto namespace (not Cryptodome).
+---
+ steam/core/crypto.py | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/steam/core/crypto.py b/steam/core/crypto.py
+index 9557ee6..7894dcf 100644
+--- a/steam/core/crypto.py
++++ b/steam/core/crypto.py
+@@ -6,10 +6,10 @@ from os import urandom as random_bytes
+ from struct import pack
+ from base64 import b64decode
+
+-from Cryptodome.Hash import MD5, SHA1, HMAC
+-from Cryptodome.PublicKey.RSA import import_key as rsa_import_key, construct as rsa_construct
+-from Cryptodome.Cipher import PKCS1_OAEP, PKCS1_v1_5
+-from Cryptodome.Cipher import AES as AES
++from Crypto.Hash import MD5, SHA1, HMAC
++from Crypto.PublicKey.RSA import import_key as rsa_import_key, construct as rsa_construct
++from Crypto.Cipher import PKCS1_OAEP, PKCS1_v1_5
++from Crypto.Cipher import AES as AES
+
+
+ class UniverseKey:
