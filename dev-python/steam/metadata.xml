@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gaspar</name>
+	</maintainer>
 	<maintainer type="person">
-		<email>parona@protonmail.com</email>
-		<name>Alfred Wingate</name>
+		<email>gonegrier.duarte@gmail.com</email>
+		<name>Gonçalo Negrier Duarte</name>
 	</maintainer>
 	<stabilize-allarches/>
 	<upstream>
+		<remote-id type="github">solsticegamestudios/steam</remote-id>
 		<remote-id type="pypi">steam</remote-id>
-		<remote-id type="github">ValvePython/steam</remote-id>
 	</upstream>
 </pkgmetadata>

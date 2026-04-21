@@ -1,5 +1,6 @@
 # Copyright 1999-2024 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
+# Vendored from: pentoo overlay
 
 EAPI=8
 
@@ -15,10 +16,10 @@ DEPEND="
 	>=dev-libs/openssl-3.0.8:=
 	sys-libs/zlib
 	net-misc/curl
-	net-libs/libpcap:="
+"
 
 RDEPEND="${DEPEND}"
 
-src_install(){
+src_install() {
 	emake DESTDIR="${ED}" PREFIX="${EPREFIX}/usr" install
 }

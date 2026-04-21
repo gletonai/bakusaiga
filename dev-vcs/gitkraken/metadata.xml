@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
-
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<use>
+		<flag name="gnome">Install GNOME integration helpers</flag>
+		<flag name="kde">Install KDE Plasma integration helpers</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">gitkraken/gitkraken</remote-id>
+	</upstream>
 </pkgmetadata>

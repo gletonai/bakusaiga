@@ -7,8 +7,3 @@ description="Ollama Service"
 command="/usr/bin/ollama"
 command_args="serve"
 command_user="ollama:ollama"
-
-depend() {
-	need net
-	use logger
-}

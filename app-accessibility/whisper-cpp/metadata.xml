@@ -5,8 +5,12 @@
 		<email>gletonai@gmail.com</email>
 		<name>Letonai Gáspár</name>
 	</maintainer>
+	<use>
+		<flag name="hip">Build a HIP (ROCm) backend</flag>
+		<flag name="sdl2">Build and install example applications that use media-libs/libsdl2</flag>
+	</use>
 	<upstream>
-		<remote-id type="github">ggerganov/whisper.cpp</remote-id>
+		<remote-id type="github">ggml-org/whisper.cpp</remote-id>
 	</upstream>
 	<longdescription>
 		High-performance C/C++ port of OpenAI's Whisper automatic speech recognition (ASR) model.

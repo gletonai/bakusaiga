@@ -1,4 +1,4 @@
-# Copyright 1999-2023 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -9,16 +9,21 @@ SRC_URI="https://github.com/ZerBea/hcxtools/archive/${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="amd64 ~arm64 x86"
+KEYWORDS="~amd64 ~arm64 ~x86"
 
 DEPEND="
 	>=dev-libs/openssl-3.0.8:=
 	sys-libs/zlib
 	net-misc/curl
-	net-libs/libpcap:="
+	virtual/pkgconfig
+"
 
 RDEPEND="${DEPEND}"
 
-src_install(){
+src_compile() {
+	emake PRODUCTION=1
+}
+
+src_install() {
 	emake DESTDIR="${ED}" PREFIX="${EPREFIX}/usr" install
 }

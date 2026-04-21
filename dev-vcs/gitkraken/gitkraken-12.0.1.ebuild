@@ -1,12 +1,14 @@
-# Copyright 1999-2018 Gentoo Foundation
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
+# Vendored from: ppfeufer gentoo overlay
 
 EAPI=8
 
 inherit unpacker xdg
+
 DESCRIPTION="cross-platform Git client"
 HOMEPAGE="https://www.gitkraken.com"
-DL_HASH="36eSLHlMMCZtKqiwHtB7ctIpqf7"
+DL_HASH="3CY095FAtaVm91CFbAoSvS1qbZe"
 SRC_URI="https://release.gitkraken.dev/gkd/production/normal/linux/x64/${PV}/${DL_HASH}/gitkraken-amd64.deb -> GitKraken-v${PV}.deb"
 
 SLOT="0"

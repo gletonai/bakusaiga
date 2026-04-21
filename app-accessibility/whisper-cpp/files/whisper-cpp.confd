@@ -1,0 +1,5 @@
+# /etc/conf.d/whisper-cpp: config file for whisper-cpp OpenRC service
+
+# Command line arguments for whisper-server
+# See: whisper-server --help
+WHISPER_ARGS="-m /usr/share/whisper-cpp/ggml-base.en.bin -l auto"

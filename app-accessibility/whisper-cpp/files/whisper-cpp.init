@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+# Copyright 2023-2025 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+description="Whisper.cpp server"
+
+command="/usr/bin/whisper-server"
+command_args="${WHISPER_ARGS}"
+command_background="true"
+pidfile="/run/${RC_SVCNAME}.pid"
+
+depend() {
+	need net
+}

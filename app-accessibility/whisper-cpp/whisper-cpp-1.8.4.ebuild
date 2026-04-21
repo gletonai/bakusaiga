@@ -1,87 +1,65 @@
 # Copyright 2023-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
+# Vendored from: GURU overlay
 
 EAPI=8
 
-CMAKE_MAKEFILE_GENERATOR="emake"
-inherit cmake flag-o-matic
+inherit cmake
+
+MyPN="whisper.cpp"
+MyP="${MyPN}-${PV}"
 
 DESCRIPTION="Port of OpenAI's Whisper model in C/C++"
-HOMEPAGE="https://github.com/ggerganov/whisper.cpp"
+HOMEPAGE="https://github.com/ggml-org/whisper.cpp"
+SRC_URI="https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v${PV}.tar.gz -> ${MyP}.tar.gz"
 
-if [[ ${PV} == *9999* ]]; then
-	inherit git-r3
-	EGIT_REPO_URI="https://github.com/ggerganov/whisper.cpp.git"
-else
-	SRC_URI="https://github.com/ggerganov/whisper.cpp/archive/v${PV}.tar.gz -> ${P}.tar.gz"
-	KEYWORDS="~amd64 ~arm64"
-fi
+S="${WORKDIR}/${MyP}"
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="blas cuda opencl +openmp sdl test vulkan"
-RESTRICT="!test? ( test )"
+KEYWORDS="~amd64"
+IUSE="blas cuda ffmpeg hip opencl sdl2 vulkan"
 
+DEPEND="
+	blas? ( sci-libs/openblas )
+	cuda? ( dev-util/nvidia-cuda-toolkit:= )
+	ffmpeg? ( media-video/ffmpeg:= )
+	hip? ( sci-libs/hipBLAS:= )
+	opencl? ( virtual/opencl )
+	sdl2? ( media-libs/libsdl2:= )
+	vulkan? ( dev-util/vulkan-headers )
+"
 RDEPEND="
 	blas? ( sci-libs/openblas )
-	cuda? ( dev-util/nvidia-cuda-toolkit )
-	opencl? ( virtual/opencl )
-	sdl? ( media-libs/libsdl2 )
+	cuda? ( dev-util/nvidia-cuda-toolkit:= )
+	ffmpeg? ( media-video/ffmpeg:= )
+	hip? ( sci-libs/hipBLAS:= )
+	opencl? ( dev-libs/opencl-icd-loader )
+	sdl2? ( media-libs/libsdl2:= )
 	vulkan? ( media-libs/vulkan-loader )
 "
-DEPEND="
-	${RDEPEND}
-	test? ( dev-cpp/gtest )
-"
 BDEPEND="
-	virtual/pkgconfig
+	vulkan? ( media-libs/shaderc )
 "
-
-S="${WORKDIR}/whisper.cpp-${PV}"
 
 src_configure() {
+	# Note: CUDA and HIP are currently untested. Build failures may occur.
 	local mycmakeargs=(
-		-DWHISPER_BUILD_TESTS=$(usex test)
 		-DWHISPER_BUILD_EXAMPLES=ON
-		-DWHISPER_SDL2=$(usex sdl)
-		-DWHISPER_OPENMP=$(usex openmp)
-		-DWHISPER_BLAS=$(usex blas)
-		-DWHISPER_CUDA=$(usex cuda)
-		-DWHISPER_OPENCL=$(usex opencl)
-		-DWHISPER_VULKAN=$(usex vulkan)
+		-DGGML_BLAS=$(usex blas)
+		-DGGML_CUDA=$(usex cuda)
+		-DGGML_HIP=$(usex hip)
+		-DGGML_OPENCL=$(usex opencl)
+		-DGGML_VULKAN=$(usex vulkan)
+		-DWHISPER_FFMPEG=$(usex ffmpeg)
+		-DWHISPER_SDL2=$(usex sdl2)
 	)
-
-	# Disable LTO due to possible issues with CUDA
-	filter-lto
-
 	cmake_src_configure
 }
 
 src_install() {
 	cmake_src_install
 
-	# Binaries are already installed by cmake with whisper- prefix
-	# Just create compatibility symlinks
-	dosym whisper-cli /usr/bin/whisper-cpp
-
-	# Install examples and docs
-	dodoc README.md
-	insinto /usr/share/doc/${PF}/examples
-	doins -r examples/*.py examples/*.sh
-}
-
-pkg_postinst() {
-	elog "whisper.cpp has been installed with binaries:"
-	elog "  whisper-cli - Main transcription tool (also available as 'whisper-cpp')"
-	elog "  whisper-stream - Real-time transcription from microphone"
-	elog "  whisper-server - HTTP API server"
-	elog "  whisper-bench - Benchmark tool"
-	elog "  whisper-quantize - Model quantization tool"
-	elog ""
-	elog "To download models, install:"
-	elog "  app-accessibility/whisper-ggml-models"
-	elog ""
-	elog "For CUDA support, enable the 'cuda' USE flag"
-	elog "For OpenCL (AMD/Intel GPU) support, enable 'opencl'"
-	elog "For Vulkan support, enable 'vulkan'"
+	newinitd "${FILESDIR}/${PN}.init" "${PN}"
+	newconfd "${FILESDIR}/${PN}.confd" "${PN}"
 }

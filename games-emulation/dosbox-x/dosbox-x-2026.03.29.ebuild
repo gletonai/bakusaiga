@@ -1,5 +1,6 @@
-# Copyright 2022-2024 Gentoo Authors
+# Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
+# Vendored from: GURU overlay
 
 EAPI=8
 
@@ -34,6 +35,7 @@ BDEPEND="
 "
 
 # Unconditionally pulling in automagically-enabled optional dependencies:
+# - dev-lang/duktape
 # - media-libs/alsa-lib
 # - media-libs/sdl2-net
 # - net-libs/libpcap
@@ -48,11 +50,12 @@ BDEPEND="
 # depending on media-libs/libsdl2[alsa] to satisfy this requirement since
 # this ebuild already unconditionally pulls in media-libs/alsa-lib.
 COMMON_DEPEND="
+	dev-lang/duktape:=
 	media-libs/alsa-lib
 	media-libs/libsdl2[X,alsa,opengl?,sound,threads(+),video]
 	media-libs/sdl2-net
 	net-libs/libpcap
-	sys-libs/zlib
+	virtual/zlib:=
 	X? (
 		x11-libs/libX11
 		x11-libs/libXrandr
@@ -151,6 +154,7 @@ src_compile() {
 }
 
 src_test() {
+	xdg_environment_reset # Tests may create config files in XDG_CONFIG_HOME
 	set -- src/dosbox-x -tests
 	echo "${@}" >&2
 	"${@}" || die "Unit tests failed"
