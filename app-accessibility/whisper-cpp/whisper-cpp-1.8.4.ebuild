@@ -43,7 +43,6 @@ BDEPEND="
 "
 
 src_configure() {
-	# Note: CUDA and HIP are currently untested. Build failures may occur.
 	local mycmakeargs=(
 		-DWHISPER_BUILD_EXAMPLES=ON
 		-DGGML_BLAS=$(usex blas)
@@ -54,6 +53,7 @@ src_configure() {
 		-DWHISPER_FFMPEG=$(usex ffmpeg)
 		-DWHISPER_SDL2=$(usex sdl2)
 	)
+	use blas && mycmakeargs+=( -DGGML_BLAS_VENDOR=OpenBLAS )
 	cmake_src_configure
 }
 
