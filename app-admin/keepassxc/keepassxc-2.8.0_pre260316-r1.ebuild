@@ -24,8 +24,7 @@ S="${WORKDIR}/${PN}-${GIT_COMMIT}"
 
 LICENSE="|| ( GPL-2 GPL-3 ) BSD LGPL-2.1 MIT LGPL-2 CC0-1.0 Apache-2.0 GPL-2+ BSD-2"
 SLOT="0"
-# Experimental Qt6 version - unkeyworded until stable
-# KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
+KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
 IUSE="X autotype browser doc keeshare +keyring +network +ssh-agent test yubikey"
 
