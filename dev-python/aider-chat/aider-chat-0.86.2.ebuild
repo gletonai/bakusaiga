@@ -1,0 +1,76 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DISTUTILS_USE_PEP517=setuptools
+PYTHON_COMPAT=( python3_{11..12} )
+
+inherit distutils-r1 pypi
+
+DESCRIPTION="AI pair programming in your terminal"
+HOMEPAGE="
+	https://github.com/Aider-AI/aider
+	https://pypi.org/project/aider-chat/
+"
+
+LICENSE="Apache-2.0"
+SLOT="0"
+KEYWORDS="~amd64 ~arm64"
+
+RDEPEND="
+	dev-python/backoff[${PYTHON_USEDEP}]
+	dev-python/beautifulsoup4[${PYTHON_USEDEP}]
+	dev-python/configargparse[${PYTHON_USEDEP}]
+	dev-python/diff-match-patch[${PYTHON_USEDEP}]
+	dev-python/diskcache[${PYTHON_USEDEP}]
+	dev-python/fastapi[${PYTHON_USEDEP}]
+	dev-python/flake8[${PYTHON_USEDEP}]
+	dev-python/gitpython[${PYTHON_USEDEP}]
+	dev-python/grep-ast[${PYTHON_USEDEP}]
+	dev-python/importlib-metadata[${PYTHON_USEDEP}]
+	<dev-python/importlib-metadata-8[${PYTHON_USEDEP}]
+	dev-python/importlib-resources[${PYTHON_USEDEP}]
+	dev-python/json5[${PYTHON_USEDEP}]
+	dev-python/jsonschema[${PYTHON_USEDEP}]
+	dev-python/litellm[${PYTHON_USEDEP}]
+	dev-python/mixpanel[${PYTHON_USEDEP}]
+	<dev-python/networkx-3.5[${PYTHON_USEDEP}]
+	dev-python/numpy[${PYTHON_USEDEP}]
+	dev-python/orjson[${PYTHON_USEDEP}]
+	dev-python/oslex[${PYTHON_USEDEP}]
+	dev-python/packaging[${PYTHON_USEDEP}]
+	dev-python/pathspec[${PYTHON_USEDEP}]
+	dev-python/pexpect[${PYTHON_USEDEP}]
+	dev-python/pillow[${PYTHON_USEDEP}]
+	dev-python/posthog[${PYTHON_USEDEP}]
+	dev-python/prompt-toolkit[${PYTHON_USEDEP}]
+	dev-python/psutil[${PYTHON_USEDEP}]
+	dev-python/pydub[${PYTHON_USEDEP}]
+	dev-python/pypandoc[${PYTHON_USEDEP}]
+	dev-python/pyperclip[${PYTHON_USEDEP}]
+	dev-python/pyyaml[${PYTHON_USEDEP}]
+	dev-python/rich[${PYTHON_USEDEP}]
+	dev-python/scipy[${PYTHON_USEDEP}]
+	dev-python/shtab[${PYTHON_USEDEP}]
+	dev-python/socksio[${PYTHON_USEDEP}]
+	dev-python/sounddevice[${PYTHON_USEDEP}]
+	dev-python/soundfile[${PYTHON_USEDEP}]
+	dev-python/watchfiles[${PYTHON_USEDEP}]
+"
+# Optional: help extra (heavy ML deps)
+# dev-python/llama-index-core[${PYTHON_USEDEP}]
+# dev-python/sentence-transformers[${PYTHON_USEDEP}]
+# dev-python/torch[${PYTHON_USEDEP}]
+# dev-python/transformers[${PYTHON_USEDEP}]
+# dev-python/scikit-learn[${PYTHON_USEDEP}]
+# Optional: browser extra
+# dev-python/streamlit[${PYTHON_USEDEP}]
+# Optional: playwright extra
+# dev-python/playwright[${PYTHON_USEDEP}]
+
+BDEPEND="
+	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+"
+
+RESTRICT="test"
