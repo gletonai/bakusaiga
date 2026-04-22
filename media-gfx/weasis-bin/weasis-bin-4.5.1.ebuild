@@ -16,9 +16,10 @@ LICENSE="EPL-2.0"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
 
+# Weasis requires JDK 22+; Gentoo only ships 21, 25, 26, 27
 RDEPEND="
 	dev-java/felix-framework:0
-	dev-java/openjdk-bin:25
+	|| ( dev-java/openjdk-bin:25 dev-java/openjdk-bin:26 dev-java/openjdk-bin:27 )
 	x11-misc/shared-mime-info
 "
 DEPEND="dev-java/felix-framework:0"
@@ -26,6 +27,8 @@ DEPEND="dev-java/felix-framework:0"
 RESTRICT="mirror strip"
 
 S="${WORKDIR}"
+
+WEASIS_JAVA_HELPER="/opt/weasis/bin/weasis-java"
 
 src_unpack() {
 	unpacker_src_unpack
@@ -67,13 +70,27 @@ src_install() {
 		echo '{"URLWhitelist": ["weasis://*"]}' > "${ED}"/${urlwlpath}weasis.json || die
 	done
 
-	# Shell wrapper using system java instead of jpackage native launcher
+	# Helper to find the highest installed openjdk-bin >= 25
 	mkdir -p "${ED}"/opt/weasis/bin || die
+	cat > "${ED}"${WEASIS_JAVA_HELPER} <<'HELPER' || die
+#!/bin/sh
+# Find the highest installed openjdk-bin >= 25
+for v in 27 26 25; do
+	java="/opt/openjdk-bin-${v}/bin/java"
+	[ -x "${java}" ] && echo "${java}" && exit 0
+done
+echo "ERROR: no openjdk-bin >= 25 found" >&2
+exit 1
+HELPER
+	fperms a+x ${WEASIS_JAVA_HELPER}
+
+	# Shell wrapper using system java instead of jpackage native launcher
 	cat > "${ED}"/opt/weasis/bin/Weasis <<'WRAPPER' || die
 #!/bin/sh
 APPDIR="/opt/weasis/lib/app"
+JAVA=$(/opt/weasis/bin/weasis-java) || exit 1
 
-exec /opt/openjdk-bin-25/bin/java \
+exec "${JAVA}" \
 	-Djpackage.app.version=@PV@ \
 	-splash:"${APPDIR}"/resources/images/about-round.png \
 	-Dgosh.port=17179 \
@@ -102,8 +119,9 @@ WRAPPER
 	cat > "${ED}"/opt/weasis/bin/Dicomizer <<'WRAPPER' || die
 #!/bin/sh
 APPDIR="/opt/weasis/lib/app"
+JAVA=$(/opt/weasis/bin/weasis-java) || exit 1
 
-exec /opt/openjdk-bin-25/bin/java \
+exec "${JAVA}" \
 	-Djpackage.app.version=@PV@ \
 	-Dfelix.extended.config.properties=file:conf/dicomizer.json \
 	-Dgosh.port=17179 \
