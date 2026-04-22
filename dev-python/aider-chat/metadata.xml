@@ -9,4 +9,7 @@
 		<remote-id type="pypi">aider-chat</remote-id>
 		<remote-id type="github">Aider-AI/aider</remote-id>
 	</upstream>
+	<use>
+		<flag name="embeddings">Install local embedding models for semantic code search and RAG (sentence-transformers, llama-index, PyTorch)</flag>
+	</use>
 </pkgmetadata>
