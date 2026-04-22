@@ -1,40 +1,129 @@
-# Copyright 2022 Gentoo Authors
+# Copyright 2022-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-inherit desktop unpacker xdg
+inherit desktop java-pkg-2 unpacker xdg
 
-DESCRIPTION="A DICOM viewer available as a desktop application or as a web-based application."
+DESCRIPTION="DICOM viewer available as desktop or web-based application"
 HOMEPAGE="https://nroduit.github.io/ https://github.com/nroduit/Weasis"
-SRC_URI="amd64? ( https://github.com/nroduit/Weasis/releases/download/v${PV}/${P/-bin-/_}-1_amd64.deb -> ${P}_amd64.deb )"
+SRC_URI="
+	amd64? ( https://github.com/nroduit/Weasis/releases/download/v${PV}/weasis_${PV}-1_amd64.deb )
+	arm64? ( https://github.com/nroduit/Weasis/releases/download/v${PV}/weasis_${PV}-1_arm64.deb )
+"
 
 LICENSE="EPL-2.0"
 SLOT="0"
-KEYWORDS="-* ~amd64"
+KEYWORDS="-* ~amd64 ~arm64"
 
 RDEPEND="
-	>=virtual/jre-1.8
+	dev-java/felix-framework:0
+	dev-java/openjdk-bin:25
 	x11-misc/shared-mime-info
 "
+DEPEND="dev-java/felix-framework:0"
+
+RESTRICT="mirror strip"
 
 S="${WORKDIR}"
 
+src_unpack() {
+	unpacker_src_unpack
+	# Remove bundled JRE — we use the system JDK
+	rm -r opt/weasis/lib/runtime || die "Failed to remove bundled JRE"
+}
+
 src_install() {
-	insinto /opt
-	doins -r opt/weasis
+	# Install application to /opt/weasis/lib (bin/ is replaced by wrapper scripts)
+	insinto /opt/weasis
+	doins -r opt/weasis/lib
+	doins -r opt/weasis/share
 
-	fperms a+x /opt/weasis/bin/Weasis
-	fperms a+x /opt/weasis/bin/Dicomizer
-	fperms a+x /opt/weasis/lib/runtime/lib/jexec
-	fperms a+x /opt/weasis/lib/runtime/lib/jspawnhelper
+	# Replace bundled felix.jar with system felix-framework
+	rm "${ED}"/opt/weasis/lib/app/felix.jar || die
+	dosym "$(java-pkg_getjar felix-framework felix-framework.jar)" /opt/weasis/lib/app/felix.jar
 
+	# Remove jpackage native launcher helper (we use shell wrappers instead)
+	rm -f "${ED}"/opt/weasis/lib/libapplauncher.so || die
+
+	# XZ-compressed bundle JARs are decompressed by Felix at runtime
+	find "${ED}"/opt/weasis/lib/app/bundle -name "*.jar.xz" -exec chmod 0644 {} + || die
+	find "${ED}"/opt/weasis/lib/app/bundle-i18n -name "*.jar.xz" -exec chmod 0644 {} + || die
+
+	# Install desktop entries
 	domenu opt/weasis/lib/weasis-Weasis.desktop
 	domenu opt/weasis/lib/weasis-Dicomizer.desktop
 
-	URLWLPATH=("etc/opt/chrome/policies/managed/" "etc/chromium/policies/managed/")
-	for p in "${URLWLPATH[@]}"; do
-		mkdir -p "${ED}"/${p} || die
-		echo '{'$'\n''    "URLWhitelist": ["weasis://*"]'$'\n''}' >"${ED}"/${p}weasis.json || die
+	# Browser protocol handlers
+	local urlwlpath
+	for urlwlpath in "etc/opt/chrome/policies/managed/" "etc/chromium/policies/managed/"; do
+		mkdir -p "${ED}"/${urlwlpath} || die
+		echo '{"URLWhitelist": ["weasis://*"]}' > "${ED}"/${urlwlpath}weasis.json || die
 	done
+
+	# Shell wrapper using system java instead of jpackage native launcher
+	mkdir -p "${ED}"/opt/weasis/bin || die
+	cat > "${ED}"/opt/weasis/bin/Weasis <<'WRAPPER' || die
+#!/bin/sh
+APPDIR="/opt/weasis/lib/app"
+
+exec /opt/openjdk-bin-25/bin/java \
+	-Djpackage.app.version=@PV@ \
+	-splash:"${APPDIR}"/resources/images/about-round.png \
+	-Dgosh.port=17179 \
+	-Djavax.accessibility.assistive_technologies=org.weasis.launcher.EmptyAccessibilityProvider \
+	-Djavax.accessibility.screen_magnifier_present=false \
+	--add-exports java.base/sun.net.www.protocol.http=ALL-UNNAMED \
+	--add-exports java.base/sun.net.www.protocol.file=ALL-UNNAMED \
+	--add-exports java.base/sun.net.www.protocol.https=ALL-UNNAMED \
+	--add-exports java.base/sun.net.www.protocol.ftp=ALL-UNNAMED \
+	--add-exports java.base/sun.net.www.protocol.jar=ALL-UNNAMED \
+	--add-exports jdk.unsupported/sun.misc=ALL-UNNAMED \
+	--add-opens java.base/java.net=ALL-UNNAMED \
+	--add-opens java.base/java.lang=ALL-UNNAMED \
+	--add-opens java.base/java.security=ALL-UNNAMED \
+	--add-opens java.base/java.io=ALL-UNNAMED \
+	--add-opens java.desktop/javax.imageio.stream=ALL-UNNAMED \
+	--add-opens java.desktop/javax.imageio=ALL-UNNAMED \
+	--add-opens java.desktop/com.sun.awt=ALL-UNNAMED \
+	-cp "${APPDIR}/weasis-launcher.jar:${APPDIR}/felix.jar" \
+	org.weasis.launcher.AppLauncher \
+	"$@"
+WRAPPER
+	sed -i "s/@PV@/${PV}/" "${ED}"/opt/weasis/bin/Weasis || die
+	fperms a+x /opt/weasis/bin/Weasis
+
+	cat > "${ED}"/opt/weasis/bin/Dicomizer <<'WRAPPER' || die
+#!/bin/sh
+APPDIR="/opt/weasis/lib/app"
+
+exec /opt/openjdk-bin-25/bin/java \
+	-Djpackage.app.version=@PV@ \
+	-Dfelix.extended.config.properties=file:conf/dicomizer.json \
+	-Dgosh.port=17179 \
+	-Djavax.accessibility.assistive_technologies=org.weasis.launcher.EmptyAccessibilityProvider \
+	-Djavax.accessibility.screen_magnifier_present=false \
+	--add-exports java.base/sun.net.www.protocol.http=ALL-UNNAMED \
+	--add-exports java.base/sun.net.www.protocol.file=ALL-UNNAMED \
+	--add-exports java.base/sun.net.www.protocol.https=ALL-UNNAMED \
+	--add-exports java.base/sun.net.www.protocol.ftp=ALL-UNNAMED \
+	--add-exports java.base/sun.net.www.protocol.jar=ALL-UNNAMED \
+	--add-exports jdk.unsupported/sun.misc=ALL-UNNAMED \
+	--add-opens java.base/java.net=ALL-UNNAMED \
+	--add-opens java.base/java.lang=ALL-UNNAMED \
+	--add-opens java.base/java.security=ALL-UNNAMED \
+	--add-opens java.base/java.io=ALL-UNNAMED \
+	--add-opens java.desktop/javax.imageio.stream=ALL-UNNAMED \
+	--add-opens java.desktop/javax.imageio=ALL-UNNAMED \
+	--add-opens java.desktop/com.sun.awt=ALL-UNNAMED \
+	-cp "${APPDIR}/weasis-launcher.jar:${APPDIR}/felix.jar" \
+	org.weasis.launcher.AppLauncher \
+	"$@"
+WRAPPER
+	sed -i "s/@PV@/${PV}/" "${ED}"/opt/weasis/bin/Dicomizer || die
+	fperms a+x /opt/weasis/bin/Dicomizer
+}
+
+pkg_postinst() {
+	xdg_pkg_postinst
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		Weasis is a DICOM viewer available as a desktop application or web-based.
+		This package installs the upstream binary distribution with system JDK
+		and Felix framework instead of the bundled JRE.
+	</longdescription>
+</pkgmetadata>
