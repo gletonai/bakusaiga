@@ -152,7 +152,6 @@ CRATES="
 	webpki-roots@1.0.2
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.11
-	winapi-x86_64-msvc-gnu@0.4.0
 	winapi@0.3.9
 	windows-link@0.2.0
 	windows-sys@0.45.0
