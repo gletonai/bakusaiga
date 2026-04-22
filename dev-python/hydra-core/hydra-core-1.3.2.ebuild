@@ -6,10 +6,11 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{10..13} )
 
-inherit distutils-r1 pypi
+inherit distutils-r1
 
 DESCRIPTION="A framework for configuring complex applications"
 HOMEPAGE="https://hydra.cc/ https://github.com/facebookresearch/hydra https://pypi.org/project/hydra-core/"
+SRC_URI="https://files.pythonhosted.org/packages/source/h/hydra-core/hydra-core-${PV}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"

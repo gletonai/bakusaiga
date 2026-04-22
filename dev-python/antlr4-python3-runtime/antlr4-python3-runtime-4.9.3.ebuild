@@ -6,10 +6,11 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{10..13} )
 
-inherit distutils-r1 pypi
+inherit distutils-r1
 
 DESCRIPTION="ANTLR 4 runtime for Python 3"
 HOMEPAGE="https://www.antlr.org/ https://pypi.org/project/antlr4-python3-runtime/"
+SRC_URI="https://files.pythonhosted.org/packages/source/a/antlr4-python3-runtime/antlr4-python3-runtime-${PV}.tar.gz"
 
 LICENSE="BSD"
 SLOT="0"
