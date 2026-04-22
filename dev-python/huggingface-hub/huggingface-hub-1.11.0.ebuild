@@ -37,3 +37,10 @@ BDEPEND="
 "
 
 DEPEND="${RDEPEND}"
+
+# Optional: Xet storage backend (Rust extension, amd64/arm64 only)
+# dev-python/hf-xet[${PYTHON_USEDEP}]
+# Optional: CLI inference
+# dev-python/inference-types[${PYTHON_USEDEP}]
+# Optional: torch integration
+# dev-python/torch[${PYTHON_USEDEP}]
