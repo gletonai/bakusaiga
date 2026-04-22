@@ -46,6 +46,12 @@ src_install() {
 	# Remove jpackage native launcher helper (we use shell wrappers instead)
 	rm -f "${ED}"/opt/weasis/lib/libapplauncher.so || die
 
+	# Disable update checker — package manager handles updates
+	sed -i '/"weasis.update.release"/{n;s/"true"/"false"/}' \
+		"${ED}"/opt/weasis/lib/app/conf/base.json || die
+	sed -i '/"weasis.show.release"/{n;s/"true"/"false"/}' \
+		"${ED}"/opt/weasis/lib/app/conf/base.json || die
+
 	# XZ-compressed bundle JARs are decompressed by Felix at runtime
 	find "${ED}"/opt/weasis/lib/app/bundle -name "*.jar.xz" -exec chmod 0644 {} + || die
 	find "${ED}"/opt/weasis/lib/app/bundle-i18n -name "*.jar.xz" -exec chmod 0644 {} + || die
