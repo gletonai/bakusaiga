@@ -64,6 +64,7 @@ RDEPEND="
 		dev-python/scikit-learn[${PYTHON_USEDEP}]
 		dev-python/sentence-transformers[${PYTHON_USEDEP}]
 		dev-python/llama-index-core[${PYTHON_USEDEP}]
+		dev-python/llama-index-embeddings-huggingface[${PYTHON_USEDEP}]
 	)
 "
 # Optional: browser extra
