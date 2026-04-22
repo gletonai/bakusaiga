@@ -44,7 +44,7 @@ CRATES="
 	unindent@0.2.4
 "
 
-inherit cargo distutils-r1 optfeature pypi
+inherit cargo distutils-r1 pypi
 
 DESCRIPTION="A fast BPE tokeniser for use with OpenAI's models"
 HOMEPAGE="
@@ -72,10 +72,12 @@ LICENSE="MIT"
 LICENSE+=" Apache-2.0-with-LLVM-exceptions MIT Unicode-3.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="blobfile"
 
 RDEPEND="
 	dev-python/regex[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
+	blobfile? ( dev-python/blobfile[${PYTHON_USEDEP}] )
 "
 BDEPEND="
 	test? (
@@ -101,8 +103,4 @@ python_test() {
 	rm -rf tiktoken || die
 
 	epytest
-}
-
-pkg_postinst() {
-	optfeature "reading GCS, ABS files" dev-python/blobfile
 }

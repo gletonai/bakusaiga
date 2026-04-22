@@ -8,7 +8,7 @@ DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_EXT=1
 ROCM_SKIP_GLOBALS=1
-inherit cuda distutils-r1 multiprocessing rocm optfeature
+inherit cuda distutils-r1 multiprocessing rocm
 
 DESCRIPTION="Data manipulation and transformation for audio signal processing"
 HOMEPAGE="https://github.com/pytorch/audio"
@@ -18,7 +18,7 @@ S="${WORKDIR}/audio-${PV}"
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="cuda rocm ffmpeg openmp +rnnt"
+IUSE="cuda rocm ffmpeg openmp +rnnt soundfile"
 REQUIRED_USE="?? ( cuda rocm )"
 
 DEPEND="
@@ -76,6 +76,3 @@ python_test() {
 	epytest -p expecttest
 }
 
-pkg_postinst() {
-	optfeature "SoundFile I/O backend" dev-python/soundfile
-}

@@ -7,7 +7,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=hatchling
 PYTHON_COMPAT=( python3_{12..14} )
 
-inherit distutils-r1 optfeature pypi
+inherit distutils-r1 pypi
 
 # See https://github.com/anthropics/anthropic-sdk-python/blob/main/.stats.yml
 API_SPEC_BASE="https://storage.googleapis.com/stainless-sdk-openapi-specs"
