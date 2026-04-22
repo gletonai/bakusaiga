@@ -26,15 +26,12 @@ LICENSE="|| ( GPL-2 GPL-3 ) BSD LGPL-2.1 MIT LGPL-2 CC0-1.0 Apache-2.0 GPL-2+ BS
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64 ~riscv ~x86"
 
-IUSE="X autotype browser doc keeshare +keyring +network +ssh-agent test yubikey"
+IUSE="X browser doc +keyring +network +ssh-agent test"
 
 RESTRICT="!test? ( test ) mirror"
-REQUIRED_USE="
-    autotype? ( X )
-    yubikey? ( X )
-"
 
 # Qt6 dependencies
+# autotype, keeshare, yubikey are always-on in the Qt6 branch
 RDEPEND="
     app-crypt/argon2:=
     dev-libs/botan:3=
@@ -54,14 +51,6 @@ RDEPEND="
         x11-libs/libXext
         x11-libs/libXi
         x11-libs/libXtst
-    )
-    autotype? (
-        x11-libs/libX11
-        x11-libs/libXtst
-    )
-    yubikey? (
-        dev-libs/libusb:1
-        sys-apps/pcsc-lite
     )
 "
 DEPEND="
@@ -97,20 +86,16 @@ src_configure() {
         -DWITH_CCACHE=OFF
         -DWITH_GUI_TESTS=OFF
         -DWITH_PRECOMPILATION=ON
+        -DWITH_X11=$(usex X)
 
         # Features
         -DWITH_TESTS=$(usex test)
-        -DWITH_XC_AUTOTYPE=$(usex autotype)
-        -DWITH_XC_BROWSER=$(usex browser)
-        -DWITH_XC_BROWSER_PASSKEYS=$(usex browser)
-        -DWITH_XC_DOCS=$(usex doc)
-        -DWITH_XC_FDOSECRETS=$(usex keyring)
-        -DWITH_XC_KEESHARE=$(usex keeshare)
-        -DWITH_XC_NETWORKING=$(usex network)
-        -DWITH_XC_SSHAGENT=$(usex ssh-agent)
-        -DWITH_XC_UPDATECHECK=OFF
-        -DWITH_XC_X11=$(usex X)
-        -DWITH_XC_YUBIKEY=$(usex yubikey)
+        -DKPXC_FEATURE_BROWSER=$(usex browser)
+        -DKPXC_FEATURE_DOCS=$(usex doc)
+        -DKPXC_FEATURE_FDOSECRETS=$(usex keyring)
+        -DKPXC_FEATURE_NETWORK=$(usex network)
+        -DKPXC_FEATURE_SSHAGENT=$(usex ssh-agent)
+        -DKPXC_FEATURE_UPDATES=OFF
     )
 
     cmake_src_configure
@@ -132,8 +117,9 @@ pkg_postinst() {
     elog "  - Qt6 support (experimental)"
     elog "  - Browser integration: $(usex browser enabled disabled)"
     elog "  - SSH agent: $(usex ssh-agent enabled disabled)"
-    elog "  - Auto-Type: $(usex autotype enabled disabled)"
-    elog "  - YubiKey: $(usex yubikey enabled disabled)"
+    elog "  - Auto-Type: always enabled (requires X)"
+    elog "  - KeeShare: always enabled"
+    elog "  - YubiKey: always enabled (requires X)"
     elog ""
     elog "Note: This is an experimental Qt6 build."
     elog "Please report issues at: https://github.com/keepassxreboot/keepassxc/issues"
