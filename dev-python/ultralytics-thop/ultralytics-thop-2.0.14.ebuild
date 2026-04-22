@@ -6,22 +6,16 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{10..14} )
 
-inherit distutils-r1
+inherit distutils-r1 pypi
 
-DESCRIPTION="Ultralytics THOP -计算PyTorch模型的FLOPs和参数数量"
+DESCRIPTION="Ultralytics THOP - compute FLOPs and parameter counts for PyTorch models"
 HOMEPAGE="https://github.com/ultralytics/thop https://pypi.org/project/ultralytics-thop"
-SRC_URI="https://files.pythonhosted.org/packages/c2/d8/e43a8bfcb03ff036119d098a7ea27be9f0adb715543ed6bd83b16cda83dc/ultralytics_thop-${PV}.tar.gz"
+S="${WORKDIR}/ultralytics_thop-${PV}"
 
 LICENSE="AGPL-3"
 SLOT="0"
-S="${WORKDIR}/ultralytics_thop-${PV}"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	sci-ml/pytorch
 "
-
-pkg_postinst() {
-	elog "ultralytics-thop installed."
-	elog "Used by Ultralytics YOLO for FLOPs/parameter counting."
-}

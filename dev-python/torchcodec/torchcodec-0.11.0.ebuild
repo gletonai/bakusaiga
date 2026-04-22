@@ -49,9 +49,3 @@ src_compile() {
 
 	distutils-r1_src_compile
 }
-
-pkg_postinst() {
-	elog "TorchCodec ${PV} has been installed."
-	elog "This package provides video/audio decoding into PyTorch tensors."
-	elog "It's used by TorchVision 0.26.0+ for video functionality."
-}

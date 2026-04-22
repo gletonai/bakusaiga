@@ -7,14 +7,12 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{11..14} )
 
-inherit distutils-r1
+inherit distutils-r1 pypi
 
-MY_PN="huggingface_hub"
+PYPI_PN="huggingface_hub"
 
 DESCRIPTION="Client library for the Hugging Face Hub"
 HOMEPAGE="https://github.com/huggingface/huggingface_hub"
-SRC_URI="https://github.com/huggingface/huggingface_hub/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
-S="${WORKDIR}/${MY_PN}-${PV}"
 
 LICENSE="Apache-2.0"
 SLOT="0"

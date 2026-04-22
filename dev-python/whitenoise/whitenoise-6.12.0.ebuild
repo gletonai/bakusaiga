@@ -7,11 +7,10 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{11..14} )
 
-inherit distutils-r1
+inherit distutils-r1 pypi
 
 DESCRIPTION="Radically simplified static file serving for Python web apps"
 HOMEPAGE="https://github.com/evansd/whitenoise"
-SRC_URI="https://github.com/evansd/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"

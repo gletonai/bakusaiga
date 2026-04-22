@@ -5,11 +5,10 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{11..14} )
-inherit distutils-r1
+inherit distutils-r1 pypi
 
 DESCRIPTION="Python client for Valkey (Redis fork)"
 HOMEPAGE="https://github.com/valkey-io/valkey-py"
-SRC_URI="https://github.com/valkey-io/valkey-py/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"
@@ -30,7 +29,5 @@ BDEPEND="
 	dev-python/setuptools[${PYTHON_USEDEP}]
 	dev-python/setuptools-scm[${PYTHON_USEDEP}]
 "
-
-S="${WORKDIR}/valkey-py-${PV}"
 
 distutils_enable_tests pytest
