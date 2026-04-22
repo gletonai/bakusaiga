@@ -9,4 +9,8 @@
 		<remote-id type="pypi">posthog</remote-id>
 		<remote-id type="github">posthog/posthog-python</remote-id>
 	</upstream>
+	<use>
+		<flag name="langchain">Enable LangChain integration</flag>
+		<flag name="opentelemetry">Enable OpenTelemetry tracing support</flag>
+	</use>
 </pkgmetadata>

@@ -9,4 +9,8 @@
 		<remote-id type="pypi">pydub</remote-id>
 		<remote-id type="github">jiaaro/pydub</remote-id>
 	</upstream>
+	<use>
+		<flag name="ffmpeg">Enable audio I/O via ffmpeg</flag>
+		<flag name="numpy">Enable numpy array support</flag>
+	</use>
 </pkgmetadata>

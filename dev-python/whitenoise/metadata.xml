@@ -9,4 +9,7 @@
 		<remote-id type="github">evansd/whitenoise</remote-id>
 		<remote-id type="pypi">whitenoise</remote-id>
 	</upstream>
+	<use>
+		<flag name="brotli">Enable Brotli compression support</flag>
+	</use>
 </pkgmetadata>

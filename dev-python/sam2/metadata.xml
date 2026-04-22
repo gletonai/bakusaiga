@@ -17,5 +17,6 @@
 	<use>
 		<flag name="cuda">Enable CUDA extensions for GPU acceleration (recommended for full functionality)</flag>
 		<flag name="notebooks">Install dependencies for running Jupyter notebooks</flag>
+		<flag name="huggingface">Enable Hugging Face Hub model downloading</flag>
 	</use>
 </pkgmetadata>

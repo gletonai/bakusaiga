@@ -9,4 +9,8 @@
 		<remote-id type="pypi">litellm</remote-id>
 		<remote-id type="github">BerriAI/litellm</remote-id>
 	</upstream>
+	<use>
+		<flag name="anthropic">Enable Anthropic provider SDK</flag>
+		<flag name="proxy">Enable proxy server mode (requires fastapi, uvicorn, gunicorn)</flag>
+	</use>
 </pkgmetadata>

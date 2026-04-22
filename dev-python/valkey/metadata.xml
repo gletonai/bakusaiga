@@ -9,4 +9,8 @@
 		<remote-id type="github">valkey-io/valkey-py</remote-id>
 		<remote-id type="pypi">valkey</remote-id>
 	</upstream>
+	<use>
+		<flag name="libvalkey">Enable native C client library for improved performance</flag>
+		<flag name="ocsp">Enable OCSP certificate stapling support</flag>
+	</use>
 </pkgmetadata>

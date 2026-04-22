@@ -13,4 +13,7 @@
     <remote-id type="github">pytorch/torchcodec</remote-id>
     <remote-id type="pypi">torchcodec</remote-id>
   </upstream>
+  <use>
+    <flag name="cuda">Enable NVIDIA CUDA GPU acceleration</flag>
+  </use>
 </pkgmetadata>

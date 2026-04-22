@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<use>
+		<flag name="kms">Enable Kernel Mode Setting (KMS) display backend</flag>
+		<flag name="xcb">Enable X C Binding (XCB) display backend</flag>
+		<flag name="wayland">Enable Wayland display backend</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">caramelli/vkcube</remote-id>
+	</upstream>
+</pkgmetadata>

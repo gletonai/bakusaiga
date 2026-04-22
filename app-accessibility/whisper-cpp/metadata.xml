@@ -8,6 +8,11 @@
 	<use>
 		<flag name="hip">Build a HIP (ROCm) backend</flag>
 		<flag name="sdl2">Build and install example applications that use media-libs/libsdl2</flag>
+		<flag name="blas">Enable BLAS acceleration</flag>
+		<flag name="cuda">Enable NVIDIA CUDA GPU acceleration</flag>
+		<flag name="ffmpeg">Enable FFmpeg audio input support</flag>
+		<flag name="opencl">Enable OpenCL GPU acceleration</flag>
+		<flag name="vulkan">Enable Vulkan GPU acceleration</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">ggml-org/whisper.cpp</remote-id>

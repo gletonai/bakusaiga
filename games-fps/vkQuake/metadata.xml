@@ -14,5 +14,11 @@
 		<flag name="umx">Add buildin umx support for playing Soundtracker-style music files</flag>
 		<flag name="wav">Enable wav audio codec for wavetable files</flag>
 		<flag name="xmp">Add libxmp support for playing of Soundtracker-style music files</flag>
+		<flag name="flac">Enable FLAC audio codec for lossless music playback</flag>
+		<flag name="opus">Enable Opus audio codec</flag>
+		<flag name="modplug">Enable libmodplug for module/tracker music playback</flag>
+		<flag name="mikmod">Enable libmikmod for module/tracker music playback</flag>
+		<flag name="mad">Enable libmad for MP3 decoding</flag>
+		<flag name="vorbis">Enable libvorbis for OGG Vorbis playback</flag>
 	</use>
 </pkgmetadata>

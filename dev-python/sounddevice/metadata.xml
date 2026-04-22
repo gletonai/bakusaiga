@@ -9,4 +9,7 @@
 		<remote-id type="pypi">sounddevice</remote-id>
 		<remote-id type="github">spatialaudio/python-sounddevice</remote-id>
 	</upstream>
+	<use>
+		<flag name="numpy">Enable numpy array audio I/O</flag>
+	</use>
 </pkgmetadata>

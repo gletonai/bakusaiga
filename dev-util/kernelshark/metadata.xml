@@ -8,5 +8,6 @@
   <use>
     <flag name="custom-optimization">Build with user-specified compiler optimizations
       (-Os, -O0, -O1, -O2, -O3) from CFLAGS</flag>
+    <flag name="doc">Build API documentation with Doxygen</flag>
   </use>
 </pkgmetadata>

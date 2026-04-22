@@ -13,4 +13,7 @@
 		<remote-id type="pypi">tiktoken</remote-id>
 		<remote-id type="github">openai/tiktoken</remote-id>
 	</upstream>
+	<use>
+		<flag name="blobfile">Enable reading from cloud storage (GCS, ABS)</flag>
+	</use>
 </pkgmetadata>

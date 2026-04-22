@@ -13,4 +13,7 @@
 		<remote-id type="pypi">Flask-Limiter</remote-id>
 		<remote-id type="github">alisaifee/flask-limiter</remote-id>
 	</upstream>
+	<use>
+		<flag name="redis">Enable Redis/Valkey rate limit storage backend</flag>
+	</use>
 </pkgmetadata>

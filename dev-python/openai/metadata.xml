@@ -13,4 +13,7 @@
 		<remote-id type="pypi">openai</remote-id>
 		<remote-id type="github">openai/openai-python</remote-id>
 	</upstream>
+	<use>
+		<flag name="datalib">Enable data analysis helpers via numpy</flag>
+	</use>
 </pkgmetadata>

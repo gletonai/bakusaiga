@@ -14,4 +14,11 @@
 		<remote-id type="github">fastapi/fastapi</remote-id>
 		<remote-id type="pypi">fastapi</remote-id>
 	</upstream>
+	<use>
+		<flag name="httpx">Enable HTTPX test client support</flag>
+		<flag name="jinja2">Enable Jinja2 template rendering</flag>
+		<flag name="orjson">Enable ORJSONResponse via orjson</flag>
+		<flag name="python-multipart">Enable form and file upload handling</flag>
+		<flag name="uvicorn">Enable ASGI server via uvicorn</flag>
+	</use>
 </pkgmetadata>
