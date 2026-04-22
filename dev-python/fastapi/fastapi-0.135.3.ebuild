@@ -7,7 +7,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=pdm-backend
 PYTHON_COMPAT=( python3_{12..13} )
 
-inherit distutils-r1 optfeature
+inherit distutils-r1
 
 DESCRIPTION="FastAPI framework, high performance, easy to learn, ready for production"
 HOMEPAGE="
@@ -26,6 +26,7 @@ fi
 
 LICENSE="MIT"
 SLOT="0"
+IUSE="+httpx jinja2 +orjson python-multipart +uvicorn"
 
 RDEPEND="
 	>=dev-python/annotated-doc-0.0.2[${PYTHON_USEDEP}]
@@ -33,6 +34,11 @@ RDEPEND="
 	>=dev-python/starlette-0.46.0[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.8.0[${PYTHON_USEDEP}]
 	>=dev-python/typing-inspection-0.4.2[${PYTHON_USEDEP}]
+	httpx? ( dev-python/httpx[${PYTHON_USEDEP}] )
+	jinja2? ( dev-python/jinja2[${PYTHON_USEDEP}] )
+	orjson? ( >=dev-python/orjson-3.9.3[${PYTHON_USEDEP}] )
+	python-multipart? ( >=dev-python/python-multipart-0.0.18[${PYTHON_USEDEP}] )
+	uvicorn? ( dev-python/uvicorn[${PYTHON_USEDEP}] )
 "
 BDEPEND="
 	test? (
@@ -82,8 +88,7 @@ EPYTEST_DESELECT=(
 	"tests/test_tutorial/test_multipart_installation.py::test_incorrect_multipart_installed_file_upload"
 	"tests/test_tutorial/test_multipart_installation.py::test_incorrect_multipart_installed_file_bytes"
 	"tests/test_tutorial/test_multipart_installation.py::test_incorrect_multipart_installed_multi_form"
-	"tests/test_tutorial/test_multipart_installation.py::test_incorrect_multipart_installed_form_file"
-	"tests/test_multipart_installation.py::test_no_multipart_installed"
+	"tests/test_tutorial/test_multipart_installation.py::test_no_multipart_installed_form"
 	"tests/test_tutorial/test_multipart_installation.py::test_no_multipart_installed_file"
 	"tests/test_tutorial/test_multipart_installation.py::test_no_multipart_installed_file_bytes"
 	"tests/test_tutorial/test_multipart_installation.py::test_no_multipart_installed_multi_form"
@@ -103,14 +108,9 @@ python_prepare_all() {
 
 pkg_postinst() {
 	optfeature "commandline interface" dev-python/fastapi-cli
-	optfeature "test client" dev-python/httpx
-	optfeature "templates" dev-python/jinja2
-	optfeature "forms and file uploads" dev-python/python-multipart
 	optfeature "validate emails" dev-python/email-validator
-	optfeature "uvicorn with uvloop" dev-python/uvicorn
 	optfeature "settings management" dev-python/pydantic-settings
 	optfeature "extra Pydantic data types" dev-python/pydantic-extra-types
 	optfeature_header "Alternative JSON responses"
-	optfeature "ORJSONResponse" dev-python/orjson
 	optfeature "UJSONResponse" dev-python/ujson
 }

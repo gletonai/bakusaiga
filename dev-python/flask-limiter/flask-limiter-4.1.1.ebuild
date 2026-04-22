@@ -14,6 +14,7 @@ HOMEPAGE="https://github.com/alisaifee/flask-limiter https://pypi.org/project/Fl
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="redis"
 
 RDEPEND="
 	>=dev-python/flask-2.0.0[${PYTHON_USEDEP}]
@@ -21,6 +22,7 @@ RDEPEND="
 	>=dev-python/ordered-set-4.0.0[${PYTHON_USEDEP}]
 	<dev-python/ordered-set-5[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.3[${PYTHON_USEDEP}]
+	redis? ( dev-python/valkey[${PYTHON_USEDEP}] )
 "
 BDEPEND="
 	dev-python/setuptools[${PYTHON_USEDEP}]

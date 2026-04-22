@@ -18,12 +18,12 @@ HOMEPAGE="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="numpy"
 
-# Optional: numpy support
-# dev-python/numpy[${PYTHON_USEDEP}]
 RDEPEND="
 	dev-python/cffi[${PYTHON_USEDEP}]
 	media-libs/portaudio
+	numpy? ( dev-python/numpy[${PYTHON_USEDEP}] )
 "
 BDEPEND="
 	dev-python/cffi[${PYTHON_USEDEP}]

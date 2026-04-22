@@ -18,6 +18,7 @@ HOMEPAGE="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="anthropic proxy"
 
 RDEPEND="
 	>=dev-python/aiohttp-3.10[${PYTHON_USEDEP}]
@@ -32,15 +33,16 @@ RDEPEND="
 	>=dev-python/python-dotenv-0.2.0[${PYTHON_USEDEP}]
 	>=dev-python/tiktoken-0.7.0[${PYTHON_USEDEP}]
 	dev-python/tokenizers[${PYTHON_USEDEP}]
+	anthropic? ( >=dev-python/anthropic-0.40[${PYTHON_USEDEP}] )
+	proxy? (
+		>=dev-python/fastapi-0.120.1[${PYTHON_USEDEP}]
+		dev-python/gunicorn[${PYTHON_USEDEP}]
+		dev-python/uvicorn[${PYTHON_USEDEP}]
+	)
 "
-# Optional: proxy server extras (uvicorn, gunicorn, fastapi)
-# dev-python/uvicorn[${PYTHON_USEDEP}]
-# dev-python/gunicorn[${PYTHON_USEDEP}]
-# >=dev-python/fastapi-0.120.1[${PYTHON_USEDEP}]
 # Optional: cloud provider SDKs (litellm supports 100+ but these are optional)
 # dev-python/boto3[${PYTHON_USEDEP}]  # AWS Bedrock
 # dev-python/google-generativeai[${PYTHON_USEDEP}]  # Google Gemini
-# dev-python/anthropic[${PYTHON_USEDEP}]  # Anthropic
 # dev-python/cohere[${PYTHON_USEDEP}]  # Cohere
 BDEPEND="
 	test? (

@@ -17,6 +17,7 @@ HOMEPAGE="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="langchain opentelemetry"
 
 RDEPEND="
 	>=dev-python/backoff-1.10.0[${PYTHON_USEDEP}]
@@ -24,9 +25,9 @@ RDEPEND="
 	>=dev-python/python-dateutil-2.2[${PYTHON_USEDEP}]
 	>=dev-python/requests-2.7[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.2.0[${PYTHON_USEDEP}]
+	langchain? ( dev-python/langchain[${PYTHON_USEDEP}] )
+	opentelemetry? (
+		dev-python/opentelemetry-api[${PYTHON_USEDEP}]
+		dev-python/opentelemetry-sdk[${PYTHON_USEDEP}]
+	)
 "
-# Optional: langchain integration (posthog extra: langchain)
-# dev-python/langchain[${PYTHON_USEDEP}]
-# Optional: OpenTelemetry tracing (posthog extra: opentelemetry)
-# dev-python/opentelemetry-api[${PYTHON_USEDEP}]
-# dev-python/opentelemetry-sdk[${PYTHON_USEDEP}]

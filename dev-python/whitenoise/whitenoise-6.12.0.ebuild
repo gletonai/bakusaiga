@@ -7,7 +7,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{11..14} )
 
-inherit distutils-r1 optfeature
+inherit distutils-r1
 
 DESCRIPTION="Radically simplified static file serving for Python web apps"
 HOMEPAGE="https://github.com/evansd/whitenoise"
@@ -16,9 +16,11 @@ SRC_URI="https://github.com/evansd/${PN}/archive/refs/tags/${PV}.tar.gz -> ${P}.
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="brotli"
 
 DEPEND="
 	dev-python/django[${PYTHON_USEDEP}]
+	brotli? ( app-arch/brotli[python,${PYTHON_USEDEP}] )
 "
 
 BDEPEND="
@@ -30,7 +32,3 @@ BDEPEND="
 distutils_enable_tests pytest
 distutils_enable_sphinx docs \
 	dev-python/furo
-
-pkg_postinst() {
-	optfeature "brotli compression" "app-arch/brotli[python]"
-}

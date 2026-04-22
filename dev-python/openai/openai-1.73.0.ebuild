@@ -14,6 +14,7 @@ HOMEPAGE="https://github.com/openai/openai-python https://pypi.org/project/opena
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="datalib"
 
 RDEPEND="
 	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
@@ -30,6 +31,7 @@ RDEPEND="
 	>dev-python/tqdm-4[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.11[${PYTHON_USEDEP}]
 	<dev-python/typing-extensions-5[${PYTHON_USEDEP}]
+		datalib? ( dev-python/numpy[${PYTHON_USEDEP}] )
 "
 BDEPEND="
 	dev-python/hatchling[${PYTHON_USEDEP}]

@@ -47,6 +47,7 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="aiohttp bedrock mcp tokenizers vertex"
 
 RDEPEND="
 	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
@@ -64,6 +65,20 @@ RDEPEND="
 	dev-python/sniffio[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.14[${PYTHON_USEDEP}]
 	<dev-python/typing-extensions-5[${PYTHON_USEDEP}]
+	aiohttp? (
+		dev-python/aiohttp[${PYTHON_USEDEP}]
+		>=dev-python/httpx-aiohttp-0.1.9[${PYTHON_USEDEP}]
+	)
+	bedrock? (
+		>=dev-python/boto3-1.28.57[${PYTHON_USEDEP}]
+		>=dev-python/botocore-1.31.57[${PYTHON_USEDEP}]
+	)
+	mcp? ( >=dev-python/mcp-1.0[${PYTHON_USEDEP}] )
+	tokenizers? ( dev-python/tokenizers[${PYTHON_USEDEP}] )
+	vertex? (
+		>=dev-python/google-auth-2[${PYTHON_USEDEP}]
+		dev-python/requests[${PYTHON_USEDEP}]
+	)
 "
 
 BDEPEND="
@@ -164,15 +179,4 @@ src_test() {
 	fi
 
 	[[ ${ret} -ne 0 ]] && die
-}
-
-pkg_postinst() {
-	optfeature "alternative async HTTP client support" \
-		"dev-python/aiohttp >=dev-python/httpx-aiohttp-0.1.9"
-	optfeature "Google Cloud Vertex AI integration" \
-		">=dev-python/google-auth-2 dev-python/requests"
-	optfeature "Amazon Web Services (AWS) Bedrock integration" \
-		">=dev-python/boto3-1.28.57 >=dev-python/botocore-1.31.57"
-	optfeature "Model Context Protocol (MCP) support" \
-		">=dev-python/mcp-1.0"
 }

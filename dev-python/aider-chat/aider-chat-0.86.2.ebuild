@@ -17,6 +17,7 @@ HOMEPAGE="
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="help"
 
 RDEPEND="
 	dev-python/backoff[${PYTHON_USEDEP}]
@@ -57,13 +58,14 @@ RDEPEND="
 	dev-python/sounddevice[${PYTHON_USEDEP}]
 	dev-python/soundfile[${PYTHON_USEDEP}]
 	dev-python/watchfiles[${PYTHON_USEDEP}]
+	help? (
+		sci-ml/pytorch
+		dev-python/transformers[${PYTHON_USEDEP}]
+		dev-python/scikit-learn[${PYTHON_USEDEP}]
+		dev-python/sentence-transformers[${PYTHON_USEDEP}]
+		dev-python/llama-index-core[${PYTHON_USEDEP}]
+	)
 "
-# Optional: help extra (heavy ML deps)
-# dev-python/llama-index-core[${PYTHON_USEDEP}]
-# dev-python/sentence-transformers[${PYTHON_USEDEP}]
-# dev-python/torch[${PYTHON_USEDEP}]
-# dev-python/transformers[${PYTHON_USEDEP}]
-# dev-python/scikit-learn[${PYTHON_USEDEP}]
 # Optional: browser extra
 # dev-python/streamlit[${PYTHON_USEDEP}]
 # Optional: playwright extra

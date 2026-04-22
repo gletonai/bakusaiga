@@ -19,6 +19,7 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="torch"
 
 RDEPEND="
 	>=dev-python/filelock-3.10.0[${PYTHON_USEDEP}]
@@ -29,6 +30,7 @@ RDEPEND="
 	>=dev-python/tqdm-4.42.1[${PYTHON_USEDEP}]
 	dev-python/typer[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.1.0[${PYTHON_USEDEP}]
+	torch? ( sci-ml/pytorch )
 "
 
 BDEPEND="
@@ -42,5 +44,3 @@ DEPEND="${RDEPEND}"
 # dev-python/hf-xet[${PYTHON_USEDEP}]
 # Optional: CLI inference
 # dev-python/inference-types[${PYTHON_USEDEP}]
-# Optional: torch integration
-# dev-python/torch[${PYTHON_USEDEP}]

@@ -7,7 +7,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=hatchling
 PYTHON_COMPAT=( python3_{12..14} )
 
-inherit distutils-r1 optfeature pypi
+inherit distutils-r1 pypi
 
 DESCRIPTION="The official Python library for the anthropic API"
 HOMEPAGE="
@@ -18,6 +18,8 @@ HOMEPAGE="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="aiohttp bedrock mcp test tokenizers vertex"
+RESTRICT="!test? ( test )"
 
 RDEPEND="
 	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
@@ -28,11 +30,21 @@ RDEPEND="
 	>=dev-python/pydantic-1.9.0[${PYTHON_USEDEP}]
 	dev-python/sniffio[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.14[${PYTHON_USEDEP}]
-	tokenizers? ( sci-ml/tokenizers )
+	aiohttp? (
+		dev-python/aiohttp[${PYTHON_USEDEP}]
+		>=dev-python/httpx-aiohttp-0.1.9[${PYTHON_USEDEP}]
+	)
+	bedrock? (
+		>=dev-python/boto3-1.28.57[${PYTHON_USEDEP}]
+		>=dev-python/botocore-1.31.57[${PYTHON_USEDEP}]
+	)
+	mcp? ( >=dev-python/mcp-1.0[${PYTHON_USEDEP}] )
+	tokenizers? ( dev-python/tokenizers[${PYTHON_USEDEP}] )
+	vertex? (
+		>=dev-python/google-auth-2[${PYTHON_USEDEP}]
+		dev-python/requests[${PYTHON_USEDEP}]
+	)
 "
-
-IUSE="test tokenizers"
-RESTRICT="!test? ( test )"
 
 BDEPEND="
 	test? (
@@ -44,14 +56,3 @@ BDEPEND="
 "
 
 distutils_enable_tests pytest
-
-pkg_postinst() {
-	optfeature "alternative async HTTP client support" \
-		"dev-python/aiohttp >=dev-python/httpx-aiohttp-0.1.9"
-	optfeature "Google Cloud Vertex AI integration" \
-		">=dev-python/google-auth-2 dev-python/requests"
-	optfeature "Amazon Web Services (AWS) Bedrock integration" \
-		">=dev-python/boto3-1.28.57 >=dev-python/botocore-1.31.57"
-	optfeature "Model Context Protocol (MCP) support" \
-		">=dev-python/mcp-1.0"
-}

@@ -17,14 +17,12 @@ HOMEPAGE="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="ffmpeg numpy"
 
-# Optional: audio I/O backends (pydub uses subprocess calls to ffmpeg/etc)
-# media-video/ffmpeg
-# media-sound/sox
-# Optional: numpy for array support
-# dev-python/numpy[${PYTHON_USEDEP}]
 RDEPEND="
 	dev-python/audioop-lts[${PYTHON_USEDEP}]
+	ffmpeg? ( media-video/ffmpeg )
+	numpy? ( dev-python/numpy[${PYTHON_USEDEP}] )
 "
 BDEPEND="
 	test? (
