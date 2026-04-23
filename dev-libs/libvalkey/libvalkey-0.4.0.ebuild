@@ -7,7 +7,7 @@ inherit cmake
 
 DESCRIPTION="C client library for Valkey (Redis fork)"
 HOMEPAGE="https://github.com/valkey-io/libvalkey"
-SRC_URI="https://github.com/valkey-io/libvalkey/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://github.com/valkey-io/libvalkey/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="BSD"
 SLOT="0/$(ver_cut 1-2)"
