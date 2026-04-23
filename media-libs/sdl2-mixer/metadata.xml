@@ -22,6 +22,11 @@
 		<flag name="playtools">Install playwave and playmus tools (useful for testing)</flag>
 		<flag name="stb">Use <pkg>dev-libs/stb</pkg> instead of <pkg>media-libs/libvorbis</pkg> for OGG Vorbis support</flag>
 		<flag name="tremor">Use <pkg>media-libs/tremor</pkg> instead of <pkg>media-libs/libvorbis</pkg> for OGG Vorbis support</flag>
+		<flag name="flac">Support FLAC audio format via <pkg>media-libs/flac</pkg></flag>
+		<flag name="mp3">Support MP3 audio format via <pkg>media-libs/libmpg123</pkg></flag>
+		<flag name="opus">Support Opus audio format via <pkg>media-libs/opusfile</pkg></flag>
+		<flag name="timidity">Support MIDI via <pkg>media-sound/timidity++</pkg></flag>
+		<flag name="vorbis">Support OGG Vorbis audio format via <pkg>media-libs/libvorbis</pkg></flag>
 		<flag name="wav">Support WAVE files</flag>
 		<flag name="wavpack">Support WavPack files</flag>
 		<flag name="xmp">Support MOD via <pkg>media-libs/libxmp</pkg></flag>
