@@ -13,10 +13,11 @@ HOMEPAGE="https://github.com/valkey-io/valkey-py"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="ocsp"
+IUSE="libvalkey ocsp"
 
 RDEPEND="
 	dev-python/async-timeout[${PYTHON_USEDEP}]
+	libvalkey? ( >=dev-python/libvalkey-4.0.1[${PYTHON_USEDEP}] )
 	ocsp? (
 		>=dev-python/cryptography-43.0.0[${PYTHON_USEDEP}]
 		>=dev-python/pyopenssl-23.2.1[${PYTHON_USEDEP}]

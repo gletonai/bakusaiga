@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">valkey-io/libvalkey</remote-id>
+	</upstream>
+	<use>
+		<flag name="ssl">Enable TLS support via OpenSSL</flag>
+		<flag name="examples">Install example source files</flag>
+	</use>
+</pkgmetadata>
