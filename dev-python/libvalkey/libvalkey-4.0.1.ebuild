@@ -6,13 +6,12 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{11..14} )
 
-inherit distutils-r1
+inherit distutils-r1 pypi
+
+PYPI_VERIFY_REPO="libvalkey-py"
 
 DESCRIPTION="Python C extension wrapping libvalkey for Valkey protocol parsing"
 HOMEPAGE="https://github.com/valkey-io/libvalkey-py"
-SRC_URI="https://github.com/valkey-io/libvalkey-py/archive/v${PV}.tar.gz -> ${P}.gh.tar.gz"
-
-S="${WORKDIR}/libvalkey-py-${PV}"
 
 LICENSE="MIT"
 SLOT="0"
