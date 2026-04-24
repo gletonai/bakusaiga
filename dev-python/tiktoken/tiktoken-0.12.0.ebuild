@@ -80,6 +80,7 @@ RDEPEND="
 	blobfile? ( dev-python/blobfile[${PYTHON_USEDEP}] )
 "
 BDEPEND="
+	dev-python/setuptools-rust[${PYTHON_USEDEP}]
 	test? (
 		dev-python/blobfile[${PYTHON_USEDEP}]
 	)
