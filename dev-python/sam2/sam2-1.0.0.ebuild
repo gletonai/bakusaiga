@@ -3,15 +3,16 @@
 
 EAPI=8
 
+PYTHON_COMPAT=( python3_{11..14} )
+DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{11..13} )
+DISTUTILS_EXT=1
+
 inherit distutils-r1
 
 DESCRIPTION="SAM 2: Segment Anything in Images and Videos"
 HOMEPAGE="https://github.com/facebookresearch/sam2"
 
-# Using a specific commit since no release tags exist
-# This is commit from main branch where setup.py has version "1.0"
 COMMIT_SHA="2b90b9f5ceec907a1c18123530e92e794ad901a4"
 SRC_URI="https://github.com/facebookresearch/sam2/archive/${COMMIT_SHA}.tar.gz -> ${P}.tar.gz"
 
@@ -19,52 +20,39 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# CUDA support is optional but recommended for full functionality
-IUSE="cuda notebooks +huggingface"
-
-# SAM 2 requires Python >= 3.10
-REQUIRED_USE="${PYTHON_REQUIRED_USE}"
-
-# Dependencies from setup.py
-RDEPEND="
-	${PYTHON_DEPS}
-	>=sci-ml/pytorch-2.5.1
-	>=sci-ml/torchvision-0.20.1
-	>=dev-python/numpy-1.24.4[${PYTHON_USEDEP}]
-	>=dev-python/tqdm-4.66.1[${PYTHON_USEDEP}]
-	>=dev-python/hydra-core-1.3.2
-	>=dev-python/iopath-0.1.10
-	~dev-python/antlr4-python3-runtime-4.9.3
-	>=dev-python/pillow-9.4.0
-	huggingface? (
-		>=dev-python/huggingface-hub-0.30.0
-	)
-	notebooks? (
-		dev-python/matplotlib[${PYTHON_USEDEP}]
-		dev-python/jupyter[${PYTHON_USEDEP}]
-		media-libs/opencv[${PYTHON_USEDEP}]
-	)
-"
+IUSE="cuda huggingface notebooks"
 
 DEPEND="
-	${RDEPEND}
-	dev-python/setuptools[${PYTHON_USEDEP}]
-	cuda? (
-		dev-util/nvidia-cuda-toolkit
+	>=sci-ml/pytorch-2.5.1[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/torchvision-0.20.1[${PYTHON_SINGLE_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/numpy-1.24.4[${PYTHON_USEDEP}]
+		>=dev-python/tqdm-4.66.1[${PYTHON_USEDEP}]
+		>=dev-python/hydra-core-1.3.2[${PYTHON_USEDEP}]
+		>=dev-python/iopath-0.1.10[${PYTHON_USEDEP}]
+		~dev-python/antlr4-python3-runtime-4.9.3[${PYTHON_USEDEP}]
+		>=dev-python/pillow-9.4.0[${PYTHON_USEDEP}]
+		dev-python/setuptools[${PYTHON_USEDEP}]
+	')
+	cuda? ( dev-util/nvidia-cuda-toolkit )
+"
+RDEPEND="${DEPEND}
+	huggingface? (
+		$(python_gen_cond_dep '>=dev-python/huggingface-hub-0.30.0[${PYTHON_USEDEP}]')
+	)
+	notebooks? (
+		$(python_gen_cond_dep '
+			dev-python/matplotlib[${PYTHON_USEDEP}]
+			dev-python/jupyter[${PYTHON_USEDEP}]
+		')
+		media-libs/opencv[${PYTHON_SINGLE_USEDEP}]
 	)
 "
-
-BDEPEND="
-	${DISTUTILS_DEPS}
-"
+BDEPEND="${DISTUTILS_DEPS}"
 
 S="${WORKDIR}/sam2-${COMMIT_SHA}"
 
 src_configure() {
-	# Configure CUDA build behavior
-	# SAM2_BUILD_CUDA=1 to attempt CUDA extension build
-	# SAM2_BUILD_ALLOW_ERRORS=1 to allow build even if CUDA fails
-	# (SAM 2 still works without CUDA, just with limited post-processing)
 	if use cuda; then
 		export SAM2_BUILD_CUDA=1
 		export SAM2_BUILD_ALLOW_ERRORS=0
@@ -73,11 +61,6 @@ src_configure() {
 		export SAM2_BUILD_ALLOW_ERRORS=1
 	fi
 	distutils-r1_src_configure
-}
-
-src_compile() {
-	# CUDA compilation happens during the build
-	distutils-r1_src_compile
 }
 
 pkg_postinst() {
@@ -90,6 +73,6 @@ pkg_postinst() {
 	einfo ""
 	if ! use cuda; then
 		einfo "Note: Built without CUDA support. Some post-processing features may be limited."
-	einfo "      Rebuild with USE=cuda for full functionality."
+		einfo "      Rebuild with USE=cuda for full functionality."
 	fi
 }
