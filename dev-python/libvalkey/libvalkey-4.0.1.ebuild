@@ -20,11 +20,6 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="test"
 RESTRICT="!test? ( test )"
 
-DEPEND="dev-libs/libvalkey:="
-RDEPEND="${DEPEND}"
-
-PATCHES=(
-	"${FILESDIR}/${P}-system-libvalkey.patch"
-)
+RDEPEND="dev-libs/libvalkey:="
 
 distutils_enable_tests pytest
