@@ -37,7 +37,7 @@ src_install() {
 		find "${ED}" -name '*.a' -delete || die
 	fi
 
-	local DOCS=( CHANGELOG.md README.md )
+	local DOCS=( README.md )
 	use examples && DOCS+=( examples )
 	einstalldocs
 }
