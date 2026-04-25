@@ -20,13 +20,17 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="ffmpeg numpy"
 
 RDEPEND="
-	dev-python/audioop-lts[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		dev-python/audioop-lts[${PYTHON_USEDEP}]
+	' python3_13 python3_14)
 	ffmpeg? ( media-video/ffmpeg )
 	numpy? ( dev-python/numpy[${PYTHON_USEDEP}] )
 "
 BDEPEND="
 	test? (
-		dev-python/audioop-lts[${PYTHON_USEDEP}]
+		$(python_gen_cond_dep '
+			dev-python/audioop-lts[${PYTHON_USEDEP}]
+		' python3_13 python3_14)
 	)
 "
 
