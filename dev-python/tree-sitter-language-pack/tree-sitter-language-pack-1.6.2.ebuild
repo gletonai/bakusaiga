@@ -368,11 +368,17 @@ src_prepare() {
 	sed -i '/^toml = "1\.1"/d' Cargo.toml || die
 	sed -i '/^config = /d' crates/ts-pack-core/Cargo.toml || die
 	sed -i '/^toml = { workspace = true, optional = true }/d' crates/ts-pack-core/Cargo.toml || die
+	# ts-pack-cli depends on the config feature which requires toml; drop it.
+	sed -i 's/, "config",/,/' crates/ts-pack-cli/Cargo.toml || die
 
 	# Remove tools from workspace so cargo doesn't validate their deps.
 	# snippet-runner depends on the non-existent toml 1.1.x crate.
 	sed -i 's/"tools\/e2e-generator", //' Cargo.toml || die
 	sed -i 's/"tools\/snippet-runner"//' Cargo.toml || die
+
+	# Only keep the crates needed for the Python build; ts-pack-cli and ts-pack-ffi
+	# pull in toml/cbindgen which depend on non-existent toml versions.
+	sed -i 's/\["crates\/\*",/\["crates\/ts-pack-core", "crates\/ts-pack-python",/' Cargo.toml || die
 
 	# Strip toml from Cargo.lock so offline vendored build doesn't look for it.
 	if [[ -f Cargo.lock ]]; then
