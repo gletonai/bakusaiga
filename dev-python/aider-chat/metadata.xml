@@ -11,5 +11,6 @@
 	</upstream>
 	<use>
 		<flag name="embeddings">Install local embedding models for semantic code search and RAG (sentence-transformers, llama-index, PyTorch)</flag>
+		<flag name="firejail">Install firejail sandbox profile to /etc/firejail</flag>
 	</use>
 </pkgmetadata>

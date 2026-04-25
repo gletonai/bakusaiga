@@ -18,7 +18,7 @@ HOMEPAGE="
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="embeddings"
+IUSE="embeddings firejail"
 
 RDEPEND="
 	dev-python/litellm[${PYTHON_SINGLE_USEDEP}]
@@ -88,8 +88,12 @@ RESTRICT="test"
 python_install_all() {
 	distutils-r1_python_install_all
 
-	# Install firejail profile
-	insinto /etc/firejail
-	doins "${FILESDIR}/aider-chat.profile"
-	newins "${FILESDIR}/aider-chat.local.example" "aider-chat.local.example"
+	if use firejail; then
+		insinto /etc/firejail
+		doins "${FILESDIR}/aider-chat.profile"
+		newins "${FILESDIR}/aider-chat.local.example" "aider-chat.local.example"
+		elog ""
+		elog "Firejail profile installed to /etc/firejail/aider-chat.profile"
+		elog "Copy /etc/firejail/aider-chat.local.example to customize."
+	fi
 }

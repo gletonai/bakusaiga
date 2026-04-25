@@ -25,7 +25,7 @@ KEYWORDS="~amd64 ~arm64"
 # Lots of optional deps for different features
 # fastapi and openai split into 'api' USE flag since they're not in Gentoo yet
 # daytona-sdk, matrix-nio, modal, edge-tts not yet in Gentoo - install via pip if needed
-IUSE="+api +cli daytona matrix modal rl voice whatsapp"
+IUSE="+api +cli daytona matrix modal rl voice whatsapp firejail"
 
 # Core runtime dependencies based on pyproject.toml
 RDEPEND="
@@ -88,10 +88,14 @@ python_install_all() {
 		newins config.example.yaml hermes-config.yaml.example
 	fi
 
-	# Install firejail profile
-	insinto /etc/firejail
-	doins "${FILESDIR}/hermes-agent.profile"
-	newins "${FILESDIR}/hermes-agent.local.example" "hermes-agent.local.example"
+	if use firejail; then
+		insinto /etc/firejail
+		doins "${FILESDIR}/hermes-agent.profile"
+		newins "${FILESDIR}/hermes-agent.local.example" "hermes-agent.local.example"
+		elog ""
+		elog "Firejail profile installed to /etc/firejail/hermes-agent.profile"
+		elog "Copy /etc/firejail/hermes-agent.local.example to customize."
+	fi
 }
 
 pkg_postinst() {

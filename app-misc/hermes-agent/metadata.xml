@@ -21,6 +21,7 @@
 		<flag name="rl">Install reinforcement learning dependencies (torch, transformers)</flag>
 		<flag name="voice">Enable voice synthesis (requires pip install)</flag>
 		<flag name="whatsapp">Enable WhatsApp integration</flag>
+		<flag name="firejail">Install firejail sandbox profile to /etc/firejail</flag>
 	</use>
 	<longdescription>
 		Hermes Agent is a self-improving AI agent with persistent memory and skills.
