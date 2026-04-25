@@ -43,7 +43,7 @@ RDEPEND="
 		>=dev-python/pyyaml-6.0.1[${PYTHON_USEDEP}]
 		>=dev-python/requests-2.31.0[${PYTHON_USEDEP}]
 		>=dev-python/setuptools-80.9.0[${PYTHON_USEDEP}]
-		>=dev-python/sqlalchemy-1.4.49[asyncio,${PYTHON_USEDEP}]
+		>=dev-python/sqlalchemy-1.4.49[${PYTHON_USEDEP}]
 		>=dev-python/tenacity-8.2.0[${PYTHON_USEDEP}]
 		!=dev-python/tenacity-8.4.0*
 		<dev-python/tenacity-10[${PYTHON_USEDEP}]
