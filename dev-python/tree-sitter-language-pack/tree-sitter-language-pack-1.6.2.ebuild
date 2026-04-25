@@ -395,29 +395,13 @@ PYEOF
 }
 
 src_compile() {
-	# Build from the monorepo root so Cargo finds the workspace
-	cd "${S}" || die
-	export maturin_args=(
-		--manifest-path crates/ts-pack-python/Cargo.toml
-	)
+	# Build from the Python crate subdirectory; Cargo resolves the workspace
+	# root automatically by walking up parent directories.
+	cd "${S}/crates/ts-pack-python" || die
 	distutils-r1_src_compile
 }
 
-python_compile() {
-	cd "${S}" || die
-	maturin build ${maturin_args[@]} \
-		--release \
-		--strip \
-		--target-dir "${Cargo_target_dir:-${WORKDIR}/target}" \
-		|| die "maturin build failed"
-	# distutils-r1 post-phase checks for this variable.
-	_DISTUTILS_WHL_INSTALLED=1
-}
-
-python_install() {
-	local wheel_dir="${Cargo_target_dir:-${WORKDIR}/target}/wheels"
-	local wheel=$(find "${wheel_dir}" -name "*.whl" | sort | tail -1)
-	[[ -f ${wheel} ]] || die "No wheel found in ${wheel_dir}"
-	python -m installer --destdir="${D}" "${wheel}" \
-		|| die "wheel install failed"
+src_install() {
+	cd "${S}/crates/ts-pack-python" || die
+	distutils-r1_src_install
 }

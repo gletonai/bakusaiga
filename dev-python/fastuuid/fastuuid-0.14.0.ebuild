@@ -82,6 +82,8 @@ QA_FLAGS_IGNORED="usr/lib.*/py.*/site-packages/fastuuid/fastuuid.*.so"
 distutils_enable_tests pytest
 
 src_unpack() {
-	pypi_src_unpack
+	# Use default instead of pypi_src_unpack to skip the verify-provenance
+	# check; fastuuid does not publish SLSA provenance on PyPI.
+	default
 	cargo_src_unpack
 }
