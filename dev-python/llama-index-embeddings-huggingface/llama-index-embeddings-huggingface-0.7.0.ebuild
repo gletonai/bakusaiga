@@ -20,7 +20,5 @@ RDEPEND="
 	>=dev-python/sentence-transformers-2.6.1[${PYTHON_SINGLE_USEDEP}]
 	>=dev-python/llama-index-core-0.13.0[${PYTHON_SINGLE_USEDEP}]
 	<dev-python/llama-index-core-0.15[${PYTHON_SINGLE_USEDEP}]
-	$(python_gen_cond_dep '
-		sci-ml/huggingface_hub[${PYTHON_USEDEP}]
-	')
+	sci-ml/huggingface_hub[${PYTHON_SINGLE_USEDEP}]
 "

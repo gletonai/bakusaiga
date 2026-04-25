@@ -34,7 +34,7 @@ RDEPEND="
 		>=dev-python/pillow-9.4.0[${PYTHON_USEDEP}]
 	')
 	huggingface? (
-		$(python_gen_cond_dep '>=sci-ml/huggingface_hub-0.30.0[${PYTHON_USEDEP}]')
+		>=sci-ml/huggingface_hub-0.30.0[${PYTHON_SINGLE_USEDEP}]
 	)
 	notebooks? (
 		media-libs/opencv[python]
