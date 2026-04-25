@@ -79,6 +79,7 @@ python_install_all() {
 
 	insinto /etc/litellm
 	newins "${FILESDIR}/config.yaml" config.yaml.example
+	newins "${FILESDIR}/config-openai.yaml" config-openai.yaml.example
 	if [[ ! -f "${EROOT}/etc/litellm/config.yaml" ]]; then
 		newins "${FILESDIR}/config.yaml" config.yaml
 		fowners litellm:litellm /etc/litellm/config.yaml
