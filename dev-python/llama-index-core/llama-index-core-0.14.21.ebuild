@@ -17,8 +17,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	>=dev-python/tiktoken-0.7.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
+		>=dev-python/tiktoken-0.7.0[${PYTHON_USEDEP}]
 		dev-python/aiohttp[${PYTHON_USEDEP}]
 		dev-python/aiosqlite[${PYTHON_USEDEP}]
 		>=dev-python/banks-2.3.0[${PYTHON_USEDEP}]
