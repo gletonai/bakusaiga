@@ -1,0 +1,18 @@
+# Local customizations for aider-chat.profile
+# Copy to /etc/firejail/aider-chat.local to persist
+
+# =============================================================================
+# API CONFIGURATION
+# =============================================================================
+
+# Aider API keys
+# env ANTHROPIC_API_KEY=sk-...
+# env OPENAI_API_KEY=sk-...
+# env AIDER_MODEL=gpt-4o
+
+# =============================================================================
+# ADDITIONAL PATHS (uncomment as needed)
+# =============================================================================
+
+# noblacklist ${HOME}/custom-projects
+# read-only ${HOME}/custom-config

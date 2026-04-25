@@ -1,0 +1,17 @@
+# Local customizations for hermes-agent.profile
+# Copy to /etc/firejail/hermes-agent.local to persist
+
+# =============================================================================
+# API CONFIGURATION
+# =============================================================================
+
+# Hermes Agent API keys
+# env ANTHROPIC_API_KEY=sk-...
+# env OPENAI_API_KEY=sk-...
+
+# =============================================================================
+# ADDITIONAL PATHS (uncomment as needed)
+# =============================================================================
+
+# noblacklist ${HOME}/custom-projects
+# read-only ${HOME}/custom-config

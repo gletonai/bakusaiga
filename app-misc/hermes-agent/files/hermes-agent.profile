@@ -1,0 +1,108 @@
+# Firejail profile for hermes-agent
+# Description: Sandbox profile for Hermes Agent CLI
+#
+# Hermes Agent is a self-improving AI agent that needs:
+# - Network access (API calls)
+# - Shell access (runs commands)
+# - Git access (reads repos)
+# - Project directory access
+#
+# SECURITY: Blocks home directory modification, restricts to Projects
+
+# Persistent local customizations
+include hermes-agent.local
+
+# Persistent global definitions
+include globals.local
+
+# =============================================================================
+# ALLOW SHELLS AND PYTHON
+# =============================================================================
+
+include allow-bin-sh.inc
+include allow-common-devel.inc
+include allow-python3.inc
+
+# =============================================================================
+# ALLOW PROJECT DIRECTORIES
+# =============================================================================
+
+noblacklist ${HOME}/Downloads
+noblacklist ${HOME}/Projects
+noblacklist ${HOME}/.hermes
+
+# Allow git config and ssh keys for repo access
+noblacklist ${HOME}/.gitconfig
+noblacklist ${HOME}/.ssh
+
+# Allow API keys and config
+noblacklist ${HOME}/.anthropic
+noblacklist ${HOME}/.openai
+
+# =============================================================================
+# SECURITY RESTRICTIONS
+# =============================================================================
+
+# Block firejail config escape
+blacklist ${HOME}/.config/firejail
+
+# Block sensitive directories
+blacklist ${HOME}/.gnupg
+blacklist ${HOME}/.password-store
+blacklist ${HOME}/.mozilla
+blacklist ${HOME}/.config/chromium
+blacklist ${HOME}/.config/google-chrome
+
+include disable-common.inc
+include disable-exec.inc
+include disable-interpreters.inc
+include disable-programs.inc
+include disable-x11.inc
+
+# =============================================================================
+# READ-ONLY PROTECTION
+# =============================================================================
+
+read-only ${HOME}/.bashrc
+read-only ${HOME}/.bash_profile
+read-only ${HOME}/.zshrc
+read-only ${HOME}/.gitconfig
+read-only ${HOME}/.ssh
+
+# =============================================================================
+# SECURITY HARDENING
+# =============================================================================
+
+caps.drop all
+nodvd
+noinput
+nonewprivs
+noroot
+notv
+nou2f
+protocol unix,inet,inet6
+seccomp
+restrict-namespaces
+
+# Resource limits
+rlimit-cpu 3600
+rlimit-as 17179869184
+rlimit-nofile 32768
+rlimit-nproc 2048
+rlimit-fsize 536870912
+
+private-dev
+private-tmp
+
+# Network access
+netfilter
+
+# DBus
+dbus-user none
+dbus-system none
+
+# =============================================================================
+# ENVIRONMENT
+# =============================================================================
+
+env HERMES_SANDBOX=1

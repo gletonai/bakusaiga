@@ -87,6 +87,11 @@ python_install_all() {
 		insinto /usr/share/doc/${PF}
 		newins config.example.yaml hermes-config.yaml.example
 	fi
+
+	# Install firejail profile
+	insinto /etc/firejail
+	doins "${FILESDIR}/hermes-agent.profile"
+	newins "${FILESDIR}/hermes-agent.local.example" "hermes-agent.local.example"
 }
 
 pkg_postinst() {

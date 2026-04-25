@@ -84,3 +84,12 @@ BDEPEND="
 "
 
 RESTRICT="test"
+
+python_install_all() {
+	distutils-r1_python_install_all
+
+	# Install firejail profile
+	insinto /etc/firejail
+	doins "${FILESDIR}/aider-chat.profile"
+	newins "${FILESDIR}/aider-chat.local.example" "aider-chat.local.example"
+}

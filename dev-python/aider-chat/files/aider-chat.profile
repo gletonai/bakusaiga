@@ -1,0 +1,132 @@
+# Firejail profile for aider-chat
+# Description: Sandbox profile for Aider AI pair programming
+#
+# Aider needs:
+# - Network access (LLM APIs, GitHub)
+# - Shell access (runs git, tests, etc.)
+# - Git access (reads/writes repos)
+# - Editor access (opens files)
+# - Project directory access
+#
+# SECURITY: Restricts to Projects directory, blocks sensitive files
+
+# Persistent local customizations
+include aider-chat.local
+
+# Persistent global definitions
+include globals.local
+
+# =============================================================================
+# ALLOW SHELLS, PYTHON, AND EDITORS
+# =============================================================================
+
+include allow-bin-sh.inc
+include allow-common-devel.inc
+include allow-python3.inc
+
+# Allow editors that aider may invoke
+noblacklist ${PATH}/*vim*
+noblacklist ${PATH}/*emacs*
+noblacklist ${PATH}/nano*
+
+# =============================================================================
+# ALLOW PROJECT DIRECTORIES
+# =============================================================================
+
+noblacklist ${HOME}/Downloads
+noblacklist ${HOME}/Projects
+
+# Allow git config and ssh keys for repo access
+noblacklist ${HOME}/.gitconfig
+noblacklist ${HOME}/.ssh
+
+# Allow API keys and config
+noblacklist ${HOME}/.anthropic
+noblacklist ${HOME}/.openai
+noblacklist ${HOME}/.aider*
+
+# Allow editor configs
+noblacklist ${HOME}/.vim*
+noblacklist ${HOME}/.emacs*
+noblacklist ${HOME}/.config/nvim
+
+# =============================================================================
+# ALLOW COMPILERS (aider may run tests/builds)
+# =============================================================================
+
+noblacklist ${PATH}/*-g++*
+noblacklist ${PATH}/*-gcc*
+noblacklist ${PATH}/g++*
+noblacklist ${PATH}/gcc*
+noblacklist ${PATH}/make
+noblacklist ${PATH}/cmake*
+noblacklist ${PATH}/ninja*
+
+# =============================================================================
+# SECURITY RESTRICTIONS
+# =============================================================================
+
+# Block firejail config escape
+blacklist ${HOME}/.config/firejail
+
+# Block sensitive directories
+blacklist ${HOME}/.gnupg
+blacklist ${HOME}/.password-store
+blacklist ${HOME}/.mozilla
+blacklist ${HOME}/.config/chromium
+blacklist ${HOME}/.config/google-chrome
+
+include disable-common.inc
+disable-devel.inc
+include disable-exec.inc
+include disable-interpreters.inc
+include disable-programs.inc
+include disable-x11.inc
+
+# =============================================================================
+# READ-ONLY PROTECTION
+# =============================================================================
+
+read-only ${HOME}/.bashrc
+read-only ${HOME}/.bash_profile
+read-only ${HOME}/.zshrc
+read-only ${HOME}/.gitconfig
+read-only ${HOME}/.ssh
+
+# =============================================================================
+# SECURITY HARDENING
+# =============================================================================
+
+caps.drop all
+nodvd
+noinput
+nonewprivs
+noroot
+notv
+nou2f
+protocol unix,inet,inet6
+seccomp
+restrict-namespaces
+
+# Resource limits
+rlimit-cpu 3600
+rlimit-as 17179869184
+rlimit-nofile 32768
+rlimit-nproc 2048
+rlimit-fsize 536870912
+
+private-dev
+private-tmp
+
+# Network access
+netfilter
+
+# DBus
+dbus-user none
+dbus-system none
+
+# =============================================================================
+# ENVIRONMENT
+# =============================================================================
+
+env AIDER_SANDBOX=1
