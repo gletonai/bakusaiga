@@ -66,7 +66,7 @@ RDEPEND="
 			dev-python/transformers[${PYTHON_USEDEP}]
 			dev-python/scikit-learn[${PYTHON_USEDEP}]
 			dev-python/llama-index-core[${PYTHON_USEDEP}]
-			dev-python/llama-index-torch-huggingface[${PYTHON_USEDEP}]
+			dev-python/llama-index-embeddings-huggingface[${PYTHON_USEDEP}]
 		')
 	)
 "

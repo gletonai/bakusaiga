@@ -36,7 +36,7 @@ RDEPEND="
 		dev-python/pydantic[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
 		dev-python/rich[${PYTHON_USEDEP}]
-		dev-python/statorchette[${PYTHON_USEDEP}]
+		dev-python/starlette[${PYTHON_USEDEP}]
 		dev-python/typer[${PYTHON_USEDEP}]
 		dev-python/uvicorn[${PYTHON_USEDEP}]
 		dev-python/websockets[${PYTHON_USEDEP}]
