@@ -33,7 +33,6 @@ RDEPEND="
 		dev-python/gitpython[${PYTHON_USEDEP}]
 		dev-python/grep-ast[${PYTHON_USEDEP}]
 		dev-python/importlib-metadata[${PYTHON_USEDEP}]
-		dev-python/importlib-resources[${PYTHON_USEDEP}]
 		dev-python/json5[${PYTHON_USEDEP}]
 		dev-python/jsonschema[${PYTHON_USEDEP}]
 		dev-python/mixpanel[${PYTHON_USEDEP}]
