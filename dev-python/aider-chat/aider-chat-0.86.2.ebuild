@@ -36,7 +36,7 @@ RDEPEND="
 		dev-python/json5[${PYTHON_USEDEP}]
 		dev-python/jsonschema[${PYTHON_USEDEP}]
 		dev-python/mixpanel[${PYTHON_USEDEP}]
-		<dev-python/networkx-3.5[${PYTHON_USEDEP}]
+		dev-python/networkx[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/orjson[${PYTHON_USEDEP}]
 		dev-python/oslex[${PYTHON_USEDEP}]
