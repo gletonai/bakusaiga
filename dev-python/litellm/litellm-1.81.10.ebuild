@@ -44,7 +44,7 @@ RDEPEND="
 		')
 	)
 	proxy? (
-		dev-python/gunicorn[${PYTHON_SINGLE_USEDEP}]
+		www-servers/gunicorn[${PYTHON_SINGLE_USEDEP}]
 		$(python_gen_cond_dep '
 			>=dev-python/fastapi-0.120.1[${PYTHON_USEDEP}]
 			dev-python/uvicorn[${PYTHON_USEDEP}]
