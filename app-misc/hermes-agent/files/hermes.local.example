@@ -1,5 +1,5 @@
-# Local customizations for hermes-agent.profile
-# Copy to /etc/firejail/hermes-agent.local to persist
+# Local customizations for hermes.profile
+# Copy to /etc/firejail/hermes.local to persist
 
 # =============================================================================
 # API CONFIGURATION

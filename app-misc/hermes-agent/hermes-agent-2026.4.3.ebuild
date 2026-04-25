@@ -90,11 +90,12 @@ python_install_all() {
 
 	if use firejail; then
 		insinto /etc/firejail
-		doins "${FILESDIR}/hermes-agent.profile"
-		newins "${FILESDIR}/hermes-agent.local.example" "hermes-agent.local.example"
+		doins "${FILESDIR}/hermes.profile"
+		newins "${FILESDIR}/hermes.local.example" "hermes.local.example"
 		elog ""
-		elog "Firejail profile installed to /etc/firejail/hermes-agent.profile"
-		elog "Copy /etc/firejail/hermes-agent.local.example to customize."
+		elog "Firejail profile installed to /etc/firejail/hermes.profile"
+		elog "Run 'firejail hermes' for auto-application, or"
+		elog "copy /etc/firejail/hermes.local.example to customize."
 	fi
 }
 

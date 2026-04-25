@@ -1,5 +1,5 @@
-# Local customizations for aider-chat.profile
-# Copy to /etc/firejail/aider-chat.local to persist
+# Local customizations for aider.profile
+# Copy to /etc/firejail/aider.local to persist
 
 # =============================================================================
 # API CONFIGURATION
