@@ -17,7 +17,6 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=dev-python/marshmallow-3.18.0[${PYTHON_USEDEP}]
-	<dev-python/marshmallow-4[${PYTHON_USEDEP}]
 	dev-python/typing-inspect[${PYTHON_USEDEP}]
 "
 
