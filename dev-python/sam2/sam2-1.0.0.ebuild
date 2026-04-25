@@ -22,7 +22,7 @@ KEYWORDS="~amd64"
 
 IUSE="cuda huggingface notebooks"
 
-DEPEND="
+RDEPEND="
 	>=sci-ml/pytorch-2.5.1[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchvision-0.20.1[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
@@ -32,21 +32,23 @@ DEPEND="
 		>=dev-python/iopath-0.1.10[${PYTHON_USEDEP}]
 		~dev-python/antlr4-python3-runtime-4.9.3[${PYTHON_USEDEP}]
 		>=dev-python/pillow-9.4.0[${PYTHON_USEDEP}]
-		dev-python/setuptools[${PYTHON_USEDEP}]
 	')
-	cuda? ( dev-util/nvidia-cuda-toolkit )
-"
-RDEPEND="${DEPEND}
 	huggingface? (
 		$(python_gen_cond_dep '>=dev-python/huggingface-hub-0.30.0[${PYTHON_USEDEP}]')
 	)
 	notebooks? (
+		media-libs/opencv[python]
 		$(python_gen_cond_dep '
 			dev-python/matplotlib[${PYTHON_USEDEP}]
 			dev-python/jupyter[${PYTHON_USEDEP}]
 		')
-		media-libs/opencv[${PYTHON_SINGLE_USEDEP}]
 	)
+"
+DEPEND="${RDEPEND}
+	$(python_gen_cond_dep '
+		dev-python/setuptools[${PYTHON_USEDEP}]
+	')
+	cuda? ( dev-util/nvidia-cuda-toolkit )
 "
 BDEPEND="${DISTUTILS_DEPS}"
 
@@ -61,6 +63,13 @@ src_configure() {
 		export SAM2_BUILD_ALLOW_ERRORS=1
 	fi
 	distutils-r1_src_configure
+}
+
+python_install_all() {
+	distutils-r1_python_install_all
+
+	keepdir /usr/share/sam2/checkpoints
+	fperms 755 /usr/share/sam2/checkpoints
 }
 
 pkg_postinst() {

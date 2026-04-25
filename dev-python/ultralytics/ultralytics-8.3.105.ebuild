@@ -12,7 +12,6 @@ inherit distutils-r1
 DESCRIPTION="Ultralytics YOLO - state-of-the-art object detection and image segmentation"
 HOMEPAGE="https://github.com/ultralytics/ultralytics https://ultralytics.com"
 SRC_URI="https://github.com/ultralytics/ultralytics/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz"
-S="${WORKDIR}/${P}"
 
 LICENSE="AGPL-3"
 SLOT="0"
