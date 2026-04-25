@@ -77,17 +77,15 @@ PDEPEND="
 
 distutils_enable_tests pytest
 
+DOCS=( README.md )
+
 python_install_all() {
 	distutils-r1_python_install_all
 
 	# Install a default config if it exists
 	if [[ -f "config.example.yaml" ]]; then
+		insinto /usr/share/doc/${PF}
 		newins config.example.yaml hermes-config.yaml.example
-	fi
-
-	# Install docs
-	if [[ -f "README.md" ]]; then
-		dodoc README.md
 	fi
 }
 

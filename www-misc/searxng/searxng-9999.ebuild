@@ -135,7 +135,10 @@ python_install_all() {
 		doins -r "${S}/templates"
 	fi
 
-	dodoc AUTHORS.rst CHANGELOG.rst CONTRIBUTING.rst README.rst
+	local doc
+	for doc in AUTHORS.rst CHANGELOG.rst CONTRIBUTING.rst README.rst; do
+		[[ -f "${doc}" ]] && dodoc "${doc}"
+	done
 
 	insinto /usr/share/searxng
 	doins "${FILESDIR}/limiter.toml"
