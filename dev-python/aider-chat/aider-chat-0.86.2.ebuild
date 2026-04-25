@@ -18,7 +18,7 @@ HOMEPAGE="
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="embeddings firejail"
+IUSE="embeddings firejail pandoc"
 
 RDEPEND="
 	dev-python/litellm[${PYTHON_SINGLE_USEDEP}]
@@ -48,8 +48,8 @@ RDEPEND="
 		dev-python/prompt-toolkit[${PYTHON_USEDEP}]
 		dev-python/psutil[${PYTHON_USEDEP}]
 		dev-python/pydub[${PYTHON_USEDEP}]
-		dev-python/pypandoc[${PYTHON_USEDEP}]
 		dev-python/pyperclip[${PYTHON_USEDEP}]
+		pandoc? ( dev-python/pypandoc[${PYTHON_USEDEP}] )
 		dev-python/pyyaml[${PYTHON_USEDEP}]
 		dev-python/rich[${PYTHON_USEDEP}]
 		dev-python/scipy[${PYTHON_USEDEP}]
