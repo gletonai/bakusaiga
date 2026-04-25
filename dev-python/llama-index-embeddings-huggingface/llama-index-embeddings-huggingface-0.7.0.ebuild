@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{11..14} )
 
 inherit distutils-r1 pypi
@@ -16,8 +17,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	>=dev-python/sentence-transformers-2.6.1[${PYTHON_USEDEP}]
-	>=dev-python/llama-index-core-0.13.0[${PYTHON_USEDEP}]
-	<dev-python/llama-index-core-0.15[${PYTHON_USEDEP}]
-	dev-python/huggingface-hub[${PYTHON_USEDEP}]
+	>=dev-python/sentence-transformers-2.6.1[${PYTHON_SINGLE_USEDEP}]
+	>=dev-python/llama-index-core-0.13.0[${PYTHON_SINGLE_USEDEP}]
+	<dev-python/llama-index-core-0.15[${PYTHON_SINGLE_USEDEP}]
+	dev-python/huggingface-hub[${PYTHON_SINGLE_USEDEP}]
 "
