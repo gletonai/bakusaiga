@@ -1,0 +1,24 @@
+# LiteLLM proxy configuration
+# Full docs: https://docs.litellm.ai/docs/
+#
+# This minimal config routes all requests to a local Ollama instance.
+# To use OpenAI, Anthropic, or other providers, add their models below.
+
+model_list:
+  - model_name: default
+    litellm_params:
+      model: ollama/qwen3:latest
+      api_base: http://127.0.0.1:11434
+
+# Routing: all requests go to the first available model
+# To add more backends, list additional models above.
+
+# Optional: enable proxy-level caching
+# cache: true
+
+# Optional: require API key for proxy access
+# master_key: sk-your-master-key
+
+# Optional: rate limiting
+# router_settings:
+#   rpm_limit: 60

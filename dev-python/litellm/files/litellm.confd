@@ -1,0 +1,10 @@
+# /etc/conf.d/litellm
+
+# LiteLLM proxy configuration
+LITELLM_CONF=/etc/litellm/config.yaml
+LITELLM_BIND=0.0.0.0:4000
+LITELLM_LOG=/var/log/litellm/litellm.log
+
+# Run as this user/group
+LITELLM_USER=litellm
+LITELLM_GROUP=litellm
