@@ -362,6 +362,30 @@ src_unpack() {
 
 src_prepare() {
 	default
+
+	# Remove unused config feature and toml dependency (not enabled for Python build,
+	# and toml 1.1.x does not exist on crates.io).
+	sed -i '/^toml = "1\.1"/d' Cargo.toml || die
+	sed -i '/^config = /d' crates/ts-pack-core/Cargo.toml || die
+	sed -i '/^toml = { workspace = true, optional = true }/d' crates/ts-pack-core/Cargo.toml || die
+
+	# Remove tools from workspace so cargo doesn't validate their deps.
+	# snippet-runner depends on the non-existent toml 1.1.x crate.
+	sed -i 's/"tools\/e2e-generator", //' Cargo.toml || die
+	sed -i 's/"tools\/snippet-runner"//' Cargo.toml || die
+
+	# Strip toml from Cargo.lock so offline vendored build doesn't look for it.
+	if [[ -f Cargo.lock ]]; then
+		python3 << 'PYEOF'
+import re
+with open("Cargo.lock", "r") as f:
+    c = f.read()
+c = re.sub(r"\n\[\[package\]\]\nname = \"toml\"\n.*?(?=\n\[\[package\]\]|\Z)", "", c, flags=re.DOTALL)
+c = re.sub(r'\n\s*"toml[^"]*",', "", c)
+with open("Cargo.lock", "w") as f:
+    f.write(c)
+PYEOF
+	fi
 }
 
 src_compile() {
