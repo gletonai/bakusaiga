@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{10..13} )
 
 inherit distutils-r1
@@ -19,21 +20,23 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="extra"
 
 RDEPEND="
-	>=dev-python/numpy-1.23.0[${PYTHON_USEDEP}]
-	>=dev-python/matplotlib-3.3.0[${PYTHON_USEDEP}]
-	>=media-libs/opencv-4.6.0[python,${PYTHON_USEDEP}]
-	>=dev-python/pillow-7.1.2[${PYTHON_USEDEP}]
-	>=dev-python/pyyaml-5.3.1[${PYTHON_USEDEP}]
-	>=dev-python/requests-2.23.0[${PYTHON_USEDEP}]
-	>=dev-python/scipy-1.4.1[${PYTHON_USEDEP}]
-	>=sci-ml/pytorch-1.8.0
-	>=sci-ml/torchvision-0.9.0
-	>=dev-python/psutil-5.8.0[${PYTHON_USEDEP}]
-	>=dev-python/ultralytics-thop-2.0.0
-	extra? (
-		dev-python/pandas[${PYTHON_USEDEP}]
-		dev-python/seaborn[${PYTHON_USEDEP}]
-	)
+	>=sci-ml/pytorch-1.8.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/torchvision-0.9.0[${PYTHON_SINGLE_USEDEP}]
+	>=dev-python/ultralytics-thop-2.0.0[${PYTHON_SINGLE_USEDEP}]
+	>=media-libs/opencv-4.6.0[python]
+	$(python_gen_cond_dep '
+		>=dev-python/numpy-1.23.0[${PYTHON_USEDEP}]
+		>=dev-python/matplotlib-3.3.0[${PYTHON_USEDEP}]
+		>=dev-python/pillow-7.1.2[${PYTHON_USEDEP}]
+		>=dev-python/pyyaml-5.3.1[${PYTHON_USEDEP}]
+		>=dev-python/requests-2.23.0[${PYTHON_USEDEP}]
+		>=dev-python/scipy-1.4.1[${PYTHON_USEDEP}]
+		>=dev-python/psutil-5.8.0[${PYTHON_USEDEP}]
+		extra? (
+			dev-python/pandas[${PYTHON_USEDEP}]
+			dev-python/seaborn[${PYTHON_USEDEP}]
+		)
+	')
 "
 DEPEND="
 	${RDEPEND}

@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{11..13} )
 inherit distutils-r1
 
@@ -28,37 +29,43 @@ IUSE="+api +cli daytona matrix modal rl voice whatsapp"
 
 # Core runtime dependencies based on pyproject.toml
 RDEPEND="
-	dev-python/anthropic[${PYTHON_USEDEP}]
-	dev-python/click[${PYTHON_USEDEP}]
-	dev-python/httpx[${PYTHON_USEDEP}]
-	dev-python/pydantic[${PYTHON_USEDEP}]
-	dev-python/pyyaml[${PYTHON_USEDEP}]
-	dev-python/rich[${PYTHON_USEDEP}]
-	dev-python/starlette[${PYTHON_USEDEP}]
-	dev-python/typer[${PYTHON_USEDEP}]
-	dev-python/uvicorn[${PYTHON_USEDEP}]
-	dev-python/websockets[${PYTHON_USEDEP}]
-	api? (
-		dev-python/fastapi[${PYTHON_USEDEP}]
-		dev-python/openai[${PYTHON_USEDEP}]
-	)
-	cli? (
-		dev-python/prompt-toolkit[${PYTHON_USEDEP}]
-	)
+	$(python_gen_cond_dep '
+		dev-python/anthropic[${PYTHON_USEDEP}]
+		dev-python/click[${PYTHON_USEDEP}]
+		dev-python/httpx[${PYTHON_USEDEP}]
+		dev-python/pydantic[${PYTHON_USEDEP}]
+		dev-python/pyyaml[${PYTHON_USEDEP}]
+		dev-python/rich[${PYTHON_USEDEP}]
+		dev-python/starlette[${PYTHON_USEDEP}]
+		dev-python/typer[${PYTHON_USEDEP}]
+		dev-python/uvicorn[${PYTHON_USEDEP}]
+		dev-python/websockets[${PYTHON_USEDEP}]
+		api? (
+			dev-python/fastapi[${PYTHON_USEDEP}]
+			dev-python/openai[${PYTHON_USEDEP}]
+		)
+		cli? (
+			dev-python/prompt-toolkit[${PYTHON_USEDEP}]
+		)
+		whatsapp? (
+			dev-python/requests[${PYTHON_USEDEP}]
+			dev-python/cryptography[${PYTHON_USEDEP}]
+		)
+	')
 	rl? (
-		sci-ml/pytorch[${PYTHON_USEDEP}]
-		sci-ml/transformers[${PYTHON_USEDEP}]
-	)
-	whatsapp? (
-		dev-python/requests[${PYTHON_USEDEP}]
-		dev-python/cryptography[${PYTHON_USEDEP}]
+		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+		$(python_gen_cond_dep '
+			sci-ml/transformers[${PYTHON_USEDEP}]
+		')
 	)
 "
 
 BDEPEND="
 	test? (
-		dev-python/pytest[${PYTHON_USEDEP}]
-		dev-python/pytest-asyncio[${PYTHON_USEDEP}]
+		$(python_gen_cond_dep '
+			dev-python/pytest[${PYTHON_USEDEP}]
+			dev-python/pytest-asyncio[${PYTHON_USEDEP}]
+		')
 	)
 "
 

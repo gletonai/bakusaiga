@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{11..13} )
 inherit distutils-r1 git-r3
 
@@ -24,23 +25,29 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 # Dependencies from setup.py
 RDEPEND="
 	${PYTHON_DEPS}
-	>=sci-ml/pytorch-2.5.1
-	>=sci-ml/torchvision-0.20.1
-	>=dev-python/numpy-1.24.4[${PYTHON_USEDEP}]
-	>=dev-python/tqdm-4.66.1[${PYTHON_USEDEP}]
-	>=dev-python/hydra-core-1.3.2
-	>=dev-python/iopath-0.1.10
-	>=dev-python/pillow-9.4.0
+	>=sci-ml/pytorch-2.5.1[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/torchvision-0.20.1[${PYTHON_SINGLE_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/numpy-1.24.4[${PYTHON_USEDEP}]
+		>=dev-python/tqdm-4.66.1[${PYTHON_USEDEP}]
+		>=dev-python/hydra-core-1.3.2[${PYTHON_USEDEP}]
+		>=dev-python/iopath-0.1.10[${PYTHON_USEDEP}]
+		>=dev-python/pillow-9.4.0[${PYTHON_USEDEP}]
+	')
 	notebooks? (
-		dev-python/matplotlib[${PYTHON_USEDEP}]
-		dev-python/jupyter[${PYTHON_USEDEP}]
-		media-libs/opencv[${PYTHON_USEDEP}]
+		media-libs/opencv[python]
+		$(python_gen_cond_dep '
+			dev-python/matplotlib[${PYTHON_USEDEP}]
+			dev-python/jupyter[${PYTHON_USEDEP}]
+		')
 	)
 "
 
 DEPEND="
 	${RDEPEND}
-	dev-python/setuptools[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		dev-python/setuptools[${PYTHON_USEDEP}]
+	')
 	cuda? (
 		dev-util/nvidia-cuda-toolkit
 	)

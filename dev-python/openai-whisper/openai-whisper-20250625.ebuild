@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{10..13} )
 
 inherit distutils-r1 pypi
@@ -18,19 +19,23 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="numba"
 
 RDEPEND="
-	>=dev-python/numpy-1.21.0[${PYTHON_USEDEP}]
-	>=sci-ml/pytorch-2.0.0
-	>=dev-python/tqdm-4.60.0[${PYTHON_USEDEP}]
-	>=dev-python/more-itertools-9.0.0[${PYTHON_USEDEP}]
-	>=dev-python/tiktoken-0.3.1[${PYTHON_USEDEP}]
-	>=dev-python/ffmpeg-python-0.2.0[${PYTHON_USEDEP}]
-	numba? ( dev-python/numba[${PYTHON_USEDEP}] )
+	>=sci-ml/pytorch-2.0.0[${PYTHON_SINGLE_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/numpy-1.21.0[${PYTHON_USEDEP}]
+		>=dev-python/tqdm-4.60.0[${PYTHON_USEDEP}]
+		>=dev-python/more-itertools-9.0.0[${PYTHON_USEDEP}]
+		>=dev-python/tiktoken-0.3.1[${PYTHON_USEDEP}]
+		>=dev-python/ffmpeg-python-0.2.0[${PYTHON_USEDEP}]
+		numba? ( dev-python/numba[${PYTHON_USEDEP}] )
+	')
 	>=media-video/ffmpeg-4.4
 "
 DEPEND="
 	${RDEPEND}
 	test? (
-		dev-python/pytest[${PYTHON_USEDEP}]
+		$(python_gen_cond_dep '
+			dev-python/pytest[${PYTHON_USEDEP}]
+		')
 	)
 "
 
