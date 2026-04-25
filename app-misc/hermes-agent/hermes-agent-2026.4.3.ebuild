@@ -25,7 +25,7 @@ KEYWORDS="~amd64 ~arm64"
 # Lots of optional deps for different features
 # fastapi and openai split into 'api' USE flag since they're not in Gentoo yet
 # daytona-sdk, matrix-nio, modal, edge-tts not yet in Gentoo - install via pip if needed
-IUSE="+api +cli daytona matrix modal rl voice whatsapp firejail"
+IUSE="+api +cli daytona matrix modal torch voice whatsapp firejail"
 
 # Core runtime dependencies based on pyproject.toml
 RDEPEND="
@@ -36,7 +36,7 @@ RDEPEND="
 		dev-python/pydantic[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
 		dev-python/rich[${PYTHON_USEDEP}]
-		dev-python/starlette[${PYTHON_USEDEP}]
+		dev-python/statorchette[${PYTHON_USEDEP}]
 		dev-python/typer[${PYTHON_USEDEP}]
 		dev-python/uvicorn[${PYTHON_USEDEP}]
 		dev-python/websockets[${PYTHON_USEDEP}]
@@ -52,7 +52,7 @@ RDEPEND="
 			dev-python/cryptography[${PYTHON_USEDEP}]
 		)
 	')
-	rl? (
+	torch? (
 		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 		$(python_gen_cond_dep '
 			sci-ml/transformers[${PYTHON_USEDEP}]

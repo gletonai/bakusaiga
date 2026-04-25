@@ -18,7 +18,7 @@
 		<flag name="daytona">Enable Daytona workspace integration (requires pip install)</flag>
 		<flag name="matrix">Enable Matrix chat integration (requires pip install)</flag>
 		<flag name="modal">Enable Modal cloud integration (requires pip install)</flag>
-		<flag name="rl">Install reinforcement learning dependencies (torch, transformers)</flag>
+		<flag name="torch">Install reinforcement learning dependencies (torch, transformers)</flag>
 		<flag name="voice">Enable voice synthesis (requires pip install)</flag>
 		<flag name="whatsapp">Enable WhatsApp integration</flag>
 		<flag name="firejail">Install firejail sandbox profile to /etc/firejail</flag>

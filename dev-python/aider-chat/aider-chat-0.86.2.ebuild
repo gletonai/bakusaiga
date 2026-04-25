@@ -18,7 +18,7 @@ HOMEPAGE="
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="embeddings firejail pandoc"
+IUSE="torch firejail pandoc"
 
 RDEPEND="
 	dev-python/litellm[${PYTHON_SINGLE_USEDEP}]
@@ -59,14 +59,14 @@ RDEPEND="
 		dev-python/soundfile[${PYTHON_USEDEP}]
 		dev-python/watchfiles[${PYTHON_USEDEP}]
 	')
-	embeddings? (
+	torch? (
 		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 		dev-python/sentence-transformers[${PYTHON_SINGLE_USEDEP}]
 		$(python_gen_cond_dep '
 			dev-python/transformers[${PYTHON_USEDEP}]
 			dev-python/scikit-learn[${PYTHON_USEDEP}]
 			dev-python/llama-index-core[${PYTHON_USEDEP}]
-			dev-python/llama-index-embeddings-huggingface[${PYTHON_USEDEP}]
+			dev-python/llama-index-torch-huggingface[${PYTHON_USEDEP}]
 		')
 	)
 "
