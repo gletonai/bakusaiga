@@ -62,8 +62,8 @@ RDEPEND="
 	torch? (
 		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 		dev-python/sentence-transformers[${PYTHON_SINGLE_USEDEP}]
+		sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
 		$(python_gen_cond_dep '
-			dev-python/transformers[${PYTHON_USEDEP}]
 			dev-python/scikit-learn[${PYTHON_USEDEP}]
 			dev-python/llama-index-core[${PYTHON_SINGLE_USEDEP}]
 			dev-python/llama-index-embeddings-huggingface[${PYTHON_SINGLE_USEDEP}]

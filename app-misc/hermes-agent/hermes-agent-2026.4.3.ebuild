@@ -53,9 +53,7 @@ RDEPEND="
 	')
 	torch? (
 		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
-		$(python_gen_cond_dep '
-			sci-ml/transformers[${PYTHON_USEDEP}]
-		')
+		sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
 	)
 "
 

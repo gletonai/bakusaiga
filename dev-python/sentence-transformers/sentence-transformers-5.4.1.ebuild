@@ -22,9 +22,9 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/transformers-4.41.0[${PYTHON_SINGLE_USEDEP}]
+	<sci-ml/transformers-6[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		>=dev-python/transformers-4.41.0[${PYTHON_USEDEP}]
-		<dev-python/transformers-6[${PYTHON_USEDEP}]
 		>=dev-python/huggingface-hub-0.23.0[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.20.0[${PYTHON_USEDEP}]
 		>=dev-python/scikit-learn-0.22.0[${PYTHON_USEDEP}]
