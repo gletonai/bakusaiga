@@ -27,6 +27,6 @@ RDEPEND="
 	>=dev-python/tokenizers-0.22[${PYTHON_USEDEP}]
 	<dev-python/tokenizers-0.24[${PYTHON_USEDEP}]
 	dev-python/typer[${PYTHON_USEDEP}]
-	>=dev-python/safetensors-0.4.3[${PYTHON_USEDEP}]
+	>=sci-ml/safetensors-0.4.3[${PYTHON_USEDEP}]
 	>=dev-python/tqdm-4.27[${PYTHON_USEDEP}]
 "
