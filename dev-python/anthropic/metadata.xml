@@ -17,7 +17,6 @@
 		<flag name="aiohttp">Enable alternative async HTTP client support via aiohttp and httpx-aiohttp</flag>
 		<flag name="bedrock">Enable Amazon Web Services Bedrock integration</flag>
 		<flag name="mcp">Enable Model Context Protocol support</flag>
-		<flag name="tokenizers">Enable fast tokenization via tokenizers library</flag>
 		<flag name="vertex">Enable Google Cloud Vertex AI integration</flag>
 	</use>
 </pkgmetadata>
