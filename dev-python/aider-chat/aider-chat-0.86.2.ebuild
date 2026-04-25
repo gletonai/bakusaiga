@@ -65,8 +65,8 @@ RDEPEND="
 		$(python_gen_cond_dep '
 			dev-python/transformers[${PYTHON_USEDEP}]
 			dev-python/scikit-learn[${PYTHON_USEDEP}]
-			dev-python/llama-index-core[${PYTHON_USEDEP}]
-			dev-python/llama-index-embeddings-huggingface[${PYTHON_USEDEP}]
+			dev-python/llama-index-core[${PYTHON_SINGLE_USEDEP}]
+			dev-python/llama-index-embeddings-huggingface[${PYTHON_SINGLE_USEDEP}]
 		')
 	)
 "
