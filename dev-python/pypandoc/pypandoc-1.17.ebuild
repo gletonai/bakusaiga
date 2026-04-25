@@ -23,5 +23,5 @@ KEYWORDS="~amd64 ~arm64"
 # Optional: tinytex manager (pypandoc extra: tinytex)
 # dev-python/pytinytex[${PYTHON_USEDEP}]
 RDEPEND="
-	app-text/pandoc
+	virtual/pandoc
 "
