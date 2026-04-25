@@ -13,7 +13,7 @@ Environment="PYTHONUNBUFFERED=1"
 Environment="SEARX_SETTINGS_PATH=/etc/searxng/settings.yml"
 
 # Gunicorn WSGI server
-ExecStart=/usr/bin/gunicorn \
+ExecStart=/usr/bin/python3.13 -m gunicorn \
     --bind 127.0.0.1:8888 \
     --workers 1 \
     --threads 4 \

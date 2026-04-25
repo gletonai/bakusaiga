@@ -1,9 +1,10 @@
-# Copyright 2025 Gentoo Authors
+# Copyright 2025-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{11..13} )
 inherit distutils-r1 systemd git-r3
 
@@ -12,7 +13,6 @@ HOMEPAGE="https://docs.searxng.org/ https://github.com/searxng/searxng"
 
 EGIT_REPO_URI="https://github.com/searxng/searxng.git"
 
-
 LICENSE="AGPL-3"
 SLOT="0"
 
@@ -20,64 +20,63 @@ RESTRICT="test"
 
 IUSE="redis limiter +plugins proxy tor test"
 
-# Core dependencies from requirements.txt / pyproject.toml
+# SearXNG is a service; single-impl ensures it installs under
+# the same Python as gunicorn and other runtime deps.
 RDEPEND="
 	acct-user/searxng
 	acct-group/searxng
-	dev-python/babel[${PYTHON_USEDEP}]
-	dev-python/certifi[${PYTHON_USEDEP}]
-	dev-python/flask[${PYTHON_USEDEP}]
-	dev-python/flask-babel[${PYTHON_USEDEP}]
-	dev-python/jinja2[${PYTHON_USEDEP}]
-	dev-python/lxml[${PYTHON_USEDEP}]
-	dev-python/msgspec[${PYTHON_USEDEP}]
-	dev-python/pygments[${PYTHON_USEDEP}]
-	dev-python/pyyaml[${PYTHON_USEDEP}]
-	dev-python/python-dateutil[${PYTHON_USEDEP}]
-	dev-python/requests[${PYTHON_USEDEP}]
-	dev-python/requests-oauthlib[${PYTHON_USEDEP}]
-	dev-python/httpx[${PYTHON_USEDEP}]
-	dev-python/httpx-socks[${PYTHON_USEDEP}]
-	dev-python/werkzeug[${PYTHON_USEDEP}]
-	dev-python/uvloop[${PYTHON_USEDEP}]
-	dev-python/validators[${PYTHON_USEDEP}]
-	dev-python/regex[${PYTHON_USEDEP}]
-	dev-python/markupsafe[${PYTHON_USEDEP}]
-	dev-python/click[${PYTHON_USEDEP}]
-	dev-python/itsdangerous[${PYTHON_USEDEP}]
-	dev-python/typer[${PYTHON_USEDEP}]
-	dev-python/valkey[${PYTHON_USEDEP}]
-	dev-python/cloudscraper[${PYTHON_USEDEP}]
-	dev-python/whitenoise[${PYTHON_USEDEP}]
-	limiter? (
-		dev-python/flask-limiter[${PYTHON_USEDEP}]
-	)
-	redis? (
-		dev-python/redis[${PYTHON_USEDEP}]
-	)
-	proxy? (
-		dev-python/pysocks[${PYTHON_USEDEP}]
-	)
-	tor? (
-		net-vpn/tor
-	)
+	dev-libs/openssl
+	tor? ( net-vpn/tor )
+	$(python_gen_cond_dep '
+		dev-python/babel[${PYTHON_USEDEP}]
+		www-servers/gunicorn[${PYTHON_USEDEP}]
+		dev-python/certifi[${PYTHON_USEDEP}]
+		dev-python/flask[${PYTHON_USEDEP}]
+		dev-python/flask-babel[${PYTHON_USEDEP}]
+		dev-python/jinja2[${PYTHON_USEDEP}]
+		dev-python/lxml[${PYTHON_USEDEP}]
+		dev-python/msgspec[${PYTHON_USEDEP}]
+		dev-python/pygments[${PYTHON_USEDEP}]
+		dev-python/pyyaml[${PYTHON_USEDEP}]
+		dev-python/python-dateutil[${PYTHON_USEDEP}]
+		dev-python/requests[${PYTHON_USEDEP}]
+		dev-python/requests-oauthlib[${PYTHON_USEDEP}]
+		dev-python/httpx[${PYTHON_USEDEP}]
+		dev-python/httpx-socks[${PYTHON_USEDEP}]
+		dev-python/werkzeug[${PYTHON_USEDEP}]
+		dev-python/uvloop[${PYTHON_USEDEP}]
+		dev-python/validators[${PYTHON_USEDEP}]
+		dev-python/regex[${PYTHON_USEDEP}]
+		dev-python/markupsafe[${PYTHON_USEDEP}]
+		dev-python/click[${PYTHON_USEDEP}]
+		dev-python/itsdangerous[${PYTHON_USEDEP}]
+		dev-python/typer[${PYTHON_USEDEP}]
+		dev-python/valkey[${PYTHON_USEDEP}]
+		dev-python/cloudscraper[${PYTHON_USEDEP}]
+		dev-python/whitenoise[${PYTHON_USEDEP}]
+		limiter? (
+			dev-python/flask-limiter[${PYTHON_USEDEP}]
+		)
+		redis? (
+			dev-python/redis[${PYTHON_USEDEP}]
+		)
+		proxy? (
+			dev-python/pysocks[${PYTHON_USEDEP}]
+		)
+	')
 "
 
 BDEPEND="
-	dev-python/setuptools[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		dev-python/setuptools[${PYTHON_USEDEP}]
+	')
 	dev-libs/openssl
 	test? (
-		dev-python/pytest[${PYTHON_USEDEP}]
-		dev-python/pytest-cov[${PYTHON_USEDEP}]
+		$(python_gen_cond_dep '
+			dev-python/pytest[${PYTHON_USEDEP}]
+			dev-python/pytest-cov[${PYTHON_USEDEP}]
+		')
 	)
-"
-
-RDEPEND+="
-	dev-libs/openssl
-"
-
-PDEPEND="
-	www-servers/gunicorn[${PYTHON_USEDEP}]
 "
 
 src_prepare() {
@@ -86,7 +85,6 @@ src_prepare() {
 	sed -i '1s|^#!/usr/bin/env python3|#!/usr/bin/python3|' \
 		utils/searxng.sh || die
 
-	# Create minimal settings for build time - setup.py reads brand.* URLs
 	mkdir -p "${S}/.build-settings" || die
 	cat > "${S}/.build-settings/settings.yml" <<'EOF' || die
 brand:
@@ -96,7 +94,6 @@ EOF
 }
 
 src_compile() {
-	# SearXNG needs a settings file to build - create minimal one in sandbox
 	mkdir -p "${T}/etc/searxng" || die
 	cat > "${T}/etc/searxng/settings.yml" <<'EOF' || die
 use_default_settings: true
@@ -105,24 +102,19 @@ brand:
   issue_url: https://github.com/searxng/searxng/issues
 EOF
 
-	# Disable /etc/searxng check and use our sandboxed settings
 	export SEARXNG_DISABLE_ETC_SETTINGS=1
 	export SEARXNG_SETTINGS_PATH="${T}/etc/searxng/settings.yml"
 
-	# Freeze version from git so SearXNG doesn't try to call git at runtime
-	# This creates searx/version_frozen.py with the version baked in
-	cd "${S}" && python3 -m searx.version freeze || die "Failed to freeze version"
+	cd "${S}" && "${EPYTHON}" -m searx.version freeze || die "Failed to freeze version"
 
 	distutils-r1_src_compile
 }
-
 
 python_install_all() {
 	distutils-r1_python_install_all
 
 	keepdir /usr/share/searxng
 
-	# Static and templates are under searx/ subdirectory
 	if [[ -d "${S}/searx/static" ]]; then
 		insinto /usr/share/searxng
 		doins -r "${S}/searx/static"
@@ -141,17 +133,14 @@ python_install_all() {
 
 	dodoc AUTHORS.rst CHANGELOG.rst CONTRIBUTING.rst README.rst
 
-	# Install configs
 	insinto /usr/share/searxng
 	doins "${FILESDIR}/limiter.toml"
 	newins "${FILESDIR}/settings.yml" settings.yml.example
 
-	# Only install settings.yml if it doesn't exist (preserves secret key)
 	if [[ ! -f "${EROOT}/etc/searxng/settings.yml" ]]; then
 		insinto /etc/searxng
 		newins "${FILESDIR}/settings.yml" settings.yml
 
-		# Generate and insert secret key
 		local secret_key=$(openssl rand -hex 32 2>/dev/null || head -c 64 /dev/urandom | xxd -p | head -c 64)
 		sed -i "s/{{SECRET_KEY}}/${secret_key}/g" "${ED}/etc/searxng/settings.yml" || die
 		sed -i "s@{{STATIC_PATH}}@/usr/share/searxng/static@g" "${ED}/etc/searxng/settings.yml" || die
@@ -180,8 +169,6 @@ python_install_all() {
 }
 
 pkg_config() {
-	# CONFIG_PROTECT handles backups automatically
-	# This just updates secret key if needed
 	if [[ -f /etc/searxng/settings.yml ]]; then
 		local current_key=$(grep "^  secret_key:" /etc/searxng/settings.yml 2>/dev/null | grep -o '"[^"]*"' | tail -1 | tr -d '"')
 		if [[ -z "${current_key}" || "${current_key}" == "{{SECRET_KEY}}" ]]; then
