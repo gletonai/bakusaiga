@@ -369,24 +369,23 @@ src_compile() {
 	cd "${S}" || die
 	export maturin_args=(
 		--manifest-path crates/ts-pack-python/Cargo.toml
-		--out-dir "${BUILD_DIR}/install/usr/$(python_get_libdir)/site-packages"
 	)
 	distutils-r1_src_compile
 }
 
 python_compile() {
 	cd "${S}" || die
-	maturin compile ${maturin_args[@]} \
+	maturin build ${maturin_args[@]} \
 		--release \
 		--strip \
 		--target-dir "${Cargo_target_dir:-${WORKDIR}/target}" \
-		|| die "maturin compile failed"
+		|| die "maturin build failed"
 }
 
 python_install() {
-	cd "${S}" || die
-	maturin install ${maturin_args[@]} \
-		--release \
-		--target-dir "${Cargo_target_dir:-${WORKDIR}/target}" \
-		|| die "maturin install failed"
+	local wheel_dir="${Cargo_target_dir:-${WORKDIR}/target}/wheels"
+	local wheel=$(find "${wheel_dir}" -name "*.whl" | sort | tail -1)
+	[[ -f ${wheel} ]] || die "No wheel found in ${wheel_dir}"
+	python -m installer --destdir="${D}" "${wheel}" \
+		|| die "wheel install failed"
 }
