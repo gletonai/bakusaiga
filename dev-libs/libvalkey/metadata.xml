@@ -11,5 +11,7 @@
 	<use>
 		<flag name="ssl">Enable TLS support via OpenSSL</flag>
 		<flag name="examples">Install example source files</flag>
+		<flag name="static-libs">Install static libraries (.a files)</flag>
+		<flag name="test">Enable test suite (requires dev-db/valkey)</flag>
 	</use>
 </pkgmetadata>

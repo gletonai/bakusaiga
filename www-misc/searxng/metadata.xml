@@ -20,5 +20,6 @@
 		<flag name="plugins">Install additional plugins (enabled by default)</flag>
 		<flag name="proxy">Enable SOCKS proxy support via pysocks</flag>
 		<flag name="tor">Install Tor for anonymous searches</flag>
+		<flag name="test">Enable test suite (requires pytest and pytest-cov)</flag>
 	</use>
 </pkgmetadata>
