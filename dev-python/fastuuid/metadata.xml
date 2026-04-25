@@ -9,4 +9,7 @@
 		<remote-id type="pypi">fastuuid</remote-id>
 		<remote-id type="github">thedrow/fastuuid</remote-id>
 	</upstream>
+	<use>
+		<flag name="verify-provenance">Enable verifying SLSA provenance attestations for crates</flag>
+	</use>
 </pkgmetadata>
