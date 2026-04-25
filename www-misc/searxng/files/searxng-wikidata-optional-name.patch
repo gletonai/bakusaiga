@@ -1,0 +1,17 @@
+Handle missing OPTIONAL binding in wikidata SPARQL response.
+
+The SPARQL query uses OPTIONAL { ?item rdfs:label ?name } but the
+python code unconditionally accesses result['name']['value'], which
+fails when no label is returned for a given entity.
+
+--- a/searx/engines/wikidata.py
++++ b/searx/engines/wikidata.py
+@@ -802,6 +802,8 @@ def init(engine_settings=None): # pylint: disable=unused-argument
+     query = QUERY_PROPERTY_NAMES.replace('%ATTRIBUTES%', " ".join(wikidata_property_names))
+     jsonresponse = send_wikidata_query(query, timeout=20)
+     for result in jsonresponse.get('results', {}).get('bindings', {}):
++        if 'name' not in result:
++            continue
+         name = result['name']['value']
+         lang = result['name']['xml:lang']
+         entity_id = result['item']['value'].replace('http://www.wikidata.org/entity/', '')

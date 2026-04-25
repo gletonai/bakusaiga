@@ -20,6 +20,10 @@ RESTRICT="test"
 
 IUSE="redis limiter +plugins proxy tor test"
 
+PATCHES=(
+	"${FILESDIR}/searxng-wikidata-optional-name.patch"
+)
+
 # SearXNG is a service; single-impl ensures it installs under
 # the same Python as gunicorn and other runtime deps.
 RDEPEND="
