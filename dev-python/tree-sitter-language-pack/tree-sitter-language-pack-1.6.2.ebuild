@@ -410,6 +410,8 @@ python_compile() {
 		--strip \
 		--target-dir "${Cargo_target_dir:-${WORKDIR}/target}" \
 		|| die "maturin build failed"
+	# distutils-r1 post-phase checks for this variable.
+	_DISTUTILS_WHL_INSTALLED=1
 }
 
 python_install() {

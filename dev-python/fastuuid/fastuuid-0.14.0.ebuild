@@ -74,6 +74,7 @@ SRC_URI+=" ${CARGO_CRATE_URIS}"
 LICENSE="BSD"
 LICENSE+=" Apache-2.0 Apache-2.0-with-LLVM-exceptions MIT Unicode-3.0"
 SLOT="0"
+IUSE="verify-provenance"
 KEYWORDS="~amd64 ~arm64"
 
 QA_FLAGS_IGNORED="usr/lib.*/py.*/site-packages/fastuuid/fastuuid.*.so"
