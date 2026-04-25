@@ -36,7 +36,7 @@ RDEPEND="
 		>=dev-python/pydantic-2.5[${PYTHON_USEDEP}]
 		>=dev-python/python-dotenv-0.2.0[${PYTHON_USEDEP}]
 		>=dev-python/tiktoken-0.7.0[${PYTHON_USEDEP}]
-		dev-python/tokenizers[${PYTHON_USEDEP}]
+		sci-ml/tokenizers[${PYTHON_SINGLE_USEDEP}]
 	')
 	anthropic? (
 		$(python_gen_cond_dep '

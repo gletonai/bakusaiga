@@ -25,7 +25,7 @@ RDEPEND="
 	>=sci-ml/transformers-4.41.0[${PYTHON_SINGLE_USEDEP}]
 	<sci-ml/transformers-6[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		>=dev-python/huggingface-hub-0.23.0[${PYTHON_USEDEP}]
+		>=sci-ml/huggingface_hub-0.23.0[${PYTHON_USEDEP}]
 		>=dev-python/numpy-1.20.0[${PYTHON_USEDEP}]
 		>=dev-python/scikit-learn-0.22.0[${PYTHON_USEDEP}]
 		>=dev-python/scipy-1.0.0[${PYTHON_USEDEP}]
