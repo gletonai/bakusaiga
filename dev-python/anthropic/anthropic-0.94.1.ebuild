@@ -47,7 +47,7 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="aiohttp bedrock mcp tokenizers vertex"
+IUSE="aiohttp bedrock mcp vertex"
 
 RDEPEND="
 	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
@@ -74,7 +74,6 @@ RDEPEND="
 		>=dev-python/botocore-1.31.57[${PYTHON_USEDEP}]
 	)
 	mcp? ( >=dev-python/mcp-1.0[${PYTHON_USEDEP}] )
-	tokenizers? ( $(python_gen_cond_dep 'sci-ml/tokenizers[${PYTHON_SINGLE_USEDEP}]') )
 	vertex? (
 		>=dev-python/google-auth-2[${PYTHON_USEDEP}]
 		dev-python/requests[${PYTHON_USEDEP}]
