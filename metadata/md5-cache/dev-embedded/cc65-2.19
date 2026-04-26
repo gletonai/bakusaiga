@@ -8,4 +8,4 @@ KEYWORDS=~amd64
 LICENSE=ZLIB
 SLOT=0
 SRC_URI=https://github.com/cc65/cc65/archive/V2.19.tar.gz -> cc65-2.19.tar.gz
-_md5_=8e33eaf7d8dbfb5e805fab533dd3ef49
+_md5_=00b480e1fcfbe82dd10e05d641311c77

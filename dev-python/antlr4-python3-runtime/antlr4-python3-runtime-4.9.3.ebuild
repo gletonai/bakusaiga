@@ -16,5 +16,4 @@ LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
 
-RDEPEND=""
 BDEPEND="dev-python/setuptools[${PYTHON_USEDEP}]"

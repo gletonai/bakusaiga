@@ -10,13 +10,10 @@ HOMEPAGE="https://huggingface.co/ggerganov/whisper.cpp"
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~amd64"
-
-DEPEND=""
-RDEPEND="${DEPEND}"
-BDEPEND=""
 
 S="${WORKDIR}"
+
+KEYWORDS="~amd64"
 
 # Models available
 # Basic models

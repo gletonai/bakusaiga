@@ -26,7 +26,6 @@ SRC_URI="https://downloadarchive.documentfoundation.org/libreoffice/old/${PV}/rp
 LICENSE="GPL-3 GPL-2 LGPL-2.1 MPL-1.1"
 SLOT="0"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~sparc x86"
-IUSE=""
 
 BDEPEND="app-arch/rpm2targz"
 

@@ -12,7 +12,6 @@ SRC_URI="https://bitbucket.org/letonga/mandel/get/v${PV}.tar.gz -> ${P}.tar.gz"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE=""
 
 RDEPEND="
 	dev-qt/qtbase:6[gui,opengl,widgets]

@@ -24,9 +24,9 @@ RDEPEND="
 "
 DEPEND="dev-java/felix-framework:0"
 
-RESTRICT="mirror strip"
-
 S="${WORKDIR}"
+
+RESTRICT="mirror strip"
 
 WEASIS_JAVA_HELPER="/opt/weasis/bin/weasis-java"
 

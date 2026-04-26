@@ -28,7 +28,6 @@ DEPEND="|| (	llvm-core/clang
 	media-libs/vulkan-loader"
 
 RDEPEND="${DEPEND}"
-BDEPEND=""
 
 src_configure() {
     local emesonargs=(
