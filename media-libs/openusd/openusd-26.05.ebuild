@@ -77,9 +77,15 @@ BDEPEND="
 
 RESTRICT="!test? ( test )"
 
-PATCHES=(
-	"${FILESDIR}/${PN}-${PV}-fix-boost-python-string-replace.patch"
-)
+src_prepare() {
+	cmake_src_prepare
+
+	# Fix string(REPLACE) in boost/python CMakeLists.txt: unquoted
+	# multi-line args fail when CMAKE_CXX_FLAGS_<config> is empty.
+	sed -i \
+		'/^    string(REPLACE$/,/^    )$/c\    string(REPLACE "${ndebug_flag}" "" CMAKE_CXX_FLAGS_${config} "${CMAKE_CXX_FLAGS_${config}}")' \
+		"${S}/pxr/external/boost/python/CMakeLists.txt" || die
+}
 
 pkg_setup() {
 	use python && python-single-r1_pkg_setup
