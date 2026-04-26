@@ -121,6 +121,7 @@ src_configure() {
 		-DBUILD_SHARED_LIBS=ON
 		-DCMAKE_INSTALL_LIBDIR=$(get_libdir)
 		-DZLIBNG_DIR="${BUILD_DIR}/cmake"
+		-Dzstd_DIR="${BUILD_DIR}/cmake"
 	)
 	cmake_src_configure
 }
