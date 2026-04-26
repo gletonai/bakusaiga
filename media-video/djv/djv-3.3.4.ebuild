@@ -20,6 +20,7 @@ IUSE="
 	ffmpeg
 	+openexr
 	openimageio
+	+opencolorio
 	openusd
 	+programs
 	qt6
@@ -30,7 +31,7 @@ REQUIRED_USE="
 "
 
 RDEPEND="
-	>=media-libs/tlrender-0.16[sdl2?,sdl3?,ffmpeg?,openexr?,openimageio?,openusd?,qt6?,programs?]
+	>=media-libs/tlrender-0.16[sdl2?,sdl3?,ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,qt6?,programs?]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="

@@ -6,7 +6,7 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<use>
-		<flag name="ocio">Enable OpenColorIO color management support</flag>
+		<flag name="opencolorio">Enable OpenColorIO color management support</flag>
 		<flag name="sdl2">Enable SDL2 support</flag>
 		<flag name="sdl3">Enable SDL3 support</flag>
 		<flag name="jpeg">Enable JPEG I/O support</flag>

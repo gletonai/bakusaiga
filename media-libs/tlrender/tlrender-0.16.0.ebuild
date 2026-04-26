@@ -17,7 +17,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 IUSE="
-	+ocio
+	+opencolorio
 	+sdl2
 	sdl3
 	jpeg
@@ -40,7 +40,7 @@ RDEPEND="
 	sys-libs/minizip-ng:=
 	>=media-libs/opentimelineio-0.15:=
 	media-libs/feather-tk[sdl2?,sdl3?]
-	ocio? ( media-libs/opencolorio )
+	opencolorio? ( media-libs/opencolorio )
 	sdl2? ( media-libs/libsdl2 )
 	sdl3? ( media-libs/libsdl3 )
 	jpeg? ( media-libs/libjpeg-turbo:0= )
@@ -73,18 +73,31 @@ pkg_setup() {
 src_prepare() {
 	cmake_src_prepare
 
-	# minizip-ng's cmake calls find_dependency(ZLIBNG) but zlib-ng
-	# installs its cmake config as zlib-ng-config.cmake, not as
-	# ZLIBNGConfig.cmake. Provide a compat wrapper.
+	# minizip-ng's cmake config calls find_dependency() for
+	# ZLIBNG and zstd, but these don't provide cmake config
+	# files under those names. Create compat wrappers.
+	local libdir="/usr/$(get_libdir)/cmake"
 	mkdir -p "${BUILD_DIR}/cmake" || die
 	cat <<-EOF > "${BUILD_DIR}/cmake/ZLIBNGConfig.cmake"
-		include("/usr/$(get_libdir)/cmake/zlib-ng/zlib-ng-config.cmake")
+		include("${libdir}/zlib-ng/zlib-ng-config.cmake")
+	EOF
+	cat <<-EOF > "${BUILD_DIR}/cmake/zstdConfig.cmake"
+		# zstd in ::gentoo doesn't provide cmake config files.
+		# Minizip-ng only links against it at the C level.
+		if(NOT TARGET zstd::libzstd)
+			add_library(zstd::libzstd SHARED IMPORTED)
+			set_target_properties(zstd::libzstd PROPERTIES
+				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.so"
+				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
+			)
+		endif()
+		set(zstd_FOUND TRUE)
 	EOF
 }
 
 src_configure() {
 	local mycmakeargs=(
-		-DTLRENDER_OCIO=$(usex ocio ON OFF)
+		-DTLRENDER_OCIO=$(usex opencolorio ON OFF)
 		-DTLRENDER_SDL2=$(usex sdl2 ON OFF)
 		-DTLRENDER_SDL3=$(usex sdl3 ON OFF)
 		-DTLRENDER_JPEG=$(usex jpeg ON OFF)
