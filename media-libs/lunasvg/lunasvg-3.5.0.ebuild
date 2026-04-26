@@ -15,6 +15,10 @@ KEYWORDS="~amd64"
 
 IUSE="+examples"
 
+RDEPEND="
+	media-libs/plutovg
+"
+DEPEND="${RDEPEND}"
 BDEPEND="
 	dev-build/cmake
 "
@@ -23,7 +27,7 @@ src_configure() {
 	local mycmakeargs=(
 		-DBUILD_SHARED_LIBS=ON
 		-DLUNASVG_BUILD_EXAMPLES=$(usex examples ON OFF)
-		-DUSE_SYSTEM_PLUTOVG=OFF
+		-DUSE_SYSTEM_PLUTOVG=ON
 	)
 	cmake_src_configure
 }

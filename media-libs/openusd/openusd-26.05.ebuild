@@ -10,6 +10,7 @@ inherit cmake python-single-r1
 DESCRIPTION="Pixar's Universal Scene Description (USD) — efficient, scalable system for authoring, reading, and streaming time-sampled scene description"
 HOMEPAGE="https://openusd.org https://github.com/PixarAnimationStudios/OpenUSD"
 SRC_URI="https://github.com/PixarAnimationStudios/OpenUSD/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+S="${WORKDIR}/OpenUSD-${PV}"
 
 LICENSE="TOSL-1.0"
 SLOT="0"
