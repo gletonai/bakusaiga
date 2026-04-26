@@ -13,10 +13,28 @@ LICENSE="BSD-3-Clause"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# DJV uses tlRender for all media I/O. Feature USE flags (exr, ffmpeg, oiio,
-# etc.) should be set on media-libs/tlrender as desired.
+IUSE="
+	+sdl2
+	sdl3
+	ffmpeg
+	+openexr
+	oiio
+	openusd
+	qt6
+"
+
+REQUIRED_USE="
+	^^ ( sdl2 sdl3 )
+"
+
+# DJV uses tlRender for all media I/O. Feature USE flags are propagated
+# to tlrender so the user can control them from the top-level package.
 RDEPEND="
-	>=media-libs/tlrender-0.16
+	>=media-libs/tlrender-0.16[
+		sdl2?,sdl3?,
+		ffmpeg?,openexr?,oiio?,
+		openusd?,qt6?
+	]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
