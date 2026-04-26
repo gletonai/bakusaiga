@@ -43,6 +43,7 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 BDEPEND="
 	dev-build/cmake
+	virtual/pkgconfig
 "
 
 pkg_setup() {
