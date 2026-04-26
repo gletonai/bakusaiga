@@ -14,12 +14,10 @@ fi
 DESCRIPTION="A C compiler for 6502-based systems"
 HOMEPAGE="https://cc65.github.io/"
 LICENSE="ZLIB"
-IUSE="doc"
 SLOT="0"
+IUSE="doc"
 
-DEPEND=""
-RDEPEND="${DEPEND}"
-BDEPEND="doc? ( app-text/linuxdoc-tools )"
+BDEPEND="doc? ( app-text/linuxdoc-tools app-text/openjade sys-apps/texinfo )"
 
 src_compile() {
 	emake PREFIX="/usr"
