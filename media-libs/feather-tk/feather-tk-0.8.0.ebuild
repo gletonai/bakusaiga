@@ -16,7 +16,6 @@ KEYWORDS="~amd64"
 IUSE="
 	+sdl2
 	sdl3
-	nfd
 	python
 "
 
@@ -30,11 +29,9 @@ RDEPEND="
 	media-libs/libpng:0=
 	sys-libs/zlib
 	media-libs/lunasvg:=
-	media-libs/libglvnd[X?]
-	virtual/opengl
+	media-libs/libglvnd
 	sdl2? ( media-libs/libsdl2 )
 	sdl3? ( media-libs/libsdl3 )
-	nfd? ( dev-libs/nfd )
 	python? (
 		dev-lang/python:3.11
 		dev-python/pybind11
@@ -49,7 +46,7 @@ src_configure() {
 	local mycmakeargs=(
 		-Dftk_SDL2=$(usex sdl2 ON OFF)
 		-Dftk_SDL3=$(usex sdl3 ON OFF)
-		-Dftk_nfd=$(usex nfd ON OFF)
+		-Dftk_nfd=OFF
 		-Dftk_PYTHON=$(usex python ON OFF)
 		-Dftk_TESTS=OFF
 		-Dftk_EXAMPLES=OFF

@@ -6,10 +6,8 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<use>
-		<flag name="opengl">Enable OpenGL support</flag>
 		<flag name="sdl2">Enable SDL2 support</flag>
 		<flag name="sdl3">Enable SDL3 support</flag>
-		<flag name="nfd">Enable native file dialog support</flag>
 		<flag name="python">Enable Python bindings</flag>
 	</use>
 	<upstream>
