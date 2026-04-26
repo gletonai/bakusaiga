@@ -25,7 +25,7 @@ IUSE="
 	+openexr
 	+ffmpeg
 	+oiio
-	usd
+	openusd
 	qt6
 	python
 	programs
@@ -48,7 +48,7 @@ RDEPEND="
 	openexr? ( media-libs/openexr:0= )
 	ffmpeg? ( media-video/ffmpeg )
 	oiio? ( media-libs/openimageio )
-	usd? ( media-libs/openusd )
+	openusd? ( media-libs/openusd )
 	python? (
 		${PYTHON_DEPS}
 		$(python_gen_cond_dep 'dev-python/pybind11[${PYTHON_USEDEP}]')
@@ -82,7 +82,7 @@ src_configure() {
 		-DTLRENDER_FFMPEG_MINIMAL=OFF
 		-DTLRENDER_FFMPEG_PLUGIN=$(usex ffmpeg ON OFF)
 		-DTLRENDER_OIIO=$(usex oiio ON OFF)
-		-DTLRENDER_USD=$(usex usd ON OFF)
+		-DTLRENDER_USD=$(usex openusd ON OFF)
 		-DTLRENDER_QT6=$(usex qt6 ON OFF)
 		-DTLRENDER_PYTHON=$(usex python ON OFF)
 		-DTLRENDER_PROGRAMS=$(usex programs ON OFF)
