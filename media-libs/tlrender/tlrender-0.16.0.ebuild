@@ -95,6 +95,9 @@ src_configure() {
 		-DTLRENDER_BMD=OFF
 		-DBUILD_SHARED_LIBS=ON
 		-DCMAKE_INSTALL_LIBDIR=$(get_libdir)
+		# minizip-ng's cmake config calls find_dependency(ZLIBNG)
+		# but zlib-ng installs as zlib-ng-config.cmake, not ZLIBNGConfig.cmake
+		-DZLIBNG_DIR=/usr/$(get_libdir)/cmake/zlib-ng
 	)
 	cmake_src_configure
 }
