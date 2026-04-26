@@ -6,7 +6,6 @@ EAPI=8
 inherit acct-user
 
 DESCRIPTION="A user for ollama"
-LICENSE="MIT"
 SLOT="0"
 
 ACCT_USER_ID=-1

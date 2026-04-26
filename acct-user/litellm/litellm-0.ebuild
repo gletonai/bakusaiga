@@ -6,8 +6,6 @@ EAPI=8
 inherit acct-user
 
 DESCRIPTION="User for LiteLLM proxy service"
-HOMEPAGE="https://github.com/BerriAI/litellm"
-LICENSE="MIT"
 SLOT="0"
 
 ACCT_USER_ID="-1"

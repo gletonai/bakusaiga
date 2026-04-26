@@ -6,8 +6,6 @@ EAPI=8
 inherit acct-group
 
 DESCRIPTION="Group for LiteLLM proxy service"
-HOMEPAGE="https://github.com/BerriAI/litellm"
-LICENSE="MIT"
 SLOT="0"
 
 ACCT_GROUP_ID="-1"

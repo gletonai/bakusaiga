@@ -6,8 +6,6 @@ EAPI=8
 inherit acct-user
 
 DESCRIPTION="User for SearXNG metasearch engine"
-HOMEPAGE="https://docs.searxng.org/"
-LICENSE="GPL-2"
 SLOT="0"
 
 ACCT_USER_ID="-1"

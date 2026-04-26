@@ -6,7 +6,6 @@ EAPI=8
 inherit acct-group
 
 DESCRIPTION="A group for OpenLinkHub"
-LICENSE="GPL-3"
 SLOT="0"
 
 ACCT_GROUP_ID=565
