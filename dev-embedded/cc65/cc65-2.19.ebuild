@@ -21,7 +21,7 @@ BDEPEND="doc? ( app-text/linuxdoc-tools app-text/openjade sys-apps/texinfo )"
 
 src_compile() {
 	emake PREFIX="/usr"
-	use doc && emake -C doc
+	use doc && emake -C doc html
 }
 
 src_install() {
