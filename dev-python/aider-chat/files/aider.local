@@ -21,6 +21,10 @@ env CLAUDE_CODE_SUBAGENT_MODEL=kimi-k2.6:cloud
 env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
 env ANTHROPIC_AUTH_TOKEN=ollama
 
+# Aider model (uses Ollama local LLM, no API key needed)
+env AIDER_MODEL=ollama/qwen3
+env OLLAMA_API_BASE=http://127.0.0.1:11434
+
 # =============================================================================
 # PORTAGE READ-ONLY ACCESS (as portage group member)
 # =============================================================================
