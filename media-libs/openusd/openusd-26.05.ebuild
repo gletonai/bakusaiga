@@ -150,4 +150,11 @@ src_install() {
 		mv "${ED}/usr/plugin/"* "${ED}/usr/$(get_libdir)/usd/" || die
 		rmdir "${ED}/usr/plugin" || die
 	fi
+
+	# OpenUSD cmake scripts hardcode "lib" as the install directory
+	# ignoring CMAKE_INSTALL_LIBDIR. Move everything to the correct
+	# multilib path.
+	if [[ -d "${ED}/usr/lib" && ! -e "${ED}/usr/$(get_libdir)" ]]; then
+		mv "${ED}/usr/lib" "${ED}/usr/$(get_libdir)" || die
+	fi
 }
