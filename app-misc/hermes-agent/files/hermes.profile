@@ -10,7 +10,7 @@
 # SECURITY: Blocks home directory modification, restricts to Projects
 
 # Persistent local customizations
-include hermes-agent.local
+include hermes.local
 
 # Persistent global definitions
 include globals.local
@@ -54,6 +54,7 @@ blacklist ${HOME}/.config/chromium
 blacklist ${HOME}/.config/google-chrome
 
 include disable-common.inc
+include disable-devel.inc
 include disable-exec.inc
 include disable-interpreters.inc
 include disable-programs.inc
