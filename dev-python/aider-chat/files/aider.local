@@ -39,11 +39,19 @@ read-only /var/cache/distfiles
 read-only /var/cache/binpkgs
 
 # =============================================================================
-# OPTIONAL: Additional custom paths (uncomment as needed)
+# AIDER CONFIG PATHS
 # =============================================================================
 
+# Aider stores its config under ~/.aider*
+# The profile already allows: noblacklist ${HOME}/.aider*
+# Uncomment below if you need additional directories outside ~/Projects:
 # noblacklist ${HOME}/custom-projects
 # read-only ${HOME}/custom-config
+
+# Other AI tool configs Aider may read
+# noblacklist ${HOME}/.claude
+# noblacklist ${HOME}/.ollama
+# noblacklist ${HOME}/.codex
 
 # Additional restrictions
 # blacklist ${HOME}/sensitive-data

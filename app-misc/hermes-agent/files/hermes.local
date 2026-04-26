@@ -39,11 +39,19 @@ read-only /var/cache/distfiles
 read-only /var/cache/binpkgs
 
 # =============================================================================
-# OPTIONAL: Additional custom paths (uncomment as needed)
+# HERMES CONFIG PATHS
 # =============================================================================
 
+# Hermes stores its config and state under ~/.hermes/
+# The profile already allows: noblacklist ${HOME}/.hermes
+# Uncomment below if you need additional directories outside ~/Projects:
 # noblacklist ${HOME}/custom-projects
 # read-only ${HOME}/custom-config
+
+# Other AI tool configs Hermes may read
+# noblacklist ${HOME}/.claude
+# noblacklist ${HOME}/.ollama
+# noblacklist ${HOME}/.codex
 
 # Additional restrictions
 # blacklist ${HOME}/sensitive-data
