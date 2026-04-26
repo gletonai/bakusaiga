@@ -22,7 +22,7 @@ IUSE="
 	jpeg
 	tiff
 	png
-	exr
+	+openexr
 	+ffmpeg
 	+oiio
 	usd
@@ -45,9 +45,10 @@ RDEPEND="
 	jpeg? ( media-libs/libjpeg-turbo:0= )
 	tiff? ( media-libs/tiff:0= )
 	png? ( media-libs/libpng:0= )
-	exr? ( media-libs/openexr:0= )
+	openexr? ( media-libs/openexr:0= )
 	ffmpeg? ( media-video/ffmpeg )
 	oiio? ( media-libs/openimageio )
+	usd? ( media-libs/openusd )
 	python? (
 		${PYTHON_DEPS}
 		$(python_gen_cond_dep 'dev-python/pybind11[${PYTHON_USEDEP}]')
@@ -76,7 +77,7 @@ src_configure() {
 		-DTLRENDER_JPEG=$(usex jpeg ON OFF)
 		-DTLRENDER_TIFF=$(usex tiff ON OFF)
 		-DTLRENDER_PNG=$(usex png ON OFF)
-		-DTLRENDER_EXR=$(usex exr ON OFF)
+		-DTLRENDER_EXR=$(usex openexr ON OFF)
 		-DTLRENDER_FFMPEG=$(usex ffmpeg ON OFF)
 		-DTLRENDER_FFMPEG_MINIMAL=OFF
 		-DTLRENDER_FFMPEG_PLUGIN=$(usex ffmpeg ON OFF)

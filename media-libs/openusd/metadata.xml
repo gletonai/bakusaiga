@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<use>
+		<flag name="imaging">Build imaging components (OpenGL, GPU acceleration)</flag>
+		<flag name="python">Enable Python bindings</flag>
+		<flag name="tools">Build commandline tools (usdcat, usdchecker, usddiff, etc.)</flag>
+		<flag name="validation">Build USD validation library and core validators</flag>
+		<flag name="usdview">Build usdview GUI application (requires python)</flag>
+		<flag name="opencolorio">Build OpenColorIO imaging plugin</flag>
+		<flag name="openimageio">Build OpenImageIO imaging plugin</flag>
+		<flag name="embree">Build Embree ray tracing imaging plugin</flag>
+		<flag name="openvdb">Enable OpenVDB volume support</flag>
+		<flag name="opensubdiv">Build with OpenSubdiv GPU subdivision surface support</flag>
+		<flag name="ptex">Enable Ptex texture map support</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">PixarAnimationStudios/OpenUSD</remote-id>
+	</upstream>
+</pkgmetadata>
