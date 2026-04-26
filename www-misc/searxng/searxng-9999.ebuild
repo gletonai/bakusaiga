@@ -16,9 +16,8 @@ EGIT_REPO_URI="https://github.com/searxng/searxng.git"
 LICENSE="AGPL-3"
 SLOT="0"
 
-RESTRICT="test"
-
 IUSE="redis limiter +plugins proxy tor test"
+RESTRICT="test"
 
 PATCHES=(
 	"${FILESDIR}/searxng-wikidata-optional-name.patch"

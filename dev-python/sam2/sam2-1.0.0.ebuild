@@ -20,6 +20,8 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
+S="${WORKDIR}/sam2-${COMMIT_SHA}"
+
 IUSE="cuda huggingface notebooks"
 
 RDEPEND="
@@ -51,8 +53,6 @@ DEPEND="${RDEPEND}
 	cuda? ( dev-util/nvidia-cuda-toolkit )
 "
 BDEPEND="${DISTUTILS_DEPS}"
-
-S="${WORKDIR}/sam2-${COMMIT_SHA}"
 
 src_configure() {
 	if use cuda; then
