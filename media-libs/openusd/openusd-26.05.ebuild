@@ -49,7 +49,7 @@ RDEPEND="
 		opencolorio? ( media-libs/opencolorio )
 		openimageio? ( media-libs/openimageio )
 		embree? ( media-libs/embree )
-		openvdb? ( media-libs/openvdb )
+		openvdb? ( media-gfx/openvdb )
 	)
 	usdview? (
 		$(python_gen_cond_dep '
