@@ -6,7 +6,13 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<use>
-		<flag name="test">Run tests</flag>
+		<flag name="sdl2">Use SDL2 for windowing and input</flag>
+		<flag name="sdl3">Use SDL3 for windowing and input</flag>
+		<flag name="ffmpeg">Enable FFmpeg-based media I/O</flag>
+		<flag name="openexr">Enable OpenEXR image I/O</flag>
+		<flag name="openimageio">Enable OpenImageIO image I/O</flag>
+		<flag name="openusd">Enable Pixar USD scene format support</flag>
+		<flag name="qt6">Enable Qt6 GUI toolkit support</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">grizzlypeak3d/DJV</remote-id>

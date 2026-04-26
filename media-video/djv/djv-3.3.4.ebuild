@@ -18,7 +18,7 @@ IUSE="
 	sdl3
 	ffmpeg
 	+openexr
-	oiio
+	openimageio
 	openusd
 	qt6
 "
@@ -28,7 +28,7 @@ REQUIRED_USE="
 "
 
 RDEPEND="
-	>=media-libs/tlrender-0.16[sdl2?,sdl3?,ffmpeg?,openexr?,oiio?,openusd?,qt6?]
+	>=media-libs/tlrender-0.16[sdl2?,sdl3?,ffmpeg?,openexr?,openimageio?,openusd?,qt6?]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="

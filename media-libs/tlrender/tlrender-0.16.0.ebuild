@@ -24,7 +24,7 @@ IUSE="
 	png
 	+openexr
 	+ffmpeg
-	+oiio
+	+openimageio
 	openusd
 	qt6
 	python
@@ -47,7 +47,7 @@ RDEPEND="
 	png? ( media-libs/libpng:0= )
 	openexr? ( media-libs/openexr:0= )
 	ffmpeg? ( media-video/ffmpeg )
-	oiio? ( media-libs/openimageio )
+	openimageio? ( media-libs/openimageio )
 	openusd? ( media-libs/openusd )
 	python? (
 		${PYTHON_DEPS}
@@ -81,7 +81,7 @@ src_configure() {
 		-DTLRENDER_FFMPEG=$(usex ffmpeg ON OFF)
 		-DTLRENDER_FFMPEG_MINIMAL=OFF
 		-DTLRENDER_FFMPEG_PLUGIN=$(usex ffmpeg ON OFF)
-		-DTLRENDER_OIIO=$(usex oiio ON OFF)
+		-DTLRENDER_OIIO=$(usex openimageio ON OFF)
 		-DTLRENDER_USD=$(usex openusd ON OFF)
 		-DTLRENDER_QT6=$(usex qt6 ON OFF)
 		-DTLRENDER_PYTHON=$(usex python ON OFF)
