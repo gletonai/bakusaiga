@@ -50,6 +50,17 @@ pkg_setup() {
 	use python && python-single-r1_pkg_setup
 }
 
+src_prepare() {
+	cmake_src_prepare
+
+	# SDL3 >= 3.4.0 renamed SDL_TRUE/SDL_FALSE to true/false.
+	# feather-tk 0.8.0 uses the old enum names.
+	sed -i \
+		-e 's/SDL_TRUE/true/g' \
+		-e 's/SDL_FALSE/false/g' \
+		"${S}/lib/ftk/GL/Window.cpp" || die
+}
+
 src_configure() {
 	local mycmakeargs=(
 		-Dftk_SDL2=$(usex sdl2 ON OFF)
