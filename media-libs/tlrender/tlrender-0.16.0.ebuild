@@ -1,0 +1,90 @@
+# Copyright 1999-2025 Gentoo Authors
+# Distributed under the terms of the BSD-3-Clause License
+
+EAPI=8
+
+inherit cmake
+
+DESCRIPTION="Open source library for building playback and review applications for visual effects, film, and animation"
+HOMEPAGE="https://github.com/grizzlypeak3d/tlRender"
+SRC_URI="https://github.com/grizzlypeak3d/tlRender/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
+
+LICENSE="BSD-3-Clause"
+SLOT="0"
+KEYWORDS="~amd64"
+
+IUSE="
+	+ocio
+	+sdl2
+	sdl3
+	jpeg
+	tiff
+	png
+	exr
+	+ffmpeg
+	+oiio
+	usd
+	qt6
+	python
+	programs
+	tests
+"
+
+RDEPEND="
+	>=dev-libs/imath-3.1:0=
+	dev-cpp/nlohmann_json
+	sys-libs/zlib
+	sys-libs/minizip-ng:=
+	>=media-libs/opentimelineio-0.15:=
+	media-libs/feather-tk[sdl2?,sdl3?]
+	ocio? ( media-libs/opencolorio )
+	sdl2? ( media-libs/libsdl2 )
+	sdl3? ( media-libs/libsdl3 )
+	jpeg? ( media-libs/libjpeg-turbo:0= )
+	tiff? ( media-libs/tiff:0= )
+	png? ( media-libs/libpng:0= )
+	exr? ( media-libs/openexr:0= )
+	ffmpeg? ( media-video/ffmpeg )
+	oiio? ( media-libs/openimageio )
+	python? (
+		dev-lang/python:3.11
+		dev-python/pybind11
+	)
+"
+DEPEND="${RDEPEND}"
+BDEPEND="
+	dev-build/cmake
+	virtual/pkgconfig
+"
+
+REQUIRED_USE="
+	^^ ( sdl2 sdl3 )
+"
+
+src_configure() {
+	local mycmakeargs=(
+		-DTLRENDER_OCIO=$(usex ocio ON OFF)
+		-DTLRENDER_SDL2=$(usex sdl2 ON OFF)
+		-DTLRENDER_SDL3=$(usex sdl3 ON OFF)
+		-DTLRENDER_JPEG=$(usex jpeg ON OFF)
+		-DTLRENDER_TIFF=$(usex tiff ON OFF)
+		-DTLRENDER_PNG=$(usex png ON OFF)
+		-DTLRENDER_EXR=$(usex exr ON OFF)
+		-DTLRENDER_FFMPEG=$(usex ffmpeg ON OFF)
+		-DTLRENDER_FFMPEG_MINIMAL=OFF
+		-DTLRENDER_FFMPEG_PLUGIN=$(usex ffmpeg ON OFF)
+		-DTLRENDER_OIIO=$(usex oiio ON OFF)
+		-DTLRENDER_USD=$(usex usd ON OFF)
+		-DTLRENDER_QT6=$(usex qt6 ON OFF)
+		-DTLRENDER_PYTHON=$(usex python ON OFF)
+		-DTLRENDER_PROGRAMS=$(usex programs ON OFF)
+		-DTLRENDER_TESTS=$(usex tests ON OFF)
+		-DTLRENDER_EXAMPLES=$(usex tests ON OFF)
+		-DTLRENDER_NET=OFF
+		-DTLRENDER_WMF=OFF
+		-DTLRENDER_AVF=OFF
+		-DTLRENDER_BMD=OFF
+		-DBUILD_SHARED_LIBS=ON
+	)
+	cmake_src_configure
+}

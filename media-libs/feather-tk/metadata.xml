@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<use>
+		<flag name="opengl">Enable OpenGL support</flag>
+		<flag name="sdl2">Enable SDL2 support</flag>
+		<flag name="sdl3">Enable SDL3 support</flag>
+		<flag name="nfd">Enable native file dialog support</flag>
+		<flag name="python">Enable Python bindings</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">grizzlypeak3d/feather-tk</remote-id>
+	</upstream>
+</pkgmetadata>

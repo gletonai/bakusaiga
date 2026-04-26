@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<use>
+		<flag name="ocio">Enable OpenColorIO color management support</flag>
+		<flag name="sdl2">Enable SDL2 support</flag>
+		<flag name="sdl3">Enable SDL3 support</flag>
+		<flag name="jpeg">Enable JPEG I/O support</flag>
+		<flag name="tiff">Enable TIFF I/O support</flag>
+		<flag name="png">Enable PNG I/O support</flag>
+		<flag name="exr">Enable OpenEXR I/O support</flag>
+		<flag name="ffmpeg">Enable FFmpeg I/O support</flag>
+		<flag name="oiio">Enable OpenImageIO support</flag>
+		<flag name="usd">Enable USD (Pixar Universal Scene Description) support</flag>
+		<flag name="qt6">Enable Qt6 support</flag>
+		<flag name="python">Enable Python bindings</flag>
+		<flag name="programs">Build command-line tools (tlbake, tlplay)</flag>
+		<flag name="tests">Build and run tests</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">grizzlypeak3d/tlRender</remote-id>
+	</upstream>
+</pkgmetadata>
