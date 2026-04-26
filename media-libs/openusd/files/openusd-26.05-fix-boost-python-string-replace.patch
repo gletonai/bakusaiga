@@ -1,0 +1,14 @@
+--- a/pxr/external/boost/python/CMakeLists.txt
++++ b/pxr/external/boost/python/CMakeLists.txt
+@@ -14,10 +14,7 @@ else()
+ endif()
+ 
+ foreach(config RELEASE RELWITHDEBINFO MINSIZEREL)
+-    string(REPLACE
+-        ${ndebug_flag} ""
+-        CMAKE_CXX_FLAGS_${config} CMAKE_CXX_FLAGS_${config}
+-    )
++    string(REPLACE "${ndebug_flag}" "" CMAKE_CXX_FLAGS_${config} "${CMAKE_CXX_FLAGS_${config}}")
+ endforeach()
+ 
+ pxr_library(python
