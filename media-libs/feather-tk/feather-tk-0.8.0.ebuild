@@ -74,13 +74,3 @@ src_configure() {
 	)
 	cmake_src_configure
 }
-
-src_install() {
-	cmake_src_install
-
-	# feather-tk cmake hardcodes "lib" path, move to correct
-	# multilib directory if needed.
-	if [[ -d "${ED}/usr/lib" && ! -e "${ED}/usr/$(get_libdir)" ]]; then
-		mv "${ED}/usr/lib" "${ED}/usr/$(get_libdir)" || die
-	fi
-}
