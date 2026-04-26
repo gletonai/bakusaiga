@@ -25,7 +25,7 @@ REQUIRED_USE="
 
 RDEPEND="
 	dev-cpp/nlohmann_json
-	media-gfx/freetype
+	media-libs/freetype
 	media-libs/libpng:0=
 	sys-libs/zlib
 	media-libs/lunasvg:=
