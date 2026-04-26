@@ -94,6 +94,7 @@ pkg_setup() {
 src_configure() {
 	local mycmakeargs=(
 		-DBUILD_SHARED_LIBS=ON
+		-DCMAKE_INSTALL_LIBDIR=$(get_libdir)
 		-DPXR_BUILD_MONOLITHIC=OFF
 		-DPXR_ENABLE_PYTHON_SUPPORT=$(usex python ON OFF)
 		-DPXR_BUILD_IMAGING=$(usex imaging ON OFF)
@@ -119,18 +120,34 @@ src_configure() {
 src_install() {
 	cmake_src_install
 
-	# The pxrConfig.cmake is installed to the install prefix root by upstream.
-	# Move it to the standard cmake location.
+	# Upstream installs pxrConfig.cmake to the install prefix root,
+	# cmake targets to /usr/cmake, and plugins to /usr/plugin.
+	# Move everything to the standard Gentoo locations.
+
+	# pxrConfig.cmake at prefix root
 	if [[ -f "${ED}/pxrConfig.cmake" ]]; then
 		mkdir -p "${ED}/usr/share/cmake/pxr" || die
 		mv "${ED}/pxrConfig.cmake" "${ED}/usr/share/cmake/pxr/" || die
 	fi
 
-	# The pxrTargets.cmake export is installed to cmake/ by upstream.
-	# Move it to standard location as well.
+	# cmake/ dir at prefix root (pxrTargets.cmake etc.)
 	if [[ -d "${ED}/cmake" ]]; then
 		mkdir -p "${ED}/usr/share/cmake/pxr" || die
 		mv "${ED}/cmake/"* "${ED}/usr/share/cmake/pxr/" || die
 		rmdir "${ED}/cmake" || die
+	fi
+
+	# /usr/cmake -> /usr/share/cmake/pxr
+	if [[ -d "${ED}/usr/cmake" ]]; then
+		mkdir -p "${ED}/usr/share/cmake/pxr" || die
+		mv "${ED}/usr/cmake/"* "${ED}/usr/share/cmake/pxr/" || die
+		rmdir "${ED}/usr/cmake" || die
+	fi
+
+	# /usr/plugin -> /usr/$(get_libdir)/usd (common convention)
+	if [[ -d "${ED}/usr/plugin" ]]; then
+		mkdir -p "${ED}/usr/$(get_libdir)/usd" || die
+		mv "${ED}/usr/plugin/"* "${ED}/usr/$(get_libdir)/usd/" || die
+		rmdir "${ED}/usr/plugin" || die
 	fi
 }
