@@ -26,7 +26,6 @@ IUSE="
 	openimageio
 	embree
 	openvdb
-	opensubdiv
 	ptex
 	test
 "
@@ -36,21 +35,32 @@ REQUIRED_USE="
 	usdview? ( python )
 "
 
+# Notes on required deps:
+# - OpenSubdiv and X11 are required unconditionally when imaging=ON
+#   (upstream CMake calls find_package(OpenSubdiv) / find_package(X11)
+#    outside any option guards)
+# - Imath is required when openimageio or openvdb is enabled
+# - Boost is required when openvdb is enabled
 RDEPEND="
 	dev-cpp/tbb:=
 	sys-libs/zlib
+	dev-libs/imath:=
 	python? (
 		${PYTHON_DEPS}
 		$(python_gen_cond_dep 'dev-python/jinja2[${PYTHON_USEDEP}]')
 	)
 	imaging? (
 		media-libs/libglvnd
-		opensubdiv? ( media-libs/opensubdiv )
+		media-libs/opensubdiv
+		x11-libs/libX11
 		ptex? ( media-libs/ptex )
 		opencolorio? ( media-libs/opencolorio )
 		openimageio? ( media-libs/openimageio )
 		embree? ( media-libs/embree )
-		openvdb? ( media-gfx/openvdb )
+		openvdb? (
+			media-gfx/openvdb
+			dev-libs/boost
+		)
 	)
 	usdview? (
 		$(python_gen_cond_dep '

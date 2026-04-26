@@ -16,7 +16,7 @@ KEYWORDS="~amd64"
 IUSE="+examples"
 
 RDEPEND="
-	media-libs/plutovg
+	>=media-libs/plutovg-1.3.0
 "
 DEPEND="${RDEPEND}"
 BDEPEND="

@@ -15,7 +15,6 @@
 		<flag name="openimageio">Build OpenImageIO imaging plugin</flag>
 		<flag name="embree">Build Embree ray tracing imaging plugin</flag>
 		<flag name="openvdb">Enable OpenVDB volume support</flag>
-		<flag name="opensubdiv">Build with OpenSubdiv GPU subdivision surface support</flag>
 		<flag name="ptex">Enable Ptex texture map support</flag>
 		<flag name="test">Build and run tests</flag>
 	</use>
