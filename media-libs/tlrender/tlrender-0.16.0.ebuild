@@ -70,6 +70,18 @@ pkg_setup() {
 	use python && python-single-r1_pkg_setup
 }
 
+src_prepare() {
+	cmake_src_prepare
+
+	# minizip-ng's cmake calls find_dependency(ZLIBNG) but zlib-ng
+	# installs its cmake config as zlib-ng-config.cmake, not as
+	# ZLIBNGConfig.cmake. Provide a compat wrapper.
+	mkdir -p "${BUILD_DIR}/cmake" || die
+	cat <<-EOF > "${BUILD_DIR}/cmake/ZLIBNGConfig.cmake"
+		include("/usr/$(get_libdir)/cmake/zlib-ng/zlib-ng-config.cmake")
+	EOF
+}
+
 src_configure() {
 	local mycmakeargs=(
 		-DTLRENDER_OCIO=$(usex ocio ON OFF)
@@ -95,9 +107,7 @@ src_configure() {
 		-DTLRENDER_BMD=OFF
 		-DBUILD_SHARED_LIBS=ON
 		-DCMAKE_INSTALL_LIBDIR=$(get_libdir)
-		# minizip-ng's cmake config calls find_dependency(ZLIBNG)
-		# but zlib-ng installs as zlib-ng-config.cmake, not ZLIBNGConfig.cmake
-		-DZLIBNG_DIR=/usr/$(get_libdir)/cmake/zlib-ng
+		-DZLIBNG_DIR="${BUILD_DIR}/cmake"
 	)
 	cmake_src_configure
 }
