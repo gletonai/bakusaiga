@@ -3,7 +3,9 @@
 
 EAPI=8
 
-inherit cmake
+PYTHON_COMPAT=( python3_{11..13} )
+
+inherit cmake python-single-r1
 
 DESCRIPTION="A lightweight C++ toolkit for building professional tools for film, VFX, and animation"
 HOMEPAGE="https://github.com/grizzlypeak3d/feather-tk"
@@ -21,6 +23,7 @@ IUSE="
 
 REQUIRED_USE="
 	^^ ( sdl2 sdl3 )
+	python? ( ${PYTHON_REQUIRED_USE} )
 "
 
 RDEPEND="
@@ -33,14 +36,18 @@ RDEPEND="
 	sdl2? ( media-libs/libsdl2 )
 	sdl3? ( media-libs/libsdl3 )
 	python? (
-		dev-lang/python:3.11
-		dev-python/pybind11
+		${PYTHON_DEPS}
+		$(python_gen_cond_dep 'dev-python/pybind11[${PYTHON_USEDEP}]')
 	)
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
 	dev-build/cmake
 "
+
+pkg_setup() {
+	use python && python-single-r1_pkg_setup
+}
 
 src_configure() {
 	local mycmakeargs=(
