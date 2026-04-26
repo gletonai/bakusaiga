@@ -26,6 +26,7 @@ BDEPEND="
 src_configure() {
 	local mycmakeargs=(
 		-DBUILD_SHARED_LIBS=ON
+		-DCMAKE_INSTALL_LIBDIR=$(get_libdir)
 		-DLUNASVG_BUILD_EXAMPLES=$(usex examples ON OFF)
 		-DUSE_SYSTEM_PLUTOVG=ON
 	)

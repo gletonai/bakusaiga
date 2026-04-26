@@ -63,13 +63,14 @@ src_prepare() {
 
 src_configure() {
 	local mycmakeargs=(
+		-DBUILD_SHARED_LIBS=ON
+		-DCMAKE_INSTALL_LIBDIR=$(get_libdir)
 		-Dftk_SDL2=$(usex sdl2 ON OFF)
 		-Dftk_SDL3=$(usex sdl3 ON OFF)
 		-Dftk_nfd=OFF
 		-Dftk_PYTHON=$(usex python ON OFF)
 		-Dftk_TESTS=OFF
 		-Dftk_EXAMPLES=OFF
-		-DBUILD_SHARED_LIBS=ON
 	)
 	cmake_src_configure
 }
