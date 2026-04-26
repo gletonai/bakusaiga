@@ -31,7 +31,7 @@ IUSE="
 "
 
 RDEPEND="
-	>=dev-libs/imath-3.1:0=
+	dev-libs/imath:=
 	dev-cpp/nlohmann_json
 	sys-libs/zlib
 	sys-libs/minizip-ng:=
