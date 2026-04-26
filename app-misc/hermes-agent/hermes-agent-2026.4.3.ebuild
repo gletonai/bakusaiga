@@ -46,6 +46,7 @@ RDEPEND="
 		cli? (
 			dev-python/prompt-toolkit[${PYTHON_USEDEP}]
 		)
+		dev-python/fire[${PYTHON_USEDEP}]
 		whatsapp? (
 			dev-python/requests[${PYTHON_USEDEP}]
 			dev-python/cryptography[${PYTHON_USEDEP}]

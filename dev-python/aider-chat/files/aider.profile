@@ -77,7 +77,7 @@ blacklist ${HOME}/.config/chromium
 blacklist ${HOME}/.config/google-chrome
 
 include disable-common.inc
-disable-devel.inc
+include disable-devel.inc
 include disable-exec.inc
 include disable-interpreters.inc
 include disable-programs.inc
