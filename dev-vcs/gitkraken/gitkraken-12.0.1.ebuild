@@ -11,12 +11,11 @@ HOMEPAGE="https://www.gitkraken.com"
 DL_HASH="3CY095FAtaVm91CFbAoSvS1qbZe"
 SRC_URI="https://release.gitkraken.dev/gkd/production/normal/linux/x64/${PV}/${DL_HASH}/gitkraken-amd64.deb -> GitKraken-v${PV}.deb"
 
+LICENSE="EULA"
 SLOT="0"
 KEYWORDS="~amd64"
-RESTRICT="strip"
-
-# USE flags
 IUSE="gnome kde"
+RESTRICT="strip"
 
 S="${WORKDIR}"
 
@@ -65,13 +64,8 @@ PATCHES=(
 	"${FILESDIR}/desktop-file.patch"
 )
 
-#TODO: ???
-LICENSE="EULA"
-
 QA_FLAGS_IGNORED=".*"
 QA_PREBUILT="*"
-
-S="${WORKDIR}"
 
 src_install() {
 	mv "${S}"/usr/share/doc/gitkraken "${S}"/usr/share/doc/"${PF}"
