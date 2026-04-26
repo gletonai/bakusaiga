@@ -11,7 +11,7 @@
 # SECURITY: Restricts to Projects directory, blocks sensitive files
 
 # Persistent local customizations
-include aider-chat.local
+include aider.local
 
 # Persistent global definitions
 include globals.local

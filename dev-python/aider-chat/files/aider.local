@@ -1,0 +1,55 @@
+# Persistent local customizations for aider.profile
+# Place this file in ~/.config/firejail/aider.local or /etc/firejail/aider.local
+
+# =============================================================================
+# MODEL CONFIGURATION (mirrored from claude.local)
+# =============================================================================
+
+# Opus  = deep reasoning, complex debugging, hard problems
+env ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-flash:cloud
+
+# Sonnet = general coding, chat, most work
+env ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k2.6:cloud
+
+# Haiku = quick lookups, simple completions, lightweight tasks
+env ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3:latest
+
+# Subagents = parallel background tasks (search, read, summarize)
+env CLAUDE_CODE_SUBAGENT_MODEL=kimi-k2.6:cloud
+
+# API configuration
+env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
+env ANTHROPIC_AUTH_TOKEN=ollama
+
+# =============================================================================
+# PORTAGE READ-ONLY ACCESS (as portage group member)
+# =============================================================================
+
+# Allow reading portage directories
+noblacklist /var/db/repos
+noblacklist /etc/portage
+noblacklist /var/cache/distfiles
+noblacklist /var/cache/binpkgs
+
+# Keep portage directories strictly read-only (no writing to system ebuilds)
+# NOTE: These must come BEFORE the read-write exception for bakusaiga
+read-only /var/db/repos
+read-only /etc/portage
+read-only /var/cache/distfiles
+read-only /var/cache/binpkgs
+
+# =============================================================================
+# OPTIONAL: Additional custom paths (uncomment as needed)
+# =============================================================================
+
+# noblacklist ${HOME}/custom-projects
+# read-only ${HOME}/custom-config
+
+# Additional restrictions
+# blacklist ${HOME}/sensitive-data
+
+# =============================================================================
+# OTHER ENVIRONMENT VARIABLES (examples)
+# =============================================================================
+
+#env WHATEVER=1
