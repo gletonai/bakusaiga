@@ -154,7 +154,10 @@ src_install() {
 	# OpenUSD cmake scripts hardcode "lib" as the install directory
 	# ignoring CMAKE_INSTALL_LIBDIR. Move everything to the correct
 	# multilib path.
-	if [[ -d "${ED}/usr/lib" && ! -e "${ED}/usr/$(get_libdir)" ]]; then
-		mv "${ED}/usr/lib" "${ED}/usr/$(get_libdir)" || die
+	local libdir_target="${ED}/usr/$(get_libdir)"
+	if [[ -d "${ED}/usr/lib" && "${ED}/usr/lib" != "${libdir_target}" ]]; then
+		mkdir -p "${libdir_target}" || die
+		cp -a "${ED}/usr/lib/." "${libdir_target}/" || die
+		rm -rf "${ED}/usr/lib" || die
 	fi
 }
