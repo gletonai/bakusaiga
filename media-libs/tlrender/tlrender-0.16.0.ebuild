@@ -10,6 +10,7 @@ inherit cmake python-single-r1
 DESCRIPTION="Open source library for building playback and review applications for visual effects, film, and animation"
 HOMEPAGE="https://github.com/grizzlypeak3d/tlRender"
 SRC_URI="https://github.com/grizzlypeak3d/tlRender/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
+S="${WORKDIR}/tlRender-${PV}"
 
 LICENSE="BSD-3-Clause"
 SLOT="0"
