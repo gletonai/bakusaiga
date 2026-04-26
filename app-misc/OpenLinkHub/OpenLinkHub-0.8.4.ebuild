@@ -11,6 +11,7 @@ HOMEPAGE="https://github.com/jurkovic-nikola/OpenLinkHub"
 LICENSE="GPL-3 MIT Apache-2.0 BSD-2"
 SLOT="0"
 KEYWORDS="~amd64"
+
 RESTRICT="strip network-sandbox"
 
 EGO_SUM=(
