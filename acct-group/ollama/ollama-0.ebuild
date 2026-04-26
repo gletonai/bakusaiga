@@ -6,4 +6,7 @@ EAPI=8
 inherit acct-group
 
 DESCRIPTION="A group for ollama"
+LICENSE="MIT"
+SLOT="0"
+
 ACCT_GROUP_ID=-1
