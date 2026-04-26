@@ -40,7 +40,7 @@ RDEPEND="
 	sys-libs/zlib
 	python? (
 		${PYTHON_DEPS}
-		dev-python/jinja2[${PYTHON_USEDEP}]
+		$(python_gen_cond_dep 'dev-python/jinja2[${PYTHON_USEDEP}]')
 	)
 	imaging? (
 		media-libs/libglvnd
@@ -52,8 +52,10 @@ RDEPEND="
 		openvdb? ( media-libs/openvdb )
 	)
 	usdview? (
-		dev-python/pyside[${PYTHON_USEDEP}]
-		dev-python/pyopengl[${PYTHON_USEDEP}]
+		$(python_gen_cond_dep '
+			dev-python/pyside[${PYTHON_USEDEP}]
+			dev-python/pyopengl[${PYTHON_USEDEP}]
+		')
 	)
 "
 DEPEND="${RDEPEND}"
