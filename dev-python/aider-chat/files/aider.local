@@ -22,7 +22,7 @@ env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
 env ANTHROPIC_AUTH_TOKEN=ollama
 
 # Aider model (uses Ollama local LLM, no API key needed)
-env AIDER_MODEL=ollama/qwen3
+env AIDER_MODEL=ollama/deepseek-v4-flash:cloud
 env OLLAMA_API_BASE=http://127.0.0.1:11434
 
 # =============================================================================
