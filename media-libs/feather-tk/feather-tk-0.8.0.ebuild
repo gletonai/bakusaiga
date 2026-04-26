@@ -74,3 +74,16 @@ src_configure() {
 	)
 	cmake_src_configure
 }
+
+src_install() {
+	cmake_src_install
+
+	# feather-tk cmake ignores CMAKE_INSTALL_LIBDIR, moves libs
+	# to /usr/lib instead of /usr/$(get_libdir).
+	local libdir_target="${ED}/usr/$(get_libdir)"
+	if [[ -d "${ED}/usr/lib" && "${ED}/usr/lib" != "${libdir_target}" ]]; then
+		mkdir -p "${libdir_target}" || die
+		cp -a "${ED}/usr/lib/." "${libdir_target}/" || die
+		rm -rf "${ED}/usr/lib" || die
+	fi
+}
