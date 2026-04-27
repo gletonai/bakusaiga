@@ -62,6 +62,12 @@ src_prepare() {
 		-e 's|    "${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux/archdep.c"|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTest.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestEmulatorStartup.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestMemoryAccessTiming.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestOpenAllViews.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestRunner.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestStackAnnotation.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestVicEditorCursor.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestVicEditorZoom.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestSuite.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux/archdep.c"|' \
 		"${S}/CMakeLists.txt" || die
 
+	# RetroDebugger hardcodes sndio in target_link_libraries, but
+	# sndio is not universally available and is not a direct dep.
+	sed -i \
+		-e '/^[[:space:]]*sndio[[:space:]]*$/d' \
+		"${S}/CMakeLists.txt" || die
+
 	# RetroDebugger's CMakeLists.txt hardcodes "lib" for install
 	# destinations.  Patch them to honour multilib.
 	find "${S}" -name "CMakeLists.txt" -exec \
