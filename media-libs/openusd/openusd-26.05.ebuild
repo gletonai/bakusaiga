@@ -95,6 +95,20 @@ src_prepare() {
 		-e '/set(Python3_LIBRARY/d' \
 		-e '/set(Python3_INCLUDE_DIR/d' \
 		"${S}/pxr/pxrConfig.cmake.in" || die
+
+	# OpenUSD hardcodes "lib" as the library install directory in its
+	# cmake macros, ignoring CMAKE_INSTALL_LIBDIR. Patch them so
+	# pxrTargets.cmake is generated with correct lib64/ paths from the
+	# start instead of requiring post-install sed.
+	sed -i \
+		-e 's|_get_install_dir("lib" libInstallPrefix)|_get_install_dir("${CMAKE_INSTALL_LIBDIR}" libInstallPrefix)|g' \
+		"${S}/cmake/macros/Public.cmake" \
+		"${S}/cmake/macros/Private.cmake" || die
+
+	# Plugin metadata is installed to a hardcoded lib/usd path.
+	sed -i \
+		-e 's|DESTINATION lib/usd|DESTINATION ${CMAKE_INSTALL_LIBDIR}/usd|g' \
+		"${S}/cmake/macros/Public.cmake" || die
 }
 
 pkg_setup() {
@@ -154,9 +168,9 @@ src_install() {
 		rmdir "${ED}/usr/plugin" || die
 	fi
 
-	# OpenUSD cmake scripts hardcode "lib" as the install directory
-	# ignoring CMAKE_INSTALL_LIBDIR. Move everything to the correct
-	# multilib path.
+	# OpenUSD cmake scripts install some files (e.g. Python modules)
+	# to lib/ even with CMAKE_INSTALL_LIBDIR=lib64. Move everything
+	# to the correct multilib path.
 	local libdir_target="${ED}/usr/$(get_libdir)"
 	if [[ -d "${ED}/usr/lib" && "${ED}/usr/lib" != "${libdir_target}" ]]; then
 		mkdir -p "${libdir_target}" || die
@@ -182,23 +196,11 @@ src_install() {
 	# location. After relocation from /usr/cmake/ to
 	# /usr/share/cmake/pxr/cmake/, _IMPORT_PREFIX becomes
 	# /usr/share/cmake/pxr instead of /usr. Fix it so imported
-	# library paths resolve to /usr/lib/ (which on amd64 symlinks
-	# to lib64 via the 17.1 profile).
+	# library paths resolve correctly.
 	if [[ -f "${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" ]]; then
 		sed -i \
 			-e '/get_filename_component(_IMPORT_PREFIX/d' \
 			-e '1a set(_IMPORT_PREFIX "/usr")' \
-			"${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" || die
-	fi
-
-	# OpenUSD hardcodes "lib/" in all IMPORTED_LOCATION paths in
-	# pxrTargets.cmake, but the ebuild above moves libraries to
-	# $(get_libdir) (lib64 on amd64). Replace all lib/ with lib64/
-	# in the targets file. In a cmake-generated targets file every
-	# /lib/ occurrence is a library path, so this is safe.
-	if [[ -f "${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" ]]; then
-		sed -i \
-			-e 's|/lib/|/'"$(get_libdir)/"'|g' \
 			"${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" || die
 	fi
 }
