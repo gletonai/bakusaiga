@@ -8,6 +8,7 @@ inherit cmake
 DESCRIPTION="Tiny eventing, crypto and networking for WebSockets"
 HOMEPAGE="https://github.com/uNetworking/uSockets"
 SRC_URI="https://github.com/uNetworking/uSockets/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+S="${WORKDIR}/uSockets-${PV}"
 
 LICENSE="Apache-2.0"
 SLOT="0"
