@@ -1,0 +1,103 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit cmake desktop
+
+# MTEngineSDL commit matching RetroDebugger v0.64.76 (2026-02-22)
+MTE_COMMIT="ec7210506abc23556baf7f244c817ebdeff5e164"
+USOCKETS_PV="0.8.8"
+
+DESCRIPTION="Multiplatform debugger APIs host for retro computers"
+HOMEPAGE="https://github.com/slajerek/RetroDebugger"
+SRC_URI="
+	https://github.com/slajerek/RetroDebugger/archive/${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/slajerek/MTEngineSDL/archive/${MTE_COMMIT}.tar.gz -> MTEngineSDL-${MTE_COMMIT:0:7}.tar.gz
+	https://github.com/uNetworking/uSockets/archive/v${USOCKETS_PV}.tar.gz -> uSockets-${USOCKETS_PV}.tar.gz
+"
+S="${WORKDIR}/RetroDebugger-${PV}"
+
+LICENSE="all-rights-reserved"
+SLOT="0"
+KEYWORDS="~amd64"
+
+RDEPEND="
+	media-libs/alsa-lib
+	media-libs/freetype
+	media-libs/glew:=
+	media-libs/libsdl2
+	sys-libs/zlib
+	virtual/opengl
+	x11-libs/gtk+:3
+	x11-libs/libX11
+"
+DEPEND="${RDEPEND}"
+BDEPEND="
+	dev-build/cmake
+	virtual/pkgconfig
+"
+
+src_unpack() {
+	default
+
+	# Rename MTEngineSDL checkout so RetroDebugger CMakeLists.txt
+	# finds it at ../MTEngineSDL (hardcoded by upstream).
+	mv "${WORKDIR}/MTEngineSDL-${MTE_COMMIT}" \
+		"${WORKDIR}/MTEngineSDL" || die
+}
+
+src_prepare() {
+	cmake_src_prepare
+
+	# RetroDebugger's CMakeLists.txt hardcodes "lib" for install
+	# destinations.  Patch them to honour multilib.
+	find "${S}" -name "CMakeLists.txt" -exec \
+		sed -i -e 's|DESTINATION lib|DESTINATION ${CMAKE_INSTALL_LIBDIR}|g' \
+			-e 's|DESTINATION "lib|DESTINATION "${CMAKE_INSTALL_LIBDIR}|g' \
+			{} + || die
+}
+
+src_configure() {
+	# Nothing to configure here; each subproject has its own cmake.
+	:;
+}
+
+src_compile() {
+	# --- uSockets ---
+	cd "${WORKDIR}/uSockets-${USOCKETS_PV}" || die
+	emake
+
+	# Install uSockets.a where MTEngineSDL/RetroDebugger expect it.
+	mkdir -p "${WORKDIR}/MTEngineSDL/platform/Linux/libs/" || die
+	cp -f uSockets.a "${WORKDIR}/MTEngineSDL/platform/Linux/libs/" || die
+
+	# --- MTEngineSDL ---
+	local mte_build="${WORKDIR}/MTEngineSDL/build"
+	mkdir -p "${mte_build}" || die
+	cd "${mte_build}" || die
+	cmake "${WORKDIR}/MTEngineSDL" || die
+	emake MTEngineSDL
+
+	# --- RetroDebugger ---
+	local rd_build="${S}/build"
+	mkdir -p "${rd_build}" || die
+	cd "${rd_build}" || die
+	cmake "${S}" || die
+	emake retrodebugger
+}
+
+src_install() {
+	dobin "${S}/build/retrodebugger"
+
+	# Desktop entry with one of the bundled icons.
+	make_desktop_entry retrodebugger \
+		RetroDebugger \
+		retrodebugger \
+		Development\;Debugger\;Emulator
+
+	# Install the C64 debugger icon as the default application icon.
+	newicon -s 256 \
+		"${S}/assets/icons/C64Debugger-icon.png" \
+		retrodebugger.png
+}

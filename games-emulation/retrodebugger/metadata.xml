@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">slajerek/RetroDebugger</remote-id>
+	</upstream>
+	<longdescription lang="en">
+		Retro Debugger is a multiplatform debugger APIs host for retro
+		computers. It supports C64 (VICE), Atari800, and NES (NestopiaUE)
+		emulators with real-time memory/code debugging, disassembly,
+		and remote debugging via WebSockets.
+	</longdescription>
+</pkgmetadata>
