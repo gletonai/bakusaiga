@@ -77,6 +77,12 @@ src_prepare() {
 		-e 's|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/JukeboxPlaylist/CViewJukeboxPlaylist.cpp"|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/JukeboxPlaylist/CViewJukeboxPlaylist.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/CViewStack.cpp"|' \
 		"${S}/CMakeLists.txt" || die
 
+	# CViewC64AllGraphicsCommonControl.cpp references a non-existent
+	# CViewC64AllGraphics.h; the class is declared in the adjacent .h.
+	sed -i \
+		-e 's|"CViewC64AllGraphics.h"|"CViewC64AllGraphicsCommonControl.h"|' \
+		"${S}/src/Views/C64/AllGraphics/CViewC64AllGraphicsCommonControl.cpp" || die
+
 	# RetroDebugger's CMakeLists.txt hardcodes "lib" for install
 	# destinations.  Patch them to honour multilib.
 	find "${S}" -name "CMakeLists.txt" -exec \
