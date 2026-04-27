@@ -85,6 +85,16 @@ src_prepare() {
 	sed -i \
 		'/^    string(REPLACE$/,/^    )$/c\    string(REPLACE "${ndebug_flag}" "" CMAKE_CXX_FLAGS_${config} "${CMAKE_CXX_FLAGS_${config}}")' \
 		"${S}/pxr/external/boost/python/CMakeLists.txt" || die
+
+	# pxrConfig.cmake.in hardcodes Python3_EXECUTABLE/Library/IncludeDir
+	# from the build environment. Downstream packages inherit this stale
+	# temp path and fail cmake. Strip the set() calls so
+	# find_dependency(Python3) discovers the system python.
+	sed -i \
+		-e '/set(Python3_EXECUTABLE/d' \
+		-e '/set(Python3_LIBRARY/d' \
+		-e '/set(Python3_INCLUDE_DIR/d' \
+		"${S}/pxr/pxrConfig.cmake.in" || die
 }
 
 pkg_setup() {
@@ -124,23 +134,16 @@ src_install() {
 	# cmake targets to /usr/cmake, and plugins to /usr/plugin.
 	# Move everything to the standard Gentoo locations.
 
-	# pxrConfig.cmake at prefix root
-	if [[ -f "${ED}/pxrConfig.cmake" ]]; then
+	# pxrConfig.cmake at /usr/pxrConfig.cmake (CMAKE_INSTALL_PREFIX=/usr)
+	if [[ -f "${ED}/usr/pxrConfig.cmake" ]]; then
 		mkdir -p "${ED}/usr/share/cmake/pxr" || die
-		mv "${ED}/pxrConfig.cmake" "${ED}/usr/share/cmake/pxr/" || die
+		mv "${ED}/usr/pxrConfig.cmake" "${ED}/usr/share/cmake/pxr/pxrConfig.cmake" || die
 	fi
 
-	# cmake/ dir at prefix root (pxrTargets.cmake etc.)
-	if [[ -d "${ED}/cmake" ]]; then
-		mkdir -p "${ED}/usr/share/cmake/pxr" || die
-		mv "${ED}/cmake/"* "${ED}/usr/share/cmake/pxr/" || die
-		rmdir "${ED}/cmake" || die
-	fi
-
-	# /usr/cmake -> /usr/share/cmake/pxr
+	# cmake/ dir at /usr/cmake (pxrTargets.cmake etc.)
 	if [[ -d "${ED}/usr/cmake" ]]; then
-		mkdir -p "${ED}/usr/share/cmake/pxr" || die
-		mv "${ED}/usr/cmake/"* "${ED}/usr/share/cmake/pxr/" || die
+		mkdir -p "${ED}/usr/share/cmake/pxr/cmake" || die
+		mv "${ED}/usr/cmake/"* "${ED}/usr/share/cmake/pxr/cmake/" || die
 		rmdir "${ED}/usr/cmake" || die
 	fi
 
@@ -159,5 +162,19 @@ src_install() {
 		mkdir -p "${libdir_target}" || die
 		cp -a "${ED}/usr/lib/." "${libdir_target}/" || die
 		rm -rf "${ED}/usr/lib" || die
+	fi
+
+	# Patch pxrConfig.cmake to fix paths after relocation.
+	# PXR_CMAKE_DIR is computed from CMAKE_CURRENT_LIST_FILE, so after
+	# moving from /usr/pxrConfig.cmake to /usr/share/cmake/pxr/pxrConfig.cmake
+	# the relative paths break. Fix them here.
+	if [[ -f "${ED}/usr/share/cmake/pxr/pxrConfig.cmake" ]]; then
+		# Targets were moved into cmake/ subdirectory, so keep the
+		# original include("${PXR_CMAKE_DIR}/cmake/pxrTargets.cmake") path.
+		# PXR_INCLUDE_DIRS must point to /usr/include instead of
+		# /usr/share/cmake/pxr/include.
+		sed -i \
+			-e 's|set(PXR_INCLUDE_DIRS "${PXR_CMAKE_DIR}/include")|set(PXR_INCLUDE_DIRS "/usr/include")|' \
+			"${ED}/usr/share/cmake/pxr/pxrConfig.cmake" || die
 	fi
 }

@@ -86,4 +86,14 @@ src_install() {
 		cp -a "${ED}/usr/lib/." "${libdir_target}/" || die
 		rm -rf "${ED}/usr/lib" || die
 	fi
+
+	# ftkConfig.cmake calls find_dependency(Python3). If another
+	# package (e.g. OpenUSD) has already hardcoded Python3_EXECUTABLE
+	# to a stale temp path, this fails. Unset it so find_dependency
+	# discovers the system python.
+	if [[ -f "${ED}/usr/share/ftk/ftkConfig.cmake" ]]; then
+		sed -i \
+			-e 's/find_dependency(Python3)/unset(Python3_EXECUTABLE)\n    find_dependency(Python3)/' \
+			"${ED}/usr/share/ftk/ftkConfig.cmake" || die
+	fi
 }

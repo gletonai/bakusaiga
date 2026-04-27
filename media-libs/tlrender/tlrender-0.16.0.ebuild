@@ -78,10 +78,10 @@ src_prepare() {
 	# files under those names. Create compat wrappers.
 	local libdir="/usr/$(get_libdir)/cmake"
 	mkdir -p "${BUILD_DIR}/cmake" || die
-	cat <<-EOF > "${BUILD_DIR}/cmake/ZLIBNGConfig.cmake"
+	cat <<-EOF > "${BUILD_DIR}/cmake/ZLIBNGConfig.cmake" || die
 		include("${libdir}/zlib-ng/zlib-ng-config.cmake")
 	EOF
-	cat <<-EOF > "${BUILD_DIR}/cmake/zstdConfig.cmake"
+	cat <<-EOF > "${BUILD_DIR}/cmake/zstdConfig.cmake" || die
 		# zstd in ::gentoo doesn't provide cmake config files.
 		# Minizip-ng only links against it at the C level.
 		if(NOT TARGET zstd::libzstd)
@@ -123,5 +123,12 @@ src_configure() {
 		-DZLIBNG_DIR="${BUILD_DIR}/cmake"
 		-Dzstd_DIR="${BUILD_DIR}/cmake"
 	)
+
+	if use python; then
+		mycmakeargs+=(
+			-DPython3_EXECUTABLE="$(python_get_interpreter)"
+		)
+	fi
+
 	cmake_src_configure
 }

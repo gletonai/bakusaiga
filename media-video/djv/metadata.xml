@@ -11,6 +11,7 @@
 		<flag name="ffmpeg">Enable FFmpeg-based media I/O</flag>
 		<flag name="openexr">Enable OpenEXR image I/O</flag>
 		<flag name="openimageio">Enable OpenImageIO image I/O</flag>
+		<flag name="opencolorio">Enable OpenColorIO color management support</flag>
 		<flag name="openusd">Enable Pixar USD scene format support</flag>
 		<flag name="programs">Build command-line tools (tlbake, tlplay)</flag>
 		<flag name="qt6">Enable Qt6 GUI toolkit support</flag>
