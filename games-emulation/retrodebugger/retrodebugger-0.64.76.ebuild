@@ -50,6 +50,18 @@ src_unpack() {
 src_prepare() {
 	cmake_src_prepare
 
+	# src/Tests is missing from include_directories but CTestSuite.h
+	# is included by RetroDebuggerAppInit.cpp.
+	sed -i \
+		-e 's|"${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux" |"${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests"|' \
+		"${S}/CMakeLists.txt" || die
+
+	# The Linux CMakeLists.txt also omits all src/Tests/*.cpp sources
+	# from add_executable, causing linker errors for CTestSuite etc.
+	sed -i \
+		-e 's|    "${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux/archdep.c"|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTest.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestEmulatorStartup.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestMemoryAccessTiming.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestOpenAllViews.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestRunner.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestStackAnnotation.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestVicEditorCursor.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestVicEditorZoom.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestSuite.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux/archdep.c"|' \
+		"${S}/CMakeLists.txt" || die
+
 	# RetroDebugger's CMakeLists.txt hardcodes "lib" for install
 	# destinations.  Patch them to honour multilib.
 	find "${S}" -name "CMakeLists.txt" -exec \
