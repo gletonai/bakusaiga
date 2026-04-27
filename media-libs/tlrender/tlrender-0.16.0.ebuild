@@ -93,6 +93,41 @@ src_prepare() {
 		endif()
 		set(zstd_FOUND TRUE)
 	EOF
+
+	# tlrender hardcodes SDL2 includes in source files even when
+	# TLRENDER_SDL3 is enabled. Patch them to use SDL3 headers.
+	if use sdl3; then
+		find "${S}" -type f \( -name "*.cpp" -o -name "*.h" \) -exec \
+			sed -i -e 's|#include <SDL2/SDL.h>|#include <SDL3/SDL.h>|g' {} + || die
+
+		# SDL3 renamed SDL_GL_DeleteContext to SDL_GL_DestroyContext.
+		sed -i -e 's/SDL_GL_DeleteContext/SDL_GL_DestroyContext/g' \
+			"${S}/lib/tlRender/IO/USDRender.cpp" || die
+
+		# SDL3 changed SDL_CreateWindow signature from
+		# (title, x, y, w, h, flags) to (title, w, h, flags).
+		sed -i \
+			-e '/SDL_WINDOWPOS_UNDEFINED/d' \
+			"${S}/lib/tlRender/IO/USDRender.cpp" || die
+	fi
+
+	# tlIO links against USD libraries but misses usdUtils which
+	# provides UsdUtilsGetPrimaryCameraName.
+	if use openusd; then
+		sed -i \
+			-e 's|list(APPEND LIBRARIES_PRIVATE tf usd usdGeom usdImagingGL usdAppUtils hd)|list(APPEND LIBRARIES_PRIVATE tf usd usdGeom usdImagingGL usdAppUtils hd usdUtils)|g' \
+			"${S}/lib/tlRender/IO/CMakeLists.txt" || die
+	fi
+
+	# tlrender hardcodes "lib" as the library install directory in
+	# all CMakeLists.txt files, ignoring CMAKE_INSTALL_LIBDIR.
+	# Patch them so targets are generated with correct lib64/ paths.
+	# Some use quotes (DESTINATION "lib/...) and some don't.
+	find "${S}" -name "CMakeLists.txt" -exec \
+		sed -i \
+			-e 's|DESTINATION lib|DESTINATION ${CMAKE_INSTALL_LIBDIR}|g' \
+			-e 's|DESTINATION "lib|DESTINATION "${CMAKE_INSTALL_LIBDIR}|g' \
+			{} + || die
 }
 
 src_configure() {
@@ -131,4 +166,43 @@ src_configure() {
 	fi
 
 	cmake_src_configure
+}
+
+src_install() {
+	cmake_src_install
+
+	# tlRenderConfig.cmake propagates find_package(minizip-ng) to
+	# downstream packages. minizip-ng's cmake config calls
+	# find_dependency(ZLIBNG) but zlib-ng doesn't provide that
+	# config file. Install the compat stub system-wide so DJV and
+	# other downstream consumers can resolve it.
+	local cmakedir="${ED}/usr/$(get_libdir)/cmake/ZLIBNG"
+	mkdir -p "${cmakedir}" || die
+	cat <<-EOF > "${cmakedir}/ZLIBNGConfig.cmake" || die
+		include("/usr/$(get_libdir)/cmake/zlib-ng/zlib-ng-config.cmake")
+	EOF
+
+	# minizip-ng also calls find_dependency(zstd) but ::gentoo zstd
+	# doesn't provide cmake config files. Install a compat stub.
+	cmakedir="${ED}/usr/$(get_libdir)/cmake/zstd"
+	mkdir -p "${cmakedir}" || die
+	cat <<-EOF > "${cmakedir}/zstdConfig.cmake" || die
+		if(NOT TARGET zstd::libzstd)
+			add_library(zstd::libzstd SHARED IMPORTED)
+			set_target_properties(zstd::libzstd PROPERTIES
+				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.so"
+				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
+			)
+		endif()
+		set(zstd_FOUND TRUE)
+	EOF
+
+	# Safety net: if any CMakeLists.txt was missed and still
+	# hardcodes lib/, move the files to the correct multilib path.
+	local libdir_target="${ED}/usr/$(get_libdir)"
+	if [[ -d "${ED}/usr/lib" && "${ED}/usr/lib" != "${libdir_target}" ]]; then
+		mkdir -p "${libdir_target}" || die
+		cp -a "${ED}/usr/lib/." "${libdir_target}/" || die
+		rm -rf "${ED}/usr/lib" || die
+	fi
 }
