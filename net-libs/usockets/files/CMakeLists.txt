@@ -4,6 +4,8 @@ project(uSockets C CXX)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 
+include(GNUInstallDirs)
+
 option(BUILD_SHARED_LIBS "Build shared libraries" OFF)
 
 find_package(OpenSSL REQUIRED)
