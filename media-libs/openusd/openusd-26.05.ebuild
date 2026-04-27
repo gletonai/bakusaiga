@@ -190,4 +190,13 @@ src_install() {
 			-e '1a set(_IMPORT_PREFIX "/usr")' \
 			"${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" || die
 	fi
+
+	# OpenUSD hardcodes "lib/" in all IMPORTED_LOCATION paths in
+	# pxrTargets.cmake, but the ebuild above moves libraries to
+	# $(get_libdir) (lib64 on amd64). Fix the paths.
+	if [[ -f "${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" ]]; then
+		sed -i \
+			-e 's|${_IMPORT_PREFIX}/lib/|${_IMPORT_PREFIX}/'"$(get_libdir)/"'|g' \
+			"${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" || die
+	fi
 }
