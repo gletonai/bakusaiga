@@ -193,10 +193,12 @@ src_install() {
 
 	# OpenUSD hardcodes "lib/" in all IMPORTED_LOCATION paths in
 	# pxrTargets.cmake, but the ebuild above moves libraries to
-	# $(get_libdir) (lib64 on amd64). Fix the paths.
+	# $(get_libdir) (lib64 on amd64). Replace all lib/ with lib64/
+	# in the targets file. In a cmake-generated targets file every
+	# /lib/ occurrence is a library path, so this is safe.
 	if [[ -f "${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" ]]; then
 		sed -i \
-			-e 's|${_IMPORT_PREFIX}/lib/|${_IMPORT_PREFIX}/'"$(get_libdir)/"'|g' \
+			-e 's|/lib/|/'"$(get_libdir)/"'|g' \
 			"${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" || die
 	fi
 }
