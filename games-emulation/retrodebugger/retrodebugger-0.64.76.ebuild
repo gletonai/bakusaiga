@@ -73,8 +73,8 @@ src_prepare() {
 	sed -i \
 		-e 's|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/CViewC64KeyMap.cpp"|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/CViewC64KeyMap.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/CViewC64MemoryBank.cpp"|' \
 		-e 's|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64VicEditor.cpp"|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64VicEditor.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64IoAccess.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64MemoryAccess.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/Layers/CVicEditorLayerIoAccess.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/Layers/CVicEditorLayerMemoryAccess.cpp"|' \
-		-e 's|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsCharset.cpp"|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsCharset.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsCommonControl.cpp"|' \
-		-e 's|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/CViewJukeboxPlaylist.cpp"|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/CViewJukeboxPlaylist.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/CViewStack.cpp"|' \
+		-e 's|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsCharsets.cpp"|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsCharsets.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsCommonControl.cpp"|' \
+		-e 's|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/JukeboxPlaylist/CViewJukeboxPlaylist.cpp"|    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/JukeboxPlaylist/CViewJukeboxPlaylist.cpp"\n    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/CViewStack.cpp"|' \
 		"${S}/CMakeLists.txt" || die
 
 	# RetroDebugger's CMakeLists.txt hardcodes "lib" for install
