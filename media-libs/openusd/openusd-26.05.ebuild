@@ -177,4 +177,17 @@ src_install() {
 			-e 's|set(PXR_INCLUDE_DIRS "${PXR_CMAKE_DIR}/include")|set(PXR_INCLUDE_DIRS "/usr/include")|' \
 			"${ED}/usr/share/cmake/pxr/pxrConfig.cmake" || die
 	fi
+
+	# pxrTargets.cmake computes _IMPORT_PREFIX relative to its own
+	# location. After relocation from /usr/cmake/ to
+	# /usr/share/cmake/pxr/cmake/, _IMPORT_PREFIX becomes
+	# /usr/share/cmake/pxr instead of /usr. Fix it so imported
+	# library paths resolve to /usr/lib/ (which on amd64 symlinks
+	# to lib64 via the 17.1 profile).
+	if [[ -f "${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" ]]; then
+		sed -i \
+			-e '/get_filename_component(_IMPORT_PREFIX/d' \
+			-e '1a set(_IMPORT_PREFIX "/usr")' \
+			"${ED}/usr/share/cmake/pxr/cmake/pxrTargets.cmake" || die
+	fi
 }

@@ -126,7 +126,7 @@ src_configure() {
 
 	if use python; then
 		mycmakeargs+=(
-			-DPython3_EXECUTABLE="$(python_get_interpreter)"
+			-DPython3_EXECUTABLE="${PYTHON}"
 		)
 	fi
 
