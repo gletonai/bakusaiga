@@ -68,6 +68,12 @@ src_prepare() {
 	sed -i \
 		's|find_dependency(Python3)|unset(Python3_EXECUTABLE)\n    find_dependency(Python3)|' \
 		"${S}/ftkConfig.cmake.in" || die
+
+	# feather-tk hardcodes "lib" as the library install directory in
+	# all CMakeLists.txt files, ignoring CMAKE_INSTALL_LIBDIR.
+	# Patch them so targets are generated with correct lib64/ paths.
+	find "${S}" -name "CMakeLists.txt" -exec \
+		sed -i -e 's|DESTINATION lib|DESTINATION ${CMAKE_INSTALL_LIBDIR}|g' {} + || die
 }
 
 src_configure() {
@@ -87,13 +93,12 @@ src_configure() {
 src_install() {
 	cmake_src_install
 
-	# feather-tk cmake ignores CMAKE_INSTALL_LIBDIR, moves libs
-	# to /usr/lib instead of /usr/$(get_libdir).
+	# Safety net: if any CMakeLists.txt was missed and still
+	# hardcodes lib/, move the files to the correct multilib path.
 	local libdir_target="${ED}/usr/$(get_libdir)"
 	if [[ -d "${ED}/usr/lib" && "${ED}/usr/lib" != "${libdir_target}" ]]; then
 		mkdir -p "${libdir_target}" || die
 		cp -a "${ED}/usr/lib/." "${libdir_target}/" || die
 		rm -rf "${ED}/usr/lib" || die
 	fi
-
 }
