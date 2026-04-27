@@ -190,6 +190,15 @@ src_install() {
 		sed -i \
 			-e 's|set(PXR_INCLUDE_DIRS "${PXR_CMAKE_DIR}/include")|set(PXR_INCLUDE_DIRS "/usr/include")|' \
 			"${ED}/usr/share/cmake/pxr/pxrConfig.cmake" || die
+
+		# When ptex support is built, hdSt's INTERFACE_LINK_LIBRARIES
+		# references Ptex::Ptex_dynamic. Ensure downstream packages
+		# find Ptex before pxrTargets.cmake is included.
+		if use ptex; then
+			sed -i \
+				-e '/include("${PXR_CMAKE_DIR}\/cmake\/pxrTargets.cmake")/i \    find_dependency(Ptex)' \
+				"${ED}/usr/share/cmake/pxr/pxrConfig.cmake" || die
+		fi
 	fi
 
 	# pxrTargets.cmake computes _IMPORT_PREFIX relative to its own
