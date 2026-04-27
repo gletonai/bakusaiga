@@ -85,7 +85,7 @@ src_install() {
 	fi
 
 	# Install desktop entry so DJV appears in application menus.
-	make_desktop_entry djv DJV djview Graphics
+	make_desktop_entry djv DJV djv Graphics
 
 	# Install icons for the desktop entry.
 	newicon -s scalable "${S}/etc/Icons/DJV_Icon.svg" djv.svg

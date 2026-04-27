@@ -60,6 +60,15 @@ src_prepare() {
 		-e 's/SDL_FALSE/false/g' \
 		"${S}/lib/ftk/GL/Window.cpp" || die
 
+	# Fix SDL3 window icon pixel format.
+	# SDL_PIXELFORMAT_RGBA8888 is packed 0xRRGGBBAA, which on
+	# little-endian is ABGR in memory. The icon data is RGBA.
+	# SDL_PIXELFORMAT_RGBA32 is the portable alias that maps to
+	# the correct byte order for RGBA arrays on each platform.
+	sed -i \
+		-e 's/SDL_PIXELFORMAT_RGBA8888/SDL_PIXELFORMAT_RGBA32/g' \
+		"${S}/lib/ftk/GL/Window.cpp" || die
+
 	# ftkConfig.cmake.in calls find_dependency(Python3). If another
 	# package has already hardcoded Python3_EXECUTABLE to a stale
 	# temp path, this fails. Patch the source template so the
