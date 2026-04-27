@@ -59,6 +59,15 @@ src_prepare() {
 		-e 's/SDL_TRUE/true/g' \
 		-e 's/SDL_FALSE/false/g' \
 		"${S}/lib/ftk/GL/Window.cpp" || die
+
+	# ftkConfig.cmake.in calls find_dependency(Python3). If another
+	# package has already hardcoded Python3_EXECUTABLE to a stale
+	# temp path, this fails. Patch the source template so the
+	# generated ftkConfig.cmake unsets it before calling
+	# find_dependency, instead of post-install sed.
+	sed -i \
+		's|find_dependency(Python3)|unset(Python3_EXECUTABLE)\n    find_dependency(Python3)|' \
+		"${S}/ftkConfig.cmake.in" || die
 }
 
 src_configure() {
@@ -87,13 +96,4 @@ src_install() {
 		rm -rf "${ED}/usr/lib" || die
 	fi
 
-	# ftkConfig.cmake calls find_dependency(Python3). If another
-	# package (e.g. OpenUSD) has already hardcoded Python3_EXECUTABLE
-	# to a stale temp path, this fails. Unset it so find_dependency
-	# discovers the system python.
-	if [[ -f "${ED}/usr/share/ftk/ftkConfig.cmake" ]]; then
-		sed -i \
-			-e 's/find_dependency(Python3)/unset(Python3_EXECUTABLE)\n    find_dependency(Python3)/' \
-			"${ED}/usr/share/ftk/ftkConfig.cmake" || die
-	fi
 }
