@@ -25,8 +25,8 @@ BDEPEND="
 "
 
 src_prepare() {
-	cmake_src_prepare
 	cp "${FILESDIR}/CMakeLists.txt" "${S}/CMakeLists.txt" || die
+	cmake_src_prepare
 }
 
 src_configure() {
