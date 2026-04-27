@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake
+inherit cmake desktop
 
 DESCRIPTION="Free, open-source high bit-depth image sequence player for professional film, VFX and animation workflows"
 HOMEPAGE="https://github.com/grizzlypeak3d/DJV"
@@ -38,6 +38,31 @@ BDEPEND="
 	dev-build/cmake
 "
 
+src_prepare() {
+	cmake_src_prepare
+
+	# DJV hardcodes "lib" as the library install directory in
+	# all CMakeLists.txt and Package.cmake, ignoring CMAKE_INSTALL_LIBDIR.
+	# Patch them so targets are generated with correct lib64/ paths.
+	find "${S}" -name "CMakeLists.txt" -exec \
+		sed -i \
+			-e 's|DESTINATION lib|DESTINATION ${CMAKE_INSTALL_LIBDIR}|g' \
+			-e 's|DESTINATION "lib|DESTINATION "${CMAKE_INSTALL_LIBDIR}|g' \
+			{} + || die
+
+	# Package.cmake also hardcodes DESTINATION lib for bundled libs.
+	sed -i \
+		-e 's|DESTINATION lib)|DESTINATION ${CMAKE_INSTALL_LIBDIR})|g' \
+		"${S}/cmake/Modules/Package.cmake" || die
+
+	# DJV's Package.cmake installs upstream license copies to
+	# etc/DJV/Legal which becomes /usr/etc on Gentoo. Redirect
+	# to a standard doc path instead.
+	sed -i \
+		-e 's|set(DEST etc/DJV/Legal)|set(DEST share/doc/djv)|g' \
+		"${S}/cmake/Modules/Package.cmake" || die
+}
+
 src_configure() {
 	local mycmakeargs=(
 		-DDJV_MACOS_PACKAGE=OFF
@@ -45,4 +70,27 @@ src_configure() {
 		-DCMAKE_INSTALL_LIBDIR=$(get_libdir)
 	)
 	cmake_src_configure
+}
+
+src_install() {
+	cmake_src_install
+
+	# Safety net: if any hardcoded lib/ path was missed, move
+	# the files to the correct multilib path.
+	local libdir_target="${ED}/usr/$(get_libdir)"
+	if [[ -d "${ED}/usr/lib" && "${ED}/usr/lib" != "${libdir_target}" ]]; then
+		mkdir -p "${libdir_target}" || die
+		cp -a "${ED}/usr/lib/." "${libdir_target}/" || die
+		rm -rf "${ED}/usr/lib" || die
+	fi
+
+	# Install desktop entry so DJV appears in application menus.
+	make_desktop_entry djv DJV djview Graphics
+
+	# Install icons for the desktop entry.
+	newicon -s scalable "${S}/etc/Icons/DJV_Icon.svg" djv.svg
+	local size
+	for size in 16 32 64 128 256 512; do
+		newicon -s "${size}" "${S}/etc/Icons/DJV_Icon_${size}.png" djv.png
+	done
 }
