@@ -1,14 +1,4 @@
 # Persistent local customizations for hermes.profile
-# Place this file in ~/.config/firejail/hermes.local or /etc/firejail/hermes.local
-#
-# This is the production reference version maintained in the bakusaiga overlay.
-# It reflects the environment variables and directory whitelists actually
-# needed for Hermes Agent to work on this system (including STT via
-# dev-python/openai-whisper). Keep it in sync with /etc/firejail/hermes.local.
-
-# =============================================================================
-# MODEL CONFIGURATION (mirrored from claude.local)
-# =============================================================================
 
 # Opus  = deep reasoning, complex debugging, hard problems
 env ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-flash:cloud
@@ -19,75 +9,37 @@ env ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k2.6:cloud
 # Haiku = quick lookups, simple completions, lightweight tasks
 env ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3:latest
 
-# Subagents = parallel background tasks (search, read, summarize)
+# Subagents = parallel background tasks
 env CLAUDE_CODE_SUBAGENT_MODEL=kimi-k2.6:cloud
 
-# API configuration
+# API configuration (local Ollama proxy)
 env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
 env ANTHROPIC_AUTH_TOKEN=ollama
 
-# =============================================================================
-# VOICE / AUDIO / STT
-# =============================================================================
-
-# Hermes STT provider: local_command (avoids faster-whisper/onnxruntime chain)
+# STT provider via local whisper wrapper
 env HERMES_LOCAL_STT_COMMAND=/usr/bin/hermes-whisper
 
-# Allow access to ALSA/PulseAudio sound devices
-noblacklist /dev/snd
-noblacklist /dev/audio
-noblacklist /dev/dsp
-noblacklist /dev/mixer
-noblacklist /dev/sequencer
+# Audio device access (requires whitelist because private-dev hides /dev)
+whitelist /dev/snd
+whitelist /dev/audio
+whitelist /dev/dsp
+whitelist /dev/mixer
+whitelist /dev/sequencer
+whitelist /run/user/*/pulse
+whitelist ${HOME}/.config/pulse
+whitelist ${HOME}/.pulse
 
-# Allow access to PulseAudio socket/runtime dir
-noblacklist /run/user/*/pulse
-noblacklist ${HOME}/.config/pulse
-noblacklist ${HOME}/.pulse
-
-# =============================================================================
-# PORTAGE READ-ONLY ACCESS (as portage group member)
-# =============================================================================
-
-# Allow reading portage directories
+# Portage read-only access
 noblacklist /var/db/repos
 noblacklist /etc/portage
 noblacklist /var/cache/distfiles
 noblacklist /var/cache/binpkgs
 
-# Keep portage directories strictly read-only (no writing to system ebuilds)
-# NOTE: These must come BEFORE the read-write exception for bakusaiga
 read-only /var/db/repos
 read-only /etc/portage
 read-only /var/cache/distfiles
 read-only /var/cache/binpkgs
 
-# =============================================================================
-# HERMES CONFIG PATHS
-# =============================================================================
-
-# Hermes stores its config and state under ~/.hermes/
-# The profile already allows: noblacklist ${HOME}/.hermes
-# Uncomment below if you need additional directories outside ~/Projects:
-# noblacklist ${HOME}/custom-projects
-# read-only ${HOME}/custom-config
-
-# Other AI tool configs Hermes may read
-# noblacklist ${HOME}/.claude
-# noblacklist ${HOME}/.ollama
-# noblacklist ${HOME}/.codex
-
-# SSH key access for git push/pull via SSH remotes.
-# .ssh is blacklisted by default in hermes.profile for security.
-# Uncomment below if you work with SSH-based git remotes.
+# .ssh is blacklisted by default in hermes.profile. Uncomment if using SSH git remotes.
 # noblacklist ${HOME}/.ssh
 # read-only ${HOME}/.ssh
-
-# Additional restrictions
-# blacklist ${HOME}/sensitive-data
-
-# =============================================================================
-# OTHER ENVIRONMENT VARIABLES (examples)
-# =============================================================================
-
-#env WHATEVER=1

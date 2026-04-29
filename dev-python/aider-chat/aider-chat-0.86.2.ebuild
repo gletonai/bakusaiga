@@ -96,3 +96,12 @@ python_install_all() {
 		elog "Run 'firejail aider' for auto-application."
 	fi
 }
+
+pkg_postinst() {
+	if use firejail; then
+		elog ""
+		elog "Firejail profile installed."
+		elog "  Edit /etc/firejail/aider.local as needed for local overrides."
+		elog "  If Portage warns of config file changes, use dispatch-conf."
+	fi
+}
