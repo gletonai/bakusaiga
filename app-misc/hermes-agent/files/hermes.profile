@@ -24,22 +24,37 @@ include allow-common-devel.inc
 include allow-python3.inc
 
 # =============================================================================
-# ALLOW PROJECT DIRECTORIES
+# ALLOW PROJECT DIRECTORIES (tmpfs home, only whitelisted paths visible)
 # =============================================================================
 
 noblacklist ${HOME}/Downloads
+whitelist ${HOME}/Downloads
+
 noblacklist ${HOME}/Projects
+whitelist ${HOME}/Projects
+
 noblacklist ${HOME}/.hermes
+whitelist ${HOME}/.hermes
 
 # Allow git config for repo access
 noblacklist ${HOME}/.gitconfig
+whitelist ${HOME}/.gitconfig
 
 # Allow API keys and config
 noblacklist ${HOME}/.anthropic
+whitelist ${HOME}/.anthropic
+
 noblacklist ${HOME}/.openai
+whitelist ${HOME}/.openai
 
 # Allow whisper model cache
 noblacklist ${HOME}/.cache/whisper
+whitelist ${HOME}/.cache/whisper
+
+# Shell configs (visible but read-only per directives below)
+whitelist ${HOME}/.bashrc
+whitelist ${HOME}/.bash_profile
+whitelist ${HOME}/.zshrc
 
 # =============================================================================
 # SECURITY RESTRICTIONS

@@ -30,24 +30,43 @@ noblacklist ${PATH}/*emacs*
 noblacklist ${PATH}/nano*
 
 # =============================================================================
-# ALLOW PROJECT DIRECTORIES
+# ALLOW PROJECT DIRECTORIES (tmpfs home, only whitelisted paths visible)
 # =============================================================================
 
 noblacklist ${HOME}/Downloads
+whitelist ${HOME}/Downloads
+
 noblacklist ${HOME}/Projects
+whitelist ${HOME}/Projects
 
 # Allow git config for repo access
 noblacklist ${HOME}/.gitconfig
+whitelist ${HOME}/.gitconfig
 
 # Allow API keys and config
 noblacklist ${HOME}/.anthropic
+whitelist ${HOME}/.anthropic
+
 noblacklist ${HOME}/.openai
+whitelist ${HOME}/.openai
+
 noblacklist ${HOME}/.aider*
+whitelist ${HOME}/.aider*
 
 # Allow editor configs
 noblacklist ${HOME}/.vim*
+whitelist ${HOME}/.vim*
+
 noblacklist ${HOME}/.emacs*
+whitelist ${HOME}/.emacs*
+
 noblacklist ${HOME}/.config/nvim
+whitelist ${HOME}/.config/nvim
+
+# Shell configs (visible but read-only per directives below)
+whitelist ${HOME}/.bashrc
+whitelist ${HOME}/.bash_profile
+whitelist ${HOME}/.zshrc
 
 # =============================================================================
 # ALLOW COMPILERS (aider may run tests/builds)
