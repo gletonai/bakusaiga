@@ -656,7 +656,7 @@ src_prepare() {
 	fi
 
 	if use rocm; then
-		find "${S}" -name ".go" -exec sed -i "s/ -Werror / /g" {} + || die
+		find "${S}" -name "*.go" -exec sed -i "s/ -Werror / /g" {} + || die
 	fi
 }
 
