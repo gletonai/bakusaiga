@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freebsoft.Speech
+Exec=/usr/bin/speech-dispatcher --spawn
+User=root

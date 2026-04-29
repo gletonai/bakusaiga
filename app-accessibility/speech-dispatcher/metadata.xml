@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">brailcom/speechd</remote-id>
+	</upstream>
+	<use>
+		<flag name="alsa">Enable ALSA audio output support</flag>
+		<flag name="ao">Enable libao audio output support</flag>
+		<flag name="dbus">Install D-Bus service file for auto-activation by applications like Firefox</flag>
+		<flag name="espeak">Adds support for espeak-ng speech engine (default)</flag>
+		<flag name="flite">Adds support for flite speech engine</flag>
+		<flag name="nas">Enable Network Audio System (NAS) output support</flag>
+		<flag name="pipewire">Enable PipeWire audio output support</flag>
+		<flag name="pulseaudio">Enable PulseAudio output support (default)</flag>
+		<flag name="python">Install Python bindings and spd-conf tool (default)</flag>
+		<flag name="systemd">Install systemd user/service units</flag>
+	</use>
+</pkgmetadata>
