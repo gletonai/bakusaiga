@@ -25,7 +25,8 @@ KEYWORDS="~amd64 ~arm64"
 # Lots of optional deps for different features
 # fastapi and openai split into 'api' USE flag since they're not in Gentoo yet
 # daytona-sdk, matrix-nio, modal, edge-tts not yet in Gentoo - install via pip if needed
-IUSE="+api +cli daytona matrix modal torch voice whatsapp firejail"
+# whisper enables local speech-to-text via openai-whisper (installed from overlay)
+IUSE="+api +cli daytona firejail matrix modal torch voice whisper whatsapp"
 
 # Core runtime dependencies based on pyproject.toml
 RDEPEND="
@@ -55,6 +56,9 @@ RDEPEND="
 	torch? (
 		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 		sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
+	)
+	whisper? (
+		dev-python/openai-whisper[${PYTHON_SINGLE_USEDEP}]
 	)
 "
 
@@ -93,6 +97,13 @@ python_install_all() {
 		elog ""
 		elog "Firejail profile installed to /etc/firejail/hermes.profile"
 		elog "Run 'firejail hermes' for auto-application."
+		elog ""
+		elog "If /etc/firejail/hermes.local differs from the overlay version,"
+		elog "Portage will create a merge conflict. Run 'dispatch-conf' to update."
+	fi
+
+	if use whisper; then
+		newbin "${FILESDIR}/hermes-whisper.sh" hermes-whisper
 	fi
 }
 
@@ -105,8 +116,23 @@ pkg_postinst() {
 	einfo "  3. Create ~/.hermes/.env with your API keys"
 	einfo "  4. Run: hermes"
 	einfo ""
+
+	if use firejail; then
+		einfo ""
+		einfo "Firejail profile installed."
+		einfo "  Edit /etc/firejail/hermes.local as needed for local overrides."
+		einfo "  If Portage warns of config file changes, use dispatch-conf."
+	fi
 	if use api; then
 		einfo "USE=api enabled."
+	fi
+	if use whisper; then
+		einfo ""
+		einfo "USE=whisper enabled. Local whisper STT wrapper installed as /usr/bin/hermes-whisper."
+		einfo "To use local voice recognition instead of cloud services:"
+		einfo "  Set in ~/.hermes/config.yaml: stt.provider: local_command"
+		einfo "  And set env HERMES_LOCAL_STT_COMMAND=/usr/bin/hermes-whisper"
+		einfo "Or use HERMES_LOCAL_STT_COMMAND=/usr/bin/whisper directly."
 	fi
 	if use daytona || use matrix || use modal || use voice; then
 		einfo ""
