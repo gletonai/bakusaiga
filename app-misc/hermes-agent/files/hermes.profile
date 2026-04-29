@@ -113,7 +113,7 @@ private-dev
 private-tmp
 
 # Network access
-netfilter
+netfilter /etc/firejail/hermes.netfilter
 
 # DBus
 dbus-user none

@@ -1,7 +1,7 @@
 # Persistent local customizations for aider.profile
 
 # Opus  = deep reasoning, complex debugging, hard problems
-env ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-flash:cloud
+env ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro:cloud
 
 # Sonnet = general coding, chat, most work
 env ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k2.6:cloud
@@ -17,7 +17,7 @@ env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
 env ANTHROPIC_AUTH_TOKEN=ollama
 
 # Aider model via local Ollama
-env AIDER_MODEL=ollama/deepseek-v4-flash:cloud
+env AIDER_MODEL=ollama/deepseek-v4-pro:cloud
 env OLLAMA_API_BASE=http://127.0.0.1:11434
 
 # Portage read-only access

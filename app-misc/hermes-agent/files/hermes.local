@@ -1,7 +1,7 @@
 # Persistent local customizations for hermes.profile
 
 # Opus  = deep reasoning, complex debugging, hard problems
-env ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-flash:cloud
+env ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro:cloud
 
 # Sonnet = general coding, chat, most work
 env ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k2.6:cloud

@@ -91,6 +91,7 @@ python_install_all() {
 		insinto /etc/firejail
 		doins "${FILESDIR}/aider.profile"
 		newins "${FILESDIR}/aider.local" "aider.local"
+		newins "${FILESDIR}/aider.netfilter" "aider.netfilter"
 		elog ""
 		elog "Firejail profile installed to /etc/firejail/aider.profile"
 		elog "Run 'firejail aider' for auto-application."
