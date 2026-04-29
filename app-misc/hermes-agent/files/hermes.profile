@@ -31,13 +31,15 @@ noblacklist ${HOME}/Downloads
 noblacklist ${HOME}/Projects
 noblacklist ${HOME}/.hermes
 
-# Allow git config and ssh keys for repo access
+# Allow git config for repo access
 noblacklist ${HOME}/.gitconfig
-noblacklist ${HOME}/.ssh
 
 # Allow API keys and config
 noblacklist ${HOME}/.anthropic
 noblacklist ${HOME}/.openai
+
+# Allow whisper model cache
+noblacklist ${HOME}/.cache/whisper
 
 # =============================================================================
 # SECURITY RESTRICTIONS
@@ -49,6 +51,7 @@ blacklist ${HOME}/.config/firejail
 # Block sensitive directories
 blacklist ${HOME}/.gnupg
 blacklist ${HOME}/.password-store
+blacklist ${HOME}/.ssh
 blacklist ${HOME}/.mozilla
 blacklist ${HOME}/.config/chromium
 blacklist ${HOME}/.config/google-chrome
@@ -68,7 +71,6 @@ read-only ${HOME}/.bashrc
 read-only ${HOME}/.bash_profile
 read-only ${HOME}/.zshrc
 read-only ${HOME}/.gitconfig
-read-only ${HOME}/.ssh
 
 # =============================================================================
 # SECURITY HARDENING

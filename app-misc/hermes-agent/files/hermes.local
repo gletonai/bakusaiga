@@ -1,5 +1,10 @@
 # Persistent local customizations for hermes.profile
 # Place this file in ~/.config/firejail/hermes.local or /etc/firejail/hermes.local
+#
+# This is the production reference version maintained in the bakusaiga overlay.
+# It reflects the environment variables and directory whitelists actually
+# needed for Hermes Agent to work on this system (including STT via
+# dev-python/openai-whisper). Keep it in sync with /etc/firejail/hermes.local.
 
 # =============================================================================
 # MODEL CONFIGURATION (mirrored from claude.local)
@@ -20,6 +25,25 @@ env CLAUDE_CODE_SUBAGENT_MODEL=kimi-k2.6:cloud
 # API configuration
 env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
 env ANTHROPIC_AUTH_TOKEN=ollama
+
+# =============================================================================
+# VOICE / AUDIO / STT
+# =============================================================================
+
+# Hermes STT provider: local_command (avoids faster-whisper/onnxruntime chain)
+env HERMES_LOCAL_STT_COMMAND=/usr/bin/hermes-whisper
+
+# Allow access to ALSA/PulseAudio sound devices
+noblacklist /dev/snd
+noblacklist /dev/audio
+noblacklist /dev/dsp
+noblacklist /dev/mixer
+noblacklist /dev/sequencer
+
+# Allow access to PulseAudio socket/runtime dir
+noblacklist /run/user/*/pulse
+noblacklist ${HOME}/.config/pulse
+noblacklist ${HOME}/.pulse
 
 # =============================================================================
 # PORTAGE READ-ONLY ACCESS (as portage group member)
@@ -52,6 +76,12 @@ read-only /var/cache/binpkgs
 # noblacklist ${HOME}/.claude
 # noblacklist ${HOME}/.ollama
 # noblacklist ${HOME}/.codex
+
+# SSH key access for git push/pull via SSH remotes.
+# .ssh is blacklisted by default in hermes.profile for security.
+# Uncomment below if you work with SSH-based git remotes.
+# noblacklist ${HOME}/.ssh
+# read-only ${HOME}/.ssh
 
 # Additional restrictions
 # blacklist ${HOME}/sensitive-data
