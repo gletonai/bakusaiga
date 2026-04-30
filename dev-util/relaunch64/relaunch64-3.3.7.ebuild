@@ -54,7 +54,7 @@ src_compile() {
 
 src_install() {
 	java-pkg_dojar "${S}/Relaunch64.jar"
-	java-pkg_dolauncher "${PN}" --jar "Relaunch64.jar"
+	java-pkg_dolauncher "${PN}" --main "de.relaunch64.popelganda.Relaunch64App"
 
 	# Register runtime deps on the jars we compile against
 	java-pkg_register-dependency jdom-2
