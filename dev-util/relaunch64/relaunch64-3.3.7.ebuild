@@ -43,9 +43,11 @@ src_compile() {
 	find "${S}/src" -name '*.java' > "${S}/sources.lst" || die
 	ejavac -d "${classes}" -encoding UTF-8 -cp "${classpath}" @"${S}/sources.lst" || die
 
-	# Copy resources (exclude .java and .form files)
-	find "${S}/src" -type f ! -name '*.java' ! -name '*.form' \
+	# Copy resources (exclude .java and .form files), strip src/ prefix
+	pushd "${S}/src" > /dev/null || die
+	find . -type f ! -name '*.java' ! -name '*.form' \
 		-exec cp --parents {} "${classes}" \; || die
+	popd > /dev/null || die
 
 	jar cvfe "${S}/Relaunch64.jar" \
 		de.relaunch64.popelganda.Relaunch64App \
