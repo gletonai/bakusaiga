@@ -13,7 +13,7 @@ SRC_URI="https://www.theweb.dk/KickAssembler/KickAssembler.zip -> ${P}.zip"
 LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="examples"
+IUSE="doc examples"
 
 RDEPEND="
 	>=virtual/jre-1.8:*
@@ -35,7 +35,9 @@ src_install() {
 	java-pkg_dojar KickAss.jar
 	java-pkg_dolauncher kickassembler --jar KickAss.jar
 
-	dodoc KickAssembler.pdf
+	if use doc; then
+		dodoc KickAssembler.pdf
+	fi
 
 	if use examples; then
 		insinto /usr/share/${PN}/examples

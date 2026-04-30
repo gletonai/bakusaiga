@@ -15,4 +15,7 @@
 		with cross assemblers like 64tass, ACME, ca65, DASM, DreamAss,
 		Kick Assembler and TMPx.
 	</longdescription>
+	<use>
+		<flag name="doc">Install README.md and NEWS.md</flag>
+	</use>
 </pkgmetadata>

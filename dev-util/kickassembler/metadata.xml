@@ -14,4 +14,8 @@
 		debugger/simulator. The assembler is written in Java and supports
 		6502, 6510, 65C02 and 65816 processors.
 	</longdescription>
+	<use>
+		<flag name="doc">Install the PDF manual (KickAssembler.pdf)</flag>
+		<flag name="examples">Install example assembly files</flag>
+	</use>
 </pkgmetadata>
