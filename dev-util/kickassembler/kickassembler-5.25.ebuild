@@ -13,6 +13,7 @@ SRC_URI="https://www.theweb.dk/KickAssembler/KickAssembler.zip -> ${P}.zip"
 LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="examples"
 
 RDEPEND="
 	>=virtual/jre-1.8:*
@@ -36,6 +37,8 @@ src_install() {
 
 	dodoc KickAssembler.pdf
 
-	insinto /usr/share/${PN}/examples
-	doins -r Examples/*
+	if use examples; then
+		insinto /usr/share/${PN}/examples
+		doins -r Examples/*
+	fi
 }
