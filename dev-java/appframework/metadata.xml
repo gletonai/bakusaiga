@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">pengyoucong/appframework</remote-id>
+	</upstream>
+	<longdescription>
+		Swing Application Framework (JSR-296). Provides Application,
+		Action, Task, and FrameView classes for Swing desktop apps.
+		Originally from java.net; this ebuild uses a community source
+		mirror because the upstream project is archived.
+	</longdescription>
+</pkgmetadata>

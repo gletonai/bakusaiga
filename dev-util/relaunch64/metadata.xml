@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">sjPlot/Relaunch64</remote-id>
+	</upstream>
+	<longdescription>
+		Relaunch64 is an IDE (text-editor) for C64/65xx assembler-coding on
+		Windows, Linux and Mac OS X. It has a clean and intuitive user
+		interface with features that make coding faster and easier. Works
+		with cross assemblers like 64tass, ACME, ca65, DASM, DreamAss,
+		Kick Assembler and TMPx.
+	</longdescription>
+</pkgmetadata>
