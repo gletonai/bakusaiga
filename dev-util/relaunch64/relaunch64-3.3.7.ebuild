@@ -56,6 +56,16 @@ src_compile() {
 		-exec cp --parents {} "${classes}" \; || die
 	popd > /dev/null || die
 
+	# jEdit's keymaps and modes are needed by StandaloneTextArea at runtime
+	# but aren't inside jedit.jar; copy them into our jar
+	local jedit_lib="$(dirname "$(java-pkg_getjars --build-only jedit)")"
+	if [[ -d "${jedit_lib}/keymaps" ]]; then
+		cp -r "${jedit_lib}/keymaps" "${classes}/" || die
+	fi
+	if [[ -d "${jedit_lib}/modes" ]]; then
+		cp -r "${jedit_lib}/modes" "${classes}/" || die
+	fi
+
 	jar cvfe "${S}/Relaunch64.jar" \
 		de.relaunch64.popelganda.Relaunch64App \
 		-C "${classes}" . || die
