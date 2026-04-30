@@ -19,12 +19,12 @@ SLOT="1"
 KEYWORDS="~amd64"
 
 DEPEND="
-	dev-java/swing-worker
+	dev-java/swing-worker:1
 "
 
 RDEPEND="
 	>=virtual/jre-1.8:*
-	dev-java/swing-worker
+	dev-java/swing-worker:1
 "
 
 src_unpack() {
@@ -37,5 +37,5 @@ src_compile() {
 
 src_install() {
 	java-pkg_newjar "appframework-${PV}.jar" "appframework.jar"
-	java-pkg_register-dependency swing-worker
+	java-pkg_register-dependency swing-worker-1
 }

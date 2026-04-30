@@ -20,7 +20,6 @@ DEPEND="
 	dev-java/jdom:2
 	dev-java/swing-layout:1
 	dev-java/appframework:1
-	dev-java/swing-worker:1
 	app-editors/jedit
 "
 
@@ -61,7 +60,6 @@ src_install() {
 	java-pkg_register-dependency jdom-2
 	java-pkg_register-dependency swing-layout-1
 	java-pkg_register-dependency appframework-1
-	java-pkg_register-dependency swing-worker-1
 	java-pkg_register-dependency jedit
 
 	newicon -s 32 "${S}/r64.png" "${PN}.png"
