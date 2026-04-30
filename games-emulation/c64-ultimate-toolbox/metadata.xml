@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">nicklargent/c64-ultimate-toolbox-linux</remote-id>
+	</upstream>
+	<longdescription>
+		A native Linux companion app for the Commodore 64 Ultimate device.
+		Browse and manage files, write BASIC programs, view a live CRT display,
+		and control your device from your Linux desktop via REST API, FTP,
+		and UDP streaming.
+	</longdescription>
+</pkgmetadata>
