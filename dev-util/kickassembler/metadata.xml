@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<homepage>https://www.theweb.dk/KickAssembler/</homepage>
+	</upstream>
+	<longdescription>
+		Kick Assembler is an advanced MOS 65xx assembler combined with
+		JavaScript-like scripting capabilities and a highly advanced
+		debugger/simulator. The assembler is written in Java and supports
+		6502, 6510, 65C02 and 65816 processors.
+	</longdescription>
+</pkgmetadata>
