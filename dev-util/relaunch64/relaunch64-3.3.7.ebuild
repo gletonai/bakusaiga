@@ -20,7 +20,7 @@ DEPEND="
 	dev-java/jdom:2
 	dev-java/swing-layout:1
 	dev-java/appframework:1
-	dev-java/swing-worker
+	dev-java/swing-worker:1
 	app-editors/jedit
 "
 
@@ -35,7 +35,7 @@ src_compile() {
 	classpath+="$(java-pkg_getjars --build-only jdom-2)"
 	classpath+=":$(java-pkg_getjars --build-only swing-layout-1)"
 	classpath+=":$(java-pkg_getjars --build-only appframework-1)"
-	classpath+=":$(java-pkg_getjars --build-only swing-worker)"
+	classpath+=":$(java-pkg_getjars --build-only swing-worker-1)"
 	classpath+=":$(java-pkg_getjars --build-only jedit)"
 
 	local classes="${S}/build"
@@ -61,7 +61,7 @@ src_install() {
 	java-pkg_register-dependency jdom-2
 	java-pkg_register-dependency swing-layout-1
 	java-pkg_register-dependency appframework-1
-	java-pkg_register-dependency swing-worker
+	java-pkg_register-dependency swing-worker-1
 	java-pkg_register-dependency jedit
 
 	newicon -s 32 "${S}/r64.png" "${PN}.png"
