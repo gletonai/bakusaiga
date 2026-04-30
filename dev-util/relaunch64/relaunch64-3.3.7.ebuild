@@ -14,6 +14,7 @@ S="${WORKDIR}/Relaunch64-${PV}"
 LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="doc"
 
 DEPEND="
 	>=virtual/jdk-1.8:*
@@ -85,5 +86,7 @@ src_install() {
 	newicon -s 64 "${S}/r64large.png" "${PN}.png"
 	make_desktop_entry "${PN}" "Relaunch64" "${PN}" "Development;IDE;"
 
-	dodoc README.md NEWS.md
+	if use doc; then
+		dodoc README.md NEWS.md
+	fi
 }
