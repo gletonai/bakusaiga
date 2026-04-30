@@ -29,6 +29,13 @@ RDEPEND="
 
 BDEPEND="app-arch/unzip"
 
+src_prepare() {
+	default
+	# jEdit's StandaloneTextArea.initPainter expects view.eolMarkerChar
+	# to exist, but Relaunch64's bundled jEdit.props omits it.
+	echo "view.eolMarkerChar=" >> "${S}/src/de/relaunch64/popelganda/resources/jEdit.props" || die
+}
+
 src_compile() {
 	local classpath=""
 	classpath+="$(java-pkg_getjars --build-only jdom-2)"
