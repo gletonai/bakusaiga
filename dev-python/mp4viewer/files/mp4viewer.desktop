@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=MP4 Viewer
+Comment=ISO base media file format viewer
+Exec=mp4viewer --output gui %F
+Type=Application
+Terminal=false
+MimeType=video/mp4;video/quicktime;
+Categories=AudioVideo;Video;Utility;

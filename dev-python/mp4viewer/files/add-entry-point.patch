@@ -1,0 +1,10 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -19,3 +19,6 @@ Issues = "https://github.com/amarghosh/mp4viewer/issues"
+
+ [build-system]
+ requires = ["hatchling"]
+ build-backend = "hatchling.build"
++
++[project.scripts]
++mp4viewer = "mp4viewer.__main__:main"
