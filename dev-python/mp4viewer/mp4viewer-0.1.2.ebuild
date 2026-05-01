@@ -4,7 +4,6 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{11..14} )
 
 inherit distutils-r1 pypi
@@ -22,7 +21,7 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="doc gui"
 
 RDEPEND="
-	gui? ( dev-python/pygobject[${PYTHON_SINGLE_USEDEP}] )
+	gui? ( dev-python/pygobject[${PYTHON_USEDEP}] )
 "
 
 DOCS=( README.md )
