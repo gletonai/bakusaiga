@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+# Wrapper for mp4analyser TkInter application
+import sys
+import os
+
+# Add the package directory to path
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'lib', 'mp4analyser'))
+
+# Import and run the main application
+from mp4analyser.__main__ import main
+
+if __name__ == '__main__':
+    sys.exit(main())

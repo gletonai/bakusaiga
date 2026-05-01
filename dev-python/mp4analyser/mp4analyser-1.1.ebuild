@@ -34,7 +34,9 @@ python_install_all() {
 	distutils-r1_python_install_all
 
 	# Install the main script as /usr/bin/mp4analyser
-	newbin "${S}/mp4analyser.py" mp4analyser
+	# (prepend shebang since upstream omits it)
+	sed -e '1i#!/usr/bin/env python3' "${S}/mp4analyser.py" > "${T}/mp4analyser" || die
+	dobin "${T}/mp4analyser"
 
 	# Install .desktop entry
 	domenu "${FILESDIR}/mp4analyser.desktop"

@@ -9,6 +9,6 @@
 		<remote-id type="github">essential61/mp4analyser</remote-id>
 	</upstream>
 	<use>
-		<flag name="doc">Install README and screenshot images</flag>
+		<flag name="doc">Install screenshot images for README</flag>
 	</use>
 </pkgmetadata>
