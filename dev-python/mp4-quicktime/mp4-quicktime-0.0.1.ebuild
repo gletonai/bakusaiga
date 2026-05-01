@@ -15,15 +15,23 @@ LICENSE="PSF-2"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+IUSE="doc"
+
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 RDEPEND="${PYTHON_DEPS}"
 DEPEND="${RDEPEND}"
 
-S="${WORKDIR}/mp4-quicktime-master"
+S="${WORKDIR}/mp4-quicktime-f677417ab0bc05f1bff759e8d609af155d70efd0"
+
+DOCS=( README.markdown )
 
 src_install() {
 	python_foreach_impl python_domodule atom.py mp4file.py
 	python_foreach_impl python_doscript test.py
 	python_foreach_impl python_doexe atomtest.py
+
+	if use doc; then
+		dodoc README.markdown
+	fi
 }
