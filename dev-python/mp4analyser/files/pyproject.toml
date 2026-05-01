@@ -20,3 +20,7 @@ classifiers = [
 [project.urls]
 "Homepage" = "https://github.com/essential61/mp4analyser"
 "Bug Tracker" = "https://github.com/essential61/mp4analyser/issues"
+
+[tool.setuptools.packages.find]
+include = ["mp4analyser*"]
+exclude = ["images*"]
