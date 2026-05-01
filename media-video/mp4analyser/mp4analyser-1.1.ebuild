@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{11..14} )
 
-inherit distutils-r1
+inherit desktop distutils-r1
 
 DESCRIPTION="Python/TkInter application for reading and displaying MP4/MOV box structures"
 HOMEPAGE="https://github.com/essential61/mp4analyser"
