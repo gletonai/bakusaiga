@@ -18,10 +18,19 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-IUSE="gui"
+IUSE="doc gui"
 
 RDEPEND="
 	gui? ( dev-python/pygobject[${PYTHON_USEDEP}] )
 "
 
+DOCS=( README.md )
+
 distutils_enable_tests pytest
+
+python_install_all() {
+	distutils-r1_python_install_all
+	if use doc; then
+		dodoc -r images
+	fi
+}

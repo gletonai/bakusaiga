@@ -10,6 +10,7 @@
 		<remote-id type="github">amarghosh/mp4viewer</remote-id>
 	</upstream>
 	<use>
+		<flag name="doc">Install README and screenshot images</flag>
 		<flag name="gui">Enable GTK-based graphical viewer</flag>
 	</use>
 </pkgmetadata>
