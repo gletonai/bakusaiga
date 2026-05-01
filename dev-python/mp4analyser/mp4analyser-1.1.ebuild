@@ -22,8 +22,6 @@ RDEPEND="
 	dev-lang/python[tk]
 "
 
-DOCS=( README.md )
-
 src_prepare() {
 	# Provide pyproject.toml since upstream tag tarball lacks it
 	cp "${FILESDIR}/pyproject.toml" pyproject.toml || die
@@ -42,6 +40,7 @@ python_install_all() {
 	domenu "${FILESDIR}/mp4analyser.desktop"
 
 	if use doc; then
+		dodoc "${S}/README.md"
 		dodoc -r "${S}/images"
 	fi
 }
