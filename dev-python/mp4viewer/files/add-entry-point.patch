@@ -1,7 +1,6 @@
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -19,3 +19,6 @@ Issues = "https://github.com/amarghosh/mp4viewer/issues"
-
+@@ -20,3 +20,6 @@ Issues = "https://github.com/amarghosh/mp4viewer/issues"
  [build-system]
  requires = ["hatchling"]
  build-backend = "hatchling.build"
