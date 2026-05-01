@@ -1,0 +1,14 @@
+--- a/mp4analyser.py
++++ b/mp4analyser.py
+@@ -284,7 +284,10 @@
+     def select_box_details(self, item_id):
+         """ if tree item selected is 'box' or 'atom' """
+         # item id is in the form  n.n.n as text
+-        l = [int(i) for i in item_id.split('.')]
++        if not item_id:
++            return
++        parts = [i for i in item_id.split('.') if i]
++        l = [int(i) for i in parts]
+         box_selected = None
+         if len(l) == 1:
+             box_selected = self.mp4file.child_boxes[l[0]]

@@ -22,6 +22,10 @@ RDEPEND="
 	dev-lang/python[tk]
 "
 
+PATCHES=(
+	"${FILESDIR}/fix-tree-selection.patch"
+)
+
 src_prepare() {
 	# Provide pyproject.toml since upstream tag tarball lacks it
 	cp "${FILESDIR}/pyproject.toml" pyproject.toml || die
