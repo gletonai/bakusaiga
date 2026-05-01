@@ -40,18 +40,23 @@ noblacklist ${HOME}/Projects
 whitelist ${HOME}/Projects
 
 # Allow git config for repo access
+mkfile ${HOME}/.gitconfig
 noblacklist ${HOME}/.gitconfig
 whitelist ${HOME}/.gitconfig
 
 # Allow API keys and config
+mkdir ${HOME}/.anthropic
 noblacklist ${HOME}/.anthropic
 whitelist ${HOME}/.anthropic
 
+mkdir ${HOME}/.openai
 noblacklist ${HOME}/.openai
 whitelist ${HOME}/.openai
 
-noblacklist ${HOME}/.aider*
-whitelist ${HOME}/.aider*
+mkdir ${HOME}/.aider
+whitelist ${HOME}/.aider
+mkfile ${HOME}/.aider.conf.yml
+whitelist ${HOME}/.aider.conf.yml
 
 # Allow editor configs
 noblacklist ${HOME}/.vim*

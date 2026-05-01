@@ -33,21 +33,26 @@ whitelist ${HOME}/Downloads
 noblacklist ${HOME}/Projects
 whitelist ${HOME}/Projects
 
+mkdir ${HOME}/.hermes
 noblacklist ${HOME}/.hermes
 whitelist ${HOME}/.hermes
 
 # Allow git config for repo access
+mkfile ${HOME}/.gitconfig
 noblacklist ${HOME}/.gitconfig
 whitelist ${HOME}/.gitconfig
 
 # Allow API keys and config
+mkdir ${HOME}/.anthropic
 noblacklist ${HOME}/.anthropic
 whitelist ${HOME}/.anthropic
 
+mkdir ${HOME}/.openai
 noblacklist ${HOME}/.openai
 whitelist ${HOME}/.openai
 
 # Allow whisper model cache
+mkdir ${HOME}/.cache/whisper
 noblacklist ${HOME}/.cache/whisper
 whitelist ${HOME}/.cache/whisper
 
