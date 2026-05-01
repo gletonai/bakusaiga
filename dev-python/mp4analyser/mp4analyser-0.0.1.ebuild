@@ -27,15 +27,12 @@ python_install_all() {
 	distutils-r1_python_install_all
 
 	# Install the main script as /usr/bin/mp4analyser
-	dobin mp4analyser.py
-
-	# Rename to proper launcher name
-	mv "${ED}/usr/bin/mp4analyser.py" "${ED}/usr/bin/mp4analyser" || die
+	newbin "${S}/mp4analyser.py" mp4analyser
 
 	# Install .desktop entry
 	domenu "${FILESDIR}/mp4analyser.desktop"
 
 	if use doc; then
-		dodoc -r images
+		dodoc -r "${S}/images"
 	fi
 }
