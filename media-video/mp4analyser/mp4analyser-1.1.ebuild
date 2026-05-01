@@ -22,6 +22,9 @@ RDEPEND="
 	dev-lang/python[tk]
 "
 
+# Prevent distutils-r1 from auto-installing README.md
+DOCS=()
+
 PATCHES=(
 	"${FILESDIR}/fix-tree-selection.patch"
 )
