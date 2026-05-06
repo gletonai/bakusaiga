@@ -6,9 +6,6 @@ EAPI=8
 DISTUTILS_USE_PEP517=maturin
 PYTHON_COMPAT=( python3_{11..13} )
 DISTUTILS_SINGLE_IMPL=1
-inherit cargo distutils-r1
-
-S="${WORKDIR}/hf_transfer-${PV}"
 
 CRATES="
 	addr2line@0.24.2	adler2@2.0.0	atomic-waker@1.1.2	autocfg@1.4.0	backtrace@0.3.74
@@ -49,10 +46,14 @@ CRATES="
 	zerovec-derive@0.10.3
 "
 
+inherit cargo distutils-r1
+
 DESCRIPTION="Speed up file transfers to and from the Hugging Face Hub"
 HOMEPAGE="https://github.com/huggingface/hf-transfer"
 SRC_URI="https://files.pythonhosted.org/packages/source/h/hf-transfer/hf_transfer-${PV}.tar.gz
 	${CARGO_CRATE_URIS}"
+
+S="${WORKDIR}/hf_transfer-${PV}"
 
 LICENSE="Apache-2.0"
 SLOT="0"
