@@ -6,12 +6,10 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{11..13} )
 DISTUTILS_SINGLE_IMPL=1
-inherit distutils-r1
+inherit distutils-r1 pypi
 
 DESCRIPTION="Hyperparameter optimization framework for machine learning"
 HOMEPAGE="https://github.com/optuna/optuna"
-SRC_URI="https://github.com/optuna/${PN}/archive/refs/tags/v${PV}.tar.gz
-	-> ${P}.gh.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"
