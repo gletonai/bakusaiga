@@ -29,6 +29,10 @@ DEPEND="
 	rocm? ( dev-util/hip )
 "
 
+PATCHES=(
+	"${FILESDIR}/${P}-cpu-fallback.patch"
+)
+
 BDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/pybind11[${PYTHON_USEDEP}]
