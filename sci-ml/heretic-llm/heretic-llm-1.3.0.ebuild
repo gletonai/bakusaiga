@@ -24,21 +24,21 @@ IUSE="cuda research"
 
 RDEPEND="
 	sci-ml/accelerate[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/bitsandbytes[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/datasets[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/hf-transfer[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/huggingface_hub[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/kernels[${PYTHON_SINGLE_USEDEP}]
+	dev-python/lm-eval[${PYTHON_SINGLE_USEDEP}]
+	dev-python/optuna[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/peft[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
-		sci-ml/bitsandbytes[${PYTHON_USEDEP}]
-		sci-ml/hf-transfer[${PYTHON_USEDEP}]
 		dev-python/immutabledict[${PYTHON_USEDEP}]
-		sci-ml/kernels[${PYTHON_USEDEP}]
 		dev-python/langdetect[${PYTHON_USEDEP}]
-		dev-python/lm-eval[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
-		dev-python/optuna[${PYTHON_USEDEP}]
 		dev-python/packaging[${PYTHON_USEDEP}]
-		sci-ml/peft[${PYTHON_USEDEP}]
 		dev-python/psutil[${PYTHON_USEDEP}]
 		dev-python/py-cpuinfo[${PYTHON_USEDEP}]
 		dev-python/pydantic-settings[${PYTHON_USEDEP}]
@@ -49,11 +49,11 @@ RDEPEND="
 		dev-python/tqdm[${PYTHON_USEDEP}]
 	')
 	research? (
+		dev-python/geom-median[${PYTHON_SINGLE_USEDEP}]
+		dev-python/pacmap[${PYTHON_SINGLE_USEDEP}]
 		$(python_gen_cond_dep '
-			dev-python/geom-median[${PYTHON_USEDEP}]
 			dev-python/imageio[${PYTHON_USEDEP}]
 			dev-python/matplotlib[${PYTHON_USEDEP}]
-			dev-python/pacmap[${PYTHON_USEDEP}]
 			dev-python/scikit-learn[${PYTHON_USEDEP}]
 		')
 	)
