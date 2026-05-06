@@ -3,7 +3,7 @@
 
 EAPI=8
 
-DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_USE_PEP517=scikit-build-core
 PYTHON_COMPAT=( python3_{11..13} )
 DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_EXT=1
@@ -32,12 +32,6 @@ DEPEND="
 	')
 	cuda? ( dev-util/nvidia-cuda-toolkit )
 	rocm? ( dev-util/hip )
-"
-
-BDEPEND="
-	$(python_gen_cond_dep '
-		dev-python/scikit-build-core[${PYTHON_USEDEP}]
-	')
 "
 
 distutils_enable_tests pytest
