@@ -483,6 +483,7 @@ EGO_SUM=(
 	"rsc.io/pdf v0.1.1/go.mod h1:n8OzWcQ6Sp37PL01nO98y4iUCRdTGarVfzxY20ICaU4="
 )
 
+go-module_set_globals
 
 SRC_URI+=" ${EGO_SUM_SRC_URI}"
 LICENSE="MIT"
