@@ -465,6 +465,9 @@ src_configure() {
 }
 
 src_compile() {
-	cargo_src_compile
+	# Skip cargo_src_compile; the PyPI tarball is missing workspace members
+	# (git_xet, simulation) and cargo would fail trying to build the whole
+	# workspace.  Maturin (DISTUTILS_USE_PEP517=maturin) already invokes
+	# cargo for the hf_xet crate during PEP-517 build.
 	distutils-r1_src_compile
 }

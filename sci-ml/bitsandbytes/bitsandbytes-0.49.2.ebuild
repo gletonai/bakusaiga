@@ -38,7 +38,12 @@ BDEPEND="
 	>=dev-build/cmake-3.22.1
 "
 
-python_compile() {
+src_prepare() {
+	cmake_src_prepare
+	distutils-r1_src_prepare
+}
+
+src_compile() {
 	# Build native library via cmake.
 	# When neither cuda nor rocm is enabled, build the CPU backend.
 	local mycmakeargs=(
@@ -72,7 +77,7 @@ python_compile() {
 	cmake_src_compile
 
 	# Prevent setup.py from invoking cmake a second time.
-	BNB_SKIP_CMAKE=1 distutils-r1_python_compile
+	BNB_SKIP_CMAKE=1 distutils-r1_src_compile
 }
 
 python_install() {
