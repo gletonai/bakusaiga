@@ -1,30 +1,28 @@
 --- a/src/kernels/variants.py
 +++ b/src/kernels/variants.py
-@@ -14,6 +14,7 @@ from huggingface_hub.hf_api import RepoFolder
+@@ -12,6 +12,7 @@
  from packaging.version import Version, parse
-
+ 
  from kernels.backends import (
 +    CPU,
      CANN,
      CUDA,
      XPU,
-@@ -370,7 +371,7 @@ def resolve_variants(
-         tvm_ffi_version = Version(
-             f"{tvm_ffi_version.major}.{tvm_ffi_version.minor}"
-         )
-
+@@ -371,7 +372,7 @@
+         tvm_ffi_version = parse(tvm_ffi.__version__)
+         tvm_ffi_version = Version(f"{tvm_ffi_version.major}.{tvm_ffi_version.minor}")
+ 
 -    return _resolve_variant_for_system(
 +    result = _resolve_variant_for_system(
          variants=variants,
          selected_backend=selected_backend,
          cpu=cpu,
-@@ -380,3 +381,16 @@ def resolve_variants(
-         torch_cxx11_abi=torch_cxx11_abi,
+@@ -381,6 +382,21 @@
          tvm_ffi_version=tvm_ffi_version,
      )
-+
-+    # Fallback to CPU variants when the active backend (e.g. CUDA) has
-+    # no matching builds in the repository.
+ 
++# Fallback to CPU variants when the active backend (e.g. CUDA) has
++# no matching builds in the repository.
 +    if not result and selected_backend.name != "cpu":
 +        result = _resolve_variant_for_system(
 +            variants=variants,
@@ -37,3 +35,7 @@
 +        )
 +
 +    return result
++
+ 
+ def _resolve_variant_for_system(
+     variants: list[Variant],
