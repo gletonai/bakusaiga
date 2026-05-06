@@ -24,6 +24,6 @@ RDEPEND="
 
 BDEPEND="
 	$(python_gen_cond_dep '
-		dev-python/maturin[${PYTHON_USEDEP}]
+		dev-util/maturin[${PYTHON_USEDEP}]
 	')
 "
