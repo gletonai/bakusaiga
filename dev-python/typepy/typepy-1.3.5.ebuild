@@ -13,6 +13,7 @@ HOMEPAGE="https://github.com/thombashi/typepy"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="doc"
 
 RDEPEND="
 	$(python_gen_cond_dep '
@@ -22,3 +23,19 @@ RDEPEND="
 		dev-python/packaging[${PYTHON_USEDEP}]
 	')
 "
+
+BDEPEND="
+	doc? (
+		$(python_gen_cond_dep '
+			dev-python/sphinx[${PYTHON_USEDEP}]
+		')
+	)
+"
+
+python_compile_all() {
+	if use doc; then
+		cd docs || die
+		sphinx-build . _build/html || die
+		dodoc -r _build/html
+	fi
+}

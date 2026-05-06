@@ -13,6 +13,7 @@ HOMEPAGE="https://github.com/huggingface/sacremoses"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="doc"
 
 RDEPEND="
 	$(python_gen_cond_dep '
@@ -22,3 +23,5 @@ RDEPEND="
 		dev-python/tqdm[${PYTHON_USEDEP}]
 	')
 "
+
+DOCS=( README.md )

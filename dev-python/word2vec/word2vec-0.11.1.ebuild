@@ -14,9 +14,12 @@ HOMEPAGE="https://github.com/danielfrg/word2vec"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="doc"
 
 BDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/setuptools-scm[${PYTHON_USEDEP}]
 	')
 "
+
+DOCS=( README.md )

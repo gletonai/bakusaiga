@@ -13,6 +13,7 @@ HOMEPAGE="https://github.com/thombashi/DataProperty"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="doc"
 
 RDEPEND="
 	$(python_gen_cond_dep '
@@ -20,3 +21,5 @@ RDEPEND="
 		dev-python/typepy[${PYTHON_USEDEP}]
 	')
 "
+
+DOCS=( README.rst )

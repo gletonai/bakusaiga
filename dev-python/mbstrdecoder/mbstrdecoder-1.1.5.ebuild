@@ -13,9 +13,12 @@ HOMEPAGE="https://github.com/thombashi/mbstrdecoder"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="doc"
 
 RDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/chardet[${PYTHON_USEDEP}]
 	')
 "
+
+DOCS=( README.rst )
