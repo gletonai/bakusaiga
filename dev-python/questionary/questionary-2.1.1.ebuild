@@ -19,7 +19,7 @@ KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	$(python_gen_cond_dep '
-		dev-python/prompt_toolkit[${PYTHON_USEDEP}]
+		dev-python/prompt-toolkit[${PYTHON_USEDEP}]
 	')
 "
 
