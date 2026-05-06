@@ -16,6 +16,7 @@ SRC_URI="https://github.com/tmbo/${PN}/archive/refs/tags/${PV}.tar.gz
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
+IUSE="doc"
 
 RDEPEND="
 	$(python_gen_cond_dep '
@@ -24,11 +25,24 @@ RDEPEND="
 "
 
 BDEPEND="
+	doc? (
+		$(python_gen_cond_dep '
+			dev-python/sphinx[${PYTHON_USEDEP}]
+		')
+	)
 	test? (
 		$(python_gen_cond_dep '
 			dev-python/pytest[${PYTHON_USEDEP}]
 		')
 	)
 "
+
+python_compile_all() {
+	if use doc; then
+		cd docs || die
+		sphinx-build . _build/html || die
+		dodoc -r _build/html
+	fi
+}
 
 distutils_enable_tests pytest

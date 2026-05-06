@@ -20,7 +20,7 @@ S="${WORKDIR}/heretic-${PV}"
 LICENSE="AGPL-3.0-or-later"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="cuda research"
+IUSE="cuda doc research"
 
 RDEPEND="
 	sci-ml/accelerate[${PYTHON_SINGLE_USEDEP}]
@@ -68,3 +68,10 @@ BDEPEND="
 		dev-python/uv-build[${PYTHON_USEDEP}]
 	')
 "
+
+src_install() {
+	distutils-r1_src_install
+	if use doc; then
+		dodoc README.md
+	fi
+}
