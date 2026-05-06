@@ -23,7 +23,7 @@ RDEPEND="
 		dev-python/numpy[${PYTHON_USEDEP}]
 		dev-python/packaging[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
-		dev-python/safetensors[${PYTHON_USEDEP}]
+		sci-ml/safetensors[${PYTHON_USEDEP}]
 		dev-python/tqdm[${PYTHON_USEDEP}]
 	')
 	sci-ml/accelerate[${PYTHON_SINGLE_USEDEP}]
