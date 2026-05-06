@@ -34,8 +34,18 @@ DEPEND="
 	rocm? ( dev-util/hip )
 "
 
+BDEPEND="
+	>=dev-build/cmake-3.22.1
+"
+
 python_compile() {
-	# Build native library via cmake when cuda or rocm is enabled
+	# Build native library via cmake.
+	# When neither cuda nor rocm is enabled, build the CPU backend.
+	local mycmakeargs=(
+		-DCOMPUTE_BACKEND=cpu
+		-DCMAKE_BUILD_TYPE=Release
+	)
+
 	if use cuda; then
 		local build_capability="60;70;75;80;86;89;90"
 		local cuda_version
@@ -46,37 +56,36 @@ python_compile() {
 			build_capability="70;75;80;86;89;90;100;120"
 		fi
 
-		local mycmakeargs=(
+		mycmakeargs=(
 			-DCOMPUTE_BACKEND=cuda
 			-DCOMPUTE_CAPABILITY="${build_capability}"
 			-DCMAKE_BUILD_TYPE=Release
 		)
-		cmake_src_configure
-		cmake_src_compile
 	elif use rocm; then
-		local mycmakeargs=(
+		mycmakeargs=(
 			-DCOMPUTE_BACKEND=hip
 			-DCMAKE_BUILD_TYPE=Release
 		)
-		cmake_src_configure
-		cmake_src_compile
 	fi
 
-	distutils-r1_python_compile
+	cmake_src_configure
+	cmake_src_compile
+
+	# Prevent setup.py from invoking cmake a second time.
+	BNB_SKIP_CMAKE=1 distutils-r1_python_compile
 }
 
 python_install() {
-	# Install the built shared library into the python package directory
-	if use cuda || use rocm; then
-		local libdir="${S}/bitsandbytes"
-		if [[ -d "${libdir}" ]]; then
-			local libfile
-			for libfile in "${libdir}"/*.so "${libdir}"/*.dylib "${libdir}"/*.dll; do
-				[[ -f "${libfile}" ]] || continue
-				python_domodule "${libfile}"
-			done
-		fi
-	fi
+	# Install the built shared library into the Python package directory.
+	# CMake writes outputs to ${S}/bitsandbytes because of
+	# LIBRARY_OUTPUT_DIRECTORY in the upstream CMakeLists.txt.
+	local sitedir="$(python_get_sitedir)"
+	local libfile
+	for libfile in "${S}/bitsandbytes"/*.so "${S}/bitsandbytes"/*.dylib "${S}/bitsandbytes"/*.dll; do
+		[[ -f "${libfile}" ]] || continue
+		insinto "${sitedir}/bitsandbytes"
+		doins "${libfile}"
+	done
 
 	distutils-r1_python_install
 }
