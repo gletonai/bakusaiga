@@ -10,10 +10,8 @@ DISTUTILS_EXT=1
 inherit distutils-r1
 
 DESCRIPTION="Library of GPU kernels for LLMs"
-HOMEPAGE="https://github.com/FlagOpen/FlagGems"
-SRC_URI="https://github.com/FlagOpen/FlagGems/archive/refs/tags/v${PV}.tar.gz
-	-> ${P}.gh.tar.gz"
-S="${WORKDIR}/FlagGems-${PV}"
+HOMEPAGE="https://pypi.org/project/kernels/"
+SRC_URI="https://files.pythonhosted.org/packages/source/k/${PN}/${P}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"

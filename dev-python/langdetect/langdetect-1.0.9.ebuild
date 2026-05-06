@@ -10,8 +10,7 @@ inherit distutils-r1
 
 DESCRIPTION="Lightweight Python library for language detection"
 HOMEPAGE="https://github.com/Mimino666/langdetect"
-SRC_URI="https://github.com/Mimino666/${PN}/archive/refs/tags/v${PV}.tar.gz
-	-> ${P}.gh.tar.gz"
+SRC_URI="https://files.pythonhosted.org/packages/source/l/${PN}/${P}.tar.gz"
 
 LICENSE="Apache-2.0"
 SLOT="0"

@@ -9,9 +9,8 @@ DISTUTILS_SINGLE_IMPL=1
 inherit distutils-r1
 
 DESCRIPTION="Fast geometric median computation in Python"
-HOMEPAGE="https://github.com/drzraf/geom-median"
-SRC_URI="https://github.com/drzraf/${PN}/archive/refs/tags/v${PV}.tar.gz
-	-> ${P}.gh.tar.gz"
+HOMEPAGE="https://pypi.org/project/geom-median/"
+SRC_URI="https://files.pythonhosted.org/packages/source/g/${PN}/${P}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"

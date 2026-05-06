@@ -10,8 +10,7 @@ inherit distutils-r1 cargo
 
 DESCRIPTION="Speed up file transfers to and from the Hugging Face Hub"
 HOMEPAGE="https://github.com/huggingface/hf-transfer"
-SRC_URI="https://github.com/huggingface/${PN}/archive/refs/tags/v${PV}.tar.gz
-	-> ${P}.gh.tar.gz"
+SRC_URI="https://files.pythonhosted.org/packages/source/h/${PN}/${P}.tar.gz"
 
 LICENSE="Apache-2.0"
 SLOT="0"
