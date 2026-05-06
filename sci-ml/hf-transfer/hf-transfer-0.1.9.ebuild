@@ -8,6 +8,8 @@ PYTHON_COMPAT=( python3_{11..13} )
 DISTUTILS_SINGLE_IMPL=1
 inherit cargo distutils-r1
 
+S="${WORKDIR}/hf_transfer-${PV}"
+
 CRATES="
 	addr2line@0.24.2	adler2@2.0.0	atomic-waker@1.1.2	autocfg@1.4.0	backtrace@0.3.74
 	base64@0.22.1	bitflags@2.6.0	bumpalo@3.16.0	byteorder@1.5.0	bytes@1.9.0
