@@ -24,7 +24,7 @@ IUSE="cuda doc research"
 
 RDEPEND="
 	sci-ml/accelerate[${PYTHON_SINGLE_USEDEP}]
-	sci-ml/bitsandbytes[${PYTHON_SINGLE_USEDEP}]
+	sci-ml/bitsandbytes[cuda?,${PYTHON_SINGLE_USEDEP}]
 	sci-ml/datasets[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/hf-transfer[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/huggingface_hub[${PYTHON_SINGLE_USEDEP}]
