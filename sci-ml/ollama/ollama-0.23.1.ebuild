@@ -489,7 +489,7 @@ SRC_URI+=" ${EGO_SUM_SRC_URI}"
 LICENSE="MIT"
 SLOT="0"
 
-IUSE="cuda rocm vulkan"
+IUSE="cuda doc rocm systemd vulkan"
 # IUSE+=" opencl"
 
 BLAS_BACKENDS="blis mkl openblas"
@@ -757,7 +757,14 @@ src_install() {
 	newinitd "${FILESDIR}/ollama.init" "${PN}"
 	newconfd "${FILESDIR}/ollama.confd" "${PN}"
 
-	systemd_dounit "${FILESDIR}/ollama.service"
+	if use systemd; then
+		systemd_dounit "${FILESDIR}/ollama.service"
+	fi
+
+	if use doc; then
+		dodoc README.md CONTRIBUTING.md SECURITY.md
+		dodoc -r docs/
+	fi
 }
 
 pkg_preinst() {
