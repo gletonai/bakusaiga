@@ -16,6 +16,7 @@
 		<flag name="api">Enable OpenAI and FastAPI integration</flag>
 		<flag name="cli">Install CLI dependencies (prompt-toolkit)</flag>
 		<flag name="daytona">Enable Daytona workspace integration (requires pip install)</flag>
+		<flag name="doc">Install documentation files (README, CHANGELOG, etc.)</flag>
 		<flag name="matrix">Enable Matrix chat integration (requires pip install)</flag>
 		<flag name="modal">Enable Modal cloud integration (requires pip install)</flag>
 		<flag name="torch">Install reinforcement learning dependencies (torch, transformers)</flag>

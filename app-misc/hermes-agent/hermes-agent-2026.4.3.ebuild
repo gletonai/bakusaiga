@@ -26,7 +26,7 @@ KEYWORDS="~amd64 ~arm64"
 # fastapi and openai split into 'api' USE flag since they're not in Gentoo yet
 # daytona-sdk, matrix-nio, modal, edge-tts not yet in Gentoo - install via pip if needed
 # whisper enables local speech-to-text via openai-whisper (installed from overlay)
-IUSE="+api +cli daytona firejail matrix modal torch voice whisper whatsapp"
+IUSE="+api +cli daytona doc firejail matrix modal torch voice whisper whatsapp"
 
 # Core runtime dependencies based on pyproject.toml
 RDEPEND="
