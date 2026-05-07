@@ -19,7 +19,15 @@ env ANTHROPIC_AUTH_TOKEN=ollama
 # STT provider via local whisper wrapper
 env HERMES_LOCAL_STT_COMMAND=/usr/bin/hermes-whisper
 
-# Audio device access (requires whitelist because private-dev hides /dev)
+# Audio device access (requires whitelist because private-dev hides /dev).
+# NOTE: whitelist on /dev paths combined with private-dev can break the
+# private devfs and hide /dev/null. We must whitelist essential devices
+# explicitly before any /dev/snd entries.
+whitelist /dev/null
+whitelist /dev/zero
+whitelist /dev/random
+whitelist /dev/urandom
+whitelist /dev/tty
 whitelist /dev/snd
 whitelist /dev/audio
 whitelist /dev/dsp
