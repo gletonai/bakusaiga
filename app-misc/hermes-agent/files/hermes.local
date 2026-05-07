@@ -16,25 +16,23 @@ env CLAUDE_CODE_SUBAGENT_MODEL=kimi-k2.6:cloud
 env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
 env ANTHROPIC_AUTH_TOKEN=ollama
 
+# OpenBLAS threading fix: inside firejail, thread allocation fails.
+# Force single-threaded mode for numpy/pytorch/whisper to avoid
+# "Memory allocation still failed after 10 retries" errors.
+env OPENBLAS_NUM_THREADS=1
+
 # STT provider via local whisper wrapper.
 # NOTE: must be a template with {input_path} placeholder — hermes formats it.
-env HERMES_LOCAL_STT_COMMAND="/usr/bin/hermes-whisper {input_path}"
+# NOTE: firejail env values are literal; do NOT wrap in shell quotes.
+env HERMES_LOCAL_STT_COMMAND=/usr/bin/hermes-whisper {input_path}
 
-# Audio device access (requires whitelist because private-dev hides /dev).
-# NOTE: whitelist on /dev paths combined with private-dev can break the
-# private devfs and hide /dev/null. We must whitelist essential devices
-# explicitly before any /dev/snd entries.
-whitelist /dev/null
-whitelist /dev/zero
-whitelist /dev/random
-whitelist /dev/urandom
-whitelist /dev/tty
-whitelist /dev/snd
-whitelist /dev/audio
-whitelist /dev/dsp
-whitelist /dev/mixer
-whitelist /dev/sequencer
-whitelist /run/user/*/pulse
+# Audio device access.
+# NOTE: Do NOT whitelist individual /dev/* entries here.
+# private-dev creates a minimal /dev automatically; adding whitelist
+# bind-mounts on top breaks the device mount namespace and breaks ALSA.
+# NOTE: Do NOT whitelist /run/user/*/pulse — the wildcard breaks firejail's
+# mount namespace and causes "Host is down" ALSA errors.
+# PulseAudio works via D-Bus or ALSA fallback inside the sandbox.
 whitelist ${HOME}/.config/pulse
 whitelist ${HOME}/.pulse
 

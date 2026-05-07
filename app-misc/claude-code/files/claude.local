@@ -1,0 +1,50 @@
+# Persistent local customizations for claude.profile
+
+# Opus  = deep reasoning, complex debugging, hard problems
+env ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro:cloud
+
+# Sonnet = general coding, chat, most work
+env ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k2.6:cloud
+
+# Haiku = quick lookups, simple completions, lightweight tasks
+env ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3:latest
+
+# Subagents = parallel background tasks
+env CLAUDE_CODE_SUBAGENT_MODEL=kimi-k2.6:cloud
+
+# API configuration (local Ollama proxy)
+env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
+env ANTHROPIC_AUTH_TOKEN=ollama
+
+# OpenBLAS threading fix: inside firejail, thread allocation fails.
+# Force single-threaded mode for numpy/pytorch/whisper to avoid
+# "Memory allocation still failed after 10 retries" errors.
+env OPENBLAS_NUM_THREADS=1
+
+# STT provider via local whisper wrapper
+# Disabled: Claude Code Linux has no voice support currently
+# env HERMES_LOCAL_STT_COMMAND=/usr/bin/hermes-whisper {input_path}
+
+# Audio device access.
+# NOTE: Do NOT whitelist individual /dev/* entries here.
+# private-dev creates a minimal /dev automatically; adding whitelist
+# bind-mounts on top breaks the device mount namespace and breaks ALSA.
+# NOTE: Do NOT whitelist /run/user/*/pulse — the wildcard breaks firejail's
+# mount namespace and causes "Host is down" ALSA errors.
+whitelist ${HOME}/.config/pulse
+whitelist ${HOME}/.pulse
+
+# Portage read-only access
+noblacklist /var/db/repos
+noblacklist /etc/portage
+noblacklist /var/cache/distfiles
+noblacklist /var/cache/binpkgs
+
+read-only /var/db/repos
+read-only /etc/portage
+read-only /var/cache/distfiles
+read-only /var/cache/binpkgs
+
+# .ssh is blacklisted by default in claude.profile. Uncomment if using SSH git remotes.
+# noblacklist ${HOME}/.ssh
+# read-only ${HOME}/.ssh

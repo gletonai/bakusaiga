@@ -9,10 +9,23 @@
 #
 # SECURITY: Blocks home directory modification, restricts to Projects
 
-# Persistent local customizations
-include hermes.local
+# =============================================================================
+# PRIVATE DEVICES
+# =============================================================================
 
-# Persistent global definitions
+private-dev
+private-tmp
+
+# NOTE: Do NOT add any whitelist /dev/* directives here.
+# private-dev creates a minimal devtmpfs that already includes ALSA devices
+# on this system. Adding whitelist bind-mounts on /dev paths breaks the
+# mount namespace and causes "Host is down" ALSA errors.
+
+# =============================================================================
+# PERSISTENT LOCAL / GLOBAL OVERRIDES
+# =============================================================================
+
+include hermes.local
 include globals.local
 
 # =============================================================================
@@ -113,9 +126,6 @@ rlimit-as 17179869184
 rlimit-nofile 32768
 rlimit-nproc 2048
 rlimit-fsize 536870912
-
-private-dev
-private-tmp
 
 # Network access
 netfilter /etc/firejail/hermes.netfilter
