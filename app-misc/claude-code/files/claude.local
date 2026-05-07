@@ -20,6 +20,8 @@ env ANTHROPIC_AUTH_TOKEN=ollama
 # Force single-threaded mode for numpy/pytorch/whisper to avoid
 # "Memory allocation still failed after 10 retries" errors.
 env OPENBLAS_NUM_THREADS=1
+env GOTO_NUM_THREADS=1
+env OMP_NUM_THREADS=1
 
 # STT provider via local whisper wrapper
 # Disabled: Claude Code Linux has no voice support currently
