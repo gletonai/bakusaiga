@@ -15,7 +15,7 @@ HOMEPAGE="https://pypi.org/project/kernels/"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="cuda rocm"
+IUSE="cuda rocm hub"
 
 RDEPEND="
 	$(python_gen_cond_dep '
@@ -38,3 +38,15 @@ BDEPEND="
 		dev-python/pybind11[${PYTHON_USEDEP}]
 	')
 "
+
+src_prepare() {
+	# When the 'hub' USE flag is disabled, default local_files_only to True
+	# so the package never reaches out to Hugging Face Hub automatically.
+	if ! use hub; then
+		sed -i \
+			-e 's/local_files_only: bool = False/local_files_only: bool = True/g' \
+			"${S}/src/kernels/utils.py" || die
+	fi
+
+	distutils-r1_src_prepare
+}
