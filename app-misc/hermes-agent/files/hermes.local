@@ -16,8 +16,9 @@ env CLAUDE_CODE_SUBAGENT_MODEL=kimi-k2.6:cloud
 env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
 env ANTHROPIC_AUTH_TOKEN=ollama
 
-# STT provider via local whisper wrapper
-env HERMES_LOCAL_STT_COMMAND=/usr/bin/hermes-whisper
+# STT provider via local whisper wrapper.
+# NOTE: must be a template with {input_path} placeholder — hermes formats it.
+env HERMES_LOCAL_STT_COMMAND="/usr/bin/hermes-whisper {input_path}"
 
 # Audio device access (requires whitelist because private-dev hides /dev).
 # NOTE: whitelist on /dev paths combined with private-dev can break the
