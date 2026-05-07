@@ -17,6 +17,10 @@
 		代码库、执行命令，并通过自然语言帮助你编写、调试和重构代码。Codex 使用
 		先进的语言模型，直接从命令行提供智能代码辅助。
 	</longdescription>
+	<use>
+		<flag name="doc">Install documentation files (README, CHANGELOG, etc.)</flag>
+		<flag name="firejail">Install firejail sandbox profile for codex</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">openai/codex</remote-id>
 		<bugs-to>https://github.com/openai/codex/issues</bugs-to>

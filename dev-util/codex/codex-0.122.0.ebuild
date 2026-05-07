@@ -76,6 +76,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
+IUSE="doc firejail"
 # Tests fail due to ring crate conflicts with system OpenSSL
 RESTRICT="test"
 
@@ -131,5 +132,30 @@ src_compile() {
 
 src_install() {
 	dobin "$(cargo_target_dir)/codex"
-	einstalldocs
+
+	if use doc; then
+		einstalldocs
+	fi
+
+	if use firejail; then
+		insinto /etc/firejail
+		doins "${FILESDIR}/codex.profile"
+		newins "${FILESDIR}/codex.local" "codex.local"
+		newins "${FILESDIR}/codex.netfilter" "codex.netfilter"
+	fi
+}
+
+pkg_postinst() {
+	einfo "Codex CLI has been installed."
+	einfo ""
+	einfo "To get started:"
+	einfo "  1. Set OPENAI_API_KEY or sign in with ChatGPT: codex --login"
+	einfo "  2. Run: codex"
+	einfo ""
+
+	if use firejail; then
+		einfo "Firejail profile installed."
+		einfo "  Run 'firejail codex' for auto-application."
+		einfo "  Edit /etc/firejail/codex.local as needed for local overrides."
+	fi
 }

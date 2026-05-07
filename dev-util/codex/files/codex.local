@@ -1,0 +1,22 @@
+# Persistent local customizations for codex.profile
+
+# Default models (Codex uses OpenAI models natively)
+# env OPENAI_API_KEY=...          # set in ~/.openai or .env, not here
+
+# API configuration (local proxy if available)
+# env OPENAI_BASE_URL=http://127.0.0.1:11434/v1
+
+# Portage read-only access
+noblacklist /var/db/repos
+noblacklist /etc/portage
+noblacklist /var/cache/distfiles
+noblacklist /var/cache/binpkgs
+
+read-only /var/db/repos
+read-only /etc/portage
+read-only /var/cache/distfiles
+read-only /var/cache/binpkgs
+
+# .ssh is blacklisted by default in codex.profile. Uncomment if using SSH git remotes.
+# noblacklist ${HOME}/.ssh
+# read-only ${HOME}/.ssh
