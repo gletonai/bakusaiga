@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<homepage>https://github.com/lutzroeder/netron</homepage>
+		<remote-id type="github">lutzroeder/netron</remote-id>
+	</upstream>
+	<longdescription>
+		Netron is a viewer for neural network, deep learning and machine learning
+		models. It supports ONNX, TensorFlow Lite, Core ML, Keras, Caffe, Darknet,
+		PyTorch, TensorFlow.js, Safetensors and NumPy. Netron has experimental
+		support for TorchScript, torch.export, ExecuTorch, TensorFlow, OpenVINO,
+		RKNN, ncnn, MNN, PaddlePaddle, GGUF and scikit-learn.
+	</longdescription>
+	<use>
+		<flag name="doc">Install the README file</flag>
+	</use>
+</pkgmetadata>
