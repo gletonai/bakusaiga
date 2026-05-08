@@ -11,10 +11,12 @@
 	</upstream>
 	<longdescription>
 		Netron is a viewer for neural network, deep learning and machine learning
-		models. It supports ONNX, TensorFlow Lite, Core ML, Keras, Caffe, Darknet,
-		PyTorch, TensorFlow.js, Safetensors and NumPy. Netron has experimental
-		support for TorchScript, torch.export, ExecuTorch, TensorFlow, OpenVINO,
-		RKNN, ncnn, MNN, PaddlePaddle, GGUF and scikit-learn.
+		models with built-in support for parsing many formats natively, without
+		requiring external framework libraries. Supported formats include ONNX,
+		TensorFlow Lite, Core ML, Keras, Caffe, Darknet, PyTorch, TensorFlow.js,
+		Safetensors and NumPy. Experimental support covers TorchScript,
+		torch.export, ExecuTorch, TensorFlow, OpenVINO, RKNN, ncnn, MNN,
+		PaddlePaddle, GGUF and scikit-learn.
 	</longdescription>
 	<use>
 		<flag name="doc">Install the README file</flag>
