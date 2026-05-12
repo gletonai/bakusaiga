@@ -6,6 +6,8 @@ EAPI=8
 DESCRIPTION="Claude Code - an agentic coding tool by Anthropic"
 HOMEPAGE="https://claude.com/product/claude-code"
 
+# Official upstream distribution is via a GCS bucket
+# https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases/bootstrap.sh
 GCS_BUCKET="https://storage.googleapis.com/claude-code-dist-86c565f3-f756-42ad-8dfa-d59b1c096819/claude-code-releases"
 SRC_URI="
 	amd64? (
@@ -30,9 +32,7 @@ REQUIRED_USE="amd64? ( cpu_flags_x86_avx cpu_flags_x86_avx2 )"
 
 RESTRICT="bindist mirror strip"
 
-src_compile() {
-	:
-}
+src_compile() { :; }
 
 src_install() {
 	exeinto /opt/bin
