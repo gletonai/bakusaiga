@@ -17,6 +17,29 @@ include codex.local
 include globals.local
 
 # =============================================================================
+# SECURITY RESTRICTIONS — disable first, then selectively re-allow
+# =============================================================================
+
+# Block everything broadly
+include disable-common.inc
+include disable-devel.inc
+include disable-exec.inc
+include disable-interpreters.inc
+include disable-programs.inc
+include disable-x11.inc
+
+# Block firejail config escape
+blacklist ${HOME}/.config/firejail
+
+# Block sensitive directories
+blacklist ${HOME}/.gnupg
+blacklist ${HOME}/.password-store
+blacklist ${HOME}/.ssh
+blacklist ${HOME}/.mozilla
+blacklist ${HOME}/.config/chromium
+blacklist ${HOME}/.config/google-chrome
+
+# =============================================================================
 # ALLOW SHELLS, PYTHON, AND NODE (Codex spawns sub-processes for builds & REPL)
 # =============================================================================
 
@@ -60,27 +83,6 @@ whitelist ${HOME}/.bashrc
 whitelist ${HOME}/.bash_profile
 whitelist ${HOME}/.zshrc
 
-# =============================================================================
-# SECURITY RESTRICTIONS
-# =============================================================================
-
-# Block firejail config escape
-blacklist ${HOME}/.config/firejail
-
-# Block sensitive directories
-blacklist ${HOME}/.gnupg
-blacklist ${HOME}/.password-store
-blacklist ${HOME}/.ssh
-blacklist ${HOME}/.mozilla
-blacklist ${HOME}/.config/chromium
-blacklist ${HOME}/.config/google-chrome
-
-include disable-common.inc
-include disable-devel.inc
-include disable-exec.inc
-include disable-interpreters.inc
-include disable-programs.inc
-include disable-x11.inc
 
 # =============================================================================
 # READ-ONLY PROTECTION
