@@ -17,10 +17,38 @@ include codex.local
 include globals.local
 
 # =============================================================================
-# SECURITY RESTRICTIONS — disable first, then selectively re-allow
+# Compiler toolchain — noblacklist BEFORE disable-*.inc, exact same globs
 # =============================================================================
 
-# Block everything broadly
+noblacklist ${PATH}/gcc*
+noblacklist ${PATH}/g++*
+noblacklist ${PATH}/c++*
+noblacklist ${PATH}/cpp*
+noblacklist ${PATH}/cc
+noblacklist ${PATH}/ld
+noblacklist ${PATH}/as
+noblacklist ${PATH}/make
+noblacklist ${PATH}/*-gcc*
+noblacklist ${PATH}/*-g++*
+
+# Allow Node.js (Codex has a JS REPL and may spawn node/npm)
+noblacklist ${PATH}/node
+noblacklist ${PATH}/npm
+noblacklist ${PATH}/npx
+noblacklist /usr/include/node
+
+# =============================================================================
+# ALLOW SHELLS, PYTHON — also before disable-*.inc
+# =============================================================================
+
+include allow-bin-sh.inc
+include allow-common-devel.inc
+include allow-python3.inc
+
+# =============================================================================
+# SECURITY RESTRICTIONS — broad blacklists after noblacklist/allow
+# =============================================================================
+
 include disable-common.inc
 include disable-devel.inc
 include disable-exec.inc
@@ -38,20 +66,6 @@ blacklist ${HOME}/.ssh
 blacklist ${HOME}/.mozilla
 blacklist ${HOME}/.config/chromium
 blacklist ${HOME}/.config/google-chrome
-
-# =============================================================================
-# ALLOW SHELLS, PYTHON, AND NODE (Codex spawns sub-processes for builds & REPL)
-# =============================================================================
-
-include allow-bin-sh.inc
-include allow-common-devel.inc
-include allow-python3.inc
-
-# Allow Node.js (Codex has a JS REPL and may spawn node/npm)
-noblacklist ${PATH}/node
-noblacklist ${PATH}/npm
-noblacklist ${PATH}/npx
-noblacklist /usr/include/node
 
 # =============================================================================
 # ALLOW PROJECT DIRECTORIES (tmpfs home, only whitelisted paths visible)
