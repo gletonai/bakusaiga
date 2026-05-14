@@ -16,28 +16,13 @@ include aider.local
 # Persistent global definitions
 include globals.local
 
-# =============================================================================
-# Compiler toolchain — noblacklist BEFORE disable-*.inc, exact same globs
-# =============================================================================
-
-noblacklist ${PATH}/gcc*
-noblacklist ${PATH}/g++*
-noblacklist ${PATH}/c++*
-noblacklist ${PATH}/cpp*
-noblacklist ${PATH}/cc
-noblacklist ${PATH}/ld
-noblacklist ${PATH}/as
-noblacklist ${PATH}/make
-noblacklist ${PATH}/*-gcc*
-noblacklist ${PATH}/*-g++*
-
 # Allow editors that aider may invoke
 noblacklist ${PATH}/*vim*
 noblacklist ${PATH}/*emacs*
 noblacklist ${PATH}/nano*
 
 # =============================================================================
-# ALLOW SHELLS, PYTHON — also before disable-*.inc
+# ALLOW SHELLS, PYTHON — before disable-*.inc
 # =============================================================================
 
 include allow-bin-sh.inc
@@ -49,7 +34,6 @@ include allow-python3.inc
 # =============================================================================
 
 include disable-common.inc
-include disable-devel.inc
 include disable-exec.inc
 include disable-interpreters.inc
 include disable-programs.inc
@@ -120,6 +104,13 @@ read-only ${HOME}/.bash_profile
 read-only ${HOME}/.zshrc
 read-only ${HOME}/.gitconfig
 
+# System development paths — read-only
+read-only /usr/include
+read-only /usr/local/include
+read-only /usr/src
+read-only /usr/local/src
+read-only /usr/lib
+read-only /usr/libexec
 # =============================================================================
 # SECURITY HARDENING
 # =============================================================================
