@@ -16,7 +16,7 @@ KEYWORDS="~amd64"
 
 DEPEND="
 	dev-util/vulkan-headers
-	media-libs/vulkan-loader
+	media-libs/vulkan-loader[headers]
 "
 RDEPEND="media-libs/vulkan-loader"
 BDEPEND="virtual/pkgconfig"
