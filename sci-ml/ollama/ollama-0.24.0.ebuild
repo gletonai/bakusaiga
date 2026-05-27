@@ -565,7 +565,7 @@ RDEPEND="
 
 PATCHES=(
 	"${FILESDIR}/${PN}-0.22.0-use-GNUInstallDirs.patch"
-	"${FILESDIR}/${PN}-0.24.0-make-installing-runtime-deps-optional.patch"
+	"${FILESDIR}/${PN}-0.23.1-make-installing-runtime-deps-optional.patch"
 )
 
 pkg_pretend() {
