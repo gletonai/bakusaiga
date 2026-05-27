@@ -11,37 +11,32 @@ PYTHON_COMPAT=( python3_{11..14} )
 RUST_MIN_VER="1.85.0"
 CRATES="
 	aho-corasick@1.1.4
-	autocfg@1.5.0
-	bit-set@0.5.3
-	bit-vec@0.6.3
+	bit-set@0.8.0
+	bit-vec@0.8.0
 	bstr@1.12.1
-	fancy-regex@0.13.0
+	fancy-regex@0.17.0
 	heck@0.5.0
-	indoc@2.0.7
-	libc@0.2.183
-	memchr@2.8.0
-	memoffset@0.9.1
+	libc@0.2.186
+	memchr@2.8.1
 	once_cell@1.21.4
 	portable-atomic@1.13.1
 	proc-macro2@1.0.106
-	pyo3-build-config@0.26.0
-	pyo3-ffi@0.26.0
-	pyo3-macros-backend@0.26.0
-	pyo3-macros@0.26.0
-	pyo3@0.26.0
+	pyo3-build-config@0.28.3
+	pyo3-ffi@0.28.3
+	pyo3-macros-backend@0.28.3
+	pyo3-macros@0.28.3
+	pyo3@0.28.3
 	quote@1.0.45
 	regex-automata@0.4.14
 	regex-syntax@0.8.10
 	regex@1.12.3
-	rustc-hash@2.1.1
-	rustversion@1.0.22
+	rustc-hash@2.1.2
 	serde@1.0.228
 	serde_core@1.0.228
 	serde_derive@1.0.228
 	syn@2.0.117
 	target-lexicon@0.13.5
 	unicode-ident@1.0.24
-	unindent@0.2.4
 "
 
 inherit cargo distutils-r1 pypi
@@ -54,7 +49,33 @@ HOMEPAGE="
 TTE_TAG=2026.03.26.0
 TTE_BASE_URI="https://github.com/falbrechtskirchinger/overlay-assets/releases/download"
 SRC_URI+="
-	${CARGO_CRATE_URIS}
+	https://static.crates.io/crates/aho-corasick/aho-corasick-1.1.4.crate
+	https://static.crates.io/crates/bit-set/bit-set-0.8.0.crate
+	https://static.crates.io/crates/bit-vec/bit-vec-0.8.0.crate
+	https://static.crates.io/crates/bstr/bstr-1.12.1.crate
+	https://static.crates.io/crates/fancy-regex/fancy-regex-0.17.0.crate
+	https://static.crates.io/crates/heck/heck-0.5.0.crate
+	https://static.crates.io/crates/libc/libc-0.2.186.crate
+	https://static.crates.io/crates/memchr/memchr-2.8.1.crate
+	https://static.crates.io/crates/once_cell/once_cell-1.21.4.crate
+	https://static.crates.io/crates/portable-atomic/portable-atomic-1.13.1.crate
+	https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.106.crate
+	https://static.crates.io/crates/pyo3-build-config/pyo3-build-config-0.28.3.crate
+	https://static.crates.io/crates/pyo3-ffi/pyo3-ffi-0.28.3.crate
+	https://static.crates.io/crates/pyo3-macros-backend/pyo3-macros-backend-0.28.3.crate
+	https://static.crates.io/crates/pyo3-macros/pyo3-macros-0.28.3.crate
+	https://static.crates.io/crates/pyo3/pyo3-0.28.3.crate
+	https://static.crates.io/crates/quote/quote-1.0.45.crate
+	https://static.crates.io/crates/regex-automata/regex-automata-0.4.14.crate
+	https://static.crates.io/crates/regex-syntax/regex-syntax-0.8.10.crate
+	https://static.crates.io/crates/regex/regex-1.12.3.crate
+	https://static.crates.io/crates/rustc-hash/rustc-hash-2.1.2.crate
+	https://static.crates.io/crates/serde/serde-1.0.228.crate
+	https://static.crates.io/crates/serde_core/serde_core-1.0.228.crate
+	https://static.crates.io/crates/serde_derive/serde_derive-1.0.228.crate
+	https://static.crates.io/crates/syn/syn-2.0.117.crate
+	https://static.crates.io/crates/target-lexicon/target-lexicon-0.13.5.crate
+	https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.24.crate
 	test? (
 		${TTE_BASE_URI}/v${TTE_TAG}/tiktoken-encodings-v${TTE_TAG%.*}.tar.xz
 	)
@@ -88,7 +109,7 @@ BDEPEND="
 
 PATCHES=(
 	# test_encoding.py::test_hyp_roundtrip throws ValueError for special tokens
-	"${FILESDIR}/tiktoken-0.13.0-special-token-roundtrip.patch"
+	"${FILESDIR}/tiktoken-0.12.0-special-token-roundtrip.patch"
 )
 
 EPYTEST_PLUGINS=(
