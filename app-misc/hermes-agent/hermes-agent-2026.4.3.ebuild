@@ -95,8 +95,10 @@ python_install_all() {
 		doins "${FILESDIR}/hermes.profile"
 		newins "${FILESDIR}/hermes.local" "hermes.local"
 		newins "${FILESDIR}/hermes.netfilter" "hermes.netfilter"
+		dosym hermes.profile /etc/firejail/hermes-agent.profile
+		dosym hermes.profile /etc/firejail/hermes-acp.profile
 		elog ""
-		elog "Firejail profile installed to /etc/firejail/hermes.profile"
+		elog "Firejail profiles installed to /etc/firejail/: hermes.profile, hermes-agent.profile, hermes-acp.profile"
 		elog "Run 'firejail hermes' for auto-application."
 		elog ""
 		elog "If /etc/firejail/hermes.local differs from the overlay version,"
