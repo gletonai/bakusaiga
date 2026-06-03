@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_SINGLE_IMPL=1
-PYTHON_COMPAT=( python3_{11..13} )
+PYTHON_COMPAT=( python3_{12..13} )
 inherit distutils-r1 systemd git-r3
 
 DESCRIPTION="Privacy-respecting metasearch engine"
@@ -19,9 +19,9 @@ SLOT="0"
 IUSE="redis limiter +plugins proxy tor test"
 RESTRICT="test"
 
-PATCHES=(
-	"${FILESDIR}/searxng-wikidata-optional-name.patch"
-)
+# PATCHES=(
+# 	"${FILESDIR}/searxng-wikidata-optional-name.patch"
+# )
 
 # SearXNG is a service; single-impl ensures it installs under
 # the same Python as gunicorn and other runtime deps.
