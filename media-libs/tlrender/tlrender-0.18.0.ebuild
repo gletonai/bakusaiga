@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..13} )
+PYTHON_COMPAT=( python3_{12..13} )
 
 inherit cmake python-single-r1
 
@@ -39,7 +39,7 @@ RDEPEND="
 	sys-libs/zlib
 	sys-libs/minizip-ng:=
 	>=media-libs/opentimelineio-0.15:=
-	media-libs/feather-tk[sdl2?,sdl3?]
+	>=media-libs/feather-tk-0.9.0[sdl2?,sdl3?]
 	opencolorio? ( media-libs/opencolorio )
 	sdl2? ( media-libs/libsdl2 )
 	sdl3? ( media-libs/libsdl3 )
