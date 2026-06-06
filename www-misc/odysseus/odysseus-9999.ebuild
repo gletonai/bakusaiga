@@ -19,7 +19,10 @@ SLOT="0"
 KEYWORDS=""
 
 IUSE="
+	+searxng
 	+vectors
+	chromadb
+	ntfy
 	whisper
 	pdf-forms
 	office-docs
@@ -64,6 +67,9 @@ RDEPEND="
 		dev-python/pyotp[${PYTHON_USEDEP}]
 		dev-python/qrcode[${PYTHON_USEDEP}]
 		dev-python/croniter[${PYTHON_USEDEP}]
+		chromadb? ( dev-python/chromadb[${PYTHON_USEDEP}] )
+		searxng? ( www-misc/searxng )
+		ntfy? ( net-misc/ntfy )
 		whisper? ( dev-python/faster-whisper[${PYTHON_USEDEP}] )
 		pdf-forms? ( dev-python/pymupdf[${PYTHON_USEDEP}] )
 		office-docs? ( dev-python/markitdown[docx,pptx,xlsx,xls,${PYTHON_USEDEP}] )
