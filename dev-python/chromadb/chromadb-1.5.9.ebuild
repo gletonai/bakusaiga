@@ -45,7 +45,7 @@ RDEPEND="
 		>=dev-python/httpx-0.27.0[${PYTHON_USEDEP}]
 		>=dev-python/rich-10.11.0[${PYTHON_USEDEP}]
 		>=dev-python/jsonschema-4.19.0[${PYTHON_USEDEP}]
-		# uvicorn[standard] extras (Gentoo's uvicorn has no [standard] USE flag)
+		# uvicorn extras (Gentoo's uvicorn has no standard USE flag)
 		>=dev-python/httptools-0.6.0[${PYTHON_USEDEP}]
 		>=dev-python/python-dotenv-0.13[${PYTHON_USEDEP}]
 		dev-python/websockets[${PYTHON_USEDEP}]
