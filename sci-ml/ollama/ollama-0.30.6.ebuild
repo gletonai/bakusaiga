@@ -670,11 +670,26 @@ src_configure() {
 		llama_commit="$(sed -n 's|.*ggml-org/llama\.cpp/archive/\([0-9a-f]\{40\}\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}")"
 		llama_build="$(sed -n 's|.*ollama-llama-cpp-\(b[0-9]*\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}" | sed 's/^b//')"
 
+		# Build OLLAMA_LLAMA_BACKENDS from USE flags (semicolon-separated for cmake).
+		# Known backends (from cmake/local.cmake):
+		#   cuda_v12, cuda_v13, rocm_v7_1 (Windows), rocm_v7_2 (Linux), vulkan
+		local backends=()
+		if use cuda; then
+			local cuda_ver=$(cuda_toolkit_version)
+			backends+=( "cuda_v${cuda_ver%%.*}" )
+		fi
+		use rocm    && backends+=( rocm_v7_2 )
+		use vulkan  && backends+=( vulkan )
+		local backends_str
+		printf -v backends_str '%s;' "${backends[@]}"
+		backends_str="${backends_str%;}"
+
 		local mycmakeargs=(
 			-DOLLAMA_LIB_DIR:PATH="$(get_libdir)/${PN}"
 			-DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP:PATH="${WORKDIR}/_deps/llama_cpp-src"
 			-DLLAMA_BUILD_COMMIT="${llama_commit:-unknown}"
 			-DLLAMA_BUILD_NUMBER="${llama_build:-0}"
+			-DOLLAMA_LLAMA_BACKENDS="${backends_str}"
 			-DGGML_CCACHE="no"
 			-DGGML_BACKEND_DL="yes"
 			-DGGML_BLAS="$(usex blas)"
