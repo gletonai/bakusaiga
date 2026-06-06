@@ -17,9 +17,9 @@ KEYWORDS="~amd64"
 
 RDEPEND="
 	>=dev-python/ctranslate2-4.0[${PYTHON_USEDEP}]
-	>=dev-python/huggingface-hub-0.21[${PYTHON_USEDEP}]
+	>=sci-ml/huggingface_hub-0.21[${PYTHON_USEDEP}]
 	>=sci-ml/tokenizers-0.13[${PYTHON_USEDEP}]
-	>=dev-python/onnxruntime-1.14[${PYTHON_USEDEP}]
+	>=sci-ml/onnxruntime-1.14[${PYTHON_USEDEP}]
 	>=dev-python/av-11[${PYTHON_USEDEP}]
 	dev-python/tqdm[${PYTHON_USEDEP}]
 "

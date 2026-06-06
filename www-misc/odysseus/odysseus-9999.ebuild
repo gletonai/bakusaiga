@@ -53,7 +53,7 @@ RDEPEND="
 		vectors? (
 			dev-python/chromadb-client[${PYTHON_USEDEP}]
 			dev-python/fastembed[${PYTHON_USEDEP}]
-			dev-python/onnxruntime[${PYTHON_USEDEP}]
+			sci-ml/onnxruntime[${PYTHON_USEDEP}]
 		)
 		dev-python/youtube-transcript-api[${PYTHON_USEDEP}]
 		dev-python/markdown[${PYTHON_USEDEP}]

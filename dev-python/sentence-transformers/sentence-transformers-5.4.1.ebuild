@@ -33,7 +33,7 @@ RDEPEND="
 		>=dev-python/scipy-1.0.0[${PYTHON_USEDEP}]
 		>=dev-python/typing-extensions-4.5.0[${PYTHON_USEDEP}]
 		>=dev-python/tqdm-4.0[${PYTHON_USEDEP}]
-		onnx? ( dev-python/onnxruntime[${PYTHON_USEDEP}] )
+		onnx? ( sci-ml/onnxruntime[${PYTHON_USEDEP}] )
 	')
 "
 
