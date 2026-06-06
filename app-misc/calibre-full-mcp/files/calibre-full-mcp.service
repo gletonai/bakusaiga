@@ -1,0 +1,15 @@
+[Unit]
+Description=Calibre Full MCP Server
+After=network.target
+
+[Service]
+Type=simple
+User=calibre
+Group=calibre
+EnvironmentFile=/etc/conf.d/calibre-full-mcp
+ExecStart=/usr/bin/calibre-full-mcp --transport ${CALIBRE_MCP_TRANSPORT} --port ${CALIBRE_MCP_PORT}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

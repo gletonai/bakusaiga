@@ -1,0 +1,13 @@
+# Calibre Full MCP Server configuration
+
+# Configuration file path
+# CALIBRE_MCP_CONFIG=/etc/calibre-mcp/config.json
+
+# Server transport (stdio or sse)
+CALIBRE_MCP_TRANSPORT=sse
+
+# SSE server port
+CALIBRE_MCP_PORT=8282
+
+# SSE server host
+CALIBRE_MCP_HOST=127.0.0.1
