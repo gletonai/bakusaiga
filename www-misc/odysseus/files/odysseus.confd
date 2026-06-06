@@ -1,0 +1,8 @@
+# Odysseus configuration
+# Environment variables set before starting the daemon
+
+# Python path
+PYTHONPATH=/var/lib/odysseus
+
+# Logging
+# LOG_LEVEL=info
