@@ -13,14 +13,13 @@ HOMEPAGE="https://github.com/qdrant/fastembed https://pypi.org/project/fastembed
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ~x86"
+KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
 	>=dev-python/huggingface-hub-0.20[${PYTHON_USEDEP}]
 	>=dev-python/loguru-0.7.2[${PYTHON_USEDEP}]
 	>=dev-python/mmh3-4.1.0[${PYTHON_USEDEP}]
 	>=dev-python/numpy-1.21[${PYTHON_USEDEP}]
-	>=dev-python/onnxruntime-1.17.0[${PYTHON_USEDEP}]
 	>=dev-python/pillow-10.3.0[${PYTHON_USEDEP}]
 	>=dev-python/py-rust-stemmers-0.1.0[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
