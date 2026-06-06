@@ -12,9 +12,7 @@
 		and multi-model LLM comparison.
 	</longdescription>
 	<use>
-		<flag name="chromadb">Enable built-in ChromaDB vector database</flag>
-		<flag name="searxng">Enable built-in SearXNG meta search engine</flag>
-		<flag name="ntfy">Enable push notification delivery</flag>
+		<flag name="vectors">Enable RAG, semantic memory and tool selection (pulls chromadb-client + fastembed + onnxruntime)</flag>
 		<flag name="whisper">Enable local speech-to-text via faster-whisper</flag>
 		<flag name="pdf-forms">Enable PDF form filling via PyMuPDF (AGPL)</flag>
 		<flag name="office-docs">Enable Office document text extraction</flag>

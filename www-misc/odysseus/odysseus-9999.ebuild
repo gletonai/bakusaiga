@@ -19,10 +19,7 @@ SLOT="0"
 KEYWORDS=""
 
 IUSE="
-	+chromadb
-	+searxng
 	+vectors
-	ntfy
 	whisper
 	pdf-forms
 	office-docs
@@ -67,8 +64,6 @@ RDEPEND="
 		dev-python/pyotp[${PYTHON_USEDEP}]
 		dev-python/qrcode[${PYTHON_USEDEP}]
 		dev-python/croniter[${PYTHON_USEDEP}]
-		chromadb? ( dev-db/chromadb )
-		searxng? ( www-misc/searxng )
 		whisper? ( dev-python/faster-whisper[${PYTHON_USEDEP}] )
 		pdf-forms? ( dev-python/pymupdf[${PYTHON_USEDEP}] )
 		office-docs? ( dev-python/markitdown[docx,pptx,xlsx,xls,${PYTHON_USEDEP}] )
@@ -133,9 +128,8 @@ pkg_postinst() {
 	einfo "    Disable with USE=-vectors if you don't need local embeddings."
 	einfo ""
 	einfo "External services required for full functionality:"
-	einfo "  - ChromaDB (USE=chromadb or manual setup on port 8100)"
-	einfo "  - SearXNG  (USE=searxng or manual setup on port 8080)"
-	einfo "  - ntfy     (USE=ntfy or manual setup on port 8091)"
+	einfo "  - ChromaDB (manual setup on port 8100 or docker)"
+	einfo "  - SearXNG  (manual setup on port 8080 or docker)"
 	einfo "  - LLM endpoint (Ollama, vLLM, LM Studio, or OpenAI API)"
 	einfo ""
 	einfo "Configure /etc/odysseus/.env before starting."
