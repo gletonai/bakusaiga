@@ -27,13 +27,13 @@ RDEPEND="
 	>=sci-ml/transformers-4.41.0[${PYTHON_SINGLE_USEDEP}]
 	<sci-ml/transformers-6[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/huggingface_hub-0.23.0[${PYTHON_SINGLE_USEDEP}]
+	onnx? ( sci-ml/onnxruntime[${PYTHON_SINGLE_USEDEP}] )
 	$(python_gen_cond_dep '
 		>=dev-python/numpy-1.20.0[${PYTHON_USEDEP}]
 		>=dev-python/scikit-learn-0.22.0[${PYTHON_USEDEP}]
 		>=dev-python/scipy-1.0.0[${PYTHON_USEDEP}]
 		>=dev-python/typing-extensions-4.5.0[${PYTHON_USEDEP}]
 		>=dev-python/tqdm-4.0[${PYTHON_USEDEP}]
-		onnx? ( sci-ml/onnxruntime[${PYTHON_USEDEP}] )
 	')
 "
 

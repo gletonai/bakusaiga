@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{11..14} )
 
 inherit distutils-r1 pypi
@@ -16,12 +17,14 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="
-	>=dev-python/ctranslate2-4.0[${PYTHON_USEDEP}]
-	>=sci-ml/huggingface_hub-0.21[${PYTHON_USEDEP}]
-	>=sci-ml/tokenizers-0.13[${PYTHON_USEDEP}]
-	>=sci-ml/onnxruntime-1.14[${PYTHON_USEDEP}]
-	>=dev-python/av-11[${PYTHON_USEDEP}]
-	dev-python/tqdm[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/ctranslate2-4.0[${PYTHON_USEDEP}]
+		>=dev-python/av-11[${PYTHON_USEDEP}]
+		dev-python/tqdm[${PYTHON_USEDEP}]
+	')
+	>=sci-ml/onnxruntime-1.14[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/huggingface_hub-0.21[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/tokenizers-0.13[${PYTHON_SINGLE_USEDEP}]
 "
 BDEPEND="
 	dev-python/setuptools[${PYTHON_USEDEP}]

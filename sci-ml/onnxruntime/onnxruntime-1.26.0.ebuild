@@ -3,10 +3,11 @@
 
 EAPI=8
 
+DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{11..14} )
-PYTHON_REQ_USE="threads(+)"
 
-inherit python-r1
+inherit distutils-r1
 
 DESCRIPTION="ONNX Runtime - cross-platform ML inference engine (prebuilt binary wheel)"
 HOMEPAGE="https://onnxruntime.ai https://github.com/microsoft/onnxruntime"
@@ -19,11 +20,12 @@ RESTRICT="bindist mirror strip test"
 QA_PREBUILT="*"
 
 RDEPEND="
-	dev-python/flatbuffers[${PYTHON_USEDEP}]
-	dev-python/numpy[${PYTHON_USEDEP}]
-	dev-python/packaging[${PYTHON_USEDEP}]
-	dev-python/protobuf[${PYTHON_USEDEP}]
-	${PYTHON_DEPS}
+	$(python_gen_cond_dep '
+		dev-python/flatbuffers[${PYTHON_USEDEP}]
+		dev-python/numpy[${PYTHON_USEDEP}]
+		dev-python/packaging[${PYTHON_USEDEP}]
+		dev-python/protobuf[${PYTHON_USEDEP}]
+	')
 "
 
 # Pre-built manylinux wheels from PyPI (~18MB each)

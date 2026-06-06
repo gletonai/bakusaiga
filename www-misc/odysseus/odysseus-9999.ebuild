@@ -36,6 +36,13 @@ RDEPEND="
 	app-misc/tmux
 	dev-vcs/git
 	net-libs/nodejs
+	vectors? (
+		dev-python/chromadb-client[${PYTHON_SINGLE_USEDEP}]
+		dev-python/fastembed[${PYTHON_SINGLE_USEDEP}]
+		sci-ml/onnxruntime[${PYTHON_SINGLE_USEDEP}]
+	)
+	chromadb? ( dev-python/chromadb[${PYTHON_SINGLE_USEDEP}] )
+	whisper? ( dev-python/faster-whisper[${PYTHON_SINGLE_USEDEP}] )
 	$(python_gen_cond_dep '
 		www-servers/gunicorn[${PYTHON_USEDEP}]
 		dev-python/fastapi[${PYTHON_USEDEP}]
@@ -50,11 +57,6 @@ RDEPEND="
 		dev-python/beautifulsoup4[${PYTHON_USEDEP}]
 		dev-python/charset-normalizer[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
-		vectors? (
-			dev-python/chromadb-client[${PYTHON_USEDEP}]
-			dev-python/fastembed[${PYTHON_USEDEP}]
-			sci-ml/onnxruntime[${PYTHON_USEDEP}]
-		)
 		dev-python/youtube-transcript-api[${PYTHON_USEDEP}]
 		dev-python/markdown[${PYTHON_USEDEP}]
 		dev-python/nh3[${PYTHON_USEDEP}]
@@ -67,14 +69,13 @@ RDEPEND="
 		dev-python/pyotp[${PYTHON_USEDEP}]
 		dev-python/qrcode[${PYTHON_USEDEP}]
 		dev-python/croniter[${PYTHON_USEDEP}]
-		chromadb? ( dev-python/chromadb[${PYTHON_USEDEP}] )
 		searxng? ( www-misc/searxng )
 		ntfy? ( net-misc/ntfy )
-		whisper? ( dev-python/faster-whisper[${PYTHON_USEDEP}] )
 		pdf-forms? ( dev-python/pymupdf[${PYTHON_USEDEP}] )
 		office-docs? ( dev-python/markitdown[docx,pptx,xlsx,xls,${PYTHON_USEDEP}] )
 	')
 "
+
 
 DEPEND="${RDEPEND}"
 

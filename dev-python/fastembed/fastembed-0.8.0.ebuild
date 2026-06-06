@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{10..14} )
 
 inherit distutils-r1 pypi
@@ -16,15 +17,17 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	>=sci-ml/huggingface_hub-0.20[${PYTHON_USEDEP}]
-	>=dev-python/loguru-0.7.2[${PYTHON_USEDEP}]
-	>=dev-python/mmh3-4.1.0[${PYTHON_USEDEP}]
-	>=dev-python/numpy-1.21[${PYTHON_USEDEP}]
-	>=dev-python/pillow-10.3.0[${PYTHON_USEDEP}]
-	>=dev-python/py-rust-stemmers-0.1.0[${PYTHON_USEDEP}]
-	dev-python/requests[${PYTHON_USEDEP}]
-	>=sci-ml/tokenizers-0.15[${PYTHON_USEDEP}]
-	>=dev-python/tqdm-4.66[${PYTHON_USEDEP}]
+	>=sci-ml/huggingface_hub-0.20[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/tokenizers-0.15[${PYTHON_SINGLE_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/loguru-0.7.2[${PYTHON_USEDEP}]
+		>=dev-python/mmh3-4.1.0[${PYTHON_USEDEP}]
+		>=dev-python/numpy-1.21[${PYTHON_USEDEP}]
+		>=dev-python/pillow-10.3.0[${PYTHON_USEDEP}]
+		>=dev-python/py-rust-stemmers-0.1.0[${PYTHON_USEDEP}]
+		dev-python/requests[${PYTHON_USEDEP}]
+		>=dev-python/tqdm-4.66[${PYTHON_USEDEP}]
+	')
 "
 BDEPEND="
 	dev-python/setuptools[${PYTHON_USEDEP}]
