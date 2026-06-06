@@ -609,86 +609,60 @@ src_unpack() {
 }
 
 src_prepare() {
-	cmake_src_prepare
+		cmake_src_prepare
 
-	sed \
-		-e "/set(GGML_CCACHE/s/ON/OFF/g" \
-		-i CMakeLists.txt || die "Disable CCACHE sed failed"
+		# In 0.30.x, ggml is built via llama/server as an external project
+		# (FetchContent), so the old ml/backend/ggml/ paths no longer exist.
+		# The Go binary searches for runtime payloads under lib/ollama at
+		# runtime — fix the search path to use Gentoo’s libdir.
+		sed \
+			-e "s/\"\\.\\.\", \"lib\"/\"..\", \"$(get_libdir)\"/" \
+			-e "s#\"lib/ollama\"#\"$(get_libdir)/ollama\"#" \
+			-i $(find "${S}" -name "*.go" ! -name "*_test.go") \
+			|| die "libdir sed failed"
 
-	sed \
-		-e "s/ -O3//g" \
-		-i \
-			ml/backend/ggml/ggml/src/ggml-cpu/cpu.go \
-		|| die "-O3 sed failed"
+		# The old GGML_CACHE/O3/CCACHE/variant seds are removed for 0.30.x
+		# because ggml is now managed via the llama/server FetchContent
+		# external project. GGML_CCACHE is set via cmake args instead.
 
-	sed \
-		-e "s/\"\\.\\.\", \"lib\"/\"..\", \"$(get_libdir)\"/" \
-		-e "s#\"lib/ollama\"#\"$(get_libdir)/ollama\"#" \
-		-i $(find "${S}" -name "*.go" ! -name "*_test.go") \
-		|| die "libdir sed failed"
-
-	if use amd64; then
-		if ! use cpu_flags_x86_sse4_2; then
-			sed -e "/ggml_add_cpu_backend_variant(sse42/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
+		if use cuda; then
+			cuda_src_prepare
 		fi
-		if ! use cpu_flags_x86_sse4_2 || ! use cpu_flags_x86_avx; then
-			sed -e "/ggml_add_cpu_backend_variant(sandybridge/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-		fi
-		if ! use cpu_flags_x86_sse4_2 || ! use cpu_flags_x86_avx || ! use cpu_flags_x86_f16c || ! use cpu_flags_x86_avx2 || ! use cpu_flags_x86_bmi2 || ! use cpu_flags_x86_fma3; then
-			sed -e "/ggml_add_cpu_backend_variant(haswell/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-		fi
-		if ! use cpu_flags_x86_sse4_2 || ! use cpu_flags_x86_avx || ! use cpu_flags_x86_f16c || ! use cpu_flags_x86_avx2 || ! use cpu_flags_x86_bmi2 || ! use cpu_flags_x86_fma3 || ! use cpu_flags_x86_avx512f; then
-			sed -e "/ggml_add_cpu_backend_variant(skylakex/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-		fi
-		if ! use cpu_flags_x86_sse4_2 || ! use cpu_flags_x86_avx || ! use cpu_flags_x86_f16c || ! use cpu_flags_x86_avx2 || ! use cpu_flags_x86_bmi2 || ! use cpu_flags_x86_fma3 || ! use cpu_flags_x86_avx512f || ! use cpu_flags_x86_avx512vbmi || ! use cpu_flags_x86_avx512_vnni; then
-			sed -e "/ggml_add_cpu_backend_variant(icelake/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-		fi
-		if ! use cpu_flags_x86_sse4_2 || ! use cpu_flags_x86_avx || ! use cpu_flags_x86_f16c || ! use cpu_flags_x86_avx2 || ! use cpu_flags_x86_bmi2 || ! use cpu_flags_x86_fma3 || ! use cpu_flags_x86_avx_vnni; then
-			sed -e "/ggml_add_cpu_backend_variant(alderlake/s/^/# /g" -i ml/backend/ggml/ggml/src/CMakeLists.txt || die
-		fi
-	fi
 
-	if use cuda; then
-		cuda_src_prepare
-	fi
-
-	if use rocm; then
-		find "${S}" -name "*.go" -exec sed -i "s/ -Werror / /g" {} + || die
-	fi
-}
-
+		if use rocm; then
+			find "${S}" -name "*.go" -exec sed -i "s/ -Werror / /g" {} + || die
+		fi
+	}
 src_configure() {
-	local mycmakeargs=(
-		-DOLLAMA_LIB_DIR:PATH="$(get_libdir)/${PN}"
-		-DOLLAMA_INSTALL_RUNTIME_DEPS="no"
-		-DGGML_CCACHE="no"
-		-DGGML_BACKEND_DL="yes"
-		-DGGML_BACKEND_DIR="${EPREFIX}/usr/$(get_libdir)/${PN}"
-		-DGGML_BLAS="$(usex blas)"
-		"$(cmake_use_find_package vulkan Vulkan)"
-	)
-
-	if tc-is-lto ; then
-		mycmakeargs+=(
-			-DGGML_LTO="yes"
+		local mycmakeargs=(
+			-DOLLAMA_LIB_DIR:PATH="$(get_libdir)/${PN}"
+			-DGGML_CCACHE="no"
+			-DGGML_BACKEND_DL="yes"
+			-DGGML_BLAS="$(usex blas)"
+			"$(cmake_use_find_package vulkan Vulkan)"
 		)
-	fi
 
-	if use blas; then
-		if use flexiblas ; then
-			mycmakeargs+=( -DGGML_BLAS_VENDOR="FlexiBLAS" )
-		elif use blis ; then
-			mycmakeargs+=( -DGGML_BLAS_VENDOR="FLAME" )
-		elif use mkl ; then
-			mycmakeargs+=( -DGGML_BLAS_VENDOR="Intel10_64lp" )
-		elif use openblas ; then
-			mycmakeargs+=( -DGGML_BLAS_VENDOR="OpenBLAS" )
-		else
-			mycmakeargs+=( -DGGML_BLAS_VENDOR="Generic" )
+		if tc-is-lto ; then
+			mycmakeargs+=(
+				-DGGML_LTO="yes"
+			)
 		fi
-	fi
 
-	if use cuda; then
+		if use blas; then
+			if use flexiblas ; then
+				mycmakeargs+=( -DGGML_BLAS_VENDOR="FlexiBLAS" )
+			elif use blis ; then
+				mycmakeargs+=( -DGGML_BLAS_VENDOR="FLAME" )
+			elif use mkl ; then
+				mycmakeargs+=( -DGGML_BLAS_VENDOR="Intel10_64lp" )
+			elif use openblas ; then
+				mycmakeargs+=( -DGGML_BLAS_VENDOR="OpenBLAS" )
+			else
+				mycmakeargs+=( -DGGML_BLAS_VENDOR="Generic" )
+			fi
+		fi
+
+		if use cuda; then	if use cuda; then
 		local -x CUDAHOSTCXX CUDAHOSTLD
 		CUDAHOSTCXX="$(cuda_gccdir)"
 		CUDAHOSTLD="$(tc-getCXX)"
