@@ -21,6 +21,8 @@ KEYWORDS=""
 IUSE="+sse"
 
 RDEPEND="
+	acct-group/calibre
+	acct-user/calibre
 	app-text/calibre
 	sse? ( net-libs/nodejs )
 	$(python_gen_cond_dep '
