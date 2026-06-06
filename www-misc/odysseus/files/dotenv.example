@@ -1,0 +1,42 @@
+# Odysseus - .env configuration template
+# Copy this file to /etc/odysseus/.env and fill in your values.
+
+# ============================================================
+# LLM Configuration
+# ============================================================
+LLM_HOST=localhost
+
+# SearXNG instance URL
+SEARXNG_INSTANCE=http://localhost:8080
+
+# ============================================================
+# Database
+# ============================================================
+DATABASE_URL=sqlite:////var/lib/odysseus/data/app.db
+
+# ============================================================
+# Auth & Security
+# ============================================================
+AUTH_ENABLED=true
+SECURE_COOKIES=false
+LOCALHOST_BYPASS=false
+
+# ============================================================
+# ChromaDB (vector store)
+# ============================================================
+CHROMADB_HOST=localhost
+CHROMADB_PORT=8100
+
+# ============================================================
+# Embeddings
+# ============================================================
+EMBEDDING_URL=http://localhost:11434/v1/embeddings
+EMBEDDING_MODEL=all-minilm:l6-v2
+# FASTEMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
+
+# ============================================================
+# Misc
+# ============================================================
+CLEANUP_INTERVAL_HOURS=24
+ODYSSEUS_INPROCESS_POLLERS=1
+ODYSSEUS_INPROCESS_TASKS=1

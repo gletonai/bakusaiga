@@ -1,0 +1,46 @@
+#!/sbin/openrc-run
+
+description="Odysseus AI Workspace"
+
+command="/usr/bin/gunicorn"
+command_args="app:app --worker-class uvicorn.workers.UvicornWorker --bind 127.0.0.1:7000 --workers 2 --chdir /var/lib/odysseus"
+command_user="odysseus:odysseus"
+pidfile="/run/${RC_SVCNAME}.pid"
+command_background=true
+
+depend() {
+	need net
+	use mysql postgresql
+}
+
+start_pre() {
+	if [ ! -f /etc/odysseus/.env ]; then
+		ewarn "No /etc/odysseus/.env found — copying example config"
+		cp /etc/odysseus/.env.example /etc/odysseus/.env || return 1
+	fi
+	if [ ! -d /var/lib/odysseus/data ]; then
+		mkdir -p /var/lib/odysseus/data || return 1
+		chown odysseus:odysseus /var/lib/odysseus/data || return 1
+	fi
+	export SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml
+}
+
+start() {
+	ebegin "Starting ${RC_SVCNAME}"
+	env $(cat /etc/odysseus/.env | grep -v '^#' | xargs) \
+		start-stop-daemon --start \
+		--exec "${command}" \
+		--pidfile "${pidfile}" \
+		--make-pidfile \
+		--background \
+		--chdir /var/lib/odysseus \
+		--user "${command_user}" \
+		-- ${command_args}
+	eend $?
+}
+
+stop() {
+	ebegin "Stopping ${RC_SVCNAME}"
+	start-stop-daemon --stop --pidfile "${pidfile}"
+	eend $?
+}

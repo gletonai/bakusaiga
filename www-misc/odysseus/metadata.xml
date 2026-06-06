@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription>
+		Odysseus is a self-hosted AI workspace with chat, agents,
+		document editing, and GPU model serving. Features include
+		RAG with local embeddings, web search, calendar integration,
+		and multi-model LLM comparison.
+	</longdescription>
+	<use>
+		<flag name="chromadb">Enable built-in ChromaDB vector database</flag>
+		<flag name="searxng">Enable built-in SearXNG meta search engine</flag>
+		<flag name="ntfy">Enable push notification delivery</flag>
+		<flag name="whisper">Enable local speech-to-text via faster-whisper</flag>
+		<flag name="pdf-forms">Enable PDF form filling via PyMuPDF (AGPL)</flag>
+		<flag name="office-docs">Enable Office document text extraction</flag>
+	</use>
+</pkgmetadata>
