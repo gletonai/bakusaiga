@@ -20,6 +20,7 @@ KEYWORDS=""
 IUSE="
 	+chromadb
 	+searxng
+	+vectors
 	ntfy
 	whisper
 	pdf-forms
@@ -48,8 +49,11 @@ RDEPEND="
 		dev-python/beautifulsoup4[${PYTHON_USEDEP}]
 		dev-python/charset-normalizer[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
-		dev-python/chromadb-client[${PYTHON_USEDEP}]
-		dev-python/fastembed[${PYTHON_USEDEP}]
+		vectors? (
+			dev-python/chromadb-client[${PYTHON_USEDEP}]
+			dev-python/fastembed[${PYTHON_USEDEP}]
+			dev-python/onnxruntime[${PYTHON_USEDEP}]
+		)
 		dev-python/youtube-transcript-api[${PYTHON_USEDEP}]
 		dev-python/markdown[${PYTHON_USEDEP}]
 		dev-python/nh3[${PYTHON_USEDEP}]
@@ -121,6 +125,11 @@ pkg_postinst() {
 	einfo "Then start the service:"
 	einfo "  OpenRC: rc-update add odysseus default && rc-service odysseus start"
 	einfo "  systemd: systemctl enable --now odysseus"
+	einfo ""
+	einfo "Feature flags:"
+	einfo "  USE=vectors  (default: on) — RAG, semantic memory, tool selection"
+	einfo "    Pulls in chromadb-client + fastembed + onnxruntime (~18MB prebuilt)."
+	einfo "    Disable with USE=-vectors if you don't need local embeddings."
 	einfo ""
 	einfo "External services required for full functionality:"
 	einfo "  - ChromaDB (USE=chromadb or manual setup on port 8100)"
