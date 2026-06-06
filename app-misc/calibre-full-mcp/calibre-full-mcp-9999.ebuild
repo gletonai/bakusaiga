@@ -62,7 +62,8 @@ pkg_postinst() {
 	einfo "Calibre Full MCP Server installed."
 	einfo ""
 	einfo "Before starting:"
-	einfo "  1. calibre-full-mcp-setup  (prepares NLTK data)"
+	einfo "  1. Prepare NLTK data as the calibre user:"
+	einfo '     sudo -u calibre python3 -c "import nltk; nltk.download([\"punkt\",\"punkt_tab\"])"'
 	einfo "  2. cp /etc/calibre-mcp/config.json.example /etc/calibre-mcp/config.json"
 	einfo "     and edit to point at your calibre library path"
 	einfo "  3. rc-update add calibre-full-mcp default && rc-service calibre-full-mcp start"
