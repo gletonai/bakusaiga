@@ -662,42 +662,42 @@ src_configure() {
 			fi
 		fi
 
-		if use cuda; then	if use cuda; then
-		local -x CUDAHOSTCXX CUDAHOSTLD
-		CUDAHOSTCXX="$(cuda_gccdir)"
-		CUDAHOSTLD="$(tc-getCXX)"
+		if use cuda; then
+			local -x CUDAHOSTCXX CUDAHOSTLD
+			CUDAHOSTCXX="$(cuda_gccdir)"
+			CUDAHOSTLD="$(tc-getCXX)"
 
-		if [[ ! -v CUDAARCHS ]]; then
-			local CUDAARCHS="all-major"
+			if [[ ! -v CUDAARCHS ]]; then
+				local CUDAARCHS="all-major"
+			fi
+
+			mycmakeargs+=(
+				-DCMAKE_CUDA_ARCHITECTURES="${CUDAARCHS}"
+			)
+
+			cuda_add_sandbox -w
+			addpredict "/dev/char/"
+		else
+			mycmakeargs+=(
+				-DCMAKE_CUDA_COMPILER="NOTFOUND"
+			)
 		fi
 
-		mycmakeargs+=(
-			-DCMAKE_CUDA_ARCHITECTURES="${CUDAARCHS}"
-		)
+		if use rocm; then
+			mycmakeargs+=(
+				-DCMAKE_HIP_ARCHITECTURES="$(get_amdgpu_flags)"
+				-DCMAKE_HIP_PLATFORM="amd"
+				-DAMDGPU_TARGETS="$(get_amdgpu_flags)"
+			)
 
-		cuda_add_sandbox -w
-		addpredict "/dev/char/"
-	else
-		mycmakeargs+=(
-			-DCMAKE_CUDA_COMPILER="NOTFOUND"
-		)
-	fi
+			local -x HIP_PATH="${ESYSROOT}/usr"
+		else
+			mycmakeargs+=(
+				-DCMAKE_HIP_COMPILER="NOTFOUND"
+			)
+		fi
 
-	if use rocm; then
-		mycmakeargs+=(
-			-DCMAKE_HIP_ARCHITECTURES="$(get_amdgpu_flags)"
-			-DCMAKE_HIP_PLATFORM="amd"
-			-DAMDGPU_TARGETS="$(get_amdgpu_flags)"
-		)
-
-		local -x HIP_PATH="${ESYSROOT}/usr"
-	else
-		mycmakeargs+=(
-			-DCMAKE_HIP_COMPILER="NOTFOUND"
-		)
-	fi
-
-	cmake_src_configure
+		cmake_src_configure
 }
 
 src_compile() {
