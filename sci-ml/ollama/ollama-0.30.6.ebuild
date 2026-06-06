@@ -606,6 +606,14 @@ src_unpack() {
 		go-module_live_vendor
 	else
 		go-module_src_unpack
+		# The llama.cpp archive unpacks to a commit-prefixed directory, but
+		# cmake FetchContent expects it at _deps/llama_cpp-src.  Create a
+		# symlink so FETCHCONTENT_SOURCE_DIR_LLAMA_CPP resolves correctly.
+		local LLAMA_COMMIT="6f3a9f3dee3c27545371044a3a38005721ac8a8e"
+		mkdir -p "${WORKDIR}/_deps" || die
+		ln -sfn "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" \
+			"${WORKDIR}/_deps/llama_cpp-src" \
+			|| die "failed to symlink llama.cpp source for FetchContent"
 	fi
 }
 
@@ -626,6 +634,25 @@ src_prepare() {
 		# because ggml is now managed via the llama/server FetchContent
 		# external project. GGML_CCACHE is set via cmake args instead.
 
+		# Apply ollama's llama.cpp compat patches to the fetched llama.cpp
+		# source.  The sub-build passes OLLAMA_LLAMA_CPP_SKIP_COMPAT_PATCH=ON
+		# (the source is expected to be pre-patched) but still compiles the
+		# compat layer sources (laguna.cpp, llama-ollama-compat.cpp, etc.)
+		# which reference types that only exist after patching.
+		local LLAMA_COMMIT
+		LLAMA_COMMIT="$(sed -n 's|.*ggml-org/llama\.cpp/archive/\([0-9a-f]\{40\}\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}")"
+		if [[ -d "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" ]]; then
+			pushd "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" >/dev/null || die
+			# Match upstream apply-patch.cmake: glob all *.patch recursively, sorted
+			while IFS= read -r -d '' patchfile; do
+				if ! patch -p1 --dry-run -R -f <"${patchfile}" >/dev/null 2>&1; then
+					patch -p1 -f <"${patchfile}" \
+						|| die "failed to apply compat patch ${patchfile##*/}"
+				fi
+			done < <(find "${S}/llama/compat" -name '*.patch' -print0 | sort -z)
+			popd >/dev/null || die
+		fi
+
 		if use cuda; then
 			cuda_src_prepare
 		fi
@@ -635,9 +662,19 @@ src_prepare() {
 		fi
 	}
 src_configure() {
+		# Extract llama.cpp commit hash and build number from SRC_URI so they
+		# auto-track on version bumps and are forwarded to the llama-server
+		# sub-build (via ollama_collect_cache_args_with_prefix("LLAMA_" ...))
+		# to populate the build-info template in llama.cpp.
+		local llama_commit llama_build
+		llama_commit="$(sed -n 's|.*ggml-org/llama\.cpp/archive/\([0-9a-f]\{40\}\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}")"
+		llama_build="$(sed -n 's|.*ollama-llama-cpp-\(b[0-9]*\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}" | sed 's/^b//')"
+
 		local mycmakeargs=(
 			-DOLLAMA_LIB_DIR:PATH="$(get_libdir)/${PN}"
 			-DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP:PATH="${WORKDIR}/_deps/llama_cpp-src"
+			-DLLAMA_BUILD_COMMIT="${llama_commit:-unknown}"
+			-DLLAMA_BUILD_NUMBER="${llama_build:-0}"
 			-DGGML_CCACHE="no"
 			-DGGML_BACKEND_DL="yes"
 			-DGGML_BLAS="$(usex blas)"
