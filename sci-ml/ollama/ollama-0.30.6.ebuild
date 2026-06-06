@@ -19,7 +19,7 @@ else
 	MY_PV="${PV/_rc/-rc}"
 	MY_P="${PN}-${MY_PV}"
 	SRC_URI="https://github.com/ollama/${PN}/archive/refs/tags/v${MY_PV}.tar.gz -> ${MY_P}.gh.tar.gz
-	ollama-llama-cpp-b9509.tar.gz? ( https://github.com/ggml-org/llama.cpp/archive/6f3a9f3dee3c27545371044a3a38005721ac8a8e.tar.gz -> ollama-llama-cpp-b9509.tar.gz )"
+	https://github.com/ggml-org/llama.cpp/archive/6f3a9f3dee3c27545371044a3a38005721ac8a8e.tar.gz -> ollama-llama-cpp-b9509.tar.gz"
 	if [[ ${PV} != *_rc* ]]; then
 		KEYWORDS="~amd64"
 	fi
