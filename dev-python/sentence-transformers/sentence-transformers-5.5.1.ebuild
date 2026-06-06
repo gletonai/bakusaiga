@@ -20,6 +20,8 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
+IUSE="onnx"
+
 RDEPEND="
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-4.41.0[${PYTHON_SINGLE_USEDEP}]
@@ -31,6 +33,7 @@ RDEPEND="
 		>=dev-python/scipy-1.0.0[${PYTHON_USEDEP}]
 		>=dev-python/typing-extensions-4.5.0[${PYTHON_USEDEP}]
 		>=dev-python/tqdm-4.0[${PYTHON_USEDEP}]
+		onnx? ( dev-python/onnxruntime[${PYTHON_USEDEP}] )
 	')
 "
 
