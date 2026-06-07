@@ -41,8 +41,7 @@ NLTK_sentiment="vader_lexicon.zip"
 NLTK_stemmers="porter_test.zip rslp.zip snowball_data.zip"
 NLTK_taggers="averaged_perceptron_tagger.zip averaged_perceptron_tagger_eng.zip averaged_perceptron_tagger_ru.zip averaged_perceptron_tagger_rus.zip maxent_treebank_pos_tagger.zip maxent_treebank_pos_tagger_tab.zip universal_tagset.zip"
 
-SRC_URI="
-	$(pypi_src_uri)
+SRC_URI+="
 	nltk_data_tokenizers?
 	( ${NLTK_DATA_URI}/tokenizers/punkt.zip -> nltk-punkt.zip
 	${NLTK_DATA_URI}/tokenizers/punkt_tab.zip -> nltk-punkt_tab.zip )
