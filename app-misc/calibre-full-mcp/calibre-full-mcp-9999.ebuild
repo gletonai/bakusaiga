@@ -28,7 +28,7 @@ RDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/mcp[${PYTHON_USEDEP}]
 		dev-python/python-dateutil[${PYTHON_USEDEP}]
-		dev-python/nltk[${PYTHON_USEDEP}]
+		dev-python/nltk[nltk_data_tokenizers,${PYTHON_USEDEP}]
 	')
 "
 DEPEND="${RDEPEND}"
@@ -59,11 +59,9 @@ pkg_postinst() {
 	einfo "Calibre Full MCP Server installed."
 	einfo ""
 	einfo "Before starting:"
-	einfo "  1. Prepare NLTK data as the calibre user:"
-	einfo "     python3 -c \"import nltk; nltk.download(['punkt','punkt_tab'])\""
-	einfo "  2. cp /etc/calibre-mcp/config.json.example /etc/calibre-mcp/config.json"
+	einfo "  1. cp /etc/calibre-mcp/config.json.example /etc/calibre-mcp/config.json"
 	einfo "     and edit to point at your calibre library path"
-	einfo "  3. rc-update add calibre-full-mcp default && rc-service calibre-full-mcp start"
+	einfo "  2. rc-update add calibre-full-mcp default && rc-service calibre-full-mcp start"
 	einfo ""
 	einfo "For claude-code integration, add to managed-settings.json:"
 	einfo '  "mcpServers": { "calibre": { "command": "calibre-full-mcp" } }'
