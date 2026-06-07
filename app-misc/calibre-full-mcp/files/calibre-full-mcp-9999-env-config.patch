@@ -23,7 +23,7 @@ when run as a system service.
  def main():
      """Main entry point for the MCP server."""
 -    mcp.run()
-+    transport = os.getenv("CALIBREMCP_TRANSPORT", "sse")
++    transport = os.getenv("CALIBREMCP_TRANSPORT", "streamable-http")
 +    mcp.run(transport=transport)
 
  if __name__ == "__main__":

@@ -3,12 +3,12 @@
 # Configuration file path (required)
 CALIBREMCP_CONFIGPATH=/etc/calibre-mcp/config.json
 
-# Server transport: stdio, sse, or streamable-http (default: sse)
-# CALIBREMCP_TRANSPORT=sse
+# Server transport: stdio, sse, or streamable-http (default: streamable-http)
+CALIBREMCP_TRANSPORT=streamable-http
 
 # SSE server host and port (default: 127.0.0.1:8282)
-# CALIBREMCP_HOST=127.0.0.1
-# CALIBREMCP_PORT=8282
+CALIBREMCP_HOST=127.0.0.1
+CALIBREMCP_PORT=8282
 
 # Logging — log file directory (default: /var/log/calibre-mcp)
 CALIBREMCP_LOGDIR=/var/log/calibre-mcp
