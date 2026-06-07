@@ -10,6 +10,8 @@ command_env="CALIBREMCP_CONFIGPATH=${CALIBREMCP_CONFIGPATH:-/etc/calibre-mcp/con
 : "${CALIBREMCP_TRANSPORT:=sse}"
 : "${CALIBREMCP_HOST:=127.0.0.1}"
 : "${CALIBREMCP_PORT:=8282}"
+: "${CALIBREMCP_LOGDIR:=/var/log/calibre-mcp}"
+: "${CALIBREMCP_CONSOLE_LOG:=info}"
 
 depend() {
 	need net

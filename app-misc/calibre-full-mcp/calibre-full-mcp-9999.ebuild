@@ -52,6 +52,9 @@ python_install_all() {
 	newinitd "${FILESDIR}/calibre-full-mcp.initd" calibre-full-mcp
 	newconfd "${FILESDIR}/calibre-full-mcp.confd" calibre-full-mcp
 	systemd_dounit "${FILESDIR}/calibre-full-mcp.service"
+
+	keepdir /var/log/calibre-mcp
+	fowners calibre:calibre /var/log/calibre-mcp
 }
 
 pkg_postinst() {

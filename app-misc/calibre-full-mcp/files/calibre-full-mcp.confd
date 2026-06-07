@@ -9,3 +9,9 @@ CALIBREMCP_CONFIGPATH=/etc/calibre-mcp/config.json
 # SSE server host and port (default: 127.0.0.1:8282)
 # CALIBREMCP_HOST=127.0.0.1
 # CALIBREMCP_PORT=8282
+
+# Logging — log file directory (default: /var/log/calibre-mcp)
+CALIBREMCP_LOGDIR=/var/log/calibre-mcp
+
+# Also emit to stderr (journald / openrc) — set to "info", "error", "warning", "debug", or "1"/"true"/"yes"
+CALIBREMCP_CONSOLE_LOG=info
