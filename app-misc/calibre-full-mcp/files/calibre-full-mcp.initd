@@ -3,10 +3,10 @@
 description="Calibre Full MCP Server"
 
 command="/usr/bin/calibre-full-mcp"
-command_args="--transport sse --port 8282"
 command_user="calibre:calibre"
 pidfile="/run/${RC_SVCNAME}.pid"
 command_background=true
+command_env="CALIBREMCP_CONFIGPATH=${CALIBREMCP_CONFIGPATH:-/etc/calibre-mcp/config.json}"
 
 depend() {
 	need net
@@ -20,7 +20,8 @@ start() {
 		--make-pidfile \
 		--background \
 		--user "${command_user}" \
-		-- ${command_args}
+		--env "${command_env}" \
+		--
 	eend $?
 }
 
