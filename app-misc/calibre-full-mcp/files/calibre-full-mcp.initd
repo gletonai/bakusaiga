@@ -7,6 +7,9 @@ command_user="calibre:calibre"
 pidfile="/run/${RC_SVCNAME}.pid"
 command_background=true
 command_env="CALIBREMCP_CONFIGPATH=${CALIBREMCP_CONFIGPATH:-/etc/calibre-mcp/config.json}"
+: "${CALIBREMCP_TRANSPORT:=sse}"
+: "${CALIBREMCP_HOST:=127.0.0.1}"
+: "${CALIBREMCP_PORT:=8282}"
 
 depend() {
 	need net
@@ -21,6 +24,9 @@ start() {
 		--background \
 		--user "${command_user}" \
 		--env "${command_env}" \
+		--env "CALIBREMCP_TRANSPORT=${CALIBREMCP_TRANSPORT}" \
+		--env "CALIBREMCP_HOST=${CALIBREMCP_HOST}" \
+		--env "CALIBREMCP_PORT=${CALIBREMCP_PORT}" \
 		--
 	eend $?
 }

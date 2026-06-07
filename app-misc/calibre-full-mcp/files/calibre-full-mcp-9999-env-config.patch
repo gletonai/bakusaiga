@@ -1,0 +1,27 @@
+Support CALIBREMCP_TRANSPORT, CALIBREMCP_HOST, and CALIBREMCP_PORT
+environment variables so the server can be configured for SSE daemon
+mode without modifying the installed site-package.
+
+--- a/src/server.py
++++ b/src/server.py
+@@ -50,7 +50,11 @@ if not ensure_nltk_dependencies():
+
+ # Initialize FastMCP Server
+-mcp = FastMCP("Calibre Library Multi-Lib")
++mcp = FastMCP(
++    "Calibre Library Multi-Lib",
++    host=os.getenv("CALIBREMCP_HOST", "127.0.0.1"),
++    port=int(os.getenv("CALIBREMCP_PORT", "8282")),
++)
+
+ # Initialize Worker Pool
+ worker_pool = WorkerPool(config_manager, base_dir)
+@@ -388,6 +392,7 @@ if expose_via_tools:
+
+ def main():
+     """Main entry point for the MCP server."""
+-    mcp.run()
++    transport = os.getenv("CALIBREMCP_TRANSPORT", "sse")
++    mcp.run(transport=transport)
+
+ if __name__ == "__main__":

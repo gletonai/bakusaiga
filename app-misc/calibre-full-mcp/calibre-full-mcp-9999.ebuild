@@ -40,10 +40,7 @@ BDEPEND="
 
 src_prepare() {
 	distutils-r1_src_prepare
-}
-
-src_compile() {
-	distutils-r1_src_compile
+	eapply "${FILESDIR}/calibre-full-mcp-9999-env-config.patch"
 }
 
 python_install_all() {
@@ -69,6 +66,6 @@ pkg_postinst() {
 	einfo "  3. rc-update add calibre-full-mcp default && rc-service calibre-full-mcp start"
 	einfo ""
 	einfo "For claude-code integration, add to managed-settings.json:"
-	einfo '  "mcpServers": { "calibre": { "command": "calibre-full-mcp", "args": ["--transport", "sse"] } }'
+	einfo '  "mcpServers": { "calibre": { "command": "calibre-full-mcp" } }'
 	einfo ""
 }
