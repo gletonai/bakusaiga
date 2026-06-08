@@ -1,0 +1,60 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+DISTUTILS_USE_PEP517=standalone
+DISTUTILS_EXT=1
+PYTHON_COMPAT=( python3_{10..14} )
+
+inherit distutils-r1
+
+DESCRIPTION="Python bindings for MuPDF — PDF, XPS, EPUB rendering and manipulation"
+HOMEPAGE="https://github.com/pymupdf/PyMuPDF https://pypi.org/project/PyMuPDF/"
+
+MY_PN="PyMuPDF"
+MUPDF_PV="1.27.2"
+
+SRC_URI="
+	https://github.com/pymupdf/PyMuPDF/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz
+	https://mupdf.com/downloads/archive/mupdf-${MUPDF_PV}-source.tar.gz -> mupdf-${MUPDF_PV}-source.tar.gz
+"
+
+S="${WORKDIR}/${MY_PN}-${PV}"
+
+LICENSE="AGPL-3"
+SLOT="0"
+KEYWORDS="~amd64"
+
+IUSE="+fonts"
+
+RDEPEND="
+	fonts? ( dev-python/pymupdf-fonts[${PYTHON_USEDEP}] )
+"
+DEPEND="
+	dev-lang/swig
+"
+BDEPEND="
+	dev-python/packaging[${PYTHON_USEDEP}]
+	dev-python/pipcl
+"
+
+src_unpack() {
+	distutils-r1_src_unpack
+	# Place mupdf source tarball where setup.py expects it.
+	cp "${DISTDIR}/mupdf-${MUPDF_PV}-source.tar.gz" "${S}/mupdf.tgz" || die
+}
+
+python_compile() {
+	export PYMUPDF_SETUP_FLAVOUR="pb"
+	export PYMUPDF_SETUP_PY_LIMITED_API="1"
+	export PYMUPDF_SETUP_MUPDF_REBUILD="1"
+
+	local -x PYTHONPATH="${S}/src:${PYTHONPATH}"
+	python "${S}/setup.py" bdist_wheel --dist-dir "${BUILD_DIR}/dist" || die "build failed"
+}
+
+python_install() {
+	local -x PYTHONPATH="${S}/src:${PYTHONPATH}"
+	python "${S}/setup.py" install --root="${D}" --record="${T}/pymupdf_record.txt" || die "install failed"
+}

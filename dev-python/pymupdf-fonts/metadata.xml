@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription>
+		Collection of font binaries for use in PyMuPDF, encoded in compressed
+		base64 format as Python variables. Includes FiraGO, FiraMono, Space Mono,
+		Noto Sans, Ubuntu, Cascadia Mono and other font families.
+	</longdescription>
+	<upstream>
+		<remote-id type="pypi">pymupdf-fonts</remote-id>
+		<remote-id type="github">pymupdf/pymupdf-fonts</remote-id>
+	</upstream>
+</pkgmetadata>

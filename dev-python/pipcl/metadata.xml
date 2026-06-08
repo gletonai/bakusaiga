@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription>
+		pipcl is a PEP-517 compatible Python build backend designed for projects
+		whose setup.py needs to handle non-trivial build logic, such as building
+		SWIG extensions or downloading external source code. Created by Artifex
+		for use by PyMuPDF.
+	</longdescription>
+	<upstream>
+		<remote-id type="pypi">pipcl</remote-id>
+		<remote-id type="github">ArtifexSoftware/pipcl</remote-id>
+	</upstream>
+</pkgmetadata>
