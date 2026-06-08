@@ -55,5 +55,7 @@ python_compile() {
 }
 
 python_install() {
-	python "${S}/setup.py" install --root="${D}" --record="${T}/pymupdf_record.txt" || die "install failed"
+	local wheel=$(ls "${BUILD_DIR}/dist/"*.whl 2>/dev/null | head -1)
+	[[ -f "${wheel}" ]] || die "wheel not found in ${BUILD_DIR}/dist/"
+	distutils_wheel_install "${BUILD_DIR}/install" "${wheel}" || die "wheel install failed"
 }
