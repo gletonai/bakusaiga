@@ -52,10 +52,11 @@ python_compile() {
 	export PYMUPDF_SETUP_MUPDF_REBUILD="1"
 
 	python "${S}/setup.py" bdist_wheel --dist-dir "${BUILD_DIR}/dist" || die "build failed"
-}
-
-python_install() {
 	local wheel=$(ls "${BUILD_DIR}/dist/"*.whl 2>/dev/null | head -1)
 	[[ -f "${wheel}" ]] || die "wheel not found in ${BUILD_DIR}/dist/"
 	distutils_wheel_install "${BUILD_DIR}/install" "${wheel}" || die "wheel install failed"
+}
+
+python_install() {
+	distutils-r1_python_install
 }
