@@ -51,11 +51,9 @@ python_compile() {
 	export PYMUPDF_SETUP_PY_LIMITED_API="1"
 	export PYMUPDF_SETUP_MUPDF_REBUILD="1"
 
-	local -x PYTHONPATH="${S}/src:${PYTHONPATH}"
 	python "${S}/setup.py" bdist_wheel --dist-dir "${BUILD_DIR}/dist" || die "build failed"
 }
 
 python_install() {
-	local -x PYTHONPATH="${S}/src:${PYTHONPATH}"
 	python "${S}/setup.py" install --root="${D}" --record="${T}/pymupdf_record.txt" || die "install failed"
 }
