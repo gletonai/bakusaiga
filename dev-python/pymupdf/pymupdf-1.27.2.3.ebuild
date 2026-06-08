@@ -33,6 +33,7 @@ RDEPEND="
 "
 DEPEND="
 	dev-lang/swig
+	dev-python/clang[${PYTHON_USEDEP}]
 "
 BDEPEND="
 	dev-python/packaging[${PYTHON_USEDEP}]
