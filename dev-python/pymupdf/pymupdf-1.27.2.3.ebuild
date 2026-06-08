@@ -48,7 +48,7 @@ src_unpack() {
 
 python_compile() {
 	export PYMUPDF_SETUP_FLAVOUR="pb"
-	export PYMUPDF_SETUP_PY_LIMITED_API="1"
+	export PYMUPDF_SETUP_PY_LIMITED_API="0"
 	export PYMUPDF_SETUP_MUPDF_REBUILD="1"
 
 	python "${S}/setup.py" bdist_wheel --dist-dir "${BUILD_DIR}/dist" || die "build failed"
