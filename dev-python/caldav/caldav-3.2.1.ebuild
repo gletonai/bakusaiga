@@ -20,7 +20,7 @@ RDEPEND="
 	>=dev-python/icalendar-searcher-1.0.5[${PYTHON_USEDEP}]
 	>dev-python/icalendar-6.0.0[${PYTHON_USEDEP}]
 	dev-python/lxml[${PYTHON_USEDEP}]
-	dev-python/niquests[${PYTHON_USEDEP}]
+	dev-python/requests[${PYTHON_USEDEP}]
 	dev-python/python-dateutil[${PYTHON_USEDEP}]
 	dev-python/pyyaml[${PYTHON_USEDEP}]
 	>=dev-python/recurring-ical-events-2.0.0[${PYTHON_USEDEP}]
