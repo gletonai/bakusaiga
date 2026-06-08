@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription>
+		Convert various file formats (docx, pptx, xlsx, xls, images, audio,
+		HTML, CSV, JSON, XML, etc.) to Markdown for LLM consumption.
+	</longdescription>
+	<use>
+		<flag name="docx">Support Word document (.docx) conversion via mammoth</flag>
+		<flag name="pptx">Support PowerPoint (.pptx) conversion via python-pptx</flag>
+		<flag name="xlsx">Support Excel (.xlsx) conversion via openpyxl</flag>
+		<flag name="xls">Support Excel (.xls) conversion via xlrd</flag>
+	</use>
+	<upstream>
+		<remote-id type="pypi">markitdown</remote-id>
+		<remote-id type="github">microsoft/markitdown</remote-id>
+	</upstream>
+</pkgmetadata>

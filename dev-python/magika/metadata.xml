@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription>Content-type detection based on deep learning (ONNX model).</longdescription>
+	<upstream>
+		<remote-id type="pypi">magika</remote-id>
+	</upstream>
+</pkgmetadata>

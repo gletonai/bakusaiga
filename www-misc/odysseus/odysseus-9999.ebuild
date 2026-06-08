@@ -72,8 +72,8 @@ RDEPEND="
 		searxng? ( www-misc/searxng )
 		ntfy? ( net-misc/ntfy )
 		pdf? ( dev-python/pymupdf[${PYTHON_USEDEP}] )
-		office? ( dev-python/markitdown[docx,pptx,xlsx,xls,${PYTHON_USEDEP}] )
 	')
+	office? ( dev-python/markitdown[docx,pptx,xlsx,xls,${PYTHON_SINGLE_USEDEP}] )
 "
 
 
