@@ -16,6 +16,6 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 BDEPEND="
-	dev-python/maturin[${PYTHON_USEDEP}]
+	dev-util/maturin[${PYTHON_USEDEP}]
 	${RUST_DEPEND}
 "
