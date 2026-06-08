@@ -24,8 +24,8 @@ IUSE="
 	chromadb
 	ntfy
 	whisper
-	pdf-forms
-	office-docs
+	pdf
+	office
 "
 
 RDEPEND="
@@ -71,8 +71,8 @@ RDEPEND="
 		dev-python/croniter[${PYTHON_USEDEP}]
 		searxng? ( www-misc/searxng )
 		ntfy? ( net-misc/ntfy )
-		pdf-forms? ( dev-python/pymupdf[${PYTHON_USEDEP}] )
-		office-docs? ( dev-python/markitdown[docx,pptx,xlsx,xls,${PYTHON_USEDEP}] )
+		pdf? ( dev-python/pymupdf[${PYTHON_USEDEP}] )
+		office? ( dev-python/markitdown[docx,pptx,xlsx,xls,${PYTHON_USEDEP}] )
 	')
 "
 
