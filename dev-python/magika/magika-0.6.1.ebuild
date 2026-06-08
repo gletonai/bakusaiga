@@ -17,8 +17,10 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="
-	>=dev-python/click-8.1.7[${PYTHON_SINGLE_USEDEP}]
-	>=dev-python/python-dotenv-1.0.1[${PYTHON_SINGLE_USEDEP}]
+	$(python_gen_cond_dep '
+		>=dev-python/click-8.1.7[${PYTHON_USEDEP}]
+		>=dev-python/python-dotenv-1.0.1[${PYTHON_USEDEP}]
+	')
 	>=sci-ml/onnxruntime-1.17[${PYTHON_SINGLE_USEDEP}]
 "
 BDEPEND="
