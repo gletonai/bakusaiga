@@ -3,7 +3,7 @@
 
 EAPI=8
 
-DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_USE_PEP517=hatchling
 PYTHON_COMPAT=( python3_{10..14} )
 
 inherit distutils-r1 pypi
@@ -20,4 +20,4 @@ RDEPEND="
 	>=dev-python/jh2-5.0.3[${PYTHON_USEDEP}]
 	>=dev-python/qh3-1.5.4[${PYTHON_USEDEP}]
 "
-BDEPEND="dev-python/setuptools[${PYTHON_USEDEP}]"
+BDEPEND="dev-python/hatchling[${PYTHON_USEDEP}]"
