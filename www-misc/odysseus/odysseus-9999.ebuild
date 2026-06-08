@@ -3,7 +3,7 @@
 
 EAPI=8
 
-DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_USE_PEP517=no
 DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{12..13} )
 
@@ -79,11 +79,7 @@ RDEPEND="
 
 DEPEND="${RDEPEND}"
 
-BDEPEND="
-	$(python_gen_cond_dep '
-		dev-python/setuptools[${PYTHON_USEDEP}]
-	')
-"
+BDEPEND=""
 
 REQUIRED_USE="chromadb? ( vectors )"
 
@@ -91,8 +87,15 @@ src_prepare() {
 	distutils-r1_src_prepare
 }
 
-src_compile() {
-	distutils-r1_src_compile
+python_compile() {
+	:
+}
+
+python_install() {
+	local site_packages=$(python_get_sitedir)
+	insinto "${site_packages}"
+	doins -r src core routes services config companion integrations
+	doins app.py
 }
 
 python_install_all() {
