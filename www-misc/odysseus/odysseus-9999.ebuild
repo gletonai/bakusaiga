@@ -85,6 +85,8 @@ BDEPEND="
 	')
 "
 
+REQUIRED_USE="chromadb? ( vectors )"
+
 src_prepare() {
 	distutils-r1_src_prepare
 }
