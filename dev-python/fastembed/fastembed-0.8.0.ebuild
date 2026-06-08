@@ -30,5 +30,7 @@ RDEPEND="
 	')
 "
 BDEPEND="
-	dev-python/setuptools[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		dev-python/setuptools[${PYTHON_USEDEP}]
+	')
 "
