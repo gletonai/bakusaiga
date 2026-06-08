@@ -40,7 +40,7 @@ BDEPEND="
 "
 
 src_unpack() {
-	distutils-r1_src_unpack
+	unpack "${P}.tar.gz"
 	# Place mupdf source tarball where setup.py expects it.
 	cp "${DISTDIR}/mupdf-${MUPDF_PV}-source.tar.gz" "${S}/mupdf.tgz" || die
 }
