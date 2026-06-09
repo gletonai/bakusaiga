@@ -115,7 +115,8 @@ python_install_all() {
 	keepdir /var/lib/odysseus/data/personal_docs
 	keepdir /var/lib/odysseus/data/personal_uploads
 	keepdir /var/lib/odysseus/data/tts_cache
-	keepdir /var/lib/odysseus/static
+	insinto /var/lib/odysseus/static
+	doins -r "${S}/static/."
 	keepdir /var/log/odysseus
 
 	fowners -R odysseus:odysseus /var/lib/odysseus
