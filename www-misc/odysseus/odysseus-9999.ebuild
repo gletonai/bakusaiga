@@ -103,6 +103,7 @@ python_install_all() {
 
 	insinto /etc/odysseus
 	newins "${FILESDIR}/dotenv.example" .env.example
+	newins "${FILESDIR}/dotenv.example" .env
 
 	newinitd "${FILESDIR}/odysseus.initd" odysseus
 	newconfd "${FILESDIR}/odysseus.confd" odysseus
@@ -120,7 +121,6 @@ python_install_all() {
 	fperms 750 /var/lib/odysseus
 	fperms 750 /var/log/odysseus
 
-	dosym -r /etc/odysseus/.env /var/lib/odysseus/.env
 }
 
 pkg_postinst() {
