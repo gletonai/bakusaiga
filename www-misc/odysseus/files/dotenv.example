@@ -12,6 +12,7 @@ SEARXNG_INSTANCE=http://localhost:8888
 # ============================================================
 # Database
 # ============================================================
+ODYSSEUS_DATA_DIR=/var/lib/odysseus/data
 DATABASE_URL=sqlite:////var/lib/odysseus/data/app.db
 
 # ============================================================
