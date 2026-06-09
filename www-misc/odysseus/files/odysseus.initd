@@ -19,10 +19,10 @@ done
 PYPATH="/usr/lib/python3.${PYVER}/site-packages"
 
 command="/usr/bin/python3.${PYVER}"
+ctl_socket="/run/${RC_SVCNAME}/gunicorn.ctl"
 command_args="-m gunicorn app:app --worker-class uvicorn.workers.UvicornWorker --bind ${ODYSSEUS_BIND} --workers 2 --pythonpath ${PYPATH} --chdir /var/lib/odysseus --access-logfile ${ODYSSEUS_LOG} --error-logfile ${ODYSSEUS_LOG} --log-level info --capture-output --enable-stdio-inheritance --control-socket ${ctl_socket}"
 command_user="odysseus:odysseus"
 pidfile="/run/${RC_SVCNAME}/${RC_SVCNAME}.pid"
-ctl_socket="/run/${RC_SVCNAME}/gunicorn.ctl"
 retry="TERM/5/KILL/5"
 command_background=true
 
@@ -61,8 +61,6 @@ start_pre() {
 
 	# Remove stale control socket
 	rm -f "${ctl_socket}"
-
-	export SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml
 
 	return 0
 }

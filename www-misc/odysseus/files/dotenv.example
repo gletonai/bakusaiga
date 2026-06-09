@@ -7,7 +7,7 @@
 LLM_HOST=localhost
 
 # SearXNG instance URL
-SEARXNG_INSTANCE=http://localhost:8080
+SEARXNG_INSTANCE=http://localhost:8888
 
 # ============================================================
 # Database
