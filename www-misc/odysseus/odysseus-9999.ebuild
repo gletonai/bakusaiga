@@ -85,6 +85,7 @@ REQUIRED_USE="chromadb? ( vectors )"
 
 src_prepare() {
 	distutils-r1_src_prepare
+	eapply "${FILESDIR}/odysseus-constants-STATIC_DIR.patch"
 }
 
 python_compile() {
@@ -114,6 +115,7 @@ python_install_all() {
 	keepdir /var/lib/odysseus/data/personal_docs
 	keepdir /var/lib/odysseus/data/personal_uploads
 	keepdir /var/lib/odysseus/data/tts_cache
+	keepdir /var/lib/odysseus/static
 	keepdir /var/log/odysseus
 
 	fowners -R odysseus:odysseus /var/lib/odysseus
