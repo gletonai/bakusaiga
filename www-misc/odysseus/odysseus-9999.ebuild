@@ -95,7 +95,7 @@ python_compile() {
 python_install() {
 	local site_packages=$(python_get_sitedir)
 	insinto "${site_packages}"
-	doins -r src core routes services config companion integrations static
+	doins -r src core routes services config companion integrations static mcp_servers scripts
 	doins app.py
 }
 
