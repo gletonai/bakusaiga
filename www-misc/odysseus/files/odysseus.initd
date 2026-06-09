@@ -9,7 +9,7 @@ description="Odysseus AI Workspace"
 
 # Find the highest installed Python version with odysseus module
 for pyver in 13 12 11; do
-	if [ -d "/usr/lib/python3.${pyver}/site-packages/odysseus" ]; then
+	if [ -f "/usr/lib/python3.${pyver}/site-packages/app.py" ]; then
 		PYVER="${pyver}"
 		break
 	fi
