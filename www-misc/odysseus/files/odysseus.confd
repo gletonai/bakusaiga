@@ -4,5 +4,9 @@
 # Python path
 PYTHONPATH=/var/lib/odysseus
 
-# Logging
-# LOG_LEVEL=info
+# Log file (gunicorn access + error logs)
+ODYSSEUS_LOG=/var/log/odysseus/odysseus.log
+
+# Bind address and port
+# Change to 0.0.0.0:7000 to listen on all interfaces (requires firewall!)
+ODYSSEUS_BIND="127.0.0.1:7000"

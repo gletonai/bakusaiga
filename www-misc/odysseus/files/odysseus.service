@@ -9,17 +9,23 @@ User=odysseus
 Group=odysseus
 WorkingDirectory=/var/lib/odysseus
 EnvironmentFile=/etc/odysseus/.env
-ExecStart=/usr/bin/gunicorn app:app --worker-class uvicorn.workers.UvicornWorker --bind 127.0.0.1:7000 --workers 2
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/usr/bin/python3 -m gunicorn app:app --worker-class uvicorn.workers.UvicornWorker --bind 127.0.0.1:7000 --workers 2 --chdir /var/lib/odysseus --access-logfile /var/log/odysseus/access.log --error-logfile /var/log/odysseus/error.log
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=on-failure
 RestartSec=5
 
 # Security hardening
-PrivateTmp=true
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
 ReadWritePaths=/var/lib/odysseus /var/log/odysseus
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
 
 [Install]
 WantedBy=multi-user.target

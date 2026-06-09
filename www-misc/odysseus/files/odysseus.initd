@@ -1,28 +1,70 @@
 #!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
 
 description="Odysseus AI Workspace"
 
-command="/usr/bin/gunicorn"
-command_args="app:app --worker-class uvicorn.workers.UvicornWorker --bind 127.0.0.1:7000 --workers 2 --chdir /var/lib/odysseus"
+: ${ODYSSEUS_LOG:=/var/log/odysseus/odysseus.log}
+: ${ODYSSEUS_BIND:=127.0.0.1:7000}
+
+# Find the highest installed Python version with odysseus module
+for pyver in 13 12 11; do
+	if [ -d "/usr/lib/python3.${pyver}/site-packages/odysseus" ]; then
+		PYVER="${pyver}"
+		break
+	fi
+done
+# Fallback to system python3 if not found
+[ -z "${PYVER}" ] && PYVER=$(python3 -c 'import sys; print(sys.version_info.minor)' 2>/dev/null || echo "13")
+PYPATH="/usr/lib/python3.${PYVER}/site-packages"
+
+command="/usr/bin/python3.${PYVER}"
+command_args="-m gunicorn app:app --worker-class uvicorn.workers.UvicornWorker --bind ${ODYSSEUS_BIND} --workers 2 --pythonpath ${PYPATH} --chdir /var/lib/odysseus --access-logfile ${ODYSSEUS_LOG} --error-logfile ${ODYSSEUS_LOG} --log-level info --capture-output --enable-stdio-inheritance --control-socket ${ctl_socket}"
 command_user="odysseus:odysseus"
-pidfile="/run/${RC_SVCNAME}.pid"
+pidfile="/run/${RC_SVCNAME}/${RC_SVCNAME}.pid"
+ctl_socket="/run/${RC_SVCNAME}/gunicorn.ctl"
+retry="TERM/5/KILL/5"
 command_background=true
+
+required_files="/etc/odysseus/.env"
 
 depend() {
 	need net
 	use mysql postgresql
 }
 
-start_pre() {
+checkconfig() {
 	if [ ! -f /etc/odysseus/.env ]; then
-		ewarn "No /etc/odysseus/.env found — copying example config"
-		cp /etc/odysseus/.env.example /etc/odysseus/.env || return 1
+		eerror "Configuration file /etc/odysseus/.env not found"
+		eerror "Copy from /etc/odysseus/.env.example and customize"
+		return 1
 	fi
+}
+
+start_pre() {
+	checkconfig || return 1
+
+	checkpath -d -m 0755 -o "${command_user}" /run/${RC_SVCNAME}
+	checkpath -d -m 0750 -o "${command_user}" /var/log/odysseus
+
 	if [ ! -d /var/lib/odysseus/data ]; then
 		mkdir -p /var/lib/odysseus/data || return 1
 		chown odysseus:odysseus /var/lib/odysseus/data || return 1
 	fi
+
+	# Remove stale pidfile if it exists
+	if [ -f "${pidfile}" ]; then
+		if ! pgrep -q "^$(cat "${pidfile}" 2>/dev/null)$" 2>/dev/null; then
+			rm -f "${pidfile}"
+		fi
+	fi
+
+	# Remove stale control socket
+	rm -f "${ctl_socket}"
+
 	export SEARXNG_SETTINGS_PATH=/etc/searxng/settings.yml
+
+	return 0
 }
 
 start() {
@@ -41,6 +83,27 @@ start() {
 
 stop() {
 	ebegin "Stopping ${RC_SVCNAME}"
-	start-stop-daemon --stop --pidfile "${pidfile}"
-	eend $?
+	start-stop-daemon --stop \
+		--pidfile "${pidfile}" \
+		--retry "${retry}"
+	local ret=$?
+	# Clean up pidfile if process stopped successfully
+	if [ $ret -eq 0 ] && [ -f "${pidfile}" ]; then
+		rm -f "${pidfile}"
+	fi
+	# Clean up control socket
+	rm -f "${ctl_socket}"
+	eend $ret
+}
+
+status() {
+	if [ -f "${pidfile}" ]; then
+		local pid=$(cat "${pidfile}" 2>/dev/null)
+		if [ -n "${pid}" ] && kill -0 "${pid}" 2>/dev/null; then
+			einfo "status: started"
+			return 0
+		fi
+	fi
+	einfo "status: stopped"
+	return 1
 }
