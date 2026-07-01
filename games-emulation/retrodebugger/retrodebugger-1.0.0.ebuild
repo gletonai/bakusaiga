@@ -21,6 +21,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="
+	dev-cpp/cpp-httplib:=
 	media-libs/alsa-lib
 	media-libs/freetype
 	media-libs/glew:=
@@ -39,6 +40,9 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}/${P}-fix-build.patch"
+	"${FILESDIR}/${P}-missing-plugins.patch"
+	"${FILESDIR}/${P}-fix-vicetypes.patch"
+	"${FILESDIR}/${P}-fix-httplib.patch"
 )
 
 src_unpack() {
@@ -48,6 +52,14 @@ src_unpack() {
 	# finds it at ../MTEngineSDL (hardcoded by upstream).
 	mv "${WORKDIR}/MTEngineSDL-${MTE_COMMIT}" \
 		"${WORKDIR}/MTEngineSDL" || die
+
+	# Patch MTEngineSDL so it builds without the bundled llama.cpp
+	# submodule (not needed by RetroDebugger), and stubs out the
+	# markdown fonts that are missing from the release tarball.
+	pushd "${WORKDIR}/MTEngineSDL" >/dev/null || die
+	eapply -p1 "${FILESDIR}/MTEngineSDL-disable-llama.patch"
+	eapply -p1 "${FILESDIR}/MTEngineSDL-fix-missing-fonts.patch"
+	popd >/dev/null || die
 }
 
 src_configure() {

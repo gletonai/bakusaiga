@@ -1,0 +1,13 @@
+--- a/CMakeLists.txt	2026-06-04 01:01:52.000000000 +0200
++++ b/CMakeLists.txt	2026-07-01 20:36:42.957803466 +0200
+@@ -234,6 +234,10 @@
+ 
+ )
+ 
++# Ensure VICE's own root/types.h is found before any system "types.h"
++# (e.g. /usr/include/webp/types.h) which would otherwise shadow it.
++include_directories(BEFORE "${CMAKE_CURRENT_SOURCE_DIR}/src/Emulators/vice/root")
++
+ ## =================================================================== LIBS
+ 
+ add_library(Plugins STATIC

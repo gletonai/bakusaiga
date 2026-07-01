@@ -1,0 +1,343 @@
+--- a/CMakeLists.txt	2026-06-04 01:21:01.000000000 +0200
++++ b/CMakeLists.txt	2026-07-01 19:16:38.887706188 +0200
+@@ -1,48 +1,9 @@
+ # CMakeLists.txt is supported for Linux only
+ 
+-# llama.cpp's CMake requires >= 3.14
++# MTEngineSDL Linux build
+ cmake_minimum_required(VERSION 3.14)
+ project(MTEngineSDL)
+ 
+-# llama.cpp integration
+-option(MT_ENABLE_LLAMA_CPP "Enable llama.cpp integration" ON)
+-option(MT_LLAMA_CUDA "Enable llama.cpp CUDA backend" OFF)
+-option(MT_LLAMA_VULKAN "Enable llama.cpp Vulkan backend" OFF)
+-option(MT_ENABLE_MBEDTLS "Enable mbedTLS HTTPS support (cpp-httplib)" ON)
+-option(MT_ENABLE_FTXUI "Enable FTXUI terminal UI library" ON)
+-option(MT_GGML_NATIVE "Enable native CPU optimizations for ggml (disable for VMs)" ON)
+-
+-# Auto-checkout submodules if not present
+-find_package(Git QUIET)
+-if (GIT_FOUND AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.gitmodules")
+-    if (NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/llama.cpp/CMakeLists.txt" OR
+-        NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/mbedtls/CMakeLists.txt" OR
+-        NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/ftxui/CMakeLists.txt")
+-        message(STATUS "Initializing git submodules...")
+-        execute_process(
+-            COMMAND ${GIT_EXECUTABLE} submodule update --init --recursive
+-            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+-            RESULT_VARIABLE GIT_SUBMODULE_RESULT
+-        )
+-        if (NOT GIT_SUBMODULE_RESULT EQUAL 0)
+-            message(WARNING "git submodule update failed (exit ${GIT_SUBMODULE_RESULT})")
+-        endif()
+-    endif()
+-endif()
+-
+-# Disable features if submodules are still missing after auto-checkout attempt
+-if (MT_ENABLE_LLAMA_CPP AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/llama.cpp/CMakeLists.txt")
+-    message(WARNING "llama.cpp submodule not found — disabling. Run: git submodule update --init --recursive")
+-    set(MT_ENABLE_LLAMA_CPP OFF CACHE BOOL "" FORCE)
+-endif()
+-if (MT_ENABLE_MBEDTLS AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/mbedtls/CMakeLists.txt")
+-    message(WARNING "mbedtls submodule not found — disabling. Run: git submodule update --init --recursive")
+-    set(MT_ENABLE_MBEDTLS OFF CACHE BOOL "" FORCE)
+-endif()
+-if (MT_ENABLE_FTXUI AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/ftxui/CMakeLists.txt")
+-    message(WARNING "ftxui submodule not found — disabling. Run: git submodule update --init --recursive")
+-    set(MT_ENABLE_FTXUI OFF CACHE BOOL "" FORCE)
+-endif()
+ 
+ #set(CMAKE_BUILD_TYPE Debug)
+ set(CMAKE_BUILD_TYPE RelWithDebInfo)
+@@ -106,7 +67,6 @@
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/ENet"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/hjson"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/crow"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/httplib"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/imgui"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/imguiext"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/libtmt"
+@@ -144,150 +104,15 @@
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/imgui_test_engine/thirdparty/stb"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tests"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame"
+ 
+-    # llama.cpp (submodule)
+-    "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/llama.cpp/include"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/llama.cpp/ggml/include"
+-
+-    # mbedTLS (submodule, used by cpp-httplib HTTPS client)
+-    "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/mbedtls/include"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/mbedtls/library"
++)
+ 
+-    # FTXUI (submodule, terminal UI for admin dashboard)
+-    "${CMAKE_CURRENT_SOURCE_DIR}/other/lib/ftxui/include"
++add_definitions(
++    -DMT_ENABLE_LLAMA_CPP=0
++    -DMT_ENABLE_MBEDTLS=0
++    -DMT_ENABLE_FTXUI=0
+ )
+ 
+-if (MT_ENABLE_LLAMA_CPP)
+-    add_definitions(-DMT_ENABLE_LLAMA_CPP=1)
+-else()
+-    add_definitions(-DMT_ENABLE_LLAMA_CPP=0)
+-endif()
+-
+-if (MT_ENABLE_MBEDTLS)
+-    add_definitions(-DMT_ENABLE_MBEDTLS=1)
+-else()
+-    add_definitions(-DMT_ENABLE_MBEDTLS=0)
+-endif()
+-
+-if (MT_ENABLE_FTXUI)
+-    add_definitions(-DMT_ENABLE_FTXUI=1)
+-else()
+-    add_definitions(-DMT_ENABLE_FTXUI=0)
+-endif()
+-
+-if (MT_LLAMA_CUDA)
+-    add_definitions(-DMT_LLAMA_CUDA=1)
+-endif()
+-
+-if (MT_LLAMA_VULKAN)
+-    add_definitions(-DMT_LLAMA_VULKAN=1)
+-endif()
+-
+-if (MT_ENABLE_LLAMA_CPP)
+-    # Build upstream llama.cpp as a subproject and package its static libs into a single archive.
+-    # This keeps the engine integration simple: link against a single `llama_cpp` static library.
+-
+-    set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+-
+-    set(LLAMA_BUILD_COMMON OFF CACHE BOOL "" FORCE)
+-    set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+-    set(LLAMA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+-    set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+-    set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+-    set(LLAMA_TOOLS_INSTALL OFF CACHE BOOL "" FORCE)
+-    set(LLAMA_TESTS_INSTALL OFF CACHE BOOL "" FORCE)
+-
+-    set(GGML_NATIVE ${MT_GGML_NATIVE} CACHE BOOL "" FORCE)
+-    set(GGML_CUDA ${MT_LLAMA_CUDA} CACHE BOOL "" FORCE)
+-    set(GGML_VULKAN ${MT_LLAMA_VULKAN} CACHE BOOL "" FORCE)
+-
+-    add_subdirectory(other/lib/llama.cpp "${CMAKE_CURRENT_BINARY_DIR}/llama.cpp" EXCLUDE_FROM_ALL)
+-
+-    set(LLAMA_CPP_INPUT_TARGETS llama ggml ggml-base ggml-cpu)
+-    if (MT_LLAMA_CUDA)
+-        list(APPEND LLAMA_CPP_INPUT_TARGETS ggml-cuda)
+-    endif()
+-    if (MT_LLAMA_VULKAN)
+-        list(APPEND LLAMA_CPP_INPUT_TARGETS ggml-vulkan)
+-    endif()
+-
+-    foreach(t IN LISTS LLAMA_CPP_INPUT_TARGETS)
+-        if (NOT TARGET ${t})
+-            message(FATAL_ERROR "llama.cpp: expected target '${t}' not found")
+-        endif()
+-    endforeach()
+-
+-    set(LLAMA_CPP_ARCHIVE "${CMAKE_CURRENT_BINARY_DIR}/libllama_cpp.a")
+-    set(LLAMA_CPP_INPUT_LIBS)
+-    foreach(t IN LISTS LLAMA_CPP_INPUT_TARGETS)
+-        list(APPEND LLAMA_CPP_INPUT_LIBS "$<TARGET_FILE:${t}>")
+-    endforeach()
+-
+-    add_custom_command(
+-        OUTPUT "${LLAMA_CPP_ARCHIVE}"
+-        COMMAND "${CMAKE_COMMAND}"
+-                "-DOUT=${LLAMA_CPP_ARCHIVE}"
+-                "-DAR=${CMAKE_AR}"
+-                "-DRANLIB=${CMAKE_RANLIB}"
+-                "-DLIBS=$<JOIN:${LLAMA_CPP_INPUT_LIBS},|>"
+-                -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/mt_llama_cpp_archive.cmake"
+-        DEPENDS ${LLAMA_CPP_INPUT_TARGETS}
+-        VERBATIM
+-        COMMAND_EXPAND_LISTS
+-    )
+-
+-    add_custom_target(llama_cpp_archive DEPENDS "${LLAMA_CPP_ARCHIVE}")
+-
+-    add_library(llama_cpp STATIC IMPORTED GLOBAL)
+-    set_target_properties(llama_cpp PROPERTIES IMPORTED_LOCATION "${LLAMA_CPP_ARCHIVE}")
+-    add_dependencies(llama_cpp llama_cpp_archive)
+-endif()
+-
+-if (MT_ENABLE_FTXUI)
+-    # Build FTXUI as a subproject and package its 3 component static libs into a single archive.
+-    set(FTXUI_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+-    set(FTXUI_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+-    set(FTXUI_BUILD_MODULES OFF CACHE BOOL "" FORCE)
+-    set(FTXUI_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+-    set(FTXUI_BUILD_TESTS_FUZZER OFF CACHE BOOL "" FORCE)
+-    set(FTXUI_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+-    set(FTXUI_QUIET ON CACHE BOOL "" FORCE)
+-
+-    add_subdirectory(other/lib/ftxui "${CMAKE_CURRENT_BINARY_DIR}/ftxui" EXCLUDE_FROM_ALL)
+-
+-    set(FTXUI_INPUT_TARGETS screen dom component)
+-    foreach(t IN LISTS FTXUI_INPUT_TARGETS)
+-        if (NOT TARGET ${t})
+-            message(FATAL_ERROR "FTXUI: expected target '${t}' not found")
+-        endif()
+-    endforeach()
+-
+-    set(FTXUI_ARCHIVE "${CMAKE_CURRENT_BINARY_DIR}/libftxui.a")
+-    set(FTXUI_INPUT_LIBS)
+-    foreach(t IN LISTS FTXUI_INPUT_TARGETS)
+-        list(APPEND FTXUI_INPUT_LIBS "$<TARGET_FILE:${t}>")
+-    endforeach()
+-
+-    add_custom_command(
+-        OUTPUT "${FTXUI_ARCHIVE}"
+-        COMMAND "${CMAKE_COMMAND}"
+-                "-DOUT=${FTXUI_ARCHIVE}"
+-                "-DAR=${CMAKE_AR}"
+-                "-DRANLIB=${CMAKE_RANLIB}"
+-                "-DLIBS=$<JOIN:${FTXUI_INPUT_LIBS},|>"
+-                -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/mt_llama_cpp_archive.cmake"
+-        DEPENDS ${FTXUI_INPUT_TARGETS}
+-        VERBATIM
+-        COMMAND_EXPAND_LISTS
+-    )
+-
+-    add_custom_target(ftxui_archive DEPENDS "${FTXUI_ARCHIVE}")
+-
+-    add_library(ftxui_bundle STATIC IMPORTED GLOBAL)
+-    set_target_properties(ftxui_bundle PROPERTIES IMPORTED_LOCATION "${FTXUI_ARCHIVE}")
+-    add_dependencies(ftxui_bundle ftxui_archive)
+-endif()
+ 
+ add_library(MTEngineSDL STATIC
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Embedded/RES_Embedded.cpp"
+@@ -355,20 +180,11 @@
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Core/CSlrImageTexture.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Core/CSlrKeyboardShortcuts.cpp"
+ 
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Sci/Llama/CLlamaService.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Sci/Llama/CLlamaModelManager.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Sci/Llama/CLlamaPromptAgent.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Sci/Llama/CLlamaTaskQueue.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Sci/Llama/CLlamaModelDownloader.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Sci/Llama/LLamaBackend_Stub.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Sci/Llama/LLamaBackend_LlamaCpp.cpp"
+ 
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/httplib/httplib_vendor.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/libtmt/tmt.c"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/basis_universal/transcoder/basisu_transcoder.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/basis_universal/zstd/zstd.c"
+ 
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tests/CTestLlamaAvailability.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Core/CSlrResourceBase.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Core/CSlrString.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Core/CSlrTextParser.cpp"
+@@ -462,9 +278,6 @@
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/GUI/Helpers/ResourceManager/CGuiViewResourceManager.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/GUI/Helpers/CRecentlyOpenedFiles.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/GUI/Helpers/CGuiViewDebugLog.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/GUI/Helpers/CGuiViewLlamaModelLoader.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/GUI/Helpers/CGuiViewLlamaChat.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/GUI/Helpers/CViewLlamaTaskQueue.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/GUI/Helpers/CGuiViewUiDebug.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/GUI/Helpers/CGuiViewMessages.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/GUI/Helpers/CGuiViewProgressBarWindow.cpp"
+@@ -549,36 +362,6 @@
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/CInterruptibleSleep.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/CTask.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/CTaskScheduler.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CNetGameUserProfile.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CNetGamePackets.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CChatHistory.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CNetGameServer.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CServerGame.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CLobbyLink.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CLobbyServiceServer.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CGameServerRegistry.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CRegistryServer.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CRegistryClient.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CNetLobbyServer.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CNetLobbyClient.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CNetGameClient.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CAuthServiceProcess.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CAuthServiceServer.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CGameServerProcessBase.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CNetGameDataProvider.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CNetGameDataProviderLocalFiles.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CServerGamesManagerBase.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CAssetServer.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CAssetServerProcess.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CClusterConfig.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CDownloadTracker.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CFileDownloader.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CNodeAgent.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CSnapshotStorage.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CTurnBasedGameServer.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CViewGameClient.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CViewGameServer.cpp"
+-    "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Tools/NetGame/CViewServerAdmin.cpp"
+ 
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/jpeg/jpeg-9a/jcapimin.c"
+     "${CMAKE_CURRENT_SOURCE_DIR}/./src/Engine/Libs/jpeg/jpeg-9a/transupp.c"
+@@ -745,14 +528,4 @@
+ 
+ )
+ 
+-if (MT_ENABLE_LLAMA_CPP)
+-    target_link_libraries(MTEngineSDL PRIVATE llama_cpp)
+-    add_dependencies(MTEngineSDL llama_cpp_archive)
+-endif()
+-
+-if (MT_ENABLE_FTXUI)
+-    target_link_libraries(MTEngineSDL PRIVATE ftxui_bundle)
+-    add_dependencies(MTEngineSDL ftxui_archive)
+-endif()
+-
+ target_link_libraries(MTEngineSDL PRIVATE v4l2)
+--- a/src/Engine/Libs/httplib/httplib.h	2026-06-04 01:21:01.000000000 +0200
++++ b/src/Engine/Libs/httplib/httplib.h	2026-07-01 19:13:43.520025872 +0200
+@@ -1,6 +1,6 @@
+ #pragma once
+ 
+-// Wrapper for vendored cpp-httplib (from llama.cpp).
++// Wrapper for system cpp-httplib.
+ //
+ // Important:
+ // - We enable the mbedTLS backend to support HTTPS downloads without relying on
+@@ -18,12 +18,6 @@
+ #endif
+ #endif
+ 
+-#if !defined(MT_ENABLE_MBEDTLS) || (MT_ENABLE_MBEDTLS)
+-#ifndef CPPHTTPLIB_MBEDTLS_SUPPORT
+-#define CPPHTTPLIB_MBEDTLS_SUPPORT 1
+-#endif
+-#endif
+-
+ #if defined(__APPLE__) && !defined(CPPHTTPLIB_USE_CERTS_FROM_MACOSX_KEYCHAIN)
+ #define CPPHTTPLIB_USE_CERTS_FROM_MACOSX_KEYCHAIN 1
+ #endif
+@@ -32,4 +26,4 @@
+ #define CPPHTTPLIB_WINDOWS_AUTOMATIC_ROOT_CERTIFICATES_UPDATE 1
+ #endif
+ 
+-#include "../../../../other/lib/llama.cpp/vendor/cpp-httplib/httplib.h"
++#include <httplib.h>
+--- a/src/Engine/Libs/httplib/httplib_vendor.cpp	2026-06-04 01:21:01.000000000 +0200
++++ b/src/Engine/Libs/httplib/httplib_vendor.cpp	2026-07-01 19:13:43.551025317 +0200
+@@ -7,7 +7,9 @@
+ // guard macros used by some macOS system headers.
+ #include "../../Core/SYS_Defs.h"
+ 
+-#include "httplib.h"
++// Enable the mbedTLS backend in the system cpp-httplib header before the first
++// inclusion so the implementation compiled here matches the declarations seen
++// by the rest of the engine.
++#define CPPHTTPLIB_MBEDTLS_SUPPORT 1
+ 
+-// NOTE: This file is vendored inside the llama.cpp submodule.
+-#include "../../../../other/lib/llama.cpp/vendor/cpp-httplib/httplib.cpp"
++#include "httplib.h"
