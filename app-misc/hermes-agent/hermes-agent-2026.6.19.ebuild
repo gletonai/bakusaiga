@@ -35,6 +35,7 @@ RDEPEND="
 		dev-python/markdown[${PYTHON_USEDEP}]
 		dev-python/openai[${PYTHON_USEDEP}]
 		dev-python/pathspec[${PYTHON_USEDEP}]
+		dev-python/pillow[${PYTHON_USEDEP}]
 		dev-python/prompt-toolkit[${PYTHON_USEDEP}]
 		dev-python/psutil[${PYTHON_USEDEP}]
 		dev-python/ptyprocess[${PYTHON_USEDEP}]
@@ -56,7 +57,7 @@ RDEPEND="
 			dev-python/cryptography[${PYTHON_USEDEP}]
 		)
 		vision? (
-			dev-python/pillow[${PYTHON_USEDEP}]
+			# Pillow is now a core dependency; kept as no-op for back-compat
 		)
 		voice? (
 			dev-python/sounddevice[${PYTHON_USEDEP}]
