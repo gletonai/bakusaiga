@@ -11,7 +11,7 @@ MTE_COMMIT="e7b27eeac5840e05eb0bb0a3b8a0323b8b54bae5"
 DESCRIPTION="Multiplatform debugger APIs host for retro computers"
 HOMEPAGE="https://github.com/slajerek/RetroDebugger"
 SRC_URI="
-	https://github.com/slajerek/RetroDebugger/archive/${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/slajerek/RetroDebugger/archive/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/slajerek/MTEngineSDL/archive/${MTE_COMMIT}.tar.gz -> MTEngineSDL-${MTE_COMMIT:0:7}.tar.gz
 "
 S="${WORKDIR}/RetroDebugger-${PV}"
