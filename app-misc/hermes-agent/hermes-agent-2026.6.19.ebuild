@@ -56,9 +56,6 @@ RDEPEND="
 		whatsapp? (
 			dev-python/cryptography[${PYTHON_USEDEP}]
 		)
-		vision? (
-			# Pillow is now a core dependency; kept as no-op for back-compat
-		)
 		voice? (
 			dev-python/sounddevice[${PYTHON_USEDEP}]
 		)
