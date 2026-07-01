@@ -26,7 +26,6 @@ IUSE="custom-optimization doc"
 
 DEPEND="
 	dev-libs/libtracecmd
-	dev-util/trace-cmd
 	dev-libs/json-c:=
 	dev-qt/qtbase:6=[network,opengl,widgets]
 	dev-qt/qtscxml:6=
@@ -41,24 +40,9 @@ DEPEND="
 "
 RDEPEND="${DEPEND}"
 BDEPEND="
+	sys-auth/polkit
 	doc? (
 		media-gfx/graphviz
 		app-text/doxygen
-	)"
-
-PATCHES=(
-	"${FILESDIR}"/${PN}-2.2.0-cmake_find_program.patch
-	"${FILESDIR}"/${PN}-2.1.0-no-ldconfig.patch
-	"${FILESDIR}"/${PN}-2.3.1-algorithm.patch
-	"${FILESDIR}"/${PN}-2.4.0-fix-build-clang16.patch
-)
-
-src_configure() {
-	local mycmakeargs=(
-		-D_INSTALL_PREFIX="${EPREFIX}/usr"
-		-D_LIBDIR="${EPREFIX}/usr/$(get_libdir)"
-		-D_DOXYGEN_DOC=$(usex doc)
 	)
-	use custom-optimization || replace-flags -O? -O3
-	cmake_src_configure
-}
+"
