@@ -1,0 +1,123 @@
+--- whisper-src/whisper.cpp-1.9.1/CMakeLists.txt	2026-06-19 06:12:37.000000000 +0200
++++ whisper-mod/CMakeLists.txt	2026-07-06 17:37:50.909270119 +0200
+@@ -141,7 +141,16 @@
+         endif()
+         add_library(ggml ALIAS ggml::ggml)
+     else()
++        # Build bundled ggml as a static private dependency so its public
++        # headers, pkgconfig and CMake files do not collide with sci-ml/ggml.
++        # All required ggml symbols are linked into libwhisper, so no separate
++        # runtime files are needed.
++        set(_WHISPER_BUILD_SHARED_LIBS_SAVED ${BUILD_SHARED_LIBS})
++        set(BUILD_SHARED_LIBS OFF)
++        set(GGML_INSTALL OFF CACHE BOOL "Install bundled ggml publicly" FORCE)
+         add_subdirectory(ggml)
++        set(BUILD_SHARED_LIBS ${_WHISPER_BUILD_SHARED_LIBS_SAVED})
++        unset(_WHISPER_BUILD_SHARED_LIBS_SAVED)
+         if(WIN32)
+             # The following adds a _DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR macro and is a workaround for
+             # the Windows C++ standard library which does not support constexpr mutexes.
+--- whisper-src/whisper.cpp-1.9.1/ggml/CMakeLists.txt	2026-06-19 06:12:37.000000000 +0200
++++ whisper-mod/ggml/CMakeLists.txt	2026-07-06 17:37:50.909469811 +0200
+@@ -319,41 +319,43 @@
+ 
+ include(CMakePackageConfigHelpers)
+ 
+-# all public headers
+-set(GGML_PUBLIC_HEADERS
+-    include/ggml.h
+-    include/ggml-cpu.h
+-    include/ggml-alloc.h
+-    include/ggml-backend.h
+-    include/ggml-blas.h
+-    include/ggml-cann.h
+-    include/ggml-cpp.h
+-    include/ggml-cuda.h
+-    include/ggml-opt.h
+-    include/ggml-metal.h
+-    include/ggml-rpc.h
+-    include/ggml-virtgpu.h
+-    include/ggml-sycl.h
+-    include/ggml-vulkan.h
+-    include/ggml-webgpu.h
+-    include/ggml-zendnn.h
+-    include/ggml-openvino.h
+-    include/gguf.h)
+-
+-set_target_properties(ggml PROPERTIES PUBLIC_HEADER "${GGML_PUBLIC_HEADERS}")
+-#if (GGML_METAL)
+-#    set_target_properties(ggml PROPERTIES RESOURCE "${CMAKE_CURRENT_SOURCE_DIR}/src/ggml-metal.metal")
+-#endif()
+-install(TARGETS ggml LIBRARY PUBLIC_HEADER)
+-install(TARGETS ggml-base LIBRARY)
+-
+-if (GGML_STANDALONE)
+-    configure_file(${CMAKE_CURRENT_SOURCE_DIR}/ggml.pc.in
+-        ${CMAKE_CURRENT_BINARY_DIR}/ggml.pc
+-        @ONLY)
++if (GGML_INSTALL)
++    # all public headers
++    set(GGML_PUBLIC_HEADERS
++        include/ggml.h
++        include/ggml-cpu.h
++        include/ggml-alloc.h
++        include/ggml-backend.h
++        include/ggml-blas.h
++        include/ggml-cann.h
++        include/ggml-cpp.h
++        include/ggml-cuda.h
++        include/ggml-opt.h
++        include/ggml-metal.h
++        include/ggml-rpc.h
++        include/ggml-virtgpu.h
++        include/ggml-sycl.h
++        include/ggml-vulkan.h
++        include/ggml-webgpu.h
++        include/ggml-zendnn.h
++        include/ggml-openvino.h
++        include/gguf.h)
++
++    set_target_properties(ggml PROPERTIES PUBLIC_HEADER "${GGML_PUBLIC_HEADERS}")
++    #if (GGML_METAL)
++    #    set_target_properties(ggml PROPERTIES RESOURCE "${CMAKE_CURRENT_SOURCE_DIR}/src/ggml-metal.metal")
++    #endif()
++    install(TARGETS ggml LIBRARY PUBLIC_HEADER)
++    install(TARGETS ggml-base LIBRARY)
++
++    if (GGML_STANDALONE)
++        configure_file(${CMAKE_CURRENT_SOURCE_DIR}/ggml.pc.in
++            ${CMAKE_CURRENT_BINARY_DIR}/ggml.pc
++            @ONLY)
+ 
+-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/ggml.pc
+-        DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
++        install(FILES ${CMAKE_CURRENT_BINARY_DIR}/ggml.pc
++            DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
++    endif()
+ endif()
+ 
+ #
+@@ -413,9 +415,11 @@
+ message(STATUS "ggml version: ${GGML_INSTALL_VERSION}")
+ message(STATUS "ggml commit:  ${GGML_BUILD_COMMIT}")
+ 
+-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/ggml-config.cmake
+-              ${CMAKE_CURRENT_BINARY_DIR}/ggml-version.cmake
+-        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/ggml)
++if (GGML_INSTALL)
++    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/ggml-config.cmake
++                  ${CMAKE_CURRENT_BINARY_DIR}/ggml-version.cmake
++            DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/ggml)
++endif()
+ 
+ if (MSVC)
+     set(MSVC_WARNING_FLAGS
+--- whisper-src/whisper.cpp-1.9.1/cmake/whisper.pc.in	2026-06-19 06:12:37.000000000 +0200
++++ whisper-mod/cmake/whisper.pc.in	2026-07-06 17:37:50.909502572 +0200
+@@ -6,5 +6,5 @@
+ Name: whisper
+ Description: Port of OpenAI's Whisper model in C/C++
+ Version: @PROJECT_VERSION@
+-Libs: -L${libdir} -lggml  -lggml-base -lwhisper
++Libs: -L${libdir} -lwhisper
+ Cflags: -I${includedir}

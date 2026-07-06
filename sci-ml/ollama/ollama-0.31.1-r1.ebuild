@@ -490,7 +490,7 @@ SRC_URI+=" ${EGO_SUM_SRC_URI}"
 LICENSE="MIT"
 SLOT="0"
 
-IUSE="cuda doc rocm systemd vulkan"
+IUSE="cuda doc rocm systemd system-ggml vulkan"
 # IUSE+=" opencl"
 
 BLAS_BACKENDS="blis mkl openblas"
@@ -545,6 +545,9 @@ COMMON_DEPEND="
 		>=sci-libs/hipBLAS-${ROCM_VERSION}:=
 		>=sci-libs/rocBLAS-${ROCM_VERSION}:=
 	)
+	system-ggml? (
+		sci-ml/ggml:=
+	)
 "
 
 DEPEND="
@@ -564,7 +567,9 @@ RDEPEND="
 	>=acct-user/${PN}-3[cuda?]
 "
 # Patches from 0.23.x do not apply - upstream CMakeLists.txt restructured in 0.30.x
-
+PATCHES=(
+	"${FILESDIR}/${P}-cmake.patch"
+)
 
 pkg_pretend() {
 	if use amd64; then
@@ -691,6 +696,7 @@ src_configure() {
 			-DLLAMA_BUILD_NUMBER="${llama_build:-0}"
 			-DOLLAMA_LLAMA_BACKENDS="${backends_str}"
 			-DGGML_CCACHE="no"
+			-DLLAMA_USE_SYSTEM_GGML=$(usex system-ggml)
 			-DGGML_BACKEND_DL="yes"
 			-DGGML_BLAS="$(usex blas)"
 			"$(cmake_use_find_package vulkan Vulkan)"

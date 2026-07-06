@@ -8,6 +8,8 @@ User=ollama
 Group=ollama
 Restart=always
 RestartSec=3
+# GPU access: render -> /dev/dri/renderD* + /dev/kfd (ROCm), video -> legacy/NVIDIA
+SupplementaryGroups=render video
 Environment="PATH=$PATH"
 
 [Install]

@@ -12,6 +12,7 @@
 		<flag name="cuda">Enable NVIDIA CUDA GPU acceleration</flag>
 		<flag name="ffmpeg">Enable FFmpeg audio input support</flag>
 		<flag name="opencl">Enable OpenCL GPU acceleration</flag>
+		<flag name="system-ggml">Use the system-wide sci-ml/ggml library instead of the bundled copy (experimental)</flag>
 		<flag name="vulkan">Enable Vulkan GPU acceleration</flag>
 	</use>
 	<upstream>

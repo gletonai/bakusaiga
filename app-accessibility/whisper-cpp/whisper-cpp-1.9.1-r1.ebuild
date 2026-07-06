@@ -7,6 +7,8 @@ EAPI=8
 inherit cmake
 
 MyPN="whisper.cpp"
+
+PATCHES=( "${FILESDIR}/${P}-bundled-ggml-no-collision.patch" )
 MyP="${MyPN}-${PV}"
 
 DESCRIPTION="Port of OpenAI's Whisper model in C/C++"
@@ -18,7 +20,7 @@ S="${WORKDIR}/${MyP}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="blas cuda ffmpeg hip opencl sdl2 vulkan"
+IUSE="blas cuda ffmpeg hip opencl sdl2 system-ggml vulkan"
 
 DEPEND="
 	blas? ( sci-libs/openblas )
@@ -27,6 +29,7 @@ DEPEND="
 	hip? ( sci-libs/hipBLAS:= )
 	opencl? ( virtual/opencl )
 	sdl2? ( media-libs/libsdl2:= )
+	system-ggml? ( sci-ml/ggml:= )
 	vulkan? ( dev-util/vulkan-headers )
 "
 RDEPEND="
@@ -36,6 +39,7 @@ RDEPEND="
 	hip? ( sci-libs/hipBLAS:= )
 	opencl? ( dev-libs/opencl-icd-loader )
 	sdl2? ( media-libs/libsdl2:= )
+	system-ggml? ( sci-ml/ggml:= )
 	vulkan? ( media-libs/vulkan-loader )
 "
 BDEPEND="
@@ -43,8 +47,11 @@ BDEPEND="
 "
 
 src_configure() {
+	# When using bundled ggml it is built static and linked into libwhisper,
+	# so it must be position-independent to satisfy the shared-library link.
 	local mycmakeargs=(
 		-DWHISPER_BUILD_EXAMPLES=ON
+		-DWHISPER_USE_SYSTEM_GGML=$(usex system-ggml)
 		-DGGML_BLAS=$(usex blas)
 		-DGGML_CUDA=$(usex cuda)
 		-DGGML_HIP=$(usex hip)
@@ -53,6 +60,9 @@ src_configure() {
 		-DWHISPER_FFMPEG=$(usex ffmpeg)
 		-DWHISPER_SDL2=$(usex sdl2)
 	)
+	if ! use system-ggml; then
+		mycmakeargs+=( -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
+	fi
 	use blas && mycmakeargs+=( -DGGML_BLAS_VENDOR=OpenBLAS )
 	cmake_src_configure
 }
