@@ -1,0 +1,206 @@
+--- a/llama/server/CMakeLists.txt	2026-06-30 06:15:08.000000000 +0200
++++ b/llama/server/CMakeLists.txt	2026-07-08 14:11:53.703284277 +0200
+@@ -409,78 +409,80 @@
+ endfunction()
+ 
+ if(OLLAMA_RUNNER_DIR)
+-    # GPU backend build: install the GPU backend .so/.dll module.
+-    # install(CODE) runs at install time so CMAKE_INSTALL_CONFIG_NAME is
+-    # available for multi-config generators. llama.cpp backend module target
+-    # names vary by platform and configuration, so glob the final module
+-    # filenames instead of depending on a single upstream target name.
+-    install(CODE "
+-        set(_backend_dirs \"${CMAKE_BINARY_DIR}/bin\")
+-        if(DEFINED CMAKE_INSTALL_CONFIG_NAME AND NOT CMAKE_INSTALL_CONFIG_NAME STREQUAL \"\")
+-            list(PREPEND _backend_dirs \"${CMAKE_BINARY_DIR}/bin/\${CMAKE_INSTALL_CONFIG_NAME}\")
+-        endif()
+-        foreach(_dir IN LISTS _backend_dirs)
+-            file(GLOB _dir_gpu_backends
+-                LIST_DIRECTORIES false
+-                \"\${_dir}/libggml-${OLLAMA_GPU_BACKEND}*\"
+-                \"\${_dir}/ggml-${OLLAMA_GPU_BACKEND}*.dll\"
+-            )
+-            list(APPEND _gpu_backends \${_dir_gpu_backends})
+-        endforeach()
+-        foreach(_f \${_gpu_backends})
+-            file(INSTALL \${_f} DESTINATION \"\${CMAKE_INSTALL_PREFIX}/${_base_dest}/${OLLAMA_RUNNER_DIR}\")
+-        endforeach()
+-    " COMPONENT llama-server)
++    if(NOT LLAMA_USE_SYSTEM_GGML)
++        # GPU backend build: install the GPU backend .so/.dll module.
++        # install(CODE) runs at install time so CMAKE_INSTALL_CONFIG_NAME is
++        # available for multi-config generators. llama.cpp backend module target
++        # names vary by platform and configuration, so glob the final module
++        # filenames instead of depending on a single upstream target name.
++        install(CODE "
++            set(_backend_dirs \"${CMAKE_BINARY_DIR}/bin\")
++            if(DEFINED CMAKE_INSTALL_CONFIG_NAME AND NOT CMAKE_INSTALL_CONFIG_NAME STREQUAL \"\")
++                list(PREPEND _backend_dirs \"${CMAKE_BINARY_DIR}/bin/\${CMAKE_INSTALL_CONFIG_NAME}\")
++            endif()
++            foreach(_dir IN LISTS _backend_dirs)
++                file(GLOB _dir_gpu_backends
++                    LIST_DIRECTORIES false
++                    \"\${_dir}/libggml-${OLLAMA_GPU_BACKEND}*\"
++                    \"\${_dir}/ggml-${OLLAMA_GPU_BACKEND}*.dll\"
++                )
++                list(APPEND _gpu_backends \${_dir_gpu_backends})
++            endforeach()
++            foreach(_f \${_gpu_backends})
++                file(INSTALL \${_f} DESTINATION \"\${CMAKE_INSTALL_PREFIX}/${_base_dest}/${OLLAMA_RUNNER_DIR}\")
++            endforeach()
++        " COMPONENT llama-server)
+ 
+-    ollama_install_windows_runtime_dlls("${_base_dest}/${OLLAMA_RUNNER_DIR}")
++        ollama_install_windows_runtime_dlls("${_base_dest}/${OLLAMA_RUNNER_DIR}")
+ 
+-    # Bundle GPU runtime libraries (cublas, cudart, rocblas, etc.)
+-    # These are needed at runtime by the GPU backend .so
+-    if(GGML_CUDA AND CUDAToolkit_FOUND)
+-        # Find the actual ggml-cuda target to get its runtime dependencies
+-        if(TARGET ggml-cuda)
+-            install(TARGETS ggml-cuda
+-                RUNTIME_DEPENDENCIES
+-                    DIRECTORIES ${CUDAToolkit_BIN_DIR} ${CUDAToolkit_BIN_DIR}/x64 ${CUDAToolkit_LIBRARY_DIR}
+-                    PRE_INCLUDE_REGEXES cublas cublasLt cudart
+-                    PRE_EXCLUDE_REGEXES ".*"
+-                RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
+-                LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
+-            )
++        # Bundle GPU runtime libraries (cublas, cudart, rocblas, etc.)
++        # These are needed at runtime by the GPU backend .so
++        if(GGML_CUDA AND CUDAToolkit_FOUND)
++            # Find the actual ggml-cuda target to get its runtime dependencies
++            if(TARGET ggml-cuda)
++                install(TARGETS ggml-cuda
++                    RUNTIME_DEPENDENCIES
++                        DIRECTORIES ${CUDAToolkit_BIN_DIR} ${CUDAToolkit_BIN_DIR}/x64 ${CUDAToolkit_LIBRARY_DIR}
++                        PRE_INCLUDE_REGEXES cublas cublasLt cudart
++                        PRE_EXCLUDE_REGEXES ".*"
++                    RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
++                    LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
++                )
++            endif()
+         endif()
++        if(GGML_HIP)
++            if(TARGET ggml-hip)
++                install(TARGETS ggml-hip
++                    RUNTIME_DEPENDENCY_SET rocm_deps
++                    RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
++                    LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
++                )
++                install(RUNTIME_DEPENDENCY_SET rocm_deps
++                    DIRECTORIES ${HIP_BIN_INSTALL_DIR} ${HIP_LIB_INSTALL_DIR}
++                    PRE_INCLUDE_REGEXES hipblas rocblas amdhip64 rocsolver amd_comgr hsa-runtime64 rocsparse tinfo rocprofiler-register roctx64 rocroller drm drm_amdgpu numa elf
++                    PRE_EXCLUDE_REGEXES ".*"
++                    POST_EXCLUDE_REGEXES "system32"
++                    RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
++                    LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
++                )
++                if(WIN32)
++                    # HIP delay-loads COMGR on Windows, so CMake's runtime
++                    # dependency scan can miss the versioned companion DLL.
++                    set(_rocm_companion_dlls)
++                    foreach(_hip_dir IN ITEMS ${HIP_BIN_INSTALL_DIR} ${HIP_LIB_INSTALL_DIR})
++                        if(EXISTS "${_hip_dir}")
++                            file(GLOB _hip_comgr_dlls
++                                LIST_DIRECTORIES false
++                                "${_hip_dir}/amd_comgr*.dll")
++                            list(APPEND _rocm_companion_dlls ${_hip_comgr_dlls})
++                        endif()
++                    endforeach()
++                    if(_rocm_companion_dlls)
++                        list(REMOVE_DUPLICATES _rocm_companion_dlls)
++                        install(FILES ${_rocm_companion_dlls}
++                            DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}"
++                            COMPONENT llama-server)
+     endif()
+-    if(GGML_HIP)
+-        if(TARGET ggml-hip)
+-            install(TARGETS ggml-hip
+-                RUNTIME_DEPENDENCY_SET rocm_deps
+-                RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
+-                LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
+-            )
+-            install(RUNTIME_DEPENDENCY_SET rocm_deps
+-                DIRECTORIES ${HIP_BIN_INSTALL_DIR} ${HIP_LIB_INSTALL_DIR}
+-                PRE_INCLUDE_REGEXES hipblas rocblas amdhip64 rocsolver amd_comgr hsa-runtime64 rocsparse tinfo rocprofiler-register roctx64 rocroller drm drm_amdgpu numa elf
+-                PRE_EXCLUDE_REGEXES ".*"
+-                POST_EXCLUDE_REGEXES "system32"
+-                RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
+-                LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
+-            )
+-            if(WIN32)
+-                # HIP delay-loads COMGR on Windows, so CMake's runtime
+-                # dependency scan can miss the versioned companion DLL.
+-                set(_rocm_companion_dlls)
+-                foreach(_hip_dir IN ITEMS ${HIP_BIN_INSTALL_DIR} ${HIP_LIB_INSTALL_DIR})
+-                    if(EXISTS "${_hip_dir}")
+-                        file(GLOB _hip_comgr_dlls
+-                            LIST_DIRECTORIES false
+-                            "${_hip_dir}/amd_comgr*.dll")
+-                        list(APPEND _rocm_companion_dlls ${_hip_comgr_dlls})
+-                    endif()
+-                endforeach()
+-                if(_rocm_companion_dlls)
+-                    list(REMOVE_DUPLICATES _rocm_companion_dlls)
+-                    install(FILES ${_rocm_companion_dlls}
+-                        DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}"
+-                        COMPONENT llama-server)
+                 else()
+                     message(FATAL_ERROR "Could not find ROCm COMGR runtime DLLs to bundle")
+                 endif()
+@@ -528,28 +530,30 @@
+     # do not depend on host-global redistributables.
+     ollama_install_windows_runtime_dlls("${_base_dest}")
+ 
+-    # CPU backend modules (multiple variants from GGML_CPU_ALL_VARIANTS).
+-    # install(CODE) runs at install time so CMAKE_INSTALL_CONFIG_NAME is
+-    # available for multi-config generators. llama.cpp creates variant module
+-    # filenames from detected CPU features, so glob the final install payload
+-    # rather than hard-coding an upstream target list.
+-    install(CODE "
+-        set(_backend_dirs \"${CMAKE_BINARY_DIR}/bin\")
+-        if(DEFINED CMAKE_INSTALL_CONFIG_NAME AND NOT CMAKE_INSTALL_CONFIG_NAME STREQUAL \"\")
+-            list(PREPEND _backend_dirs \"${CMAKE_BINARY_DIR}/bin/\${CMAKE_INSTALL_CONFIG_NAME}\")
+-        endif()
+-        foreach(_dir IN LISTS _backend_dirs)
+-            file(GLOB _dir_cpu_backends
+-                LIST_DIRECTORIES false
+-                \"\${_dir}/libggml-cpu*\"
+-                \"\${_dir}/libggml-blas*\"
+-                \"\${_dir}/ggml-cpu*.dll\"
+-                \"\${_dir}/ggml-blas*.dll\"
+-            )
+-            list(APPEND _cpu_backends \${_dir_cpu_backends})
+-        endforeach()
+-        foreach(_f \${_cpu_backends})
+-            file(INSTALL \${_f} DESTINATION \"\${CMAKE_INSTALL_PREFIX}/${_base_dest}\")
+-        endforeach()
+-    " COMPONENT llama-server)
++    if(NOT LLAMA_USE_SYSTEM_GGML)
++        # CPU backend modules (multiple variants from GGML_CPU_ALL_VARIANTS).
++        # install(CODE) runs at install time so CMAKE_INSTALL_CONFIG_NAME is
++        # available for multi-config generators. llama.cpp creates variant module
++        # filenames from detected CPU features, so glob the final install payload
++        # rather than hard-coding an upstream target list.
++        install(CODE "
++            set(_backend_dirs \"${CMAKE_BINARY_DIR}/bin\")
++            if(DEFINED CMAKE_INSTALL_CONFIG_NAME AND NOT CMAKE_INSTALL_CONFIG_NAME STREQUAL \"\")
++                list(PREPEND _backend_dirs \"${CMAKE_BINARY_DIR}/bin/\${CMAKE_INSTALL_CONFIG_NAME}\")
++            endif()
++            foreach(_dir IN LISTS _backend_dirs)
++                file(GLOB _dir_cpu_backends
++                    LIST_DIRECTORIES false
++                    \"\${_dir}/libggml-cpu*\"
++                    \"\${_dir}/libggml-blas*\"
++                    \"\${_dir}/ggml-cpu*.dll\"
++                    \"\${_dir}/ggml-blas*.dll\"
++                )
++                list(APPEND _cpu_backends \${_dir_cpu_backends})
++            endforeach()
++            foreach(_f \${_cpu_backends})
++                file(INSTALL \${_f} DESTINATION \"\${CMAKE_INSTALL_PREFIX}/${_base_dest}\")
++            endforeach()
++        " COMPONENT llama-server)
++    endif()
+ endif()

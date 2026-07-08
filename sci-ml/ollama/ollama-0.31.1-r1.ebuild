@@ -546,7 +546,7 @@ COMMON_DEPEND="
 		>=sci-libs/rocBLAS-${ROCM_VERSION}:=
 	)
 	system-ggml? (
-		sci-ml/ggml:=
+		sci-ml/ggml[blas?,cuda?,hip?,opencl?,vulkan?]
 	)
 "
 
@@ -569,6 +569,7 @@ RDEPEND="
 # Patches from 0.23.x do not apply - upstream CMakeLists.txt restructured in 0.30.x
 PATCHES=(
 	"${FILESDIR}/${P}-cmake.patch"
+	"${FILESDIR}/${P}-system-ggml.patch"
 )
 
 pkg_pretend() {
@@ -697,7 +698,7 @@ src_configure() {
 			-DOLLAMA_LLAMA_BACKENDS="${backends_str}"
 			-DGGML_CCACHE="no"
 			-DLLAMA_USE_SYSTEM_GGML=$(usex system-ggml)
-			-DGGML_BACKEND_DL="yes"
+			-DGGML_BACKEND_DL=$(usex system-ggml no yes)
 			-DGGML_BLAS="$(usex blas)"
 			"$(cmake_use_find_package vulkan Vulkan)"
 		)

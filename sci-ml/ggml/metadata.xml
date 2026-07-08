@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<use>
+		<flag name="blas">Enable BLAS acceleration via OpenBLAS</flag>
+		<flag name="cuda">Enable NVIDIA CUDA GPU acceleration</flag>
+		<flag name="hip">Enable AMD HIP/ROCm GPU acceleration</flag>
+		<flag name="opencl">Enable OpenCL GPU acceleration</flag>
+		<flag name="rocm">Alias for HIP/ROCm GPU acceleration</flag>
+		<flag name="vulkan">Enable Vulkan GPU acceleration</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">ggml-org/ggml</remote-id>
+	</upstream>
+</pkgmetadata>
