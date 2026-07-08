@@ -681,15 +681,29 @@ src_configure() {
 		# Known backends (from cmake/local.cmake):
 		#   cuda_v12, cuda_v13, rocm_v7_1 (Windows), rocm_v7_2 (Linux), vulkan
 		local backends=()
-		if use cuda; then
-			local cuda_ver=$(cuda_toolkit_version)
-			backends+=( "cuda_v${cuda_ver%%.*}" )
+		# With a system-provided ggml, GPU backends are loaded at runtime via
+		# libggml.so + backend_dl; do not build bundled per-backend runners.
+		if ! use system-ggml; then
+			if use cuda; then
+				local cuda_ver=$(cuda_toolkit_version)
+				backends+=( "cuda_v${cuda_ver%%.*}" )
+			fi
+			use rocm    && backends+=( rocm_v7_2 )
+			use vulkan  && backends+=( vulkan )
 		fi
-		use rocm    && backends+=( rocm_v7_2 )
-		use vulkan  && backends+=( vulkan )
 		local backends_str
 		printf -v backends_str '%s;' "${backends[@]}"
 		backends_str="${backends_str%;}"
+
+		# Ollama's CMake also builds the Go binary via the ollama-go target;
+		# make sure the embedded version matches PV instead of defaulting to 0.0.0.
+		local ollama_version="${PVR}"
+		if [[ "${PV}" == *9999* ]]; then
+			ollama_version="$(
+				git describe --tags --first-parent --abbrev=7 --long --dirty --always \
+				| sed -e "s/^v//g"
+			)"
+		fi
 
 		local mycmakeargs=(
 			-DOLLAMA_LIB_DIR:PATH="$(get_libdir)/${PN}"
@@ -699,6 +713,7 @@ src_configure() {
 			-DOLLAMA_LLAMA_BACKENDS="${backends_str}"
 			-DGGML_CCACHE="no"
 			-DLLAMA_USE_SYSTEM_GGML=$(usex system-ggml)
+			-DOLLAMA_VERSION="${ollama_version}"
 			-DGGML_BLAS="$(usex blas)"
 			"$(cmake_use_find_package vulkan Vulkan)"
 		)
@@ -762,23 +777,8 @@ src_configure() {
 }
 
 src_compile() {
-	local VERSION
-	if [[ "${PV}" == *9999* ]]; then
-		VERSION="$(
-			git describe --tags --first-parent --abbrev=7 --long --dirty --always \
-			| sed -e "s/^v//g"
-		)"
-	else
-		VERSION="${PVR}"
-	fi
-	local EXTRA_GOFLAGS_LD=(
-		"-X=github.com/ollama/ollama/version.Version=${VERSION}"
-		"-X=github.com/ollama/ollama/server.mode=release"
-	)
-	GOFLAGS+=" '-ldflags=${EXTRA_GOFLAGS_LD[*]}'"
-
-	ego build
-
+	# The Go binary is built by CMake's ollama-go target using
+	# -DOLLAMA_VERSION set in src_configure, so no separate ego build is needed.
 	cmake_src_compile
 }
 
