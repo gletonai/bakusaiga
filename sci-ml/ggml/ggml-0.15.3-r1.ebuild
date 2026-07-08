@@ -28,7 +28,7 @@ X86_CPU_FLAGS=(
 	sse4_2
 )
 CPU_FLAGS=( "${X86_CPU_FLAGS[@]/#/cpu_flags_x86_}" )
-IUSE="${CPU_FLAGS[*]} backend_dl blas cuda hip opencl openmp rocm test vulkan"
+IUSE="${CPU_FLAGS[*]} +backend_dl blas cuda hip opencl openmp rocm test vulkan"
 
 RESTRICT="!test? ( test )"
 
