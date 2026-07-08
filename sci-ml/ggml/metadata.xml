@@ -6,6 +6,7 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<use>
+		<flag name="backend_dl">Build backend modules as dynamically loadable plugins (required by ollama/whisper-cpp system-ggml)</flag>
 		<flag name="blas">Enable BLAS acceleration via OpenBLAS</flag>
 		<flag name="cuda">Enable NVIDIA CUDA GPU acceleration</flag>
 		<flag name="hip">Enable AMD HIP/ROCm GPU acceleration</flag>

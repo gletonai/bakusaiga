@@ -28,11 +28,12 @@ X86_CPU_FLAGS=(
 	sse4_2
 )
 CPU_FLAGS=( "${X86_CPU_FLAGS[@]/#/cpu_flags_x86_}" )
-IUSE="${CPU_FLAGS[*]} blas cuda hip opencl openmp rocm test vulkan"
+IUSE="${CPU_FLAGS[*]} backend_dl blas cuda hip opencl openmp rocm test vulkan"
 
 RESTRICT="!test? ( test )"
 
 REQUIRED_USE="
+	backend_dl
 	blas? ( ^^ ( openblas ) )
 "
 
@@ -101,7 +102,7 @@ pkg_setup() {
 
 src_configure() {
 	local mycmakeargs=(
-		-DGGML_BACKEND_DL=ON
+		-DGGML_BACKEND_DL=$(usex backend_dl)
 		-DGGML_BACKEND_DIR="${EPREFIX}/usr/$(get_libdir)/ggml"
 		-DGGML_BUILD_EXAMPLES=OFF
 		-DGGML_NATIVE=OFF

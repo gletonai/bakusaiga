@@ -29,7 +29,7 @@ DEPEND="
 	hip? ( sci-libs/hipBLAS:= )
 	opencl? ( virtual/opencl )
 	sdl2? ( media-libs/libsdl2:= )
-	system-ggml? ( sci-ml/ggml:= )
+	system-ggml? ( sci-ml/ggml:=[backend_dl] )
 	vulkan? ( dev-util/vulkan-headers )
 "
 RDEPEND="
@@ -39,7 +39,7 @@ RDEPEND="
 	hip? ( sci-libs/hipBLAS:= )
 	opencl? ( dev-libs/opencl-icd-loader )
 	sdl2? ( media-libs/libsdl2:= )
-	system-ggml? ( sci-ml/ggml:= )
+	system-ggml? ( sci-ml/ggml:=[backend_dl] )
 	vulkan? ( media-libs/vulkan-loader )
 "
 BDEPEND="

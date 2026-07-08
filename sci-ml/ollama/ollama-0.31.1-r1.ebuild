@@ -546,7 +546,7 @@ COMMON_DEPEND="
 		>=sci-libs/rocBLAS-${ROCM_VERSION}:=
 	)
 	system-ggml? (
-		sci-ml/ggml[blas?,cuda?,hip?,opencl?,vulkan?]
+		sci-ml/ggml[backend_dl,blas?,cuda?,hip?,opencl?,vulkan?]
 	)
 "
 
