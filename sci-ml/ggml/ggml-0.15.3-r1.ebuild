@@ -34,7 +34,6 @@ RESTRICT="!test? ( test )"
 
 REQUIRED_USE="
 	backend_dl
-	blas? ( ^^ ( openblas ) )
 "
 
 RDEPEND="
