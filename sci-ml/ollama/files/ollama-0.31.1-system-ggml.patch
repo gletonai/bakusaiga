@@ -1,5 +1,5 @@
 --- a/llama/server/CMakeLists.txt	2026-06-30 06:15:08.000000000 +0200
-+++ b/llama/server/CMakeLists.txt	2026-07-08 14:11:53.703284277 +0200
++++ b/llama/server/CMakeLists.txt	2026-07-08 14:49:06.002273180 +0200
 @@ -409,78 +409,80 @@
  endfunction()
  
@@ -149,7 +149,20 @@
                  else()
                      message(FATAL_ERROR "Could not find ROCm COMGR runtime DLLs to bundle")
                  endif()
-@@ -528,28 +530,30 @@
+@@ -508,7 +510,11 @@
+     # RUNTIME covers executables and Windows DLLs; LIBRARY covers .so on Linux
+     install(TARGETS llama-server llama-quantize
+         RUNTIME DESTINATION ${_base_dest} COMPONENT llama-server OPTIONAL)
+-    set(_llama_server_base_libs ggml-base ggml llama mtmd)
++    if(LLAMA_USE_SYSTEM_GGML)
++        set(_llama_server_base_libs llama mtmd)
++    else()
++        set(_llama_server_base_libs ggml-base ggml llama mtmd)
++    endif()
+     if(TARGET llama-common)
+         list(APPEND _llama_server_base_libs llama-common)
+     endif()
+@@ -528,28 +534,30 @@
      # do not depend on host-global redistributables.
      ollama_install_windows_runtime_dlls("${_base_dest}")
  

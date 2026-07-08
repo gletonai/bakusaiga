@@ -698,7 +698,6 @@ src_configure() {
 			-DOLLAMA_LLAMA_BACKENDS="${backends_str}"
 			-DGGML_CCACHE="no"
 			-DLLAMA_USE_SYSTEM_GGML=$(usex system-ggml)
-			-DGGML_BACKEND_DL=$(usex system-ggml no yes)
 			-DGGML_BLAS="$(usex blas)"
 			"$(cmake_use_find_package vulkan Vulkan)"
 		)
