@@ -9,7 +9,7 @@ inherit cuda rocm
 inherit cmake
 inherit flag-o-matic go-module linux-info systemd toolchain-funcs
 
-DESCRIPTION="Get up and running with Llama 3, Mistral, Gemma, and other language models."
+DESCRIPTION="Get up and running with Llama 3, Mistral, Gemma, and other language models"
 HOMEPAGE="https://ollama.com"
 
 if [[ ${PV} == *9999* ]]; then
@@ -18,8 +18,10 @@ if [[ ${PV} == *9999* ]]; then
 else
 	MY_PV="${PV/_rc/-rc}"
 	MY_P="${PN}-${MY_PV}"
-	SRC_URI="https://github.com/ollama/${PN}/archive/refs/tags/v${MY_PV}.tar.gz -> ${MY_P}.gh.tar.gz
-	https://github.com/ggml-org/llama.cpp/archive/8c146a8366304c871efc26057cc90370ccf58dad.tar.gz -> ollama-llama-cpp-b9840.tar.gz"
+	SRC_URI="https://github.com/ollama/${PN}/archive/refs/tags/v${MY_PV}.tar.gz
+		-> ${MY_P}.gh.tar.gz
+	https://github.com/ggml-org/llama.cpp/archive/8c146a8366304c871efc26057cc90370ccf58dad.tar.gz
+		-> ollama-llama-cpp-b9840.tar.gz"
 	if [[ ${PV} != *_rc* ]]; then
 		KEYWORDS="~amd64"
 	fi
@@ -546,7 +548,7 @@ COMMON_DEPEND="
 		>=sci-libs/rocBLAS-${ROCM_VERSION}:=
 	)
 	system-ggml? (
-		sci-ml/ggml[backend_dl,blas?,cuda?,vulkan?]
+		sci-ml/ggml[backend-dl,blas?,cuda?,vulkan?]
 		rocm? ( sci-ml/ggml[hip] )
 	)
 "

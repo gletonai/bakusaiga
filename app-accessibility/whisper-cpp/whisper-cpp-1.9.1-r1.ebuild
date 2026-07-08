@@ -30,7 +30,7 @@ DEPEND="
 	opencl? ( virtual/opencl )
 	sdl2? ( media-libs/libsdl2:= )
 	system-ggml? (
-		sci-ml/ggml:=[backend_dl,blas?,cuda?,hip?,opencl?,vulkan?]
+		sci-ml/ggml:=[backend-dl,blas?,cuda?,hip?,opencl?,vulkan?]
 	)
 	vulkan? ( dev-util/vulkan-headers )
 "
@@ -42,7 +42,7 @@ RDEPEND="
 	opencl? ( dev-libs/opencl-icd-loader )
 	sdl2? ( media-libs/libsdl2:= )
 	system-ggml? (
-		sci-ml/ggml:=[backend_dl,blas?,cuda?,hip?,opencl?,vulkan?]
+		sci-ml/ggml:=[backend-dl,blas?,cuda?,hip?,opencl?,vulkan?]
 	)
 	vulkan? ( media-libs/vulkan-loader )
 "
