@@ -29,7 +29,9 @@ DEPEND="
 	hip? ( sci-libs/hipBLAS:= )
 	opencl? ( virtual/opencl )
 	sdl2? ( media-libs/libsdl2:= )
-	system-ggml? ( sci-ml/ggml:=[backend_dl] )
+	system-ggml? (
+		sci-ml/ggml:=[backend_dl,blas?,cuda?,hip?,opencl?,vulkan?]
+	)
 	vulkan? ( dev-util/vulkan-headers )
 "
 RDEPEND="
@@ -39,7 +41,9 @@ RDEPEND="
 	hip? ( sci-libs/hipBLAS:= )
 	opencl? ( dev-libs/opencl-icd-loader )
 	sdl2? ( media-libs/libsdl2:= )
-	system-ggml? ( sci-ml/ggml:=[backend_dl] )
+	system-ggml? (
+		sci-ml/ggml:=[backend_dl,blas?,cuda?,hip?,opencl?,vulkan?]
+	)
 	vulkan? ( media-libs/vulkan-loader )
 "
 BDEPEND="
@@ -52,18 +56,32 @@ src_configure() {
 	local mycmakeargs=(
 		-DWHISPER_BUILD_EXAMPLES=ON
 		-DWHISPER_USE_SYSTEM_GGML=$(usex system-ggml)
-		-DGGML_BLAS=$(usex blas)
-		-DGGML_CUDA=$(usex cuda)
-		-DGGML_HIP=$(usex hip)
-		-DGGML_OPENCL=$(usex opencl)
-		-DGGML_VULKAN=$(usex vulkan)
 		-DWHISPER_FFMPEG=$(usex ffmpeg)
 		-DWHISPER_SDL2=$(usex sdl2)
 	)
-	if ! use system-ggml; then
-		mycmakeargs+=( -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
+
+	if use system-ggml; then
+		# Backends are provided at runtime by sci-ml/ggml via backend_dl.
+		# Do not pass GGML_* backend flags to the bundled (skipped) ggml build.
+		mycmakeargs+=(
+			-DGGML_BLAS=OFF
+			-DGGML_CUDA=OFF
+			-DGGML_HIP=OFF
+			-DGGML_OPENCL=OFF
+			-DGGML_VULKAN=OFF
+		)
+	else
+		mycmakeargs+=(
+			-DCMAKE_POSITION_INDEPENDENT_CODE=ON
+			-DGGML_BLAS=$(usex blas)
+			-DGGML_CUDA=$(usex cuda)
+			-DGGML_HIP=$(usex hip)
+			-DGGML_OPENCL=$(usex opencl)
+			-DGGML_VULKAN=$(usex vulkan)
+		)
+		use blas && mycmakeargs+=( -DGGML_BLAS_VENDOR=OpenBLAS )
 	fi
-	use blas && mycmakeargs+=( -DGGML_BLAS_VENDOR=OpenBLAS )
+
 	cmake_src_configure
 }
 
