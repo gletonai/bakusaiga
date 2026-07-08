@@ -1,133 +1,6 @@
---- a/llama/server/CMakeLists.txt	2026-06-30 06:15:08.000000000 +0200
-+++ b/llama/server/CMakeLists.txt	2026-07-08 15:04:34.624012429 +0200
-@@ -258,7 +258,7 @@
-         list(GET _runtime_dirs 0 _newest_dir)
-         cmake_path(GET _newest_dir PARENT_PATH _newest_parent)
- 
--        set(_selected_runtime_dirs)
-+        set(_selected_runtime_dirs);
-         foreach(_runtime_dir IN LISTS _runtime_dirs)
-             cmake_path(GET _runtime_dir PARENT_PATH _runtime_parent)
-             if(_runtime_parent STREQUAL _newest_parent)
-@@ -297,85 +297,52 @@
-         if(EXISTS "${_target_runtime_dir}")
-             set(_runtime_dll_dir "${_target_runtime_dir}")
-         elseif(CMAKE_CROSSCOMPILING)
--            message(FATAL_ERROR "Could not find MinGW runtime DLL directory ${_target_runtime_dir} for ${_runtime_target_triple}")
-+            # Fall back to compiler bin dir for cross-compilation
-         endif()
-     endif()
- 
--    set(_runtime_dll_patterns
--        "${_runtime_dll_dir}/libc++*.dll"
--        "${_runtime_dll_dir}/libgcc_s_*.dll"
--        "${_runtime_dll_dir}/libstdc++-*.dll"
--        "${_runtime_dll_dir}/libunwind*.dll"
--        "${_runtime_dll_dir}/libwinpthread-*.dll")
--    if(GGML_OPENMP)
--        list(APPEND _runtime_dll_patterns
--            "${_runtime_dll_dir}/libgomp-[0-9]*.dll"
--            "${_runtime_dll_dir}/libomp*.dll")
--    endif()
--
-+    set(_dll_patterns
-+        "libgcc*.dll"
-+        "libwinpthread*.dll"
-+        "libstdc++*.dll"
-+        "libssp*.dll"
-+        "libatomic*.dll"
-+        "libgomp*.dll"
-+        "libquadmath*.dll"
-+    )
-     set(_runtime_dlls)
--    foreach(_dll_pattern IN LISTS _runtime_dll_patterns)
--        file(GLOB _matched_runtime_dlls
--            LIST_DIRECTORIES false
--            "${_dll_pattern}")
--        list(APPEND _runtime_dlls ${_matched_runtime_dlls})
-+    foreach(_dll_pattern IN LISTS _dll_patterns)
-+        file(GLOB _dlls "${_runtime_dll_dir}/${_dll_pattern}")
-+        list(APPEND _runtime_dlls ${_dlls})
-     endforeach()
- 
--    if(_runtime_dlls)
--        set(${output} ${${output}} ${_runtime_dlls} PARENT_SCOPE)
--    endif()
-+    set(${output} ${${output}} ${_runtime_dlls} PARENT_SCOPE)
- endfunction()
- 
- function(ollama_install_windows_runtime_dlls dest)
--    if(NOT WIN32 OR NOT GGML_BACKEND_DL)
-+    if(NOT WIN32)
-         return()
-     endif()
- 
--    set(_ollama_windows_runtime_arch "x64")
--    if(DEFINED OLLAMA_WINDOWS_RUNTIME_ARCH)
--        set(_ollama_windows_runtime_arch "${OLLAMA_WINDOWS_RUNTIME_ARCH}")
--    elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(ARM64|arm64|aarch64)$")
--        set(_ollama_windows_runtime_arch "arm64")
--    endif()
--
-     set(_crt_dir_patterns)
--    set(_openmp_dir_patterns)
--
--    if(DEFINED ENV{VCToolsRedistDir})
--        file(TO_CMAKE_PATH "$ENV{VCToolsRedistDir}" _vc_tools_redist_dir)
--        list(APPEND _crt_dir_patterns
--            "${_vc_tools_redist_dir}/${_ollama_windows_runtime_arch}/Microsoft.VC*.CRT")
--        list(APPEND _openmp_dir_patterns
--            "${_vc_tools_redist_dir}/${_ollama_windows_runtime_arch}/Microsoft.VC*.OpenMP*")
--    endif()
--
--    if(CMAKE_GENERATOR_INSTANCE)
--        list(APPEND _crt_dir_patterns
--            "${CMAKE_GENERATOR_INSTANCE}/VC/Redist/MSVC/*/${_ollama_windows_runtime_arch}/Microsoft.VC*.CRT")
--        list(APPEND _openmp_dir_patterns
--            "${CMAKE_GENERATOR_INSTANCE}/VC/Redist/MSVC/*/${_ollama_windows_runtime_arch}/Microsoft.VC*.OpenMP*")
--    endif()
--
--    if(DEFINED ENV{VSINSTALLDIR})
--        file(TO_CMAKE_PATH "$ENV{VSINSTALLDIR}" _vs_install_dir)
--        list(APPEND _crt_dir_patterns
--            "${_vs_install_dir}/VC/Redist/MSVC/*/${_ollama_windows_runtime_arch}/Microsoft.VC*.CRT")
--        list(APPEND _openmp_dir_patterns
--            "${_vs_install_dir}/VC/Redist/MSVC/*/${_ollama_windows_runtime_arch}/Microsoft.VC*.OpenMP*")
--    endif()
--
-     if(MSVC)
--        cmake_path(GET CMAKE_CXX_COMPILER PARENT_PATH _msvc_bin_dir)
--        # Walk up from the compiler bin dir to find the VC redist directory
--        # e.g. .../MSVC/14.44.35207/bin/Hostx64/x64 -> .../MSVC/14.44.35207
--        cmake_path(GET _msvc_bin_dir PARENT_PATH _tmp)
--        cmake_path(GET _tmp PARENT_PATH _tmp)
--        cmake_path(GET _tmp PARENT_PATH _msvc_ver_dir)
--        # The redist version may differ from the toolset version.
--        list(APPEND _crt_dir_patterns
--            "${_msvc_ver_dir}/../../../Redist/MSVC/*/${_ollama_windows_runtime_arch}/Microsoft.VC*.CRT")
--        list(APPEND _openmp_dir_patterns
--            "${_msvc_ver_dir}/../../../Redist/MSVC/*/${_ollama_windows_runtime_arch}/Microsoft.VC*.OpenMP*")
-+        set(_env_vars VCToolsRedistDir)
-+        foreach(_env_var IN LISTS _env_vars)
-+            if(DEFINED ENV{${_env_var}})
-+                file(TO_CMAKE_PATH "$ENV{${_env_var}}" _redist_dir)
-+                list(APPEND _crt_dir_patterns
-+                    "${_redist_dir}/x64/Microsoft.VC*.CRT"
-+                    "${_redist_dir}/x86/Microsoft.VC*.CRT"
-+                    "${_redist_dir}/arm64/Microsoft.VC*.CRT")
-+            endif()
-+        endforeach()
-+        if(CMAKE_C_COMPILER)
-+            cmake_path(GET CMAKE_C_COMPILER PARENT_PATH _compiler_bin_dir)
-+            list(APPEND _crt_dir_patterns
-+                "${_compiler_bin_dir}/x64/Microsoft.VC*.CRT"
-+                "${_compiler_bin_dir}/x86/Microsoft.VC*.CRT"
-+                "${_compiler_bin_dir}/arm64/Microsoft.VC*.CRT")
-+        endif()
-     endif()
- 
-     set(_runtime_dll_dirs)
-@@ -409,98 +376,102 @@
+--- a/llama/server/CMakeLists.txt	2026-07-08 15:58:28.037423191 +0200
++++ b/llama/server/CMakeLists.txt	2026-07-08 15:59:36.376285575 +0200
+@@ -409,12 +409,15 @@
  endfunction()
  
  if(OLLAMA_RUNNER_DIR)
@@ -137,22 +10,6 @@
 -    # names vary by platform and configuration, so glob the final module
 -    # filenames instead of depending on a single upstream target name.
 -    install(CODE "
--        set(_backend_dirs \"${CMAKE_BINARY_DIR}/bin\")
--        if(DEFINED CMAKE_INSTALL_CONFIG_NAME AND NOT CMAKE_INSTALL_CONFIG_NAME STREQUAL \"\")
--            list(PREPEND _backend_dirs \"${CMAKE_BINARY_DIR}/bin/\${CMAKE_INSTALL_CONFIG_NAME}\")
--        endif()
--        foreach(_dir IN LISTS _backend_dirs)
--            file(GLOB _dir_gpu_backends
--                LIST_DIRECTORIES false
--                \"\${_dir}/libggml-${OLLAMA_GPU_BACKEND}*\"
--                \"\${_dir}/ggml-${OLLAMA_GPU_BACKEND}*.dll\"
--            )
--            list(APPEND _gpu_backends \${_dir_gpu_backends})
--        endforeach()
--        foreach(_f \${_gpu_backends})
--            file(INSTALL \${_f} DESTINATION \"\${CMAKE_INSTALL_PREFIX}/${_base_dest}/${OLLAMA_RUNNER_DIR}\")
--        endforeach()
--    " COMPONENT llama-server)
 +    if(NOT LLAMA_USE_SYSTEM_GGML)
 +        # GPU backend build: install the GPU backend .so/.dll module.
 +        # When using a system-provided ggml, the GPU modules come from sci-ml/ggml
@@ -162,159 +19,16 @@
 +        # names vary by platform and configuration, so glob the final module
 +        # filenames instead of depending on a single upstream target name.
 +        install(CODE "
-+            set(_backend_dirs \"${CMAKE_BINARY_DIR}/bin\")
-+            if(DEFINED CMAKE_INSTALL_CONFIG_NAME AND NOT CMAKE_INSTALL_CONFIG_NAME STREQUAL \"\")
-+                list(PREPEND _backend_dirs \"${CMAKE_BINARY_DIR}/bin/\${CMAKE_INSTALL_CONFIG_NAME}\")
-+            endif()
-+            foreach(_dir IN LISTS _backend_dirs)
-+                file(GLOB _dir_gpu_backends
-+                    LIST_DIRECTORIES false
-+                    \"\${_dir}/libggml-${OLLAMA_GPU_BACKEND}*\"
-+                    \"\${_dir}/ggml-${OLLAMA_GPU_BACKEND}*.dll\"
-+                )
-+                list(APPEND _gpu_backends \${_dir_gpu_backends})
-+            endforeach()
-+            foreach(_f \${_gpu_backends})
-+                file(INSTALL \${_f} DESTINATION \"\${CMAKE_INSTALL_PREFIX}/${_base_dest}/${OLLAMA_RUNNER_DIR}\")
-+            endforeach()
-+        " COMPONENT llama-server)
- 
--    ollama_install_windows_runtime_dlls("${_base_dest}/${OLLAMA_RUNNER_DIR}")
-+        ollama_install_windows_runtime_dlls("${_base_dest}/${OLLAMA_RUNNER_DIR}")
- 
--    # Bundle GPU runtime libraries (cublas, cudart, rocblas, etc.)
--    # These are needed at runtime by the GPU backend .so
--    if(GGML_CUDA AND CUDAToolkit_FOUND)
--        # Find the actual ggml-cuda target to get its runtime dependencies
--        if(TARGET ggml-cuda)
--            install(TARGETS ggml-cuda
--                RUNTIME_DEPENDENCIES
--                    DIRECTORIES ${CUDAToolkit_BIN_DIR} ${CUDAToolkit_BIN_DIR}/x64 ${CUDAToolkit_LIBRARY_DIR}
--                    PRE_INCLUDE_REGEXES cublas cublasLt cudart
--                    PRE_EXCLUDE_REGEXES ".*"
--                RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
--                LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
--            )
-+        # Bundle GPU runtime libraries (cublas, cudart, rocblas, etc.)
-+        # These are needed at runtime by the GPU backend .so
-+        if(GGML_CUDA AND CUDAToolkit_FOUND)
-+            # Find the actual ggml-cuda target to get its runtime dependencies
-+            if(TARGET ggml-cuda)
-+                install(TARGETS ggml-cuda
-+                    RUNTIME_DEPENDENCIES
-+                        DIRECTORIES ${CUDAToolkit_BIN_DIR} ${CUDAToolkit_BIN_DIR}/x64 ${CUDAToolkit_LIBRARY_DIR}
-+                        PRE_INCLUDE_REGEXES cublas cublasLt cudart
-+                        PRE_EXCLUDE_REGEXES ".*"
-+                    RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
-+                    LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
-+                )
-+            endif()
-         endif()
--    endif()
--    if(GGML_HIP)
--        if(TARGET ggml-hip)
--            install(TARGETS ggml-hip
--                RUNTIME_DEPENDENCY_SET rocm_deps
--                RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
--                LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
--            )
--            install(RUNTIME_DEPENDENCY_SET rocm_deps
--                DIRECTORIES ${HIP_BIN_INSTALL_DIR} ${HIP_LIB_INSTALL_DIR}
--                PRE_INCLUDE_REGEXES hipblas rocblas amdhip64 rocsolver amd_comgr hsa-runtime64 rocsparse tinfo rocprofiler-register roctx64 rocroller drm drm_amdgpu numa elf
--                PRE_EXCLUDE_REGEXES ".*"
--                POST_EXCLUDE_REGEXES "system32"
--                RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
--                LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
--            )
--            if(WIN32)
--                # HIP delay-loads COMGR on Windows, so CMake's runtime
--                # dependency scan can miss the versioned companion DLL.
--                set(_rocm_companion_dlls)
-+        if(GGML_HIP)
-+            if(TARGET ggml-hip)
-+                install(TARGETS ggml-hip
-+                    RUNTIME_DEPENDENCY_SET rocm_deps
-+                    RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
-+                    LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
-+                )
-+                install(RUNTIME_DEPENDENCY_SET rocm_deps
-+                    DIRECTORIES ${HIP_BIN_INSTALL_DIR} ${HIP_LIB_INSTALL_DIR}
-+                    PRE_INCLUDE_REGEXES hipblas rocblas amdhip64 rocsolver amd_comgr hsa-runtime64 rocsparse tinfo rocprofiler-register roctx64 rocroller drm drm_amdgpu numa elf
-+                    PRE_EXCLUDE_REGEXES ".*"
-+                    POST_EXCLUDE_REGEXES "system32"
-+                    RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
-+                    LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
-+                )
-+                if(WIN32)
-+                    # HIP delay-loads COMGR on Windows, so CMake's runtime
-+                    # dependency scan can miss the versioned companion DLL.
-+                    set(_rocm_companion_dlls)
-+                    foreach(_hip_dir IN ITEMS ${HIP_BIN_INSTALL_DIR} ${HIP_LIB_INSTALL_DIR})
-+                        if(EXISTS "${_hip_dir}")
-+                            file(GLOB _hip_comgr_dlls
-+                                LIST_DIRECTORIES false
-+                                "${_hip_dir}/amd_comgr*.dll")
-+                            list(APPEND _rocm_companion_dlls ${_hip_comgr_dlls})
-+                        endif()
-+                    endforeach()
-+                    if(_rocm_companion_dlls)
-+                        list(REMOVE_DUPLICATES _rocm_companion_dlls)
-+                        install(FILES ${_rocm_companion_dlls}
-+                            DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}"
-+                            COMPONENT llama-server)
-+                    else()
-+                        message(FATAL_ERROR "Could not find ROCm COMGR runtime DLLs to bundle")
-+                    endif()
-+                endif()
-                 foreach(_hip_dir IN ITEMS ${HIP_BIN_INSTALL_DIR} ${HIP_LIB_INSTALL_DIR})
--                    if(EXISTS "${_hip_dir}")
--                        file(GLOB _hip_comgr_dlls
--                            LIST_DIRECTORIES false
--                            "${_hip_dir}/amd_comgr*.dll")
--                        list(APPEND _rocm_companion_dlls ${_hip_comgr_dlls})
-+                    if(EXISTS ${_hip_dir}/rocblas)
-+                        install(DIRECTORY ${_hip_dir}/rocblas
-+                            DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}"
-+                            COMPONENT llama-server)
-+                        break()
-                     endif()
-                 endforeach()
--                if(_rocm_companion_dlls)
--                    list(REMOVE_DUPLICATES _rocm_companion_dlls)
--                    install(FILES ${_rocm_companion_dlls}
--                        DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}"
--                        COMPONENT llama-server)
--                else()
--                    message(FATAL_ERROR "Could not find ROCm COMGR runtime DLLs to bundle")
--                endif()
-             endif()
--            foreach(_hip_dir IN ITEMS ${HIP_BIN_INSTALL_DIR} ${HIP_LIB_INSTALL_DIR})
--                if(EXISTS ${_hip_dir}/rocblas)
--                    install(DIRECTORY ${_hip_dir}/rocblas
--                        DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}"
--                        COMPONENT llama-server)
--                    break()
--                endif()
--            endforeach()
-         endif()
--    endif()
--    if(GGML_VULKAN)
--        if(TARGET ggml-vulkan)
--            install(TARGETS ggml-vulkan
--                RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
--                LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
--            )
-+        if(GGML_VULKAN)
-+            if(TARGET ggml-vulkan)
-+                install(TARGETS ggml-vulkan
-+                    RUNTIME DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
-+                    LIBRARY DESTINATION "${_base_dest}/${OLLAMA_RUNNER_DIR}" COMPONENT llama-server
-+                )
-+            endif()
+         set(_backend_dirs \"${CMAKE_BINARY_DIR}/bin\")
+         if(DEFINED CMAKE_INSTALL_CONFIG_NAME AND NOT CMAKE_INSTALL_CONFIG_NAME STREQUAL \"\")
+             list(PREPEND _backend_dirs \"${CMAKE_BINARY_DIR}/bin/\${CMAKE_INSTALL_CONFIG_NAME}\")
+@@ -503,12 +506,20 @@
+             )
          endif()
      endif()
++    endif()
  else()
-@@ -508,7 +479,14 @@
+     # CPU/base build — install llama-server, llama-quantize + all shared libs + CPU backend modules
      # RUNTIME covers executables and Windows DLLs; LIBRARY covers .so on Linux
      install(TARGETS llama-server llama-quantize
          RUNTIME DESTINATION ${_base_dest} COMPONENT llama-server OPTIONAL)
@@ -330,7 +44,7 @@
      if(TARGET llama-common)
          list(APPEND _llama_server_base_libs llama-common)
      endif()
-@@ -529,27 +507,31 @@
+@@ -529,27 +540,31 @@
      ollama_install_windows_runtime_dlls("${_base_dest}")
  
      # CPU backend modules (multiple variants from GGML_CPU_ALL_VARIANTS).
@@ -363,7 +77,7 @@
 +        # install(CODE) runs at install time so CMAKE_INSTALL_CONFIG_NAME is
 +        # available for multi-config generators. llama.cpp creates variant module
 +        # filenames from detected CPU features, so glob the final install payload
-+        # rather than hard-coding an upstream target name.
++        # rather than hard-coding an upstream target list.
 +        install(CODE "
 +            set(_backend_dirs \"${CMAKE_BINARY_DIR}/bin\")
 +            if(DEFINED CMAKE_INSTALL_CONFIG_NAME AND NOT CMAKE_INSTALL_CONFIG_NAME STREQUAL \"\")
