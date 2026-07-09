@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<homepage>https://claude.com/product/claude-code</homepage>
+		<remote-id type="github">anthropics/claude-code</remote-id>
+	</upstream>
+	<longdescription>
+		Firejail sandbox profile for Claude Code. This package installs
+		/etc/firejail/claude.profile plus local override and netfilter
+		configuration files.
+	</longdescription>
+</pkgmetadata>

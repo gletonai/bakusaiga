@@ -14,7 +14,6 @@
 	</upstream>
 	<use>
 		<flag name="doc">Install documentation files (README, CHANGELOG, etc.)</flag>
-		<flag name="firejail">Install firejail sandbox profile to /etc/firejail</flag>
 		<flag name="mcp">Install MCP (Model Context Protocol) SDK support</flag>
 		<flag name="torch">Install reinforcement learning dependencies (torch, transformers)</flag>
 		<flag name="vision">Install Pillow for image resize recovery in vision tools</flag>

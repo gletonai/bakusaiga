@@ -14,7 +14,4 @@
 		terminal. It understands your codebase, helps you write and edit code,
 		and can run commands on your behalf.
 	</longdescription>
-	<use>
-		<flag name="firejail">Install firejail sandbox profile and netfilter rules</flag>
-	</use>
 </pkgmetadata>

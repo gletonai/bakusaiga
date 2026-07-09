@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">openai/codex</remote-id>
+		<bugs-to>https://github.com/openai/codex/issues</bugs-to>
+	</upstream>
+	<longdescription>
+		Firejail sandbox profile for OpenAI Codex CLI. This package installs
+		/etc/firejail/codex.profile plus local override and netfilter
+		configuration files.
+	</longdescription>
+</pkgmetadata>

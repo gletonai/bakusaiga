@@ -27,7 +27,7 @@ QA_PREBUILT="opt/bin/claude"
 
 RDEPEND="sys-apps/ripgrep"
 
-IUSE="cpu_flags_x86_avx cpu_flags_x86_avx2 firejail"
+IUSE="cpu_flags_x86_avx cpu_flags_x86_avx2"
 REQUIRED_USE="amd64? ( cpu_flags_x86_avx cpu_flags_x86_avx2 )"
 
 RESTRICT="bindist mirror strip"
@@ -40,13 +40,6 @@ src_install() {
 
 	insinto /etc/${PN}
 	newins "${FILESDIR}/managed-settings-native.json" managed-settings.json
-
-	if use firejail; then
-		insinto /etc/firejail
-		newins "${FILESDIR}/claude.profile" claude.profile
-		newins "${FILESDIR}/claude.netfilter" claude.netfilter
-		newins "${FILESDIR}/claude.local" claude.local
-	fi
 }
 
 pkg_postinst() {
@@ -54,9 +47,5 @@ pkg_postinst() {
 		ewarn "Ensure you run etc-update or dispatch-conf before executing claude."
 		ewarn "Failure to properly integrate changes to /etc/claude-code/managed-settings.json"
 		ewarn "may lead to claude installing itself to your homedir without asking."
-	fi
-	if use firejail; then
-		einfo "Firejail profile installed to /etc/firejail/claude.profile"
-		einfo "  Edit /etc/firejail/claude.local as needed for local overrides."
 	fi
 }

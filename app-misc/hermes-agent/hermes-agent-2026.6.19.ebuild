@@ -20,7 +20,7 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-IUSE="doc firejail mcp torch vision voice whisper whatsapp"
+IUSE="doc mcp torch vision voice whisper whatsapp"
 # pip-only (not in Gentoo): daytona matrix modal
 
 RDEPEND="
@@ -98,21 +98,6 @@ python_install_all() {
 		newins cli-config.yaml.example hermes-config.yaml.example
 	fi
 
-	if use firejail; then
-		insinto /etc/firejail
-		doins "${FILESDIR}/hermes.profile"
-		newins "${FILESDIR}/hermes.local" "hermes.local"
-		newins "${FILESDIR}/hermes.netfilter" "hermes.netfilter"
-		dosym hermes.profile /etc/firejail/hermes-agent.profile
-		dosym hermes.profile /etc/firejail/hermes-acp.profile
-		elog ""
-		elog "Firejail profiles installed to /etc/firejail/: hermes.profile, hermes-agent.profile, hermes-acp.profile"
-		elog "Run 'firejail hermes' for auto-application."
-		elog ""
-		elog "If /etc/firejail/hermes.local differs from the overlay version,"
-		elog "Portage will create a merge conflict. Run 'dispatch-conf' to update."
-	fi
-
 	if use whisper; then
 		newbin "${FILESDIR}/hermes-whisper.sh" hermes-whisper
 	fi
@@ -128,12 +113,6 @@ pkg_postinst() {
 	einfo "  4. Run: hermes"
 	einfo ""
 
-	if use firejail; then
-		einfo ""
-		einfo "Firejail profile installed."
-		einfo "  Edit /etc/firejail/hermes.local as needed for local overrides."
-		einfo "  If Portage warns of config file changes, use dispatch-conf."
-	fi
 	if use whisper; then
 		einfo ""
 		einfo "USE=whisper enabled. Local whisper STT wrapper installed as /usr/bin/hermes-whisper."

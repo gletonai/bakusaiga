@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<maintainer type="project" proxied="proxy">
+		<email>proxy-maint@gentoo.org</email>
+		<name>Proxy Maintainers</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">NousResearch/hermes-agent</remote-id>
+	</upstream>
+	<longdescription>
+		Firejail sandbox profile for Hermes Agent. This package installs
+		/etc/firejail/hermes.profile plus local override and netfilter
+		configuration files. Symlinks for hermes-agent and hermes-acp
+		alternative binary names are also provided.
+	</longdescription>
+</pkgmetadata>
