@@ -1,19 +1,19 @@
 # Persistent local customizations for hermes.profile
 
 # Opus  = deep reasoning, complex debugging, hard problems
-env ANTHROPIC_DEFAULT_OPUS_MODEL=kimi-k2.7-code:cloud
+env ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro:cloud
 
 # Sonnet = general coding, chat, most work
-env ANTHROPIC_DEFAULT_SONNET_MODEL=deepseek-v4-flash:cloud
+env ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k2.7-code:cloud
 
 # Haiku = quick lookups, simple completions, lightweight tasks
-env ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3.5:latest
+env ANTHROPIC_DEFAULT_HAIKU_MODEL=granite4.1:8b
 
 # Subagents = parallel background tasks
 env CLAUDE_CODE_SUBAGENT_MODEL=deepseek-v4-flash:cloud
 
 # Fable = hardest, longest-running tasks
-env ANTHROPIC_DEFAULT_FABLE_MODEL=deepseek-v4-pro:cloud
+env ANTHROPIC_DEFAULT_FABLE_MODEL=glm-5.2:cloud
 
 # API configuration (local Ollama proxy)
 env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
