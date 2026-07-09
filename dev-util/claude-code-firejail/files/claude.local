@@ -1,19 +1,19 @@
 # Persistent local customizations for claude.profile
 
-# Opus  = deep reasoning, complex debugging, hard problems
-env ANTHROPIC_DEFAULT_OPUS_MODEL=deepseek-v4-pro:cloud
+# Fable = hardest, longest-running tasks (Extra High usage)
+env ANTHROPIC_DEFAULT_FABLE_MODEL=deepseek-v4-pro:cloud
 
-# Sonnet = general coding, chat, most work
+# Opus  = deep reasoning, complex debugging, hard problems (High usage)
+env ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5.2:cloud
+
+# Sonnet = general coding, chat, most work (High usage)
 env ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k2.7-code:cloud
 
-# Haiku = quick lookups, simple completions, lightweight tasks
+# Haiku = quick lookups, simple completions, lightweight tasks (local)
 env ANTHROPIC_DEFAULT_HAIKU_MODEL=granite4.1:8b
 
-# Subagents = parallel background tasks
+# Subagents = parallel background tasks (Medium usage)
 env CLAUDE_CODE_SUBAGENT_MODEL=deepseek-v4-flash:cloud
-
-# Fable = hardest, longest-running tasks
-env ANTHROPIC_DEFAULT_FABLE_MODEL=glm-5.2:cloud
 
 # API configuration (local Ollama proxy)
 env ANTHROPIC_BASE_URL=http://127.0.0.1:11434
