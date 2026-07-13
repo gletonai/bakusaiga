@@ -514,8 +514,14 @@ declare -rgA CPU_FEATURES=(
 	[SSE42]="x86;sse4_2"
 )
 add_cpu_features_use() {
+	local flag val arch use
 	for flag in "${!CPU_FEATURES[@]}"; do
-		IFS=$';' read -r arch use <<< "${CPU_FEATURES[${flag}]}"
+		# Split "x86" or "x86;<use>" without a here-string (<<<), which
+		# triggers a sandbox mkstemp violation during the depend phase.
+		val="${CPU_FEATURES[${flag}]}"
+		arch="${val%%;*}"
+		use="${val#*;}"
+		[[ ${val} == *";"* ]] || use=""
 		IUSE+=" cpu_flags_${arch}_${use:-${flag,,}}"
 	done
 }
