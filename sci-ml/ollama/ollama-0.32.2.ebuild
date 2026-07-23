@@ -20,14 +20,14 @@ else
 	MY_P="${PN}-${MY_PV}"
 	SRC_URI="https://github.com/ollama/${PN}/archive/refs/tags/v${MY_PV}.tar.gz
 		-> ${MY_P}.gh.tar.gz
-	https://github.com/ggml-org/llama.cpp/archive/cb295bf59663cd3577389315636772f4060bd1f5.tar.gz
-		-> ollama-llama-cpp-b9888.tar.gz"
+	https://github.com/ggml-org/llama.cpp/archive/178a6c44937154dc4c4eff0d166f4a044c4fceba.tar.gz
+		-> ollama-llama-cpp-b10069.tar.gz"
 	if [[ ${PV} != *_rc* ]]; then
 		KEYWORDS="~amd64"
 	fi
 fi
 
-# EGO_SUM entries generated from https://raw.githubusercontent.com/ollama/ollama/v0.32.1/go.sum
+# EGO_SUM entries generated from https://raw.githubusercontent.com/ollama/ollama/v0.32.2/go.sum
 # go-module_set_globals must be called in global scope after EGO_SUM.
 EGO_SUM=(
 	"cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw="
@@ -484,7 +484,6 @@ EGO_SUM=(
 	"rsc.io/pdf v0.1.1/go.mod h1:n8OzWcQ6Sp37PL01nO98y4iUCRdTGarVfzxY20ICaU4="
 )
 
-
 go-module_set_globals
 
 SRC_URI+=" ${EGO_SUM_SRC_URI}"
@@ -574,7 +573,7 @@ RDEPEND="
 	acct-group/${PN}
 	>=acct-user/${PN}-3[cuda?]
 "
-# Patches from 0.31.1 still apply cleanly (target files unchanged in 0.31.2).
+# Patches from 0.31.1 still apply cleanly for 0.32.2.
 PATCHES=(
 	"${FILESDIR}/ollama-0.31.1-cmake.patch"
 	"${FILESDIR}/ollama-0.31.1-system-ggml.patch"
@@ -623,7 +622,7 @@ src_unpack() {
 		# The llama.cpp archive unpacks to a commit-prefixed directory, but
 		# cmake FetchContent expects it at _deps/llama_cpp-src.  Create a
 		# symlink so FETCHCONTENT_SOURCE_DIR_LLAMA_CPP resolves correctly.
-		local LLAMA_COMMIT="cb295bf59663cd3577389315636772f4060bd1f5"
+		local LLAMA_COMMIT="178a6c44937154dc4c4eff0d166f4a044c4fceba"
 		mkdir -p "${WORKDIR}/_deps" || die
 		ln -sfn "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" \
 			"${WORKDIR}/_deps/llama_cpp-src" \
