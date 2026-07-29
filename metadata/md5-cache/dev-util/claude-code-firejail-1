@@ -1,0 +1,9 @@
+DEFINED_PHASES=compile install postinst
+DESCRIPTION=Firejail sandbox profile for Claude Code
+EAPI=8
+HOMEPAGE=https://claude.com/product/claude-code
+KEYWORDS=~amd64 ~arm64
+LICENSE=GPL-2
+RDEPEND=sys-apps/firejail dev-util/claude-code
+SLOT=0
+_md5_=0d9518ada36c516660c0110b235bb1d1

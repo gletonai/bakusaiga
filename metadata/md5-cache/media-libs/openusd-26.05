@@ -1,0 +1,17 @@
+BDEPEND=dev-build/cmake virtual/pkgconfig app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install prepare setup test
+DEPEND=dev-cpp/tbb:= sys-libs/zlib dev-libs/imath:= python? ( python_single_target_python3_12? ( dev-lang/python:3.12 ) python_single_target_python3_13? ( dev-lang/python:3.13 ) python_single_target_python3_12? ( dev-python/jinja2[python_targets_python3_12(-)] ) python_single_target_python3_13? ( dev-python/jinja2[python_targets_python3_13(-)] ) ) imaging? ( media-libs/libglvnd media-libs/opensubdiv x11-libs/libX11 ptex? ( media-libs/ptex ) opencolorio? ( media-libs/opencolorio ) openimageio? ( media-libs/openimageio ) embree? ( media-libs/embree ) openvdb? ( media-gfx/openvdb dev-libs/boost ) ) usdview? ( python_single_target_python3_12? ( dev-python/pyside[python_targets_python3_12(-)] dev-python/pyopengl[python_targets_python3_12(-)] ) python_single_target_python3_13? ( dev-python/pyside[python_targets_python3_13(-)] dev-python/pyopengl[python_targets_python3_13(-)] ) )
+DESCRIPTION=Pixar's Universal Scene Description system for authoring and streaming scenes
+EAPI=8
+HOMEPAGE=https://openusd.org https://github.com/PixarAnimationStudios/OpenUSD
+INHERIT=cmake python-single-r1
+IUSE=imaging +python tools +validation +usdview opencolorio openimageio embree openvdb ptex test python_single_target_python3_12 python_single_target_python3_13
+KEYWORDS=~amd64
+LICENSE=TOSL-1.0
+RDEPEND=dev-cpp/tbb:= sys-libs/zlib dev-libs/imath:= python? ( python_single_target_python3_12? ( dev-lang/python:3.12 ) python_single_target_python3_13? ( dev-lang/python:3.13 ) python_single_target_python3_12? ( dev-python/jinja2[python_targets_python3_12(-)] ) python_single_target_python3_13? ( dev-python/jinja2[python_targets_python3_13(-)] ) ) imaging? ( media-libs/libglvnd media-libs/opensubdiv x11-libs/libX11 ptex? ( media-libs/ptex ) opencolorio? ( media-libs/opencolorio ) openimageio? ( media-libs/openimageio ) embree? ( media-libs/embree ) openvdb? ( media-gfx/openvdb dev-libs/boost ) ) usdview? ( python_single_target_python3_12? ( dev-python/pyside[python_targets_python3_12(-)] dev-python/pyopengl[python_targets_python3_12(-)] ) python_single_target_python3_13? ( dev-python/pyside[python_targets_python3_13(-)] dev-python/pyopengl[python_targets_python3_13(-)] ) )
+REQUIRED_USE=python? ( ^^ ( python_single_target_python3_12 python_single_target_python3_13 ) ) usdview? ( python )
+RESTRICT=!test? ( test )
+SLOT=0
+SRC_URI=https://github.com/PixarAnimationStudios/OpenUSD/archive/refs/tags/v26.05.tar.gz -> openusd-26.05.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	c54f532543a549f7318d6c49aaf8e953	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	python-utils-r1	5fd9a75ca55021d3276ce969f8e28391	python-single-r1	47d8ac9be330c9366112b78fd4f8ce57
+_md5_=82422bfe81e485809652975ddf537c7a

@@ -1,0 +1,15 @@
+BDEPEND=dev-build/cmake app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install prepare test
+DEPEND=>=media-libs/plutovg-1.3.0
+DESCRIPTION=SVG rendering and manipulation library in C++
+EAPI=8
+HOMEPAGE=https://github.com/sammycage/lunasvg
+INHERIT=cmake
+IUSE=+examples
+KEYWORDS=~amd64
+LICENSE=MIT
+RDEPEND=>=media-libs/plutovg-1.3.0
+SLOT=0
+SRC_URI=https://github.com/sammycage/lunasvg/archive/refs/tags/v3.5.0.tar.gz -> lunasvg-3.5.0.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	c54f532543a549f7318d6c49aaf8e953
+_md5_=5e4108bdbc3751597d6961f8f6fe342a

@@ -1,0 +1,14 @@
+BDEPEND=virtual/pkgconfig
+DEFINED_PHASES=compile install postinst unpack
+DESCRIPTION=Simple HTTP-based pub-sub notification service
+EAPI=8
+HOMEPAGE=https://ntfy.sh
+INHERIT=systemd
+KEYWORDS=~amd64 ~arm64
+LICENSE=Apache-2.0
+RDEPEND=acct-group/ntfy acct-user/ntfy
+RESTRICT=bindist mirror strip test
+SLOT=0
+SRC_URI=amd64? ( https://github.com/binwiederhier/ntfy/releases/download/v2.24.0/ntfy_2.24.0_linux_amd64.tar.gz ) arm64? ( https://github.com/binwiederhier/ntfy/releases/download/v2.24.0/ntfy_2.24.0_linux_arm64.tar.gz )
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	systemd	a964c0cbe818b5729da1dbfcee5be861
+_md5_=8e69bcc7dc9858ad1240926ad09cb048

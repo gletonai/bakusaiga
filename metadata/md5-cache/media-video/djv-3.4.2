@@ -1,0 +1,16 @@
+BDEPEND=dev-build/cmake app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install prepare test
+DEPEND=>=media-libs/feather-tk-0.9[sdl2?,sdl3?] >=media-libs/tlrender-0.16[sdl2?,sdl3?,ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,qt6?,programs?]
+DESCRIPTION=Open-source high bit-depth image sequence player for film, VFX and animation
+EAPI=8
+HOMEPAGE=https://github.com/grizzlypeak3d/DJV
+INHERIT=cmake desktop
+IUSE=+sdl2 sdl3 ffmpeg +openexr openimageio +opencolorio openusd +programs qt6
+KEYWORDS=~amd64
+LICENSE=BSD-3-Clause
+RDEPEND=>=media-libs/feather-tk-0.9[sdl2?,sdl3?] >=media-libs/tlrender-0.16[sdl2?,sdl3?,ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,qt6?,programs?]
+REQUIRED_USE=^^ ( sdl2 sdl3 )
+SLOT=0
+SRC_URI=https://github.com/grizzlypeak3d/DJV/archive/refs/tags/3.4.2.tar.gz -> djv-3.4.2.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	c54f532543a549f7318d6c49aaf8e953	desktop	e447b5f77146d69797e9f03ff177f3f1
+_md5_=85bda4d2f59fcb8f9b6d98b94091dfd7

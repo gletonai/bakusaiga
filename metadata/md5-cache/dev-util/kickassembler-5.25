@@ -1,0 +1,15 @@
+BDEPEND=app-arch/unzip
+DEFINED_PHASES=compile install preinst prepare setup unpack
+DEPEND=>=dev-java/java-config-2.2.0-r3
+DESCRIPTION=Advanced MOS 65xx assembler with JavaScript-like scripting
+EAPI=8
+HOMEPAGE=https://www.theweb.dk/KickAssembler/
+INHERIT=java-pkg-2
+IUSE=doc examples
+KEYWORDS=~amd64
+LICENSE=all-rights-reserved
+RDEPEND=>=virtual/jre-1.8:* >=dev-java/java-config-2.2.0-r3
+SLOT=0
+SRC_URI=https://www.theweb.dk/KickAssembler/KickAssembler.zip -> kickassembler-5.25.zip
+_eclasses_=java-utils-2	4fa0be92748bc228f31bd845d285d7f9	java-pkg-2	438c2725ea326202d7fc1eb31af76813
+_md5_=cfaffac88dcff01a2480e683f72e1969
