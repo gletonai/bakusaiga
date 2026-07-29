@@ -20,7 +20,7 @@ else
 	MY_P="${PN}-${MY_PV}"
 	SRC_URI="https://github.com/ollama/${PN}/archive/refs/tags/v${MY_PV}.tar.gz
 		-> ${MY_P}.gh.tar.gz
-	https://github.com/ggml-org/llama.cpp/archive/b10091.tar.gz
+	https://github.com/ggml-org/llama.cpp/archive/b4d6c7d8ff69c2e05e4e8ee7e6e710a08abd7b45.tar.gz
 		-> ollama-llama-cpp-b10091.tar.gz"
 	if [[ ${PV} != *_rc* ]]; then
 		KEYWORDS="~amd64"
@@ -622,7 +622,7 @@ src_unpack() {
 		# The llama.cpp archive unpacks to a commit-prefixed directory, but
 		# cmake FetchContent expects it at _deps/llama_cpp-src.  Create a
 		# symlink so FETCHCONTENT_SOURCE_DIR_LLAMA_CPP resolves correctly.
-		local LLAMA_COMMIT="b10091"
+		local LLAMA_COMMIT="b4d6c7d8ff69c2e05e4e8ee7e6e710a08abd7b45"
 		mkdir -p "${WORKDIR}/_deps" || die
 		ln -sfn "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" \
 			"${WORKDIR}/_deps/llama_cpp-src" \
@@ -682,9 +682,9 @@ src_configure() {
 		local llama_commit llama_build
 		llama_commit="$(sed -n 's|.*ggml-org/llama\.cpp/archive/\([0-9a-f]\{40\}\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}")"
 		llama_build="$(sed -n 's|.*ollama-llama-cpp-\(b[0-9]*\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}" | sed 's/^b//')"
-		# 0.32.4+ uses a git tag (e.g. b10091) rather than a build number; keep
-		# LLAMA_BUILD_NUMBER at the numeric suffix for compatibility with older
-		# llama.cpp build-info templates, but fall back to the full tag if needed.
+		# The distfile name carries ollama's build tag (e.g. b10091) for readability;
+		# extract its numeric suffix for LLAMA_BUILD_NUMBER so llama.cpp build-info
+		# stays numeric, falling back to the full tag if the suffix is absent.
 
 		# Build OLLAMA_LLAMA_BACKENDS from USE flags (semicolon-separated for cmake).
 		# Known backends (from cmake/local.cmake):
