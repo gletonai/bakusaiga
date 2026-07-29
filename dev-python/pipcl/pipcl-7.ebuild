@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
 
-DESCRIPTION="Python packaging operations, including PEP-517 support, for use by a setup.py script"
+DESCRIPTION="Python packaging operations with PEP-517 support for setup.py scripts"
 HOMEPAGE="https://github.com/ArtifexSoftware/pipcl"
 
 LICENSE="AGPL-3"

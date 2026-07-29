@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit cmake python-single-r1
 
-DESCRIPTION="A lightweight C++ toolkit for building professional tools for film, VFX, and animation"
+DESCRIPTION="Lightweight C++ toolkit for building professional film, VFX and animation tools"
 HOMEPAGE="https://github.com/grizzlypeak3d/feather-tk"
 SRC_URI="https://github.com/grizzlypeak3d/feather-tk/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 

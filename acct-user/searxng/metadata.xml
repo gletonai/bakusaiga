@@ -9,7 +9,8 @@
 		<remote-id type="github">searxng/searxng</remote-id>
 	</upstream>
 	<longdescription>
-		System user for SearXNG metasearch engine.
-		Home directory: /var/lib/searxng
+		System user for the SearXNG privacy-respecting metasearch engine.
+		Home directory is /var/lib/searxng and the process runs under
+		this account to limit privileges.
 	</longdescription>
 </pkgmetadata>

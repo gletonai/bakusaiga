@@ -9,6 +9,8 @@
 		<remote-id type="github">searxng/searxng</remote-id>
 	</upstream>
 	<longdescription>
-		System group for SearXNG metasearch engine.
+		System group for the SearXNG privacy-respecting metasearch engine.
+		This group owns the runtime files and directories used by the
+		searxng service user.
 	</longdescription>
 </pkgmetadata>

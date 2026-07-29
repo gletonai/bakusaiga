@@ -8,7 +8,7 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
 
-DESCRIPTION="Python Fire is a library for automatically generating command line interfaces from absolutely any Python object"
+DESCRIPTION="Library for automatically generating command line interfaces from Python objects"
 HOMEPAGE="
 	https://github.com/google/python-fire
 	https://pypi.org/project/fire/

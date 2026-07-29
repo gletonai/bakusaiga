@@ -176,7 +176,8 @@ systemd_dounit "${FILESDIR}/searxng.service"
 
 pkg_config() {
 if [[ -f /etc/searxng/settings.yml ]]; then
-local current_key=$(grep "^  secret_key:" /etc/searxng/settings.yml 2>/dev/null | grep -o '"[^"]*"' | tail -n 1 | tr -d '"')
+local current_key=$(grep "^  secret_key:" /etc/searxng/settings.yml 2>/dev/null |
+	grep -o '"[^"]*"' | tail -n 1 | tr -d '"')
 if [[ -z "${current_key}" || "${current_key}" == "{{SECRET_KEY}}" ]]; then
 local new_key=$(openssl rand -hex 32 2>/dev/null || head -c 64 /dev/urandom | xxd -p | head -c 64)
 sed -i "s/{{SECRET_KEY}}/${new_key}/g" /etc/searxng/settings.yml

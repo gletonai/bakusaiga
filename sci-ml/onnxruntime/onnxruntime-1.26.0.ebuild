@@ -12,6 +12,17 @@ inherit distutils-r1
 DESCRIPTION="ONNX Runtime - cross-platform ML inference engine (prebuilt binary wheel)"
 HOMEPAGE="https://onnxruntime.ai https://github.com/microsoft/onnxruntime"
 
+# Pre-built manylinux wheels from PyPI (~18MB each)
+ONNX_PYPI="https://files.pythonhosted.org/packages/py3"
+SRC_URI="
+	${ONNX_PYPI}/o/onnxruntime/${P}-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	${ONNX_PYPI}/o/onnxruntime/${P}-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	${ONNX_PYPI}/o/onnxruntime/${P}-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	${ONNX_PYPI}/o/onnxruntime/${P}-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+"
+
+S="${WORKDIR}"
+
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
@@ -27,17 +38,6 @@ RDEPEND="
 		dev-python/protobuf[${PYTHON_USEDEP}]
 	')
 "
-
-# Pre-built manylinux wheels from PyPI (~18MB each)
-ONNX_PYPI="https://files.pythonhosted.org/packages/py3"
-SRC_URI="
-	${ONNX_PYPI}/o/onnxruntime/${P}-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-	${ONNX_PYPI}/o/onnxruntime/${P}-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-	${ONNX_PYPI}/o/onnxruntime/${P}-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-	${ONNX_PYPI}/o/onnxruntime/${P}-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-"
-
-S="${WORKDIR}"
 src_unpack() { :; }
 src_compile() { :; }
 

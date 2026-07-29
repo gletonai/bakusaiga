@@ -12,6 +12,8 @@ SRC_URI="
 	arm64? ( https://github.com/nroduit/Weasis/releases/download/v${PV}/weasis_${PV}-1_arm64.deb )
 "
 
+S="${WORKDIR}"
+
 LICENSE="EPL-2.0"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
@@ -23,8 +25,6 @@ RDEPEND="
 	x11-misc/shared-mime-info
 "
 DEPEND="dev-java/felix-framework:0"
-
-S="${WORKDIR}"
 
 RESTRICT="mirror strip"
 

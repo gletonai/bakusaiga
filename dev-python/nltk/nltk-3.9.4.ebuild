@@ -11,23 +11,6 @@ inherit distutils-r1 pypi
 DESCRIPTION="Natural Language Toolkit for Python"
 HOMEPAGE="https://www.nltk.org/ https://github.com/nltk/nltk https://pypi.org/project/nltk/"
 
-LICENSE="Apache-2.0"
-SLOT="0"
-KEYWORDS="~amd64 ~arm64"
-
-IUSE="
-	nltk_data_tokenizers
-	nltk_data_chunkers
-	nltk_data_corpora
-	nltk_data_grammars
-	nltk_data_help
-	nltk_data_misc
-	nltk_data_models
-	nltk_data_sentiment
-	nltk_data_stemmers
-	nltk_data_taggers
-"
-
 NLTK_DATA_URI="https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages"
 
 NLTK_tokenizers="punkt.zip punkt_tab.zip"
@@ -127,6 +110,21 @@ SRC_URI+="
 	${NLTK_DATA_URI}/taggers/maxent_treebank_pos_tagger.zip -> nltk-maxent_treebank_pos_tagger.zip
 	${NLTK_DATA_URI}/taggers/maxent_treebank_pos_tagger_tab.zip -> nltk-maxent_treebank_pos_tagger_tab.zip
 	${NLTK_DATA_URI}/taggers/universal_tagset.zip -> nltk-universal_tagset.zip )
+"
+LICENSE="Apache-2.0"
+SLOT="0"
+KEYWORDS="~amd64 ~arm64"
+IUSE="
+	nltk_data_tokenizers
+	nltk_data_chunkers
+	nltk_data_corpora
+	nltk_data_grammars
+	nltk_data_help
+	nltk_data_misc
+	nltk_data_models
+	nltk_data_sentiment
+	nltk_data_stemmers
+	nltk_data_taggers
 "
 
 RDEPEND="

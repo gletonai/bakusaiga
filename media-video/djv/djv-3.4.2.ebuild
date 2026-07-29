@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake desktop
 
-DESCRIPTION="Free, open-source high bit-depth image sequence player for professional film, VFX and animation workflows"
+DESCRIPTION="Open-source high bit-depth image sequence player for film, VFX and animation"
 HOMEPAGE="https://github.com/grizzlypeak3d/DJV"
 SRC_URI="https://github.com/grizzlypeak3d/DJV/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/DJV-${PV}"

@@ -10,6 +10,8 @@ HOMEPAGE="https://www.theweb.dk/KickAssembler/"
 # Upstream distributes a single unversioned ZIP; fetched as versioned.
 SRC_URI="https://www.theweb.dk/KickAssembler/KickAssembler.zip -> ${P}.zip"
 
+S="${WORKDIR}"
+
 LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="~amd64"
@@ -20,8 +22,6 @@ RDEPEND="
 "
 
 BDEPEND="app-arch/unzip"
-
-S="${WORKDIR}"
 
 src_unpack() {
 	unpack ${P}.zip

@@ -8,10 +8,10 @@ inherit check-reqs
 DESCRIPTION="OpenAI's Whisper models converted to ggml format for whisper.cpp"
 HOMEPAGE="https://huggingface.co/ggerganov/whisper.cpp"
 
+S="${WORKDIR}"
+
 LICENSE="MIT"
 SLOT="0"
-
-S="${WORKDIR}"
 
 KEYWORDS="~amd64"
 

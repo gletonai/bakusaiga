@@ -6,7 +6,6 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<upstream>
-		<homepage>https://claude.com/product/claude-code</homepage>
 		<remote-id type="github">anthropics/claude-code</remote-id>
 	</upstream>
 	<longdescription>

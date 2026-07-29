@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python3_{12..13} )
 
 inherit cmake python-single-r1
 
-DESCRIPTION="Pixar's Universal Scene Description (USD) — efficient, scalable system for authoring, reading, and streaming time-sampled scene description"
+DESCRIPTION="Pixar's Universal Scene Description system for authoring and streaming scenes"
 HOMEPAGE="https://openusd.org https://github.com/PixarAnimationStudios/OpenUSD"
 SRC_URI="https://github.com/PixarAnimationStudios/OpenUSD/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/OpenUSD-${PV}"

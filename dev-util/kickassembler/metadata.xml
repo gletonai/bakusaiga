@@ -5,9 +5,6 @@
 		<email>gletonai@gmail.com</email>
 		<name>Letonai Gáspár</name>
 	</maintainer>
-	<upstream>
-		<homepage>https://www.theweb.dk/KickAssembler/</homepage>
-	</upstream>
 	<longdescription>
 		Kick Assembler is an advanced MOS 65xx assembler combined with
 		JavaScript-like scripting capabilities and a highly advanced

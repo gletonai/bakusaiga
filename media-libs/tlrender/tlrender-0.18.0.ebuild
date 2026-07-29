@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python3_{12..13} )
 
 inherit cmake python-single-r1
 
-DESCRIPTION="Open source library for building playback and review applications for visual effects, film, and animation"
+DESCRIPTION="Library for building playback and review tools for VFX and animation"
 HOMEPAGE="https://github.com/grizzlypeak3d/tlRender"
 SRC_URI="https://github.com/grizzlypeak3d/tlRender/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/tlRender-${PV}"

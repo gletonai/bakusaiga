@@ -11,13 +11,13 @@ HOMEPAGE="https://www.gitkraken.com"
 DL_HASH="3CY095FAtaVm91CFbAoSvS1qbZe"
 SRC_URI="https://release.gitkraken.dev/gkd/production/normal/linux/x64/${PV}/${DL_HASH}/gitkraken-amd64.deb -> GitKraken-v${PV}.deb"
 
+S="${WORKDIR}"
+
 LICENSE="EULA"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="gnome kde"
 RESTRICT="strip"
-
-S="${WORKDIR}"
 
 RDEPEND="
 	>=net-print/cups-1.7.0
@@ -92,7 +92,7 @@ src_install() {
 
 	docompress -x usr/share/doc/"${PF}"/*.gz
 
-	dosym /opt/gitkraken/gitkraken /usr/bin/gitkraken
+	dosym ../opt/gitkraken/gitkraken /usr/bin/gitkraken
 
 	echo "SEARCH_DIRS_MASK=\"/opt/gitkraken\"" > "${T}"/70-"${PN}" || die
 	insinto /etc/revdep-rebuild && doins "${T}"/70-"${PN}" || die

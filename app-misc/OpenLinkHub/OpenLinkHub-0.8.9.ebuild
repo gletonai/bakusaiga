@@ -8,12 +8,6 @@ inherit go-module systemd udev
 DESCRIPTION="Open source interface for iCUE LINK Hub and other Corsair AIOs, Hubs for Linux"
 HOMEPAGE="https://github.com/jurkovic-nikola/OpenLinkHub"
 
-LICENSE="GPL-3 MIT Apache-2.0 BSD-2"
-SLOT="0"
-KEYWORDS="~amd64"
-
-RESTRICT="strip network-sandbox"
-
 EGO_SUM=(
 	"github.com/godbus/dbus/v5 v5.1.0 h1:4KLkAxT3aOY8Li4FRJe/KvhoNFFxo0m6fNuFUO8QJUk="
 	"github.com/godbus/dbus/v5 v5.1.0/go.mod h1:xhWf0FNVPg57R7Z0UbKHbJfkEywrmjJnf7w5xrFpKfA="
@@ -34,6 +28,12 @@ go-module_set_globals
 
 SRC_URI="https://github.com/jurkovic-nikola/OpenLinkHub/archive/${PV}.tar.gz -> ${P}.tar.gz
 	${EGO_SUM_SRC_URI}"
+
+LICENSE="GPL-3 MIT Apache-2.0 BSD-2"
+SLOT="0"
+KEYWORDS="~amd64"
+
+RESTRICT="strip network-sandbox"
 
 DEPEND="virtual/libudev"
 RDEPEND="acct-group/openlinkhub
