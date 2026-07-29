@@ -7,6 +7,7 @@
 	</maintainer>
 	<longdescription>Create and update PowerPoint (.pptx) files.</longdescription>
 	<upstream>
+		<remote-id type="github">scanny/python-pptx</remote-id>
 		<remote-id type="pypi">python-pptx</remote-id>
 	</upstream>
 </pkgmetadata>

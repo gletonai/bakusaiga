@@ -7,6 +7,7 @@
 	</maintainer>
 	<longdescription>Utility collection for building Python command line tools.</longdescription>
 	<upstream>
+		<remote-id type="github">abarker/cobble</remote-id>
 		<remote-id type="pypi">cobble</remote-id>
 	</upstream>
 </pkgmetadata>

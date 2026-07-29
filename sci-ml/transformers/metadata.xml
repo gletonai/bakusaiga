@@ -6,6 +6,6 @@
 		<name>Letonai Gaspar</name>
 	</maintainer>
 	<upstream>
-		<remote-id type="github"></remote-id>
+		<remote-id type="pypi">transformers</remote-id>
 	</upstream>
 </pkgmetadata>

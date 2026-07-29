@@ -7,6 +7,7 @@
 	</maintainer>
 	<longdescription>Convert Word documents (.docx/.docm) to HTML and Markdown.</longdescription>
 	<upstream>
+		<remote-id type="github">mwilliamson/python-mammoth</remote-id>
 		<remote-id type="pypi">mammoth</remote-id>
 	</upstream>
 </pkgmetadata>

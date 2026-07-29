@@ -12,6 +12,7 @@
 		state-of-the-art performance.
 	</longdescription>
 	<upstream>
+		<remote-id type="pypi">sam2</remote-id>
 		<remote-id type="github">facebookresearch/sam2</remote-id>
 	</upstream>
 	<use>

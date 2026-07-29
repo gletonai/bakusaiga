@@ -7,7 +7,6 @@
 	</maintainer>
 	<upstream>
 		<remote-id type="github">ggerganov/whisper.cpp</remote-id>
-		<remote-id type="huggingface">ggerganov/whisper.cpp</remote-id>
 	</upstream>
 	<longdescription>
 		OpenAI's Whisper models converted to GGML format for use with whisper.cpp.

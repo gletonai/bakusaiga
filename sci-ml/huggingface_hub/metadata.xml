@@ -6,6 +6,6 @@
 		<name>Letonai Gaspar</name>
 	</maintainer>
 	<upstream>
-		<remote-id type="github"></remote-id>
+		<remote-id type="pypi">huggingface_hub</remote-id>
 	</upstream>
 </pkgmetadata>

@@ -32,4 +32,3 @@ RDEPEND="
 	>=sci-ml/huggingface_hub-0.21[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/tokenizers-0.13[${PYTHON_SINGLE_USEDEP}]
 "
-BDEPEND=""

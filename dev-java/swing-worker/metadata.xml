@@ -5,7 +5,4 @@
 		<name>Letonai Gáspár</name>
 		<email>gletonai@gmail.com</email>
 	</maintainer>
-	<upstream>
-		<remote-id type="maven">org.jdesktop/swing-worker</remote-id>
-	</upstream>
 </pkgmetadata>

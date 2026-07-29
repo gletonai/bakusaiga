@@ -6,7 +6,6 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<upstream>
-		<homepage>https://github.com/lutzroeder/netron</homepage>
 		<remote-id type="github">lutzroeder/netron</remote-id>
 	</upstream>
 	<longdescription>
