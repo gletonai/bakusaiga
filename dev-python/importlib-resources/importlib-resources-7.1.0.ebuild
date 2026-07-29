@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 # bakusaiga: extended to python3_12 for aider-chat/hermes-agent
-PYTHON_COMPAT=( pypy3_11 python3_{11..12} )
+PYTHON_COMPAT=( pypy3_11 python3_{12..12} )
 
 inherit distutils-r1 pypi
 
