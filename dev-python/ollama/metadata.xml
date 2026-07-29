@@ -1,3 +1,12 @@
-DIST ollama-0.3.1.tar.gz 10033 BLAKE2B 1e653f593c37c551d6dfd63b99fb0621889f658a8dc277a7bcaa4659ab52329034a5bd5f954aa847f4cd443707f7e6eac517766d7c5687a659e45c0e5487b74d SHA512 02b32d96c3c000ead0dd6074c0dd404ab20faf25102cb775be99bd6afd1aafaaf5027073743c685e69c334608aea69afcfa36d1c9a5476194483a8375d3fef41
-DIST ollama-0.3.3.tar.gz 10390 BLAKE2B f08fe465f4efcf310519c445ba8e0b137828c2092c3e633c7293188eaf79bbfc5f7566e08bb03dee39f15477b73d6ad46d90f8c9f0fc3b47956f423f9e86e37d SHA512 cb6f03443913eb3d38c0ac4dc8be59a05c129d073623bbe10e109667bb9a255f02aa67ab6a814acce7dd49e960547bb34e92ab5f1e7f6e534259eeb635718619
-DIST ollama-0.4.7.tar.gz 12843 BLAKE2B f31d693e3d0b1782eb35427e7e3bc27b5fc823d6ae3401e3d0ad951bea2442e1197ca5aabbde213450a4fb1a05aced8a8fdf0c429b33a30f9b6bfe19cb59b586 SHA512 40dcf791b10978002a43725114d13da6df0de0de6f25ff8d3db6926b14f6eb82a65666bc4156845674fe146a18842d11ec49f4e8469dcb03fffa2a2b2f994a9f
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">ollama/ollama-python</remote-id>
+		<remote-id type="pypi">ollama</remote-id>
+	</upstream>
+</pkgmetadata>

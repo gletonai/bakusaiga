@@ -16,4 +16,3 @@ S="${WORKDIR}/pymupdf_fonts-${PV}"
 LICENSE="SIL-OFL-1.1"
 SLOT="0"
 KEYWORDS="~amd64"
-
