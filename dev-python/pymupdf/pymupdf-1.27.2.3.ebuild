@@ -16,8 +16,8 @@ MY_PN="PyMuPDF"
 MUPDF_PV="1.27.2"
 
 SRC_URI="
-	https://github.com/pymupdf/PyMuPDF/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz
-	https://mupdf.com/downloads/archive/mupdf-${MUPDF_PV}-source.tar.gz -> mupdf-${MUPDF_PV}-source.tar.gz
+	https://github.com/pymupdf/PyMuPDF/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz
+	https://mupdf.com/downloads/archive/mupdf-${MUPDF_PV}-source.tar.gz
 "
 
 S="${WORKDIR}/${MY_PN}-${PV}"
@@ -52,7 +52,7 @@ python_compile() {
 	export PYMUPDF_SETUP_MUPDF_REBUILD="1"
 
 	python "${S}/setup.py" bdist_wheel --dist-dir "${BUILD_DIR}/dist" || die "build failed"
-	local wheel=$(ls "${BUILD_DIR}/dist/"*.whl 2>/dev/null | head -1)
+	local wheel=$(ls "${BUILD_DIR}/dist/"*.whl 2>/dev/null | head -n 1)
 	[[ -f "${wheel}" ]] || die "wheel not found in ${BUILD_DIR}/dist/"
 	distutils_wheel_install "${BUILD_DIR}/install" "${wheel}" || die "wheel install failed"
 }

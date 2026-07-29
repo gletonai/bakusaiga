@@ -7,7 +7,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=pdm-backend
 PYTHON_COMPAT=( python3_{12..13} )
 
-inherit distutils-r1
+inherit distutils-r1 optfeature
 
 DESCRIPTION="FastAPI framework, high performance, easy to learn, ready for production"
 HOMEPAGE="

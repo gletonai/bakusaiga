@@ -382,11 +382,11 @@ src_prepare() {
 		python3 << 'PYEOF'
 import re
 with open("Cargo.lock", "r") as f:
-    c = f.read()
+c = f.read()
 c = re.sub(r"\n\[\[package\]\]\nname = \"toml\"\n.*?(?=\n\[\[package\]\]|\Z)", "", c, flags=re.DOTALL)
 c = re.sub(r'\n\s*"toml[^"]*",', "", c)
 with open("Cargo.lock", "w") as f:
-    f.write(c)
+f.write(c)
 PYEOF
 	fi
 }

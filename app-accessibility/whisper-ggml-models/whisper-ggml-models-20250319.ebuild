@@ -74,7 +74,6 @@ ALL_MODELS=(
 )
 
 # Build IUSE and REQUIRED_USE
-IUSE=""
 REQUIRED_USE="|| ("
 for model in ${ALL_MODELS[@]}; do
 	use_flag="whisper_models_${model//./_}"

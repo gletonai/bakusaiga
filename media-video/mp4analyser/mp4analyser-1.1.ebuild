@@ -10,7 +10,7 @@ inherit desktop distutils-r1
 
 DESCRIPTION="Python/TkInter application for reading and displaying MP4/MOV box structures"
 HOMEPAGE="https://github.com/essential61/mp4analyser"
-SRC_URI="https://github.com/essential61/mp4analyser/archive/refs/tags/1.1.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://github.com/essential61/mp4analyser/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="GPL-3+"
 SLOT="0"

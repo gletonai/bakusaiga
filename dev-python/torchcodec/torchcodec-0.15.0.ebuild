@@ -13,7 +13,7 @@ inherit distutils-r1 multiprocessing
 DESCRIPTION="A library for decoding and encoding video and audio into PyTorch tensors"
 HOMEPAGE="https://github.com/pytorch/torchcodec"
 SRC_URI="https://github.com/pytorch/torchcodec/archive/refs/tags/v${PV}.tar.gz
-	-> ${P}.tar.gz"
+	-> ${P}.gh.tar.gz"
 
 LICENSE="BSD"
 SLOT="0"

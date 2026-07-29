@@ -18,7 +18,7 @@ if [[ ${PV} = *9999* ]]; then
 	EGIT_LFS="1"
 	inherit git-r3
 else
-	SRC_URI="https://github.com/RenderKit/${PN}/releases/download/v${PV}/${P}.tar.gz -> ${P}.tar.gz"
+	SRC_URI="https://github.com/RenderKit/${PN}/releases/download/v${PV}/${P}.tar.gz"
 	KEYWORDS="~amd64 -arm ~arm64 -ppc ~ppc64 -x86" # 64-bit-only
 fi
 

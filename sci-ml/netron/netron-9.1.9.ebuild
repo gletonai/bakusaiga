@@ -17,7 +17,6 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="doc"
 
-RDEPEND=""
 
 src_prepare() {
 	distutils-r1_src_prepare

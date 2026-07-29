@@ -31,10 +31,10 @@ RDEPEND="
 # Pre-built manylinux wheels from PyPI (~18MB each)
 ONNX_PYPI="https://files.pythonhosted.org/packages/py3"
 SRC_URI="
-	${ONNX_PYPI}/o/onnxruntime/onnxruntime-1.26.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-	${ONNX_PYPI}/o/onnxruntime/onnxruntime-1.26.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-	${ONNX_PYPI}/o/onnxruntime/onnxruntime-1.26.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-	${ONNX_PYPI}/o/onnxruntime/onnxruntime-1.26.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	${ONNX_PYPI}/o/onnxruntime/${P}-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	${ONNX_PYPI}/o/onnxruntime/${P}-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	${ONNX_PYPI}/o/onnxruntime/${P}-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	${ONNX_PYPI}/o/onnxruntime/${P}-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
 "
 
 S="${WORKDIR}"
