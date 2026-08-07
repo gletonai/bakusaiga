@@ -18,10 +18,13 @@ if [[ ${PV} == *9999* ]]; then
 else
 	MY_PV="${PV/_rc/-rc}"
 	MY_P="${PN}-${MY_PV}"
+	# Pinned llama.cpp tag + commit for this ollama release.
+	LLAMA_CPP_TAG="b10242"
+	LLAMA_CPP_COMMIT="96278e39fc83e1d97c881e34bcec39ac7ea98820"
 	SRC_URI="https://github.com/ollama/${PN}/archive/refs/tags/v${MY_PV}.tar.gz
 		-> ${MY_P}.gh.tar.gz
-	https://github.com/ggml-org/llama.cpp/archive/96278e39fc83e1d97c881e34bcec39ac7ea98820.tar.gz
-		-> ollama-llama-cpp-b10242.tar.gz"
+	https://github.com/ggml-org/llama.cpp/archive/refs/tags/${LLAMA_CPP_TAG}.tar.gz
+		-> ollama-llama-cpp-${LLAMA_CPP_TAG}.tar.gz"
 	if [[ ${PV} != *_rc* ]]; then
 		KEYWORDS="~amd64"
 	fi
@@ -619,12 +622,11 @@ src_unpack() {
 		go-module_live_vendor
 	else
 		go-module_src_unpack
-		# The llama.cpp archive unpacks to a commit-prefixed directory, but
-		# cmake FetchContent expects it at _deps/llama_cpp-src.  Create a
-		# symlink so FETCHCONTENT_SOURCE_DIR_LLAMA_CPP resolves correctly.
-		local LLAMA_COMMIT="b4d6c7d8ff69c2e05e4e8ee7e6e710a08abd7b45"
+		# The llama.cpp tag archive unpacks to llama.cpp-<tag>, but cmake
+		# FetchContent expects it at _deps/llama_cpp-src.  Create a symlink
+		# so FETCHCONTENT_SOURCE_DIR_LLAMA_CPP resolves correctly.
 		mkdir -p "${WORKDIR}/_deps" || die
-		ln -sfn "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" \
+		ln -sfn "${WORKDIR}/llama.cpp-${LLAMA_CPP_TAG}" \
 			"${WORKDIR}/_deps/llama_cpp-src" \
 			|| die "failed to symlink llama.cpp source for FetchContent"
 	fi
@@ -652,10 +654,8 @@ src_prepare() {
 		# (the source is expected to be pre-patched) but still compiles the
 		# compat layer sources (laguna.cpp, llama-ollama-compat.cpp, etc.)
 		# which reference types that only exist after patching.
-		local LLAMA_COMMIT
-		LLAMA_COMMIT="$(sed -n 's|.*ggml-org/llama\.cpp/archive/\([0-9a-f]\{40\}\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}")"
-		if [[ -d "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" ]]; then
-			pushd "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" >/dev/null || die
+		if [[ -d "${WORKDIR}/llama.cpp-${LLAMA_CPP_TAG}" ]]; then
+			pushd "${WORKDIR}/llama.cpp-${LLAMA_CPP_TAG}" >/dev/null || die
 			# Match upstream apply-patch.cmake: glob all *.patch recursively, sorted
 			while IFS= read -r -d '' patchfile; do
 				if ! patch -p1 --dry-run -R -f <"${patchfile}" >/dev/null 2>&1; then
@@ -675,15 +675,14 @@ src_prepare() {
 		fi
 	}
 src_configure() {
-		# Extract llama.cpp commit hash and build number from SRC_URI so they
-		# auto-track on version bumps and are forwarded to the llama-server
+		# Forward the pinned llama.cpp commit and build tag to the llama-server
 		# sub-build (via ollama_collect_cache_args_with_prefix("LLAMA_" ...))
 		# to populate the build-info template in llama.cpp.
 		local llama_commit llama_build
-		llama_commit="$(sed -n 's|.*ggml-org/llama\.cpp/archive/\([0-9a-f]\{40\}\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}")"
-		llama_build="$(sed -n 's|.*ollama-llama-cpp-\(b[0-9]*\)\.tar\.gz.*|\1|p' <<<"${SRC_URI}" | sed 's/^b//')"
-		# The distfile name carries ollama's build tag (e.g. b10091) for readability;
-		# extract its numeric suffix for LLAMA_BUILD_NUMBER so llama.cpp build-info
+		llama_commit="${LLAMA_CPP_COMMIT}"
+		llama_build="${LLAMA_CPP_TAG#b}"
+		# The distfile name carries ollama's build tag (e.g. b10242) for readability;
+		# strip the leading 'b' for LLAMA_BUILD_NUMBER so llama.cpp build-info
 		# stays numeric, falling back to the full tag if the suffix is absent.
 
 		# Build OLLAMA_LLAMA_BACKENDS from USE flags (semicolon-separated for cmake).
