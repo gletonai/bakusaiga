@@ -1,6 +1,6 @@
---- a/llama/server/CMakeLists.txt	2026-07-08 15:58:28.037423191 +0200
-+++ b/llama/server/CMakeLists.txt	2026-07-08 15:59:36.376285575 +0200
-@@ -409,12 +409,15 @@
+--- a/llama/server/CMakeLists.txt	2026-08-04 18:51:52.000000000 +0200
++++ b/llama/server/CMakeLists.txt	2026-08-07 08:11:14.791283130 +0200
+@@ -410,12 +410,15 @@
  endfunction()
  
  if(OLLAMA_RUNNER_DIR)
@@ -22,7 +22,7 @@
          set(_backend_dirs \"${CMAKE_BINARY_DIR}/bin\")
          if(DEFINED CMAKE_INSTALL_CONFIG_NAME AND NOT CMAKE_INSTALL_CONFIG_NAME STREQUAL \"\")
              list(PREPEND _backend_dirs \"${CMAKE_BINARY_DIR}/bin/\${CMAKE_INSTALL_CONFIG_NAME}\")
-@@ -503,12 +506,20 @@
+@@ -518,12 +521,20 @@
              )
          endif()
      endif()
@@ -44,7 +44,7 @@
      if(TARGET llama-common)
          list(APPEND _llama_server_base_libs llama-common)
      endif()
-@@ -529,27 +540,31 @@
+@@ -544,27 +555,31 @@
      ollama_install_windows_runtime_dlls("${_base_dest}")
  
      # CPU backend modules (multiple variants from GGML_CPU_ALL_VARIANTS).

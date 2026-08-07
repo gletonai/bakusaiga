@@ -1,7 +1,7 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-07-22  
-**Total ebuilds:** 145  
+**Generated:** 2026-08-07  
+**Total ebuilds:** 141  
 **Categories:** 23  
 **Repository:** `ssh://git@bitbucket.org/letonga/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
@@ -114,7 +114,7 @@
 | bitsandbytes | 0.49.2 | `sci-ml/pytorch` |
 | chromadb | 1.5.9 | `sci-ml/onnxruntime`, `sci-ml/tokenizers` |
 | faster-whisper | 1.2.1 | — |
-| ggml | 0.16.0, 0.17.0 | `vulkan? ( media-libs/vulkan-loader )`, `cuda? ( nvidia-cuda-toolkit )`, `hip/rocm? ( hip, hipBLAS, rocBLAS )`, `blas? ( openblas )` |
+| ggml | 0.18.1 | `vulkan? ( media-libs/vulkan-loader )`, `cuda? ( nvidia-cuda-toolkit )`, `hip/rocm? ( hip, hipBLAS, rocBLAS )`, `blas? ( openblas )` |
 | heretic-llm | 1.3.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`, `sci-ml/transformers`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
 | hf-transfer | 0.1.9 | — |
 | hf_xet | 1.5.0 | — |
@@ -324,7 +324,7 @@
 | Package | Version | **Internal Overlay Dependencies** |
 |---------|---------|-----------------------------------|
 | **bitsandbytes** | 0.49.2 | `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( dev-util/hip )`, `dev-python/numpy`, **`sci-ml/pytorch`** |
-| **ggml** | 0.16.0, 0.17.0 | `blas? ( sci-libs/openblas )`, `cuda? ( nvidia-cuda-toolkit:= )`, `hip/rocm? ( hip, hipBLAS, rocBLAS )`, `opencl? ( dev-libs/opencl-icd-loader )`, `vulkan? ( media-libs/vulkan-loader )` |
+| **ggml** | 0.18.1 | `blas? ( sci-libs/openblas )`, `cuda? ( nvidia-cuda-toolkit:= )`, `hip/rocm? ( hip, hipBLAS, rocBLAS )`, `opencl? ( dev-libs/opencl-icd-loader )`, `vulkan? ( media-libs/vulkan-loader )` |
 | **heretic-llm** | 1.3.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`, `sci-ml/transformers`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
 | **hf-transfer** | 0.1.9 | `dev-python/requests` |
 | **hf_xet** | 1.5.0 | — |
@@ -332,7 +332,7 @@
 | **kernels** | 0.14.1 | **`sci-ml/kernels-data`**, **`sci-ml/pytorch`** |
 | **kernels-data** | 0.15.2 | — |
 | **netron** | 9.0.9 | — |
-| **ollama** | 0.32.1 | **`system-ggml? ( sci-ml/ggml[backend-dl,blas?,cuda?,vulkan?] )`**, `rocm? ( sci-ml/ggml[hip] )`, `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( hip, hipBLAS, rocBLAS )`, `blas? ( blis/mkl/openblas/flexiblas )`, `acct-group/ollama`, `>=acct-user/ollama-3[cuda?]` |
+| **ollama** | 0.32.6 | **`system-ggml? ( sci-ml/ggml[backend-dl,blas?,cuda?,vulkan?] )`**, `rocm? ( sci-ml/ggml[hip] )`, `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( hip, hipBLAS, rocBLAS )`, `blas? ( blis/mkl/openblas/flexiblas )`, `acct-group/ollama`, `>=acct-user/ollama-3[cuda?]` |
 | **onnxruntime** | 1.26.0 | `dev-python/flatbuffers`, `dev-python/numpy`, `dev-python/packaging`, `dev-python/protobuf` |
 | **peft** | 0.19.1 | **`sci-ml/accelerate`**, **`sci-ml/huggingface_hub`**, **`sci-ml/pytorch`**, **`sci-ml/transformers`**, `test? ( sci-ml/bitsandbytes )` |
 | **transformers** | 5.9.0 | **`>=sci-ml/huggingface_hub-1.5.0`**, **`<sci-ml/huggingface_hub-2`**, **`sci-ml/tokenizers`**, `torch? ( sci-ml/accelerate, sci-ml/caffe2, sci-ml/pytorch )`, `test? ( sci-ml/datasets, sci-ml/caffe2[distributed] )` |
@@ -367,7 +367,7 @@ sci-ml/hf_xet ◄── sci-ml/huggingface_hub ◄─────┤
                     sci-ml/ollama ─────────────┘
                          │
                          ▼
-                  sci-ml/ggml (0.16.0, 0.17.0)
+                  sci-ml/ggml (0.18.1)
                          │
               ┌──────────┼──────────┐
               ▼          ▼          ▼

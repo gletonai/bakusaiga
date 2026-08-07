@@ -20,14 +20,14 @@ else
 	MY_P="${PN}-${MY_PV}"
 	SRC_URI="https://github.com/ollama/${PN}/archive/refs/tags/v${MY_PV}.tar.gz
 		-> ${MY_P}.gh.tar.gz
-	https://github.com/ggml-org/llama.cpp/archive/b4d6c7d8ff69c2e05e4e8ee7e6e710a08abd7b45.tar.gz
-		-> ollama-llama-cpp-b10091.tar.gz"
+	https://github.com/ggml-org/llama.cpp/archive/96278e39fc83e1d97c881e34bcec39ac7ea98820.tar.gz
+		-> ollama-llama-cpp-b10242.tar.gz"
 	if [[ ${PV} != *_rc* ]]; then
 		KEYWORDS="~amd64"
 	fi
 fi
 
-# EGO_SUM entries generated from https://raw.githubusercontent.com/ollama/ollama/v0.32.5/go.sum
+# EGO_SUM entries generated from https://raw.githubusercontent.com/ollama/ollama/v0.32.6/go.sum
 # go-module_set_globals must be called in global scope after EGO_SUM.
 EGO_SUM=(
 	"cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw="
