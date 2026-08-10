@@ -1,7 +1,7 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-08-10  
-**Total ebuilds:** 139  
+**Total ebuilds:** 142  
 **Categories:** 23  
 **Repository:** `ssh://git@bitbucket.org/letonga/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
@@ -13,7 +13,7 @@
 | Category | Count | Description |
 |----------|-------|-------------|
 | dev-python | 87 | Python packages (ML/AI, web, utilities) |
-| sci-ml | 13 | Core ML/AI stack (ggml, ollama, etc.) |
+| sci-ml | 15 | Core ML/AI stack (ggml, ollama, temporary caffe2-drop copies, etc.) |
 | app-misc | 8 | Miscellaneous applications |
 | acct-group | 6 | System group definitions |
 | acct-user | 6 | System user definitions |
@@ -317,12 +317,15 @@
 
 ---
 
-### sci-ml (13) — Core ML Stack (Internal Dependencies Highlighted)
+### sci-ml (15) — Core ML Stack (Internal Dependencies Highlighted)
 
 | Package | Version | **Internal Overlay Dependencies** |
 |---------|---------|-----------------------------------|
+| **accelerate** | 1.13.0-r1 | `sci-ml/huggingface_hub`, `sci-ml/pytorch` *(temporary overlay copy; Gentoo still RDEPENDs on sci-ml/caffe2)* |
 | **bitsandbytes** | 0.49.2 | `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( dev-util/hip )`, `dev-python/numpy`, **`sci-ml/pytorch`** |
+| **datasets** | 4.8.5 | `sci-ml/huggingface_hub`, `sci-ml/pytorch` *(temporary overlay copy; Gentoo still RDEPENDs on sci-ml/caffe2)* |
 | **ggml** | 0.18.1 | `blas? ( sci-libs/openblas )`, `cuda? ( nvidia-cuda-toolkit:= )`, `hip/rocm? ( hip, hipBLAS, rocBLAS )`, `opencl? ( dev-libs/opencl-icd-loader )`, `vulkan? ( media-libs/vulkan-loader )` |
+| **gloo** | 2025.12.02 | `cuda? ( nvidia-cuda-toolkit:= )` *(temporary overlay copy; Gentoo DEPENDs on sci-ml/caffe2[cuda])* |
 | **heretic-llm** | 1.4.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
 | **hf-transfer** | 0.1.9 | `dev-python/requests` |
 | **hf_xet** | 1.5.0 | — |
@@ -452,11 +455,12 @@ Per `GURU_CANDIDATES.md` and project memory, packages ready for GURU submission 
 
 - **Total ebuilds**: 139
 - **Categories**: 23
-- **Largest category**: dev-python (87 ebuilds, 63%)
-- **Internal cross-dependencies**: ~20 packages reference other bakusaiga packages
+- **Largest category**: dev-python (87 ebuilds, 61%)
+- **Internal cross-dependencies**: ~23 packages reference other bakusaiga packages
 - **Key dependency hubs**: 
   - `sci-ml/ggml` (GPU backend provider)
   - `sci-ml/pytorch` (external, central ML framework)
+  - `sci-ml/accelerate`, `sci-ml/datasets`, `sci-ml/gloo` (temporary caffe2-drop copies)
 
 ---
 
