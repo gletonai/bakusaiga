@@ -1,7 +1,7 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-08-07  
-**Total ebuilds:** 141  
+**Generated:** 2026-08-10  
+**Total ebuilds:** 139  
 **Categories:** 23  
 **Repository:** `ssh://git@bitbucket.org/letonga/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
@@ -13,7 +13,7 @@
 | Category | Count | Description |
 |----------|-------|-------------|
 | dev-python | 87 | Python packages (ML/AI, web, utilities) |
-| sci-ml | 14 | Core ML/AI stack (ggml, transformers, ollama, etc.) |
+| sci-ml | 13 | Core ML/AI stack (ggml, ollama, etc.) |
 | app-misc | 8 | Miscellaneous applications |
 | acct-group | 6 | System group definitions |
 | acct-user | 6 | System user definitions |
@@ -78,7 +78,7 @@
 | **OpenLinkHub** | 0.8.8 | `acct-group/openlinkhub`, `acct-user/openlinkhub`, `virtual/libudev`, `virtual/udev`, `sys-apps/usbutils`, `media-video/pipewire` |
 | ani-cli | 4.14 | `app-shells/fzf`, `media-video/mpv`, `net-misc/aria2[adns]`, `net-misc/curl`, `net-misc/yt-dlp` |
 | **calibre-full-mcp** | 9999 | `acct-group/calibre`, `acct-user/calibre`, `app-text/calibre`, `dev-python/mcp`, `dev-python/python-dateutil`, `dev-python/nltk[nltk_data_tokenizers]`, `sse? ( net-libs/nodejs )` |
-| hermes-agent | 2026.6.19 | **Heavy deps**: `dev-python/anthropic`, `dev-python/click`, `dev-python/croniter`, `dev-python/fastapi`, `dev-python/fire`, `dev-python/httpx`, `dev-python/jinja2`, `dev-python/markdown`, `dev-python/openai`, `dev-python/pathspec`, `dev-python/pillow`, `dev-python/prompt-toolkit`, `dev-python/psutil`, `dev-python/ptyprocess`, `dev-python/pydantic`, `dev-python/pyjwt`, `dev-python/python-dotenv`, `dev-python/pyyaml`, `dev-python/requests`, `dev-python/rich`, `dev-python/ruamel-yaml`, `dev-python/tenacity`, `dev-python/typer`, `dev-python/uvicorn`, `dev-python/websockets`; `mcp? ( dev-python/mcp )`; `torch? ( sci-ml/pytorch, sci-ml/transformers )`; `whisper? ( dev-python/openai-whisper )`; `voice? ( dev-python/faster-whisper )`; `whatsapp? ( dev-python/cryptography )`; `PDEPEND: sys-apps/ripgrep, media-video/ffmpeg` |
+| hermes-agent | 2026.6.19 | **Heavy deps**: `dev-python/anthropic`, `dev-python/click`, `dev-python/croniter`, `dev-python/fastapi`, `dev-python/fire`, `dev-python/httpx`, `dev-python/jinja2`, `dev-python/markdown`, `dev-python/openai`, `dev-python/pathspec`, `dev-python/pillow`, `dev-python/prompt-toolkit`, `dev-python/psutil`, `dev-python/ptyprocess`, `dev-python/pydantic`, `dev-python/pyjwt`, `dev-python/python-dotenv`, `dev-python/pyyaml`, `dev-python/requests`, `dev-python/rich`, `dev-python/ruamel-yaml`, `dev-python/tenacity`, `dev-python/typer`, `dev-python/uvicorn`, `dev-python/websockets`; `mcp? ( dev-python/mcp )`; `torch? ( sci-ml/pytorch )`; `whisper? ( dev-python/openai-whisper )`; `voice? ( dev-python/faster-whisper )`; `whatsapp? ( dev-python/cryptography )`; `PDEPEND: sys-apps/ripgrep, media-video/ffmpeg` |
 | hermes-agent-firejail | 1 | `sys-apps/firejail`, `app-misc/hermes-agent` |
 | tealdeer | 1.8.1 | `!app-text/tldr` |
 
@@ -115,10 +115,9 @@
 | chromadb | 1.5.9 | `sci-ml/onnxruntime`, `sci-ml/tokenizers` |
 | faster-whisper | 1.2.1 | — |
 | ggml | 0.18.1 | `vulkan? ( media-libs/vulkan-loader )`, `cuda? ( nvidia-cuda-toolkit )`, `hip/rocm? ( hip, hipBLAS, rocBLAS )`, `blas? ( openblas )` |
-| heretic-llm | 1.3.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`, `sci-ml/transformers`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
+| heretic-llm | 1.4.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
 | hf-transfer | 0.1.9 | — |
 | hf_xet | 1.5.0 | — |
-| huggingface_hub | 1.16.4 | `sci-ml/hf_xet`, `torch? ( sci-ml/safetensors, sci-ml/pytorch )` |
 | kernels | 0.14.1 | `sci-ml/kernels-data`, `sci-ml/pytorch` |
 | kernels-data | 0.15.2 | — |
 | llama-index-instrumentation | 0.5.0 | `>=dev-python/deprecated-1.2.18`, `>=dev-python/pydantic-2.11.5` |
@@ -127,8 +126,7 @@
 | netron | 9.0.9 | — |
 | ollama | 0.6.2 | `>=dev-python/httpx-0.27.0`, `>=dev-python/pydantic-2.9.0` |
 | onnxruntime | 1.26.0 | — |
-| peft | 0.19.1 | `sci-ml/accelerate`, `sci-ml/huggingface_hub`, `sci-ml/pytorch`, `sci-ml/transformers`, `test? ( sci-ml/bitsandbytes )` |
-| transformers | 5.9.0 | `>=sci-ml/huggingface_hub-1.5.0`, `<sci-ml/huggingface_hub-2`, `sci-ml/tokenizers`, `torch? ( sci-ml/accelerate, sci-ml/caffe2, sci-ml/pytorch )`, `test? ( sci-ml/datasets, sci-ml/caffe2[distributed] )` |
+| peft | 0.19.1 | `sci-ml/accelerate`, `sci-ml/pytorch`, `test? ( sci-ml/bitsandbytes )` |
 
 #### LLM Client Libraries
 
@@ -319,23 +317,21 @@
 
 ---
 
-### sci-ml (14) — Core ML Stack (Internal Dependencies Highlighted)
+### sci-ml (13) — Core ML Stack (Internal Dependencies Highlighted)
 
 | Package | Version | **Internal Overlay Dependencies** |
 |---------|---------|-----------------------------------|
 | **bitsandbytes** | 0.49.2 | `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( dev-util/hip )`, `dev-python/numpy`, **`sci-ml/pytorch`** |
 | **ggml** | 0.18.1 | `blas? ( sci-libs/openblas )`, `cuda? ( nvidia-cuda-toolkit:= )`, `hip/rocm? ( hip, hipBLAS, rocBLAS )`, `opencl? ( dev-libs/opencl-icd-loader )`, `vulkan? ( media-libs/vulkan-loader )` |
-| **heretic-llm** | 1.3.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`, `sci-ml/transformers`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
+| **heretic-llm** | 1.4.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
 | **hf-transfer** | 0.1.9 | `dev-python/requests` |
 | **hf_xet** | 1.5.0 | — |
-| **huggingface_hub** | 1.16.4 | **`sci-ml/hf_xet`**, `torch? ( sci-ml/safetensors, sci-ml/pytorch )` |
 | **kernels** | 0.14.1 | **`sci-ml/kernels-data`**, **`sci-ml/pytorch`** |
 | **kernels-data** | 0.15.2 | — |
 | **netron** | 9.0.9 | — |
 | **ollama** | 0.32.6 | **`system-ggml? ( sci-ml/ggml[backend-dl,blas?,cuda?,vulkan?] )`**, `rocm? ( sci-ml/ggml[hip] )`, `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( hip, hipBLAS, rocBLAS )`, `blas? ( blis/mkl/openblas/flexiblas )`, `acct-group/ollama`, `>=acct-user/ollama-3[cuda?]` |
 | **onnxruntime** | 1.26.0 | `dev-python/flatbuffers`, `dev-python/numpy`, `dev-python/packaging`, `dev-python/protobuf` |
-| **peft** | 0.19.1 | **`sci-ml/accelerate`**, **`sci-ml/huggingface_hub`**, **`sci-ml/pytorch`**, **`sci-ml/transformers`**, `test? ( sci-ml/bitsandbytes )` |
-| **transformers** | 5.9.0 | **`>=sci-ml/huggingface_hub-1.5.0`**, **`<sci-ml/huggingface_hub-2`**, **`sci-ml/tokenizers`**, `torch? ( sci-ml/accelerate, sci-ml/caffe2, sci-ml/pytorch )`, `test? ( sci-ml/datasets, sci-ml/caffe2[distributed] )` |
+| **peft** | 0.19.1 | **`sci-ml/accelerate`**, **`sci-ml/pytorch`**, `test? ( sci-ml/bitsandbytes )` |
 
 ---
 
@@ -354,17 +350,13 @@
 ```
 sci-ml/kernels-data
        │
-       └─► sci-ml/kernels ◄─────────────────────┐
-                                              │
-sci-ml/hf_xet ◄── sci-ml/huggingface_hub ◄─────┤
-       ▲                    │                  │
-       │                    ▼                  ▼
-       │         sci-ml/transformers ◄───── sci-ml/peft
-       │                    │                  ▲
-       │                    ▼                  │
-       └──── sci-ml/bitsandbytes ◄── sci-ml/pytorch (external)
-                                              ▲
-                    sci-ml/ollama ─────────────┘
+       └─► sci-ml/kernels
+                          │
+                          ▼
+sci-ml/peft ─────────► sci-ml/pytorch (external) ◄── sci-ml/bitsandbytes
+       ▲                                              ▲
+       │                                              │
+       └──────────── sci-ml/ollama ───────────────────┘
                          │
                          ▼
                   sci-ml/ggml (0.18.1)
@@ -392,10 +384,7 @@ app-misc/calibre-full-mcp ──► dev-python/mcp
 
 **Hermes Agent Stack:**
 ```
-app-misc/hermes-agent ──► sci-ml/transformers
-       │                       ▲
-       │                       │
-       └─────► sci-ml/pytorch ─┘
+app-misc/hermes-agent ──► sci-ml/pytorch
        (via torch USE)
 ```
 
@@ -439,7 +428,7 @@ Each service has matching `acct-group/*` + `acct-user/*` pairs:
 | **GPU Compute** | `dev-util/nvidia-cuda-toolkit`, `dev-util/hip`, `sci-libs/hipBLAS`, `sci-libs/rocBLAS` |
 | **BLAS** | `sci-libs/openblas`, `sci-libs/blis`, `sci-libs/mkl`, `sci-libs/flexiblas` |
 | **Vulkan** | `media-libs/vulkan-loader`, `dev-util/vulkan-headers`, `media-libs/shaderc` |
-| **ML Frameworks** | `sci-ml/pytorch` (external), `sci-ml/tokenizers` (external), `sci-ml/safetensors` (external) |
+| **ML Frameworks** | `sci-ml/pytorch` (external), `sci-ml/tokenizers` (external), `sci-ml/safetensors` (external), `sci-ml/huggingface_hub` (external), `sci-ml/transformers` (external) |
 | **Media/USD** | `media-libs/openusd`, `media-libs/opencolorio`, `media-libs/openimageio`, `media-video/ffmpeg` |
 | **System** | `sys-apps/ripgrep`, `sys-apps/firejail`, `virtual/libudev`, `virtual/udev` |
 
@@ -461,14 +450,12 @@ Per `GURU_CANDIDATES.md` and project memory, packages ready for GURU submission 
 
 ## Summary Statistics
 
-- **Total ebuilds**: 145
+- **Total ebuilds**: 139
 - **Categories**: 23
-- **Largest category**: dev-python (87 ebuilds, 60%)
-- **Internal cross-dependencies**: ~25 packages reference other bakusaiga packages
+- **Largest category**: dev-python (87 ebuilds, 63%)
+- **Internal cross-dependencies**: ~20 packages reference other bakusaiga packages
 - **Key dependency hubs**: 
   - `sci-ml/ggml` (GPU backend provider)
-  - `sci-ml/huggingface_hub` (HF ecosystem hub)
-  - `sci-ml/transformers` (model loading)
   - `sci-ml/pytorch` (external, central ML framework)
 
 ---
