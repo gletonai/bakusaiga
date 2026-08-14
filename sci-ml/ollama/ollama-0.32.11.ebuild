@@ -663,6 +663,15 @@ src_prepare() {
 						|| die "failed to apply compat patch ${patchfile##*/}"
 				fi
 			done < <(find "${S}/llama/compat" -name '*.patch' -print0 | sort -z)
+
+			# llama.cpp b10380 queries props.caps.mmap_support, a member that
+			# exists in the bundled ggml fork but not in system sci-ml/ggml.
+			# Remove the check so OLLAMA_USE_SYSTEM_GGML=yes builds compile.
+			if use system-ggml; then
+				einfo "Applying llama.cpp b10380 mmap_support workaround for system-ggml"
+				patch -p1 -f <"${FILESDIR}/ollama-0.32.11-llama-model-mmap.patch" \
+					|| die "failed to apply llama-model mmap_support patch"
+			fi
 			popd >/dev/null || die
 		fi
 
