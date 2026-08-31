@@ -66,7 +66,6 @@ These packages already exist in other overlays but might benefit from being in G
 | `dev-python/anthropic` | ha-bleeding-edge | Consider migrating to GURU |
 | `dev-python/whitenoise` | inode64 | Consider migrating to GURU |
 | `net-wireless/hcxtools` | pentoo | Consider migrating to GURU |
-| `sci-ml/ollama` | GURU / bennypowers | Verify if our version is newer |
 
 ## Not suitable for GURU
 
@@ -82,6 +81,7 @@ These packages already exist in other overlays but might benefit from being in G
 | `dev-python/importlib-resources` | Already in main Gentoo tree |
 | `dev-util/kernelshark` | Already in main Gentoo tree |
 | `media-libs/plutovg` | Already in main Gentoo tree |
+| `sci-ml/ollama` | Already in main Gentoo tree |
 | `media-libs/sdl2-mixer` | Already in main Gentoo tree |
 | `sci-ml/pytorch` | Already in main Gentoo tree |
 

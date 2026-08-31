@@ -30,28 +30,65 @@ X86_CPU_FLAGS=(
 	sse4_2
 )
 CPU_FLAGS=( "${X86_CPU_FLAGS[@]/#/cpu_flags_x86_}" )
-IUSE="${CPU_FLAGS[*]} cuda openmp rocm test vulkan"
-
-REQUIRED_USE="rocm? ( ${ROCM_REQUIRED_USE} )"
+IUSE="${CPU_FLAGS[*]} +backend-dl blas cuda hip opencl openmp rocm test vulkan"
 
 RESTRICT="!test? ( test )"
+
+REQUIRED_USE="
+	backend-dl
+	rocm? ( ${ROCM_REQUIRED_USE} )
+"
 
 # Should be >=sci-libs/hipBLAS-${ROCM_VERSION}[${ROCM_USEDEP}]
 # But pkgcheck can't elaborate that
 RDEPEND="
+	blas? (
+		sci-libs/openblas
+	)
 	cuda? (
 		dev-util/nvidia-cuda-toolkit:=
 	)
-	vulkan? ( media-libs/vulkan-loader )
+	hip? (
+		>=dev-util/hip-${ROCM_VERSION}
+		>=sci-libs/hipBLAS-${ROCM_VERSION}
+	)
+	opencl? (
+		dev-libs/opencl-icd-loader
+	)
 	rocm? (
 		>=dev-util/hip-${ROCM_VERSION}
 		>=sci-libs/hipBLAS-${ROCM_VERSION}
 	)
+	vulkan? ( media-libs/vulkan-loader )
 "
 DEPEND="${RDEPEND}
-	vulkan? ( dev-util/vulkan-headers )
+	blas? (
+		virtual/blas
+	)
+	cuda? (
+		dev-util/nvidia-cuda-toolkit:=
+	)
+	hip? (
+		>=dev-util/hip-${ROCM_VERSION}
+		>=sci-libs/hipBLAS-${ROCM_VERSION}
+	)
+	opencl? (
+		virtual/opencl
+	)
+	rocm? (
+		>=dev-util/hip-${ROCM_VERSION}
+		>=sci-libs/hipBLAS-${ROCM_VERSION}
+	)
+	vulkan? (
+		dev-util/vulkan-headers
+	)
 "
-BDEPEND="vulkan? ( media-libs/shaderc )"
+BDEPEND="
+	vulkan? (
+		dev-util/vulkan-headers
+		media-libs/shaderc
+	)
+"
 
 pkg_pretend() {
 	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
@@ -71,7 +108,8 @@ src_prepare() {
 
 src_configure() {
 	local mycmakeargs=(
-		-DGGML_BACKEND_DL=OFF
+		-DGGML_BACKEND_DL=$(usex backend-dl)
+		-DGGML_BACKEND_DIR="${EPREFIX}/usr/$(get_libdir)/ggml"
 		-DGGML_BUILD_EXAMPLES=OFF
 		-DGGML_NATIVE=OFF
 		-DGGML_HIP_MMQ_MFMA=OFF
@@ -88,9 +126,14 @@ src_configure() {
 		-DGGML_F16C=$(usex cpu_flags_x86_f16c)
 		-DGGML_SSE42=$(usex cpu_flags_x86_sse4_2)
 
-		-DGGML_CUDA=$(usex cuda)
 		-DGGML_OPENMP=$(usex openmp)
-		-DGGML_HIP=$(usex rocm)
+
+		# GPU / accelerator backends
+		-DGGML_BLAS=$(usex blas)
+		-DGGML_CUDA=$(usex cuda)
+		-DGGML_HIP=$(usex hip)
+		-DGGML_HIP_PLATFORM="amd"
+		-DGGML_OPENCL=$(usex opencl)
 		-DGGML_VULKAN=$(usex vulkan)
 
 		-DGGML_BUILD_TESTS=$(usex test)
@@ -103,6 +146,8 @@ src_configure() {
 		mycmakeargs+=( -DGGML_AVX512=OFF )
 	fi
 
+	use blas && mycmakeargs+=( -DGGML_BLAS_VENDOR=OpenBLAS )
+
 	if use cuda; then
 		cuda_add_sandbox -w
 		addpredict "/dev/char/"
@@ -110,6 +155,10 @@ src_configure() {
 		mycmakeargs+=(
 			-DCMAKE_CUDA_FLAGS="${NVCCFLAGS}"
 		)
+	fi
+
+	if use hip || use rocm; then
+		local -x HIP_PATH="${ESYSROOT}/usr"
 	fi
 
 	cmake_src_configure

@@ -114,7 +114,7 @@
 | bitsandbytes | 0.49.2 | `sci-ml/pytorch` |
 | chromadb | 1.5.9 | `sci-ml/onnxruntime`, `sci-ml/tokenizers` |
 | faster-whisper | 1.2.1 | — |
-| ggml | 0.21.0 | `vulkan? ( media-libs/vulkan-loader )`, `cuda? ( nvidia-cuda-toolkit )`, `hip/rocm? ( hip, hipBLAS, rocBLAS )`, `blas? ( openblas )` |
+| ggml | 0.22.0 | `vulkan? ( media-libs/vulkan-loader )`, `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( hip, hipBLAS )`, `openmp?` |
 | heretic-llm | 1.4.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
 | hf-transfer | 0.1.9 | — |
 | hf_xet | 1.5.0 | — |
@@ -324,7 +324,7 @@
 | **accelerate** | 1.13.0-r1 | `sci-ml/huggingface_hub`, `sci-ml/pytorch` *(temporary overlay copy; Gentoo still RDEPENDs on sci-ml/caffe2)* |
 | **bitsandbytes** | 0.49.2 | `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( dev-util/hip )`, `dev-python/numpy`, **`sci-ml/pytorch`** |
 | **datasets** | 4.8.5 | `sci-ml/huggingface_hub`, `sci-ml/pytorch` *(temporary overlay copy; Gentoo still RDEPENDs on sci-ml/caffe2)* |
-| **ggml** | 0.21.0 | `blas? ( sci-libs/openblas )`, `cuda? ( nvidia-cuda-toolkit:= )`, `hip/rocm? ( hip, hipBLAS, rocBLAS )`, `opencl? ( dev-libs/opencl-icd-loader )`, `vulkan? ( media-libs/vulkan-loader )` |
+| **ggml** | 0.22.0 | `cuda? ( nvidia-cuda-toolkit:= )`, `rocm? ( hip, hipBLAS )`, `vulkan? ( media-libs/vulkan-loader )`, `openmp?` |
 | **gloo** | 2025.12.02 | `cuda? ( nvidia-cuda-toolkit:= )` *(temporary overlay copy; Gentoo DEPENDs on sci-ml/caffe2[cuda])* |
 | **heretic-llm** | 1.4.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
 | **hf-transfer** | 0.1.9 | `dev-python/requests` |
@@ -332,7 +332,7 @@
 | **kernels** | 0.14.1 | **`sci-ml/kernels-data`**, **`sci-ml/pytorch`** |
 | **kernels-data** | 0.15.2 | — |
 | **netron** | 9.0.9 | — |
-| **ollama** | 0.32.15 | **`system-ggml? ( sci-ml/ggml[backend-dl,blas?,cuda?,vulkan?] )`**, `rocm? ( sci-ml/ggml[hip] )`, `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( hip, hipBLAS, rocBLAS )`, `blas? ( blis/mkl/openblas/flexiblas )`, `acct-group/ollama`, `>=acct-user/ollama-3[cuda?]` |
+| **ollama** | 0.33.2 | `>=sci-ml/ggml-0.20.0:=`, `acct-group/ollama`, `acct-user/ollama`, `net-misc/curl:=`, `>=dev-lang/go-1.26.0`, `dev-libs/stb` |
 | **onnxruntime** | 1.26.0 | `dev-python/flatbuffers`, `dev-python/numpy`, `dev-python/packaging`, `dev-python/protobuf` |
 | **peft** | 0.19.1 | **`sci-ml/accelerate`**, **`sci-ml/pytorch`**, `test? ( sci-ml/bitsandbytes )` |
 | **pytorch** | 2.13.0-r3 | `!sci-ml/caffe2` *(temporary overlay copy; fixes `${TORCH_CUDA_ARCH_LIST:7.0}` typo in Gentoo ebuild)* |
@@ -363,7 +363,7 @@ sci-ml/peft ─────────► sci-ml/pytorch (external) ◄── s
        └──────────── sci-ml/ollama ───────────────────┘
                          │
                          ▼
-                  sci-ml/ggml (0.21.0)
+                  sci-ml/ggml (0.22.0)
                          │
               ┌──────────┼──────────┐
               ▼          ▼          ▼
