@@ -1,0 +1,15 @@
+--- a/examples/CMakeLists.txt
++++ b/examples/CMakeLists.txt
+@@ -112,7 +112,11 @@
+     if (WHISPER_SDL2)
+         add_subdirectory(stream)
+         add_subdirectory(command)
+-        add_subdirectory(talk-llama)
++        if (WHISPER_USE_SYSTEM_GGML)
++            message(STATUS "Skipping talk-llama: vendored llama.cpp code is not compatible with system ggml")
++        else()
++            add_subdirectory(talk-llama)
++        endif()
+         add_subdirectory(lsp)
+         if (GGML_SYCL)
+             add_subdirectory(sycl)
