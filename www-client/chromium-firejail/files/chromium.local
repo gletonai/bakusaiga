@@ -50,6 +50,11 @@ blacklist-nolog /usr/sbin
 # Allow GPU sandbox
 ignore disable-mnt
 
+# Allow any Vulkan ICD/driver present on the system (Intel, AMD, NVIDIA, Lavapipe).
+noblacklist /usr/share/vulkan
+noblacklist /usr/share/vulkan/icd.d
+whitelist /usr/share/vulkan/icd.d
+
 # =============================================================================
 # MIME / XDG DEFAULT APPLICATIONS
 # =============================================================================
