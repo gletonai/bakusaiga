@@ -514,7 +514,6 @@ src_prepare() {
 	fi
 
 	eapply "${WORKDIR}/firefox-patches"
-	eapply "${FILESDIR}"/0010-bgo-748849-RUST_TARGET_override.patch
 
 	# Allow user to apply any additional patches without modifing ebuild
 	eapply_user
