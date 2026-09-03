@@ -522,24 +522,31 @@ src_prepare() {
 	export CARGO_BUILD_JOBS="$(makeopts_jobs)"
 
 	# Workaround for bgo#915651 (extended to glibc for bakusaiga)
+	local rt_libc
+	if use elibc_glibc ; then
+		rt_libc=gnu
+	else
+		rt_libc=musl
+	fi
+
 	if use amd64 ; then
-		export RUST_TARGET="x86_64-unknown-linux-gnu"
+		export RUST_TARGET="x86_64-unknown-linux-${rt_libc}"
 	elif use x86 ; then
-		export RUST_TARGET="i686-unknown-linux-gnu"
+		export RUST_TARGET="i686-unknown-linux-${rt_libc}"
 	elif use arm64 ; then
-		export RUST_TARGET="aarch64-unknown-linux-gnu"
+		export RUST_TARGET="aarch64-unknown-linux-${rt_libc}"
 	elif use loong; then
 		# Only the LP64D ABI of LoongArch64 is actively supported among
 		# the wider Linux ecosystem, so the assumption is safe.
-		export RUST_TARGET="loongarch64-unknown-linux-gnu"
+		export RUST_TARGET="loongarch64-unknown-linux-${rt_libc}"
 	elif use ppc64 ; then
-		export RUST_TARGET="powerpc64le-unknown-linux-gnu"
+		export RUST_TARGET="powerpc64le-unknown-linux-${rt_libc}"
 	elif use riscv ; then
 		# We can pretty safely rule out any 32-bit riscvs, but 64-bit riscvs also have tons of
-		# different ABIs available. riscv64gc-unknown-linux-gnu seems to be the best working
+		# different ABIs available. riscv64gc-unknown-linux-${rt_libc} seems to be the best working
 		# guess right now though.
 		elog "riscv detected, forcing a riscv64 target for now."
-		export RUST_TARGET="riscv64gc-unknown-linux-gnu"
+		export RUST_TARGET="riscv64gc-unknown-linux-${rt_libc}"
 	else
 		die "Unknown chost, please post a new bug with your rustc -vV along with emerge --info"
 	fi
