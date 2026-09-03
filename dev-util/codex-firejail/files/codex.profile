@@ -76,6 +76,25 @@ mkdir ${HOME}/.npm
 noblacklist ${HOME}/.npm
 whitelist ${HOME}/.npm
 
+# =============================================================================
+# MIME / XDG DEFAULT APPLICATIONS
+# =============================================================================
+
+# Allow XDG MIME/default-application lookups so xdg-mime, xdg-open,
+# and any spawned editor/browser can resolve the user's real defaults
+# instead of a stale system fallback (e.g. codium.desktop).
+noblacklist ${HOME}/.config/mimeapps.list
+mkfile ${HOME}/.config/mimeapps.list
+whitelist ${HOME}/.config/mimeapps.list
+
+noblacklist ${HOME}/.local/share/applications
+mkdir ${HOME}/.local/share/applications
+whitelist ${HOME}/.local/share/applications
+
+# Keep system desktop files and MIME cache visible
+noblacklist /usr/share/applications
+noblacklist /usr/share/mime
+
 # Shell configs (visible but read-only per directives below)
 whitelist ${HOME}/.bashrc
 whitelist ${HOME}/.bash_profile

@@ -1,0 +1,92 @@
+# Persistent local customization for the upstream Firefox Firejail profile.
+#
+# Combines GPU/webcam/Vulkan hardening for NVIDIA-only systems with
+# XDG MIME/default-application and xdg-desktop-portal support.
+
+# =============================================================================
+# GPU AND WEBCAM SUPPORT
+# =============================================================================
+ignore novideo
+ignore notv
+ignore no3d
+ignore noinput
+
+# Device whitelisting (hardened - no ignore private-dev)
+whitelist /dev/dri/card*
+whitelist /dev/dri/renderD*
+whitelist /dev/nvidia*
+whitelist /dev/nvidiactl
+whitelist /dev/video*
+whitelist /dev/media*
+whitelist /dev/v4l*
+whitelist /dev/null
+whitelist /dev/zero
+whitelist /dev/random
+whitelist /dev/urandom
+whitelist ${RUNUSER}/xauth_*
+whitelist ${RUNUSER}/gdm/Xauthority
+whitelist ${RUNUSER}/.mutter-Xwaylandauth.*
+
+# Block USB enumeration
+blacklist /dev/bus/usb/*
+blacklist /dev/hidraw*
+
+# Required device access
+noblacklist /dev/dri
+noblacklist /dev/nvidia*
+noblacklist /dev/video*
+noblacklist /dev/media*
+noblacklist /dev/v4l*
+
+# Allow Pictures/background for all browsers
+whitelist ${HOME}/Pictures/background
+whitelist ${HOME}/Pictures
+noblacklist ${HOME}/Pictures
+
+# Fix /sbin warnings
+blacklist-nolog /sbin
+blacklist-nolog /usr/sbin
+
+# Allow GPU sandbox
+ignore disable-mnt
+
+# Block AMD Vulkan ICDs so the media decoder process cannot load them.
+blacklist /usr/share/vulkan/icd.d/radeon_icd.*.json
+blacklist /usr/share/vulkan/icd.d/amd_pro_icd*.json
+blacklist /usr/share/vulkan/icd.d/lvp_icd.*.json
+noblacklist /usr/share/vulkan/icd.d/nvidia_icd*.json
+
+# Block the AMD APU DRI nodes from Firefox entirely (NVIDIA is card0/renderD128).
+blacklist /dev/dri/card1
+blacklist /dev/dri/renderD129
+blacklist /dev/dri/by-path/pci-0000:54:00.0-card
+blacklist /dev/dri/by-path/pci-0000:54:00.0-render
+
+# Uncomment if Wayland + NVIDIA is unstable:
+# env MOZ_ENABLE_WAYLAND=0
+
+# =============================================================================
+# MIME / XDG DEFAULT APPLICATIONS
+# =============================================================================
+
+# Allow XDG MIME/default-application lookups so Firefox can resolve the user's
+# real default applications (file manager, PDF viewer, etc.) instead of a stale
+# system fallback (e.g. codium.desktop).
+noblacklist ${HOME}/.config/mimeapps.list
+mkfile ${HOME}/.config/mimeapps.list
+whitelist ${HOME}/.config/mimeapps.list
+
+noblacklist ${HOME}/.local/share/applications
+mkdir ${HOME}/.local/share/applications
+whitelist ${HOME}/.local/share/applications
+
+# Keep system desktop files and MIME cache visible
+noblacklist /usr/share/applications
+noblacklist /usr/share/mime
+
+# xdg-desktop-portal for file chooser / open-with dialogs
+ignore dbus-user none
+dbus-user filter
+dbus-user.talk org.freedesktop.portal.Desktop
+dbus-user.talk org.freedesktop.portal.FileChooser
+dbus-user.talk org.freedesktop.portal.OpenURI

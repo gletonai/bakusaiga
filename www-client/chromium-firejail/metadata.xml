@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		Firejail local override for Chromium and Google Chrome. Installs
+		/etc/firejail/chromium.local (and a google-chrome.local symlink) so that
+		XDG MIME/default-application associations and xdg-desktop-portal file
+		chooser dialogs work correctly inside the Chromium/Chrome sandbox.
+	</longdescription>
+</pkgmetadata>

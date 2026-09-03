@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-08-10  
-**Total ebuilds:** 143  
-**Categories:** 23  
+**Generated:** 2026-08-10 (updated 2026-09-03)  
+**Total ebuilds:** 145  
+**Categories:** 24  
 **Repository:** `ssh://git@bitbucket.org/letonga/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
 
@@ -26,6 +26,7 @@
 | dev-java | 2 | Java libraries |
 | app-accessibility | 3 | Accessibility tools |
 | media-video | 2 | Video tools |
+| www-client | 2 | Web browser Firejail profiles |
 | media-gfx | 2 | Graphics tools |
 | dev-embedded | 1 | Embedded development |
 | dev-libs | 1 | Development libraries |
@@ -339,6 +340,15 @@
 
 ---
 
+### www-client (2)
+
+| Package | Version | Dependencies |
+|---------|---------|--------------|
+| firefox-firejail | 1 | `sys-apps/firejail` |
+| chromium-firejail | 1 | `sys-apps/firejail` |
+
+---
+
 ### www-misc (1)
 
 | Package | Version | Dependencies |
@@ -454,11 +464,11 @@ Per `GURU_CANDIDATES.md` and project memory, packages ready for GURU submission 
 
 ## Summary Statistics
 
-- **Total ebuilds**: 143
-- **Categories**: 23
-- **Largest category**: dev-python (87 ebuilds, 61%)
+- **Total ebuilds**: 145
+- **Categories**: 24
+- **Largest category**: dev-python (87 ebuilds, 60%)
 - **Internal cross-dependencies**: ~24 packages reference other bakusaiga packages
-- **Key dependency hubs**: 
+- **Key dependency hubs**:
   - `sci-ml/ggml` (GPU backend provider)
   - `sci-ml/pytorch` (temporary overlay copy, central ML framework)
   - `sci-ml/accelerate`, `sci-ml/datasets`, `sci-ml/gloo` (temporary caffe2-drop copies)

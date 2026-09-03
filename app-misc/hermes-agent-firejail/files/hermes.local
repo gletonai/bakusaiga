@@ -1,16 +1,16 @@
 # Persistent local customizations for hermes.profile
 
 # Fable = hardest, longest-running tasks (Extra High usage)
-env ANTHROPIC_DEFAULT_FABLE_MODEL=deepseek-v4-pro:cloud
+env ANTHROPIC_DEFAULT_FABLE_MODEL=nemotron-3-ultra:cloud
 
 # Opus  = deep reasoning, complex debugging, hard problems (High usage)
-env ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5.2:cloud
+env ANTHROPIC_DEFAULT_OPUS_MODEL=kimi-k2.7-code:cloud
 
 # Sonnet = general coding, chat, most work (High usage)
-env ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k2.7-code:cloud
+env ANTHROPIC_DEFAULT_SONNET_MODEL=nemotron-3-super:cloud
 
 # Haiku = quick lookups, simple completions, lightweight tasks (local)
-env ANTHROPIC_DEFAULT_HAIKU_MODEL=nemotron-3-nano:4b
+env ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3.5:latest
 
 # Subagents = parallel background tasks (Medium usage)
 env CLAUDE_CODE_SUBAGENT_MODEL=deepseek-v4-flash:cloud
