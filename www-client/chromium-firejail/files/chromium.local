@@ -1,7 +1,7 @@
 # Persistent local customization for the upstream Chromium/Chrome Firejail profile.
 #
-# Combines GPU/webcam/Vulkan hardening for NVIDIA-only systems with
-# XDG MIME/default-application and xdg-desktop-portal support.
+# Combines GPU/webcam/Vulkan support with XDG MIME/default-application
+# and xdg-desktop-portal support.
 
 # =============================================================================
 # GPU AND WEBCAM SUPPORT
@@ -49,18 +49,6 @@ blacklist-nolog /usr/sbin
 
 # Allow GPU sandbox
 ignore disable-mnt
-
-# Block AMD Vulkan ICDs so the media decoder process cannot load them.
-blacklist /usr/share/vulkan/icd.d/radeon_icd.*.json
-blacklist /usr/share/vulkan/icd.d/amd_pro_icd*.json
-blacklist /usr/share/vulkan/icd.d/lvp_icd.*.json
-noblacklist /usr/share/vulkan/icd.d/nvidia_icd*.json
-
-# Block the AMD APU DRI nodes from Chromium/Chrome entirely (NVIDIA is card0/renderD128).
-blacklist /dev/dri/card1
-blacklist /dev/dri/renderD129
-blacklist /dev/dri/by-path/pci-0000:54:00.0-card
-blacklist /dev/dri/by-path/pci-0000:54:00.0-render
 
 # =============================================================================
 # MIME / XDG DEFAULT APPLICATIONS
