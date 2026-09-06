@@ -104,6 +104,16 @@ src_compile() {
 	export SEARXNG_SETTINGS_PATH="${T}/etc/searxng/settings.yml"
 
 	cd "${S}" || die
+
+	# The version freeze step runs git commands to determine the version.
+	# Since this snapshot is built from an archive, create a minimal git
+	# history matching the upstream commit date.
+	git init -q || die
+	git config user.email "searxng@localhost" || die
+	git config user.name "SearXNG" || die
+	git add -A || die
+	git commit -q -m "snapshot ${MY_PV}" --date="2026-09-02T14:52:59Z" || die
+
 	"${EPYTHON}" -m searx.version freeze || die "Failed to freeze version"
 
 	distutils-r1_src_compile
