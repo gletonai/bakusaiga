@@ -7,15 +7,19 @@ DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{13..15} )
 
-inherit distutils-r1 git-r3 systemd
+inherit distutils-r1 systemd
 
 DESCRIPTION="Privacy-respecting metasearch engine"
 HOMEPAGE="https://docs.searxng.org/ https://github.com/searxng/searxng"
-EGIT_REPO_URI="https://github.com/searxng/searxng.git"
-EGIT_COMMIT="05cd77f71b466b7674658429d834a8db3b26811f"
+
+MY_PN="searxng"
+MY_PV="05cd77f71b466b7674658429d834a8db3b26811f"
+SRC_URI="https://github.com/searxng/searxng/archive/${MY_PV}.tar.gz -> ${MY_PN}-${MY_PV}.gh.tar.gz"
+S="${WORKDIR}/searxng-${MY_PV}"
 
 LICENSE="AGPL-3+"
 SLOT="0"
+KEYWORDS="~amd64"
 
 IUSE="redis limiter +plugins proxy tor test"
 RESTRICT="test"
