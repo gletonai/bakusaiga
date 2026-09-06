@@ -32,8 +32,6 @@ RDEPEND="
 		dev-python/cloudscraper[${PYTHON_USEDEP}]
 		dev-python/flask[${PYTHON_USEDEP}]
 		dev-python/flask-babel[${PYTHON_USEDEP}]
-		# httpx is profile-deprecated but still required by upstream SearXNG:
-		# https://github.com/encode/httpx/discussions/3784
 		dev-python/httpx[${PYTHON_USEDEP}]
 		dev-python/httpx-socks[${PYTHON_USEDEP}]
 		dev-python/itsdangerous[${PYTHON_USEDEP}]
