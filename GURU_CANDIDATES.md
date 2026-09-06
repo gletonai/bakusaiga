@@ -32,7 +32,7 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | `dev-python/sounddevice` | `dev-python` | PortAudio Python bindings | No blockers; just needs submission |
 | `dev-python/ultralytics` | `dev-python` | YOLO object detection framework | No blockers; just needs submission |
 | `media-video/djv` | `media-video` | Professional video review/player | Verify all runtime deps are in main tree |
-| `www-misc/searxng` | `www-misc` | Privacy metasearch engine | Verify all runtime deps are in main tree |
+| `net-misc/searxng` | `net-misc` | Privacy metasearch engine | Now tracks `net-misc/searxng` in ::guru (2026-08-01); keep local enhanced variant |
 | `sci-ml/torchaudio` | `sci-ml` | PyTorch audio toolkit | Verify torch ecosystem deps |
 
 ## Needs cleanup before submission
@@ -41,6 +41,8 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 |---|---|---|---|
 | `app-misc/hermes-agent` | `app-misc` | Self-improving AI agent | 1. `daytona-sdk`, `matrix-nio`, `modal`, `edge-tts` need ebuilds or USE flags removed<br>2. Remove `pip install` fallbacks from `pkg_postinst`<br>3. Simplify IUSE to tree-available deps only |
 | `dev-python/valkey` | `dev-python` | Valkey Python client | Needs `dev-libs/libvalkey` submitted first |
+| `acct-group/searxng` | `acct-group` | Group for SearXNG | Pair with `acct-user/searxng`; only useful if SearXNG itself is submitted |
+| `acct-user/searxng` | `acct-user` | User for SearXNG | Pair with `acct-group/searxng`; only useful if SearXNG itself is submitted |
 | `dev-libs/libvalkey` | `dev-libs` | Valkey C client library | No blockers, but should be submitted as a pair with `dev-python/valkey` |
 | `dev-python/sentence-transformers` | `dev-python` | Sentence embeddings library | Heavy ML dep stack; verify all are in tree |
 | `media-libs/openusd` | `media-libs` | Pixar Universal Scene Description | Complex build system; verify all deps in tree |
