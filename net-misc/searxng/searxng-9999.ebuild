@@ -86,21 +86,14 @@ src_prepare() {
 		utils/searxng.sh || die
 
 	mkdir -p "${S}/.build-settings" || die
-	cat > "${S}/.build-settings/settings.yml" <<'EOF' || die
-brand:
-	docs_url: https://docs.searxng.org/
-	issue_url: https://github.com/searxng/searxng/issues
-EOF
+	printf 'brand:\n  docs_url: https://docs.searxng.org/\n  issue_url: https://github.com/searxng/searxng/issues\n' \
+		> "${S}/.build-settings/settings.yml" || die
 }
 
 src_compile() {
 	mkdir -p "${T}/etc/searxng" || die
-	cat > "${T}/etc/searxng/settings.yml" <<'EOF' || die
-use_default_settings: true
-brand:
-	docs_url: https://docs.searxng.org/
-	issue_url: https://github.com/searxng/searxng/issues
-EOF
+	printf 'use_default_settings: true\nbrand:\n  docs_url: https://docs.searxng.org/\n  issue_url: https://github.com/searxng/searxng/issues\n' \
+		> "${T}/etc/searxng/settings.yml" || die
 
 	export SEARXNG_DISABLE_ETC_SETTINGS=1
 	export SEARXNG_SETTINGS_PATH="${T}/etc/searxng/settings.yml"
