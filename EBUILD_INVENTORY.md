@@ -1,7 +1,7 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-08-10 (updated 2026-09-03)  
-**Total ebuilds:** 145  
+**Generated:** 2026-08-10 (updated 2026-09-07)  
+**Total ebuilds:** 146  
 **Categories:** 24  
 **Repository:** `ssh://git@bitbucket.org/letonga/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
@@ -115,7 +115,7 @@
 | bitsandbytes | 0.49.2 | `sci-ml/pytorch` |
 | chromadb | 1.5.9 | `sci-ml/onnxruntime`, `sci-ml/tokenizers` |
 | faster-whisper | 1.2.1 | — |
-| ggml | 0.22.0 | `vulkan? ( media-libs/vulkan-loader )`, `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( hip, hipBLAS )`, `openmp?` |
+| ggml | 0.23.0 | `vulkan? ( media-libs/vulkan-loader )`, `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( hip, hipBLAS )`, `openmp?` |
 | heretic-llm | 1.4.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
 | hf-transfer | 0.1.9 | — |
 | hf_xet | 1.5.0 | — |
@@ -226,7 +226,7 @@
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
-| **claude-code** | 2.1.212 | `sys-apps/ripgrep` |
+| **claude-code** | 2.1.263 | `sys-apps/ripgrep` |
 | claude-code-firejail | 1 | `sys-apps/firejail`, `dev-util/claude-code` |
 | codex-firejail | 1 | `sys-apps/firejail`, `dev-util/codex` |
 | kernelshark | 2.4.0-r1 | — |
@@ -325,7 +325,7 @@
 | **accelerate** | 1.13.0-r1 | `sci-ml/huggingface_hub`, `sci-ml/pytorch` *(temporary overlay copy; Gentoo still RDEPENDs on sci-ml/caffe2)* |
 | **bitsandbytes** | 0.49.2 | `cuda? ( nvidia-cuda-toolkit )`, `rocm? ( dev-util/hip )`, `dev-python/numpy`, **`sci-ml/pytorch`** |
 | **datasets** | 4.8.5 | `sci-ml/huggingface_hub`, `sci-ml/pytorch` *(temporary overlay copy; Gentoo still RDEPENDs on sci-ml/caffe2)* |
-| **ggml** | 0.22.0 | `cuda? ( nvidia-cuda-toolkit:= )`, `rocm? ( hip, hipBLAS )`, `vulkan? ( media-libs/vulkan-loader )`, `openmp?` |
+| **ggml** | 0.23.0 | `cuda? ( nvidia-cuda-toolkit:= )`, `rocm? ( hip, hipBLAS )`, `vulkan? ( media-libs/vulkan-loader )`, `openmp?` |
 | **gloo** | 2025.12.02 | `cuda? ( nvidia-cuda-toolkit:= )` *(temporary overlay copy; Gentoo DEPENDs on sci-ml/caffe2[cuda])* |
 | **heretic-llm** | 1.4.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/peft`, `dev-python/langdetect`, `sci-ml/pytorch`, `dev-python/questionary`; `research? ( dev-python/geom-median, dev-python/pacmap )` |
 | **hf-transfer** | 0.1.9 | `dev-python/requests` |
@@ -333,7 +333,7 @@
 | **kernels** | 0.14.1 | **`sci-ml/kernels-data`**, **`sci-ml/pytorch`** |
 | **kernels-data** | 0.15.2 | — |
 | **netron** | 9.0.9 | — |
-| **ollama** | 0.33.2 | `>=sci-ml/ggml-0.20.0:=`, `acct-group/ollama`, `acct-user/ollama`, `net-misc/curl:=`, `>=dev-lang/go-1.26.0`, `dev-libs/stb` |
+| **ollama** | 0.33.3 | `>=sci-ml/ggml-0.20.0:=`, `acct-group/ollama`, `acct-user/ollama`, `net-misc/curl:=`, `>=dev-lang/go-1.26.0`, `dev-libs/stb` |
 | **onnxruntime** | 1.26.0 | `dev-python/flatbuffers`, `dev-python/numpy`, `dev-python/packaging`, `dev-python/protobuf` |
 | **peft** | 0.19.1 | **`sci-ml/accelerate`**, **`sci-ml/pytorch`**, `test? ( sci-ml/bitsandbytes )` |
 | **pytorch** | 2.13.0-r3 | `!sci-ml/caffe2` *(temporary overlay copy; fixes `${TORCH_CUDA_ARCH_LIST:7.0}` typo in Gentoo ebuild)* |
@@ -373,7 +373,7 @@ sci-ml/peft ─────────► sci-ml/pytorch (external) ◄── s
        └──────────── sci-ml/ollama ───────────────────┘
                          │
                          ▼
-                  sci-ml/ggml (0.22.0)
+                  sci-ml/ggml (0.23.0)
                          │
               ┌──────────┼──────────┐
               ▼          ▼          ▼
@@ -464,7 +464,7 @@ Per `GURU_CANDIDATES.md` and project memory, packages ready for GURU submission 
 
 ## Summary Statistics
 
-- **Total ebuilds**: 145
+- **Total ebuilds**: 146
 - **Categories**: 24
 - **Largest category**: dev-python (87 ebuilds, 60%)
 - **Internal cross-dependencies**: ~24 packages reference other bakusaiga packages
