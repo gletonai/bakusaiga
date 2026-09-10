@@ -5,6 +5,10 @@ EAPI=8
 
 inherit cmake cuda desktop
 
+PATCHES=(
+	"${FILESDIR}/${P}-cuda-architectures.patch"
+)
+
 DESCRIPTION="GPU-accelerated Mandelbrot set renderer using CUDA and Qt6"
 HOMEPAGE="https://bitbucket.org/letonga/mandel"
 SRC_URI="https://bitbucket.org/letonga/mandel/get/v${PV}.tar.gz -> ${P}.tar.gz"
@@ -47,8 +51,9 @@ src_prepare() {
 }
 
 src_configure() {
-	# Use user-provided CUDA_ARCH or default to native (auto-detect)
-	local cuda_arch=${CUDA_ARCH:-native}
+	# Use user-provided CUDA_ARCH or default to a CUDA 13-safe set.
+	# (Pascal/Volta are no longer supported for offline compilation by nvcc.)
+	local cuda_arch="${CUDA_ARCH:-75;80;86;89;90}"
 
 	local mycmakeargs=(
 		-DCMAKE_CUDA_ARCHITECTURES="${cuda_arch}"

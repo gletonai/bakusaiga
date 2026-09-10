@@ -61,6 +61,11 @@ src_compile() {
 			build_capability="70;75;80;86;89;90;100;120"
 		fi
 
+		# CUDA 13+: nvcc dropped Volta (sm_70 / compute_70) offline compilation.
+		if ver_test "${cuda_version}" -ge "13"; then
+			build_capability="75;80;86;89;90;100;120"
+		fi
+
 		mycmakeargs=(
 			-DCOMPUTE_BACKEND=cuda
 			-DCOMPUTE_CAPABILITY="${build_capability}"
