@@ -1,0 +1,50 @@
+From: Letonai Gáspár <gletonai@gmail.com>
+Date: 2026-09-25
+Subject: [PATCH] devices/cuda: drop Volta (sm_70) from hardcoded CUDA arch list
+
+CUDA 13.x removed offline compilation support for Volta (sm_70 / compute_70).
+OIDN 2.3.3 hardcodes architectures 70 75 80 90 100 120, which makes the
+CUDA device fail to build with nvidia-cuda-toolkit >= 13:
+
+  nvcc fatal : Unsupported gpu architecture 'compute_70'
+
+Drop sm_70 and the Volta-specific cutlass_conv_sm70.cu kernel from the
+CUDA device build so OIDN compiles on modern CUDA toolkits. This removes
+runtime support for Volta GPUs, but those are no longer supported by the
+CUDA toolkit anyway.
+
+Upstream should ideally query CUDAToolkit_VERSION and filter architectures
+dynamically, but this minimal patch unblocks builds on current systems.
+
+--- a/devices/cuda/CMakeLists.txt
++++ b/devices/cuda/CMakeLists.txt
+@@ -41,7 +41,6 @@ set(OIDN_CUDA_SOURCES
+   cuda_external_buffer.cpp
+   cuda_module.cpp
+   cutlass_conv.h
+-  cutlass_conv_sm70.cu
+   cutlass_conv_sm75.cu
+   cutlass_conv_sm80.cu
+ )
+@@ -56,7 +55,7 @@ function(oidn_set_cuda_sm_flags output_var)
+   set(${output_var} "${${output_var}}" PARENT_SCOPE)
+ endfunction()
+
+-oidn_set_cuda_sm_flags(OIDN_CUDA_SM_FLAGS 70 75 80 90 100 120)
++oidn_set_cuda_sm_flags(OIDN_CUDA_SM_FLAGS 75 80 90 100 120)
+ set_source_files_properties(
+   cuda_conv.cu
+   cuda_device.cu
+@@ -64,12 +63,6 @@ set_source_files_properties(
+   PROPERTIES COMPILE_FLAGS ${OIDN_CUDA_SM_FLAGS}
+ )
+
+-oidn_set_cuda_sm_flags(OIDN_CUDA_SM70_FLAGS 70)
+-set_source_files_properties(
+-  cutlass_conv_sm70.cu
+-  PROPERTIES COMPILE_FLAGS ${OIDN_CUDA_SM70_FLAGS}
+-)
+-
+ oidn_set_cuda_sm_flags(OIDN_CUDA_SM75_FLAGS 75)
+ set_source_files_properties(
+   cutlass_conv_sm75.cu
