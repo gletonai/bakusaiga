@@ -333,7 +333,7 @@
 | **kernels** | 0.14.1 | **`sci-ml/kernels-data`**, **`sci-ml/pytorch`** |
 | **kernels-data** | 0.15.2 | — |
 | **netron** | 9.0.9 | — |
-| **ollama** | 0.33.3 | `>=sci-ml/ggml-0.20.0:=`, `acct-group/ollama`, `acct-user/ollama`, `net-misc/curl:=`, `>=dev-lang/go-1.26.0`, `dev-libs/stb` |
+| **ollama** | 0.34.0 | `>=sci-ml/ggml-0.20.0:=`, `acct-group/ollama`, `acct-user/ollama`, `net-misc/curl:=`, `>=dev-lang/go-1.26.0`, `dev-libs/stb` |
 | **onnxruntime** | 1.26.0 | `dev-python/flatbuffers`, `dev-python/numpy`, `dev-python/packaging`, `dev-python/protobuf` |
 | **peft** | 0.19.1 | **`sci-ml/accelerate`**, **`sci-ml/pytorch`**, `test? ( sci-ml/bitsandbytes )` |
 | **pytorch** | 2.13.0-r3 | `!sci-ml/caffe2` *(temporary overlay copy; fixes `${TORCH_CUDA_ARCH_LIST:7.0}` typo in Gentoo ebuild)* |
