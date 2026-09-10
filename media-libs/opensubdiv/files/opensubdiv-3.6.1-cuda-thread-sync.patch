@@ -1,0 +1,22 @@
+From: Temporary local fix
+Date: 2026-09-25
+Subject: [PATCH] opensubdiv: replace deprecated cudaThreadSynchronize with cudaDeviceSynchronize
+
+Upstream OpenSubdiv 3.6.1 uses cudaThreadSynchronize(), which NVIDIA removed
+in CUDA 12+. Gentoo's ebuild currently fails to build with USE=cuda against
+modern nvidia-cuda-toolkit versions.
+
+This is a stop-gap patch until upstream OpenSubdiv or Gentoo fix it properly.
+Do NOT submit this to GURU; remove once media-libs/opensubdiv::gentoo builds.
+
+--- a/opensubdiv/osd/cudaEvaluator.cpp
++++ b/opensubdiv/osd/cudaEvaluator.cpp
+@@ -376,7 +376,7 @@ CudaEvaluator::Synchronize(void * /*deviceContext*/) {
+ /* static */
+ void
+ CudaEvaluator::Synchronize(void * /*deviceContext*/) {
+-    cudaThreadSynchronize();
++    cudaDeviceSynchronize();
+ }
+
+ }  // end namespace Osd
