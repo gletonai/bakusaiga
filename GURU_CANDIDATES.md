@@ -32,6 +32,7 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | `dev-python/sounddevice` | `dev-python` | PortAudio Python bindings | No blockers; just needs submission |
 | `dev-python/ultralytics` | `dev-python` | YOLO object detection framework | No blockers; just needs submission |
 | `media-video/djv` | `media-video` | Professional video review/player | Verify all runtime deps are in main tree |
+| `dev-vcs/gitte` | `dev-vcs` | GTK4/libadwaita Git client for GNOME | Verify full build on amd64 |
 | `net-misc/searxng` | `net-misc` | Privacy metasearch engine | Now tracks `net-misc/searxng` in ::guru (2026-08-01); keep local enhanced variant |
 | `sci-ml/torchaudio` | `sci-ml` | PyTorch audio toolkit | Verify torch ecosystem deps |
 

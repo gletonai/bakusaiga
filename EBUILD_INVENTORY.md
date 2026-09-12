@@ -1,7 +1,7 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-08-10 (updated 2026-09-07)  
-**Total ebuilds:** 146  
+**Total ebuilds:** 147  
 **Categories:** 24  
 **Repository:** `ssh://git@bitbucket.org/letonga/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
@@ -19,7 +19,7 @@
 | acct-user | 6 | System user definitions |
 | media-libs | 8 | Media/graphics libraries |
 | dev-util | 6 | Development utilities |
-| dev-vcs | 2 | Version control |
+| dev-vcs | 3 | Version control |
 | games-emulation | 2 | Emulation tools |
 | games-fps | 2 | FPS games |
 | games-util | 2 | Game utilities |
@@ -240,6 +240,7 @@
 | Package | Version | Dependencies |
 |---------|---------|--------------|
 | gitkraken | 12.0.1 | — |
+| gitte | 0.10.0 | GTK4/libadwaita Git client; Rust + Meson, `>=gui-libs/gtk-4.20`, `>=gui-libs/libadwaita-1.8`, `>=dev-libs/libgit2-1.9.7[ssh]` |
 | mercurial | 7.1.2-r1 | **Rust/PyO3 fixes for Python 3.14** (see project memory) |
 
 ---
