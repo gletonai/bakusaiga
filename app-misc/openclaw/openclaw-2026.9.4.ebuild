@@ -26,9 +26,7 @@ RDEPEND="
 BDEPEND="
 	${RDEPEND}
 	${PYTHON_DEPS}
-	dev-libs/libffi
-	sys-devel/gcc
-	virtual/pkgconfig
+	net-libs/nodejs[corepack(-)]
 "
 
 src_compile() {
@@ -37,7 +35,7 @@ src_compile() {
 	# sqlite-vec, playwright-core, etc.).  npm is used here to resolve and
 	# build those dependencies.  Network access is required and declared via
 	# RESTRICT="network-sandbox".
-	npm install \
+	corepack npm install \
 		--omit=dev \
 		--no-audit \
 		--no-fund \
