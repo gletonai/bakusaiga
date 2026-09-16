@@ -1,7 +1,7 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-08-10 (updated 2026-09-07)  
-**Total ebuilds:** 147  
+**Generated:** 2026-08-10 (updated 2026-09-16)  
+**Total ebuilds:** 148  
 **Categories:** 24  
 **Repository:** `ssh://git@bitbucket.org/letonga/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
@@ -72,7 +72,7 @@
 | whisper-cpp | 1.9.1-r1 | — |
 | whisper-ggml-models | 20250319 | — |
 
-### app-misc (8)
+### app-misc (9)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
@@ -81,6 +81,7 @@
 | **calibre-full-mcp** | 9999 | `acct-group/calibre`, `acct-user/calibre`, `app-text/calibre`, `dev-python/mcp`, `dev-python/python-dateutil`, `dev-python/nltk[nltk_data_tokenizers]`, `sse? ( net-libs/nodejs )` |
 | hermes-agent | 2026.6.19 | **Heavy deps**: `dev-python/anthropic`, `dev-python/click`, `dev-python/croniter`, `dev-python/fastapi`, `dev-python/fire`, `dev-python/httpx`, `dev-python/jinja2`, `dev-python/markdown`, `dev-python/openai`, `dev-python/pathspec`, `dev-python/pillow`, `dev-python/prompt-toolkit`, `dev-python/psutil`, `dev-python/ptyprocess`, `dev-python/pydantic`, `dev-python/pyjwt`, `dev-python/python-dotenv`, `dev-python/pyyaml`, `dev-python/requests`, `dev-python/rich`, `dev-python/ruamel-yaml`, `dev-python/tenacity`, `dev-python/typer`, `dev-python/uvicorn`, `dev-python/websockets`; `mcp? ( dev-python/mcp )`; `torch? ( sci-ml/pytorch )`; `whisper? ( dev-python/openai-whisper )`; `voice? ( dev-python/faster-whisper )`; `whatsapp? ( dev-python/cryptography )`; `PDEPEND: sys-apps/ripgrep, media-video/ffmpeg` |
 | hermes-agent-firejail | 1 | `sys-apps/firejail`, `app-misc/hermes-agent` |
+| **openclaw** | 2026.9.4 | `net-libs/nodejs` (24.16+ or 26.1+, `[npm]`), `RESTRICT="network-sandbox"` for `npm install` |
 | tealdeer | 1.8.1 | `!app-text/tldr` |
 
 ---

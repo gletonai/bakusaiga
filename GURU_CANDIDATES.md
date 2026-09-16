@@ -47,6 +47,7 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | `dev-libs/libvalkey` | `dev-libs` | Valkey C client library | No blockers, but should be submitted as a pair with `dev-python/valkey` |
 | `dev-python/sentence-transformers` | `dev-python` | Sentence embeddings library | Heavy ML dep stack; verify all are in tree |
 | `media-libs/openusd` | `media-libs` | Pixar Universal Scene Description | Complex build system; verify all deps in tree |
+| `app-misc/openclaw` | `app-misc` | Multi-channel AI assistant and agent gateway | 1. `npm install` at build time requires `RESTRICT="network-sandbox"`; needs vendored `node_modules` or offline dependency resolution before GURU<br>2. Native npm packages (`koffi`, `tree-sitter`, `sqlite-vec`, `playwright-core`, etc.) need system-library verification<br>3. Aggregate dependency licenses for bundled runtime |
 
 ## Borrowed from other overlays (update/verify before submitting)
 
