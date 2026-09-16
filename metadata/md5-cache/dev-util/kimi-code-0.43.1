@@ -1,4 +1,4 @@
-BDEPEND=|| ( >=net-libs/nodejs-24.15.0:0/24[npm] ) || ( dev-lang/python:3.15 dev-lang/python:3.14 dev-lang/python:3.13 dev-lang/python:3.12 ) || ( sys-apps/pnpm-bin net-libs/nodejs[corepack(-)] )
+BDEPEND=>=net-libs/nodejs-24.15.0:0/24[npm] || ( dev-lang/python:3.15 dev-lang/python:3.14 dev-lang/python:3.13 dev-lang/python:3.12 ) net-libs/nodejs[corepack(-)]
 DEFINED_PHASES=compile install postinst prepare setup
 DESCRIPTION=Kimi Code CLI — Moonshot AI's command-line coding agent (built from source)
 EAPI=8
@@ -6,9 +6,9 @@ HOMEPAGE=https://github.com/MoonshotAI/kimi-code
 INHERIT=python-any-r1
 KEYWORDS=~amd64
 LICENSE=MIT
-RDEPEND=|| ( >=net-libs/nodejs-24.15.0:0/24[npm] )
+RDEPEND=>=net-libs/nodejs-24.15.0:0/24[npm]
 RESTRICT=network-sandbox test
 SLOT=0
 SRC_URI=https://github.com/MoonshotAI/kimi-code/archive/refs/tags/@moonshot-ai/kimi-code@0.43.1.tar.gz -> kimi-code-0.43.1.tar.gz
 _eclasses_=eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	python-utils-r1	85d8fb641bb0e79b1ae893556e9c57bc	python-any-r1	891415dfe39ad9b41b461f2b86354af0
-_md5_=444d6b848459366d4fdc20b76d5e7fd1
+_md5_=e6a63699b75c147faa895a2b315db0eb

@@ -232,7 +232,7 @@
 | codex-firejail | 1 | `sys-apps/firejail`, `dev-util/codex` |
 | kernelshark | 2.4.0-r1 | — |
 | kickassembler | 5.25 | — |
-| **kimi-code** | 0.43.1 | `net-libs/nodejs` (24.15+, `[npm]`), `sys-apps/pnpm-bin` or `net-libs/nodejs[corepack]`, `RESTRICT="network-sandbox"` for `pnpm install` |
+| **kimi-code** | 0.43.1 | `net-libs/nodejs` (24.15+, `[npm]`, `[corepack]`), `RESTRICT="network-sandbox"` for `pnpm install` |
 | relaunch64 | 3.3.7 | — |
 
 ---

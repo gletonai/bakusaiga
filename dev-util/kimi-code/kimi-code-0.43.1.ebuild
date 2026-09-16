@@ -21,15 +21,13 @@ KEYWORDS="~amd64"
 RESTRICT="network-sandbox test"
 
 RDEPEND="
-	|| (
-		>=net-libs/nodejs-24.15.0:0/24[npm]
-	)
+	>=net-libs/nodejs-24.15.0:0/24[npm]
 "
 
 BDEPEND="
 	${RDEPEND}
 	${PYTHON_DEPS}
-	|| ( sys-apps/pnpm-bin net-libs/nodejs[corepack(-)] )
+	net-libs/nodejs[corepack(-)]
 "
 
 src_prepare() {
@@ -38,7 +36,8 @@ src_prepare() {
 	# Fetch workspace dependencies.  Network access is required and declared
 	# via RESTRICT="network-sandbox".  Lifecycle scripts are disabled so
 	# pnpm does not touch git hooks or the legacy Python CLI migration.
-	npm_config_ignore-scripts=true pnpm install \
+	# Corepack downloads the pnpm version declared in packageManager.
+	npm_config_ignore-scripts=true corepack pnpm install \
 		--frozen-lockfile \
 		--prefer-offline \
 		|| die "pnpm install failed"
@@ -47,8 +46,8 @@ src_prepare() {
 src_compile() {
 	# Build all workspace packages, then the CLI app.  The CLI build emits
 	# dist/main.mjs plus dist-web/ and native/ assets.
-	pnpm run build:packages || die "package build failed"
-	pnpm --filter @moonshot-ai/kimi-code run build || die "CLI build failed"
+	corepack pnpm run build:packages || die "package build failed"
+	corepack pnpm --filter @moonshot-ai/kimi-code run build || die "CLI build failed"
 }
 
 src_install() {

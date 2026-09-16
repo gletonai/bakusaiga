@@ -48,7 +48,7 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | `dev-python/sentence-transformers` | `dev-python` | Sentence embeddings library | Heavy ML dep stack; verify all are in tree |
 | `media-libs/openusd` | `media-libs` | Pixar Universal Scene Description | Complex build system; verify all deps in tree |
 | `app-misc/openclaw` | `app-misc` | Multi-channel AI assistant and agent gateway | 1. `npm install` at build time requires `RESTRICT="network-sandbox"`; needs vendored `node_modules` or offline dependency resolution before GURU<br>2. Native npm packages (`koffi`, `tree-sitter`, `sqlite-vec`, `playwright-core`, etc.) need system-library verification<br>3. Aggregate dependency licenses for bundled runtime |
-| `dev-util/kimi-code` | `dev-util` | Moonshot AI command-line coding agent (source build) | 1. `pnpm install` at build time requires `RESTRICT="network-sandbox"`; needs vendored `node_modules` or offline dependency resolution before GURU<br>2. Build requires `sys-apps/pnpm-bin` (from `::guru`) or `net-libs/nodejs[corepack]`<br>3. Native optional dependencies (`node-pty`, `@mariozechner/clipboard`) need verification |
+| `dev-util/kimi-code` | `dev-util` | Moonshot AI command-line coding agent (source build) | 1. `pnpm install` at build time requires `RESTRICT="network-sandbox"`; needs vendored `node_modules` or offline dependency resolution before GURU<br>2. Build uses Corepack-provided pnpm via `net-libs/nodejs[corepack]`<br>3. Native optional dependencies (`node-pty`, `@mariozechner/clipboard`) need verification |
 
 ## Borrowed from other overlays (update/verify before submitting)
 
