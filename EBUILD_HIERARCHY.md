@@ -5,8 +5,8 @@ A package is a *dependency* if another package in this same overlay declares it 
 Account packages (`acct-group/*`, `acct-user/*`) are treated as dependencies of their paired service even when the consumer uses `enewuser`/`enewgroup` rather than a package atom.  
 Only **overlay-internal** dependency links are considered for this classification.
 
-- Total distinct packages: **151**
-- Masters: **86**
+- Total distinct packages: **150**
+- Masters: **85**
 - Dependencies: **65**
 
 ## Masters (no other overlay package depends on them)
@@ -68,7 +68,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/kickassembler` — kickassembler-5.25
 - `dev-util/kimi-code` — kimi-code-0.43.1
 - `dev-util/relaunch64` — relaunch64-3.3.7
-- `dev-vcs/gitkraken` — gitkraken-12.0.1
 - `dev-vcs/gitte` — gitte-0.10.0
 - `dev-vcs/mercurial` — mercurial-7.1.2-r1
 - `games-emulation/c64-ultimate-toolbox` — c64-ultimate-toolbox-0.0.1_p20260414
