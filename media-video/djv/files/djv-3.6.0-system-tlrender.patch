@@ -1,24 +1,49 @@
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -113,6 +113,10 @@
- 
- find_package(ZLIB REQUIRED)
- 
+@@ -120,28 +120,17 @@
+ endif()
+
+ #-------------------------------------------------------------------------------
+-# Git submodules
++# Use system tlRender instead of bundled git submodule
+
+-find_package(Git REQUIRED)
+-if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/deps/tlRender/CMakeLists.txt")
+-    execute_process(
+-        COMMAND ${GIT_EXECUTABLE} submodule update --init --recursive
+-        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+-        RESULT_VARIABLE GIT_SUBMODULE_RESULT)
+-    if(NOT GIT_SUBMODULE_RESULT EQUAL 0)
+-        message(FATAL_ERROR "git submodule update failed with ${GIT_SUBMODULE_RESULT}")
+-    endif()
+-endif()
++find_package(tlRender REQUIRED)
++
 +# The bundled tlRender submodule used to define ftk_icon_resources().
 +# Use the system feather-tk resource generator instead.
 +include(ftkIconResources)
-+
- # Python dependencies
- if(DJV_PYTHON)
-     find_package(Python3 REQUIRED Interpreter Development)
+
+ #-------------------------------------------------------------------------------
+ # Sub-directories
+
+-add_subdirectory(deps/tlRender)
+-add_library(tlRender::tlCore ALIAS tlCore)
+-add_library(tlRender::tlGL ALIAS tlGL)
+-add_library(tlRender::tlIO ALIAS tlIO)
+-add_library(tlRender::tlTimeline ALIAS tlTimeline)
+-add_library(tlRender::tlUI ALIAS tlUI)
+
+ add_subdirectory(lib/djv)
+ if(DJV_PROGRAMS)
 --- a/cmake/Modules/ftkIconResources.cmake
 +++ b/cmake/Modules/ftkIconResources.cmake
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,84 @@
 +# SPDX-License-Identifier: BSD-3-Clause
 +# Replacement for the ftk_icon_resources() function that the bundled
-+# tlRender submodule used to provide. It invokes the system
-+# ftk-resource binary from media-libs/feather-tk to convert SVG
-+# icons into compiled-in C++ byte arrays.
++# tlRender submodule used to provide. It converts each SVG icon into a
++# compiled-in C++ byte array using the system ftk-resource binary from
++# media-libs/feather-tk, then generates an IconResources.h header and a
++# getIconResources() map so DJV's icon registry can discover them all.
 +
 +find_program(FTK_RESOURCE ftk-resource REQUIRED)
 +
@@ -30,6 +55,7 @@
 +    list(SORT ICON_FILES)
 +
 +    set(GENERATED_SOURCES)
++    set(ICON_NAMES)
 +    foreach(ICON_PATH IN LISTS ICON_FILES)
 +        get_filename_component(ICON_NAME "${ICON_PATH}" NAME_WE)
 +        set(OUT_BASE "${CMAKE_CURRENT_BINARY_DIR}/${ICON_NAME}")
@@ -46,7 +72,53 @@
 +            VERBATIM)
 +
 +        list(APPEND GENERATED_SOURCES "${OUT_CPP}")
++        list(APPEND ICON_NAMES "${ICON_NAME}")
 +    endforeach()
++
++    # Header declaring the getIconResources() registry.
++    set(HEADER_DIR "${CMAKE_CURRENT_BINARY_DIR}/${NAMESPACE}")
++    file(MAKE_DIRECTORY "${HEADER_DIR}")
++    file(WRITE "${HEADER_DIR}/IconResources.h"
++        "#pragma once\n"
++        "#include <cstdint>\n"
++        "#include <map>\n"
++        "#include <memory>\n"
++        "#include <string>\n"
++        "#include <vector>\n"
++        "\n"
++        "namespace ${NAMESPACE}\n"
++        "{\n"
++        "    std::map<std::string, std::shared_ptr<std::vector<uint8_t>>> getIconResources();\n"
++        "}\n")
++
++    # Implementation returning the name -> byte vector map.
++    set(ICON_EXTERNS)
++    set(ICON_ENTRIES)
++    foreach(ICON_NAME IN LISTS ICON_NAMES)
++        string(APPEND ICON_EXTERNS
++            "    extern std::vector<uint8_t> ${ICON_NAME};\n")
++        string(APPEND ICON_ENTRIES
++            "        { \"${ICON_NAME}\", std::make_shared<std::vector<uint8_t>>(${ICON_NAME}) },\n")
++    endforeach()
++    set(MAP_CPP "${CMAKE_CURRENT_BINARY_DIR}/IconResources.cpp")
++    file(WRITE "${MAP_CPP}"
++        "#include <${NAMESPACE}/IconResources.h>\n"
++        "\n"
++        "namespace ${NAMESPACE}\n"
++        "{\n"
++        "${ICON_EXTERNS}"
++        "}\n"
++        "\n"
++        "namespace ${NAMESPACE}\n"
++        "{\n"
++        "    std::map<std::string, std::shared_ptr<std::vector<uint8_t>>> getIconResources()\n"
++        "    {\n"
++        "        return std::map<std::string, std::shared_ptr<std::vector<uint8_t>>>{\n"
++        "${ICON_ENTRIES}"
++        "        };\n"
++        "    }\n"
++        "}\n")
++    list(APPEND GENERATED_SOURCES "${MAP_CPP}")
 +
 +    set(${OUT_VAR} "${GENERATED_SOURCES}" PARENT_SCOPE)
 +endfunction()

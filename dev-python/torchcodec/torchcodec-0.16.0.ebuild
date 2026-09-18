@@ -54,5 +54,13 @@ src_compile() {
 	export MAX_JOBS="$(makeopts_jobs)"
 	export BUILD_VERSION="${PV}"
 
+	# AVIF has no system-lib fallback: torchcodec only knows how to fetch a
+	# prebuilt decode-only libavif from its S3 bucket, which network-sandbox
+	# blocks. HEIC links system libheif, which this ebuild does not declare as
+	# a dependency, so disable it too rather than link an undeclared library.
+	# Both decoders then raise a clear error at runtime when called.
+	export TORCHCODEC_BUILD_AVIF=OFF
+	export TORCHCODEC_BUILD_HEIC=OFF
+
 	distutils-r1_src_compile
 }
