@@ -14,7 +14,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-group/litellm` — litellm-0
 - `acct-user/litellm` — litellm-0
 - `app-accessibility/speech-dispatcher` — speech-dispatcher-0.12.1-r1
-- `app-accessibility/whisper-cpp` — whisper-cpp-1.9.1-r1, whisper-cpp-1.9.1-r2
+- `app-accessibility/whisper-cpp` — whisper-cpp-1.9.1-r1, whisper-cpp-1.9.1-r2, whisper-cpp-1.9.4
 - `app-accessibility/whisper-ggml-models` — whisper-ggml-models-20250319
 - `app-misc/OpenLinkHub` — OpenLinkHub-0.8.9
 - `app-misc/ani-cli` — ani-cli-4.15, ani-cli-5.1
@@ -92,7 +92,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/heretic-llm` — heretic-llm-1.4.0
 - `sci-ml/hf_xet` — hf_xet-1.5.0
 - `sci-ml/netron` — netron-9.1.9, netron-9.2.8
-- `sci-ml/ollama` — ollama-0.32.11, ollama-0.32.15, ollama-0.32.6, ollama-0.33.2, ollama-0.33.3, ollama-0.34.0, ollama-0.34.1
+- `sci-ml/ollama` — ollama-0.32.11, ollama-0.32.15, ollama-0.32.6, ollama-0.33.2, ollama-0.33.3, ollama-0.34.0, ollama-0.34.1, ollama-0.34.2
 - `sci-ml/onnxruntime` — onnxruntime-1.26.0, onnxruntime-1.30.0
 - `www-client/chromium-firejail` — chromium-firejail-1
 - `www-client/firefox` — firefox-153.2.0
@@ -110,12 +110,12 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-user/ollama` — ollama-3 → consumed by: `sci-ml/ollama`
 - `acct-user/openlinkhub` — openlinkhub-0 → consumed by: `app-misc/OpenLinkHub`
 - `acct-user/searxng` — searxng-0 → consumed by: `net-misc/searxng`
-- `app-misc/hermes-agent` — hermes-agent-2026.7.20 → consumed by: `app-misc/hermes-agent-firejail`
+- `app-misc/hermes-agent` — hermes-agent-2026.7.20, hermes-agent-2026.9.14 → consumed by: `app-misc/hermes-agent-firejail`
 - `dev-java/appframework` — appframework-1.0.3 → consumed by: `dev-util/relaunch64`
 - `dev-java/swing-worker` — swing-worker-1.1 → consumed by: `dev-java/appframework`
 - `dev-libs/libvalkey` — libvalkey-0.4.0 → consumed by: `dev-python/libvalkey`
 - `dev-python/annoy` — annoy-1.17.3 → consumed by: `dev-python/pacmap`
-- `dev-python/anthropic` — anthropic-0.104.1 → consumed by: `app-misc/hermes-agent`
+- `dev-python/anthropic` — anthropic-0.104.1, anthropic-1.6.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/cobble` — cobble-0.1.4 → consumed by: `dev-python/mammoth`
 - `dev-python/dataproperty` — dataproperty-1.1.0, dataproperty-1.1.1 → consumed by: `dev-python/pytablewriter`, `dev-python/tabledata`
 - `dev-python/fastapi` — fastapi-0.136.3 → consumed by: `app-misc/hermes-agent`
@@ -131,11 +131,11 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/mammoth` — mammoth-1.12.0, mammoth-1.12.2 → consumed by: `dev-python/markitdown`
 - `dev-python/markdownify` — markdownify-1.2.3 → consumed by: `dev-python/markitdown`
 - `dev-python/mbstrdecoder` — mbstrdecoder-1.1.5 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/typepy`
-- `dev-python/mcp` — mcp-1.27.2 → consumed by: `app-misc/calibre-full-mcp`, `app-misc/hermes-agent`
+- `dev-python/mcp` — mcp-1.27.2, mcp-2.2.0 → consumed by: `app-misc/calibre-full-mcp`, `app-misc/hermes-agent`
 - `dev-python/nltk` — nltk-3.9.4 → consumed by: `app-misc/calibre-full-mcp`
-- `dev-python/openai` — openai-2.38.0 → consumed by: `app-misc/hermes-agent`
+- `dev-python/openai` — openai-2.38.0, openai-3.15.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/openai-whisper` — openai-whisper-20250625 → consumed by: `app-misc/hermes-agent`
-- `dev-python/optuna` — optuna-4.8.0 → consumed by: `sci-ml/heretic-llm`
+- `dev-python/optuna` — optuna-4.8.0, optuna-5.0.0 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pacmap` — pacmap-0.9.1 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pipcl` — pipcl-7 → consumed by: `dev-python/pymupdf`
 - `dev-python/pymupdf-fonts` — pymupdf-fonts-1.0.5 → consumed by: `dev-python/pymupdf`
