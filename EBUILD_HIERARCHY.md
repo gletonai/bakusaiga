@@ -5,8 +5,8 @@ A package is a *dependency* if another package in this same overlay declares it 
 Account packages (`acct-group/*`, `acct-user/*`) are treated as dependencies of their paired service even when the consumer uses `enewuser`/`enewgroup` rather than a package atom.  
 Only **overlay-internal** dependency links are considered for this classification.
 
-- Total distinct packages: **150**
-- Masters: **85**
+- Total distinct packages: **149**
+- Masters: **84**
 - Dependencies: **65**
 
 ## Masters (no other overlay package depends on them)
@@ -94,7 +94,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/ollama` — ollama-0.32.11, ollama-0.32.15, ollama-0.32.6, ollama-0.33.2, ollama-0.33.3, ollama-0.34.0, ollama-0.34.1, ollama-0.34.2
 - `sci-ml/onnxruntime` — onnxruntime-1.26.0, onnxruntime-1.30.0
 - `www-client/chromium-firejail` — chromium-firejail-1
-- `www-client/firefox` — firefox-153.2.0
 - `www-client/firefox-firejail` — firefox-firejail-1
 
 ## Dependencies (consumed by other overlay packages)
