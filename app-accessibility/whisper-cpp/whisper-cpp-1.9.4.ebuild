@@ -10,7 +10,7 @@ MyPN="whisper.cpp"
 
 PATCHES=(
 	"${FILESDIR}/${P}-bundled-ggml-no-collision.patch"
-	"${FILESDIR}/${P}-system-ggml-skip-talk-llama.patch"
+	"${FILESDIR}/whisper-cpp-1.9.1-system-ggml-skip-talk-llama.patch"
 )
 MyP="${MyPN}-${PV}"
 

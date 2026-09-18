@@ -5,6 +5,10 @@ EAPI=8
 
 inherit cmake desktop
 
+PATCHES=(
+	"${FILESDIR}/djv-3.6.0-system-tlrender.patch"
+)
+
 DESCRIPTION="Open-source high bit-depth image sequence player for film, VFX and animation"
 HOMEPAGE="https://github.com/grizzlypeak3d/DJV"
 SRC_URI="https://github.com/grizzlypeak3d/DJV/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"

@@ -33,4 +33,5 @@ RDEPEND="
 "
 BDEPEND="
 	dev-python/hatchling[${PYTHON_USEDEP}]
+	dev-python/uv-dynamic-versioning[${PYTHON_USEDEP}]
 "

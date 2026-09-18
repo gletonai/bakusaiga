@@ -62,7 +62,7 @@ src_prepare() {
 	fi
 
 	# do not fortify source -- bug 895018
-	sed -e "s/-D_FORTIFY_SOURCE=2//g" -i {cmake/oidn_platform,external/mkl-dnn/cmake/SDL}.cmake || die
+	sed -e "s/-D_FORTIFY_SOURCE=2//g" -i cmake/oidn_platform.cmake || die
 
 	# Don't de-bundle composable_kernel for two reasons:
 	# 1. sci-libs/composable-kernel takes a very long time to compile and oidn only uses a subset of it.

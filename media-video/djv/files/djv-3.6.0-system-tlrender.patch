@@ -1,0 +1,33 @@
+--- DJV-3.6.0/CMakeLists.txt	2026-09-06 01:08:44.000000000 +0200
++++ DJV-3.6.0-patched/CMakeLists.txt	2026-09-18 18:22:29.021553774 +0200
+@@ -120,28 +120,13 @@
+ endif()
+ 
+ #-------------------------------------------------------------------------------
+-# Git submodules
++# Use system tlRender instead of bundled git submodule
+ 
+-find_package(Git REQUIRED)
+-if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/deps/tlRender/CMakeLists.txt")
+-    execute_process(
+-        COMMAND ${GIT_EXECUTABLE} submodule update --init --recursive
+-        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+-        RESULT_VARIABLE GIT_SUBMODULE_RESULT)
+-    if(NOT GIT_SUBMODULE_RESULT EQUAL 0)
+-        message(FATAL_ERROR "git submodule update failed with ${GIT_SUBMODULE_RESULT}")
+-    endif()
+-endif()
++find_package(tlRender REQUIRED)
+ 
+ #-------------------------------------------------------------------------------
+ # Sub-directories
+ 
+-add_subdirectory(deps/tlRender)
+-add_library(tlRender::tlCore ALIAS tlCore)
+-add_library(tlRender::tlGL ALIAS tlGL)
+-add_library(tlRender::tlIO ALIAS tlIO)
+-add_library(tlRender::tlTimeline ALIAS tlTimeline)
+-add_library(tlRender::tlUI ALIAS tlUI)
+ 
+ add_subdirectory(lib/djv)
+ if(DJV_PROGRAMS)

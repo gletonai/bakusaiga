@@ -1,0 +1,78 @@
+--- torchcodec-0.16.0/src/torchcodec/_core/CMakeLists.txt	2026-08-13 09:10:38.000000000 +0200
++++ torchcodec-0.16.0-patched/src/torchcodec/_core/CMakeLists.txt	2026-09-18 18:21:37.486350513 +0200
+@@ -251,7 +251,7 @@
+     # library is bundled with PyTorch and the headers are available in
+     # TORCH_INSTALL_PREFIX/include/, which we add above. To be compatible with
+     # torch, we want to rely on the "header-only" mode of these headers and hit
+-    # all the `#ifdef FMT_HEADER_ONLY` paths, so we define FMT_HEADER_ONLY here.```
++    # all the `#ifdef FMT_HEADER_ONLY` paths, so we define FMT_HEADER_ONLY here.
+     target_compile_definitions(${library_name} PRIVATE FMT_HEADER_ONLY)
+     # TC is ABI-stable w.r.t. torch since torch 2.11
+     target_compile_definitions(${library_name} PRIVATE TORCH_TARGET_VERSION=0x020b000000000000)
+@@ -702,45 +702,24 @@
+ make_torchcodec_image_library()
+ make_torchcodec_pybind_library()
+ make_torchcodec_heic_library()
+-
+-if(DEFINED ENV{BUILD_AGAINST_ALL_FFMPEG_FROM_S3})
+-    message(
+-        STATUS
+-        "Building and dynamically linking libtorchcodec against our pre-built
+-        non-GPL FFmpeg libraries. These libraries are only used at build time,
+-        you still need a different FFmpeg to be installed for run time!"
+-    )
+-
+-    # This will expose the torchcodec::ffmpeg{N} (N=4,5,6,7,8,9) targets
+-    include(
+-        ${CMAKE_CURRENT_SOURCE_DIR}/fetch_and_expose_non_gpl_ffmpeg_libs.cmake
+-    )
+-
+-    make_torchcodec_libraries(9 torchcodec::ffmpeg9)
+-    make_torchcodec_libraries(8 torchcodec::ffmpeg8)
+-    make_torchcodec_libraries(7 torchcodec::ffmpeg7)
+-    make_torchcodec_libraries(6 torchcodec::ffmpeg6)
+-    make_torchcodec_libraries(4 torchcodec::ffmpeg4)
+-    make_torchcodec_libraries(5 torchcodec::ffmpeg5)
+-else()
+-    message(
+-        STATUS
+-        "Building and dynamically linking libtorchcodec against the installed
+-        FFmpeg libraries. This require pkg-config to be installed. If you have
+-        installed FFmpeg from conda, make sure pkg-config is installed from
+-        conda as well."
+-    )
+-
+-    # This will expose `add_ffmpeg_target_with_pkg_config`
+-    include("${CMAKE_CURRENT_SOURCE_DIR}/../share/cmake/TorchCodec/ffmpeg_versions.cmake")
+-
+-    add_ffmpeg_target_with_pkg_config(ffmpeg_major_version)
+-    make_torchcodec_libraries(${ffmpeg_major_version} torchcodec::ffmpeg${ffmpeg_major_version})
+-
+-    # Expose these values updwards so that the test compilation does not need
+-    # to re-figure it out. FIXME: it's not great that we just copy-paste the
+-    # library names.
+-    set(libtorchcodec_library_name "libtorchcodec_core${ffmpeg_major_version}" PARENT_SCOPE)
+-    set(libtorchcodec_custom_ops_name "libtorchcodec_custom_ops${ffmpeg_major_version}" PARENT_SCOPE)
+-    set(libav_include_dirs ${LIBAV_INCLUDE_DIRS} PARENT_SCOPE)
+-endif()
++# System FFmpeg is required - disable S3 download
++message(
++    STATUS
++    "Building and dynamically linking libtorchcodec against the installed
++    FFmpeg libraries. This require pkg-config to be installed. If you have
++    installed FFmpeg from conda, make sure pkg-config is installed from
++    conda as well."
++)
++
++# This will expose `add_ffmpeg_target_with_pkg_config`
++include("${CMAKE_CURRENT_SOURCE_DIR}/../share/cmake/TorchCodec/ffmpeg_versions.cmake")
++
++add_ffmpeg_target_with_pkg_config(ffmpeg_major_version)
++make_torchcodec_libraries(${ffmpeg_major_version} torchcodec::ffmpeg${ffmpeg_major_version})
++
++# Expose these values updwards so that the test compilation does not need
++# to re-figure it out. FIXME: it's not great that we just copy-paste the
++# library names.
++set(libtorchcodec_library_name "libtorchcodec_core${ffmpeg_major_version}" PARENT_SCOPE)
++set(libtorchcodec_custom_ops_name "libtorchcodec_custom_ops${ffmpeg_major_version}" PARENT_SCOPE)
++set(libav_include_dirs ${LIBAV_INCLUDE_DIRS} PARENT_SCOPE)

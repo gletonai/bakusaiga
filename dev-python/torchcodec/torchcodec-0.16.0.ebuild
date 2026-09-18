@@ -39,7 +39,7 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}/torchcodec-0.11.0-use-system-ffmpeg.patch"
+	"${FILESDIR}/torchcodec-0.16.0-use-system-ffmpeg.patch"
 )
 
 src_compile() {
