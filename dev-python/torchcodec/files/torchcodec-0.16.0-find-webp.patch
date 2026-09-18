@@ -30,7 +30,7 @@
 +
 +# Gentoo does not ship a native WebP CMake config; allow our bundled
 +# FindWebP.cmake module (from the package root) to be found.
-+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/Modules")
++list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../../cmake/Modules")
  
  if(APPLE)
      # Some CI runners ship a Mono.framework which contains headers for libjpeg,

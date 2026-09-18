@@ -1,12 +1,11 @@
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -113,6 +113,11 @@
+@@ -113,6 +113,10 @@
  
  find_package(ZLIB REQUIRED)
  
 +# The bundled tlRender submodule used to define ftk_icon_resources().
 +# Use the system feather-tk resource generator instead.
-+find_package(ftk REQUIRED COMPONENTS ftk-resource)
 +include(ftkIconResources)
 +
  # Python dependencies
@@ -18,10 +17,10 @@
 +# SPDX-License-Identifier: BSD-3-Clause
 +# Replacement for the ftk_icon_resources() function that the bundled
 +# tlRender submodule used to provide. It invokes the system
-+# ftk::ftk-resource binary from media-libs/feather-tk to convert SVG
++# ftk-resource binary from media-libs/feather-tk to convert SVG
 +# icons into compiled-in C++ byte arrays.
 +
-+find_package(ftk REQUIRED COMPONENTS ftk-resource)
++find_program(FTK_RESOURCE ftk-resource REQUIRED)
 +
 +function(ftk_icon_resources OUT_VAR ICON_DIR NAMESPACE)
 +    get_filename_component(ICON_DIR_ABS "${ICON_DIR}" ABSOLUTE
@@ -38,7 +37,7 @@
 +
 +        add_custom_command(
 +            OUTPUT "${OUT_CPP}"
-+            COMMAND "$<TARGET_FILE:ftk::ftk-resource>"
++            COMMAND "${FTK_RESOURCE}"
 +                "${ICON_PATH}"
 +                "${OUT_BASE}"
 +                "${NAMESPACE}"

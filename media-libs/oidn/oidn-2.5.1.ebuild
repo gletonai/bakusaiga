@@ -47,7 +47,6 @@ BDEPEND="${PYTHON_DEPS}"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-2.5.1-amdgpu-targets.patch"
-	"${FILESDIR}/${PN}-2.3.3-cuda13-sm70.patch"
 )
 
 src_prepare() {
