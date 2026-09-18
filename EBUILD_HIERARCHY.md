@@ -68,7 +68,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/kickassembler` — kickassembler-5.25
 - `dev-util/kimi-code` — kimi-code-0.43.1
 - `dev-util/relaunch64` — relaunch64-3.3.7
-- `dev-vcs/gitte` — gitte-0.10.0
+- `dev-vcs/gitte` — gitte-0.10.0, gitte-0.10.1
 - `dev-vcs/mercurial` — mercurial-7.1.2-r1
 - `games-emulation/c64-ultimate-toolbox` — c64-ultimate-toolbox-0.0.1_p20260414
 - `games-emulation/retrodebugger` — retrodebugger-0.64.76
