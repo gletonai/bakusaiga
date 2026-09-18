@@ -46,7 +46,7 @@ DEPEND="${RDEPEND}"
 BDEPEND="${PYTHON_DEPS}"
 
 PATCHES=(
-	"${FILESDIR}/${PN}-2.3.3-amdgpu-targets.patch"
+	"${FILESDIR}/${PN}-2.5.1-amdgpu-targets.patch"
 	"${FILESDIR}/${PN}-2.3.3-cuda13-sm70.patch"
 )
 
@@ -67,7 +67,8 @@ src_prepare() {
 	# Don't de-bundle composable_kernel for two reasons:
 	# 1. sci-libs/composable-kernel takes a very long time to compile and oidn only uses a subset of it.
 	# 2. We've run into compilation issues when trying to debundle it. See #955869
-	rm -r external/{cutlass,mkl-dnn} || die
+	# mkl-dnn is no longer bundled in 2.5.x; only remove cutlass if present.
+	rm -r external/cutlass || die
 
 	cmake_src_prepare
 }

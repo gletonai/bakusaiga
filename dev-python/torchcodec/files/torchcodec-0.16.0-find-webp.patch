@@ -1,0 +1,36 @@
+--- a/cmake/Modules/FindWebP.cmake
++++ b/cmake/Modules/FindWebP.cmake
+@@ -0,0 +1,20 @@
++# FindWebP.cmake for systems that ship libwebp via pkg-config without a
++# native CMake config. Creates the WebP::webp and WebP::webpdemux targets
++# that torchcodec expects.
++
++find_package(PkgConfig REQUIRED)
++
++pkg_check_modules(PC_WebP libwebp IMPORTED_TARGET)
++pkg_check_modules(PC_WebPDemux libwebpdemux IMPORTED_TARGET)
++
++include(FindPackageHandleStandardArgs)
++find_package_handle_standard_args(WebP
++    REQUIRED_VARS PC_WebP_FOUND PC_WebPDemux_FOUND)
++
++if(WebP_FOUND AND NOT TARGET WebP::webp)
++    add_library(WebP::webp ALIAS PkgConfig::PC_WebP)
++endif()
++
++if(WebP_FOUND AND NOT TARGET WebP::webpdemux)
++    add_library(WebP::webpdemux ALIAS PkgConfig::PC_WebPDemux)
++endif()
+--- a/src/torchcodec/_core/CMakeLists.txt
++++ b/src/torchcodec/_core/CMakeLists.txt
+@@ -20,6 +20,10 @@
+ find_package(pybind11 REQUIRED)
+ find_package(Torch REQUIRED)
+ find_package(Python3 COMPONENTS Development Interpreter)
++
++# Gentoo does not ship a native WebP CMake config; allow our bundled
++# FindWebP.cmake module (from the package root) to be found.
++list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/Modules")
+ 
+ if(APPLE)
+     # Some CI runners ship a Mono.framework which contains headers for libjpeg,
