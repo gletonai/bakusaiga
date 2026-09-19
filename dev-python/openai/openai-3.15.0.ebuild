@@ -49,15 +49,13 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="datalib"
 
 RDEPEND="
-	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
-	>=dev-python/distro-1.7.0[${PYTHON_USEDEP}]
-	>=dev-python/httpx-0.23.0[${PYTHON_USEDEP}]
-	>=dev-python/jiter-0.10.0[${PYTHON_USEDEP}]
-	>=dev-python/pydantic-1.9.0[${PYTHON_USEDEP}]
+	>=dev-python/anyio-4.10.0[${PYTHON_USEDEP}]
+	>=dev-python/httpx2-2.7.0[${PYTHON_USEDEP}]
+	>=dev-python/jiter-0.16.0[${PYTHON_USEDEP}]
+	>=dev-python/pydantic-1.10.13[${PYTHON_USEDEP}]
 	dev-python/sniffio[${PYTHON_USEDEP}]
-	>=dev-python/tqdm-4.0[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.14[${PYTHON_USEDEP}]
-		datalib? ( dev-python/numpy[${PYTHON_USEDEP}] )
+	datalib? ( dev-python/numpy[${PYTHON_USEDEP}] )
 "
 
 BDEPEND="
