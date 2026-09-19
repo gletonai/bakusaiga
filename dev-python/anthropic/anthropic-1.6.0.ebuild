@@ -50,14 +50,12 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="aiohttp bedrock mcp vertex"
 
 RDEPEND="
-	>=dev-python/anyio-3.5.0[${PYTHON_USEDEP}]
+	>=dev-python/anyio-4.1.0[${PYTHON_USEDEP}]
 	<dev-python/anyio-5[${PYTHON_USEDEP}]
-	>=dev-python/distro-1.7.0[${PYTHON_USEDEP}]
-	<dev-python/distro-2[${PYTHON_USEDEP}]
 	>=dev-python/docstring-parser-0.15[${PYTHON_USEDEP}]
 	<dev-python/docstring-parser-1[${PYTHON_USEDEP}]
-	>=dev-python/httpx-0.25.0[${PYTHON_USEDEP}]
-	<dev-python/httpx-1[${PYTHON_USEDEP}]
+	>=dev-python/httpx2-2.0.0[${PYTHON_USEDEP}]
+	<dev-python/httpx2-3[${PYTHON_USEDEP}]
 	>=dev-python/jiter-0.4.0[${PYTHON_USEDEP}]
 	<dev-python/jiter-1[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-1.9.0[${PYTHON_USEDEP}]
