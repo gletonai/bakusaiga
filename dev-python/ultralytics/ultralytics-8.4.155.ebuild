@@ -16,7 +16,7 @@ SRC_URI="https://github.com/ultralytics/ultralytics/archive/refs/tags/v${PV}.tar
 LICENSE="AGPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="extra"
+IUSE="extra polars"
 
 RDEPEND="
 	>=sci-ml/pytorch-1.8.0[${PYTHON_SINGLE_USEDEP}]
@@ -34,6 +34,7 @@ RDEPEND="
 		>=dev-python/pyyaml-5.3.1[${PYTHON_USEDEP}]
 		>=dev-python/requests-2.23.0[${PYTHON_USEDEP}]
 		>=dev-python/scipy-1.4.1[${PYTHON_USEDEP}]
+		polars? ( >=dev-python/polars-0.20.0[${PYTHON_USEDEP}] )
 		extra? (
 			dev-python/pandas[${PYTHON_USEDEP}]
 			dev-python/seaborn[${PYTHON_USEDEP}]
