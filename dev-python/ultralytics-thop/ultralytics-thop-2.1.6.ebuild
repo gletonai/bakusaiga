@@ -18,6 +18,6 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	dev-python/numpy[${PYTHON_SINGLE_USEDEP}]
+	dev-python/numpy[${PYTHON_USEDEP}]
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 "
