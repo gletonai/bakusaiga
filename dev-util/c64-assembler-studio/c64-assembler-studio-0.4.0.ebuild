@@ -15,11 +15,13 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-RDEPEND="
-	>=virtual/jre-1.8:*
-	dev-util/lttng-ust
-"
+RDEPEND=">=virtual/jre-1.8:*"
 BDEPEND="app-arch/unzip"
+
+# The bundled .NET tracing provider links the legacy liblttng-ust.so.0
+# soname (renamed to .so.1 in lttng-ust>=2.13); it is dlopen'd only for
+# diagnostics tracing, so exclude it from the soname QA check.
+REQUIRES_EXCLUDE="liblttng-ust.so.0"
 
 src_install() {
 	insinto /opt/${PN}
