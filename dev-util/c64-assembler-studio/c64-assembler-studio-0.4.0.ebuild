@@ -13,7 +13,10 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-RDEPEND=">=virtual/jre-1.8:*"
+RDEPEND="
+	>=virtual/jre-1.8:*
+	dev-util/lttng-ust
+"
 BDEPEND="app-arch/unzip"
 
 src_install() {
