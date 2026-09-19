@@ -21,16 +21,19 @@ IUSE="extra"
 RDEPEND="
 	>=sci-ml/pytorch-1.8.0[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/torchvision-0.9.0[${PYTHON_SINGLE_USEDEP}]
-	>=dev-python/ultralytics-thop-2.0.0[${PYTHON_SINGLE_USEDEP}]
-	>=media-libs/opencv-4.6.0[python]
+	>=dev-python/ultralytics-thop-2.1.6[${PYTHON_SINGLE_USEDEP}]
+	>=media-libs/opencv-4.7.0[python]
 	$(python_gen_cond_dep '
-		>=dev-python/numpy-1.23.0[${PYTHON_USEDEP}]
+		>=dev-python/cloudpickle-3.1.1[${PYTHON_USEDEP}]
+		>=dev-python/filelock-3.16.1[${PYTHON_USEDEP}]
 		>=dev-python/matplotlib-3.3.0[${PYTHON_USEDEP}]
+		>=dev-python/numpy-1.23.0[${PYTHON_USEDEP}]
+		>=dev-python/nvidia-ml-py-12.0.0[${PYTHON_USEDEP}]
 		>=dev-python/pillow-7.1.2[${PYTHON_USEDEP}]
+		>=dev-python/psutil-5.8.0[${PYTHON_USEDEP}]
 		>=dev-python/pyyaml-5.3.1[${PYTHON_USEDEP}]
 		>=dev-python/requests-2.23.0[${PYTHON_USEDEP}]
 		>=dev-python/scipy-1.4.1[${PYTHON_USEDEP}]
-		>=dev-python/psutil-5.8.0[${PYTHON_USEDEP}]
 		extra? (
 			dev-python/pandas[${PYTHON_USEDEP}]
 			dev-python/seaborn[${PYTHON_USEDEP}]
