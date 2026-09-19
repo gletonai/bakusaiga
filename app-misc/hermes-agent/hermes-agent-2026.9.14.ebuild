@@ -5,16 +5,16 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_SINGLE_IMPL=1
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..13} )
 inherit distutils-r1
 
 DESCRIPTION="Self-improving AI agent with persistent memory and skills"
 HOMEPAGE="https://hermes-agent.nousresearch.com/ https://github.com/NousResearch/hermes-agent"
 
-MY_TAG="v2026.7.20"
+MY_TAG="v2026.9.14"
 SRC_URI="https://github.com/NousResearch/hermes-agent/archive/refs/tags/${MY_TAG}.tar.gz -> ${P}.tar.gz"
 
-S="${WORKDIR}/hermes-agent-2026.7.20"
+S="${WORKDIR}/hermes-agent-2026.9.14"
 
 LICENSE="MIT"
 SLOT="0"
