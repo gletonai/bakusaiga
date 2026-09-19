@@ -18,18 +18,21 @@ IUSE="hf"
 
 RDEPEND="
 	$(python_gen_cond_dep '
-		dev-python/numexpr[${PYTHON_USEDEP}]
+		dev-python/dill[${PYTHON_USEDEP}]
+		dev-python/jinja2[${PYTHON_USEDEP}]
+		dev-python/more-itertools[${PYTHON_USEDEP}]
 		dev-python/numpy[${PYTHON_USEDEP}]
-		dev-python/pybind11[${PYTHON_USEDEP}]
 		dev-python/pytablewriter[${PYTHON_USEDEP}]
-		dev-python/pyyaml[${PYTHON_USEDEP}]
-		dev-python/regex[${PYTHON_USEDEP}]
-		dev-python/sacremoses[${PYTHON_USEDEP}]
-		dev-python/scikit-learn[${PYTHON_USEDEP}]
+		>=dev-python/rouge-score-0.0.4[${PYTHON_USEDEP}]
+		>=dev-python/sacrebleu-1.5.0[${PYTHON_USEDEP}]
+		>=dev-python/scikit-learn-0.24.1[${PYTHON_USEDEP}]
 		dev-python/sqlitedict[${PYTHON_USEDEP}]
-		dev-python/tqdm[${PYTHON_USEDEP}]
-		dev-python/word2vec[${PYTHON_USEDEP}]
+		>=dev-python/tqdm-4.59.0[${PYTHON_USEDEP}]
+		dev-python/typing-extensions[${PYTHON_USEDEP}]
+		dev-python/word2number[${PYTHON_USEDEP}]
 	')
+	>=sci-ml/datasets-2.16.0[${PYTHON_SINGLE_USEDEP}]
+	>=sci-ml/evaluate-0.4.0[${PYTHON_SINGLE_USEDEP}]
 	hf? (
 		sci-ml/huggingface_hub[${PYTHON_SINGLE_USEDEP}]
 		sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
