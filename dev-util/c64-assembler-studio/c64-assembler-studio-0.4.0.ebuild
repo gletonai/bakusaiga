@@ -3,6 +3,8 @@
 
 EAPI=8
 
+inherit desktop
+
 DESCRIPTION="Cross-platform IDE for C64 assembler with Kick Assembler"
 HOMEPAGE="https://github.com/MihaMarkic/C64-Assembler-Studio"
 SRC_URI="https://github.com/MihaMarkic/C64-Assembler-Studio/releases/download/${PV}/C64AssemblerStudio_selfcontained_${PV//./_}_linux_x64.zip -> ${P}.zip"
@@ -24,4 +26,7 @@ src_install() {
 	doins -r ./*
 	fperms 0755 /opt/${PN}/C64AssemblerStudio
 	dosym /opt/${PN}/C64AssemblerStudio /usr/bin/${PN}
+
+	newicon -s 256 "${FILESDIR}/c64-assembler-studio.png" c64-assembler-studio.png
+	make_desktop_entry "${PN}" "C64 Assembler Studio" c64-assembler-studio "Development;IDE;"
 }
