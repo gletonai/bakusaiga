@@ -90,6 +90,13 @@ distutils_enable_tests pytest
 
 DOCS=( README.md )
 
+src_compile() {
+	# Upstream's setup.py refuses wheel/sdist builds unless HERMES_NIX_BUILD
+	# is set (they distribute via shell installer, Docker or Nix).
+	export HERMES_NIX_BUILD=1
+	distutils-r1_src_compile
+}
+
 python_install_all() {
 	distutils-r1_python_install_all
 
