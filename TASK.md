@@ -58,6 +58,7 @@ K2.7-code is strong but context-hungry. Keep every turn cheap:
 ### 3.2 Manifests and distfiles
 
 - After changing `SRC_URI` or version, regenerate the Manifest with `ebuild <path> manifest` or `repoman manifest`.
+- **Sandbox fallback**: in a sandboxed agent environment `ebuild`/`repoman` are unavailable (see §3.6) — regenerate the Manifest by hand instead.
 - Verify checksums before committing. A missing or stale Manifest is a blocking bug.
 
 ### 3.3 Patches
@@ -76,6 +77,33 @@ K2.7-code is strong but context-hungry. Keep every turn cheap:
 
 - For Rust-based packages, follow the `mercurial` precedent: use `hg-pyo3` not `hg-cpython`, and keep `PYO3` forward-compatible for Python 3.14.
 - For CUDA/toolkit packages, keep Python compatibility aligned with upstream supported versions and current Gentoo profiles.
+
+### 3.6 Sandboxed agent environments
+
+In a sandboxed agent environment (e.g. Claude Code on this box), the portage CLI is **not
+available**: `emerge`, `ebuild`, `pkgdev`, `repoman`, and `sudo` all fail with
+`Permission denied` — the shared `/usr/lib/python-exec/python-exec2` wrapper is a
+0-byte `0400` stub. Direct `/usr/bin/python3.{12,13,14}` binaries still run, and so does
+`python3` (which resolves through the compiled `python-exec2c` dispatcher).
+
+Consequences and how to work around:
+
+- Do **not** attempt `ebuild ... manifest`, `repoman`, or `pkgcheck` — they will fail.
+- To regenerate a Manifest by hand, compute the ebuild's byte size + BLAKE2B + SHA512 with a
+  direct interpreter and edit the `EBUILD` line, e.g.:
+
+  ```bash
+  /usr/bin/python3.13 - <<'EOF'
+  import hashlib
+  data = open("<cat>/<pkg>/<pkg>-<ver>.ebuild", "rb").read()
+  print(len(data))
+  print("BLAKE2B", hashlib.blake2b(data).hexdigest())
+  print("SHA512", hashlib.sha512(data).hexdigest())
+  EOF
+  ```
+
+- The human maintainer must run `emerge` / `pkgcheck` / `repoman` themselves to actually
+  install a change or run QA; surface this in the hand-off rather than silently skipping it.
 
 ---
 
