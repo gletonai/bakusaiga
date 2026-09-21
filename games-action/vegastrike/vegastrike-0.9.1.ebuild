@@ -48,6 +48,8 @@ src_configure() {
 	local mycmakeargs=(
 		-DDATADIR="${EPREFIX}/usr/share/vegastrike"
 		-DPython3_EXECUTABLE="${PYTHON}"
+		-DINSTALL_GTEST=OFF
+		-DUSE_GTEST=OFF
 	)
 	cmake_src_configure
 }
