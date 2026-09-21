@@ -1,0 +1,29 @@
+diff --git a/configure b/configure
+--- a/configure
++++ b/configure
+@@ -6490,10 +6490,10 @@
+     ;;
+ esac
+
+-echo $ac_n "checking for Python version >= $PYTHON_VERSION but not 3.x""... $ac_c" 1>&6
+-echo "configure:6495: checking for Python version >= $PYTHON_VERSION but not 3.x" >&5
++echo $ac_n "checking for Python version >= $PYTHON_VERSION""... $ac_c" 1>&6
++echo "configure:6495: checking for Python version >= $PYTHON_VERSION" >&5
+
+-$PYTHON -c "import sys; sys.exit(sys.version[:3] < sys.argv[1] or sys.version[:2] != '2.')" $PYTHON_VERSION
++$PYTHON -c "import sys; sys.exit(sys.version[:3] < sys.argv[1])" $PYTHON_VERSION
+ _python_res=$?
+
+ if test "$_python_res" != 0; then
+diff --git a/imacro_asm.py b/imacro_asm.py
+--- a/imacro_asm.py
++++ b/imacro_asm.py
+@@ -456,7 +456,7 @@
+ if __name__ == '__main__':
+     import sys
+     if len(sys.argv) != 3:
+-        print "usage: python imacro_asm.py infile.jsasm outfile.c.out"
++        print("usage: python imacro_asm.py infile.jsasm outfile.c.out")
+         sys.exit(1)
+
+     f = open(sys.argv[2], 'w')
