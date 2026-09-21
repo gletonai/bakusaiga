@@ -13,6 +13,10 @@ SRC_URI="https://github.com/vegastrike/Vega-Strike-Engine-Source/archive/refs/ta
 S="${WORKDIR}/Vega-Strike-Engine-Source-${PV}"
 CMAKE_USE_DIR="${S}/engine"
 
+PATCHES=(
+	"${FILESDIR}/${P}-boost-no-system.patch"
+)
+
 LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
