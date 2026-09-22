@@ -7,6 +7,10 @@ PYTHON_COMPAT=( python3_{12,13} )
 
 inherit cmake python-single-r1
 
+# RelWithDebInfo (the cmake.eclass default) makes upstream append -Og -g3,
+# silently overriding the user's -O2; Release gives the intended -O3 build.
+CMAKE_BUILD_TYPE="Release"
+
 DESCRIPTION="Vega Strike: open-source 3D space flight simulator (engine)"
 HOMEPAGE="https://www.vega-strike.org/"
 SRC_URI="https://github.com/vegastrike/Vega-Strike-Engine-Source/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
