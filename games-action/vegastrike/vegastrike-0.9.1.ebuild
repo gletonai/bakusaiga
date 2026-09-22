@@ -45,7 +45,12 @@ pkg_setup() {
 
 src_configure() {
 	export SHORT_SHA="${PV}"
+	# cmake.eclass sets BUILD_SHARED_LIBS=ON, which turns the internal
+	# vegastrike-engine_com / vegastrike-OPcollide convenience libraries into
+	# shared libs; upstream's -fvisibility=hidden then hides their symbols and
+	# the final vegastrike-engine link fails. Upstream expects them static.
 	local mycmakeargs=(
+		-DBUILD_SHARED_LIBS=OFF
 		-DDATADIR="${EPREFIX}/usr/share/vegastrike"
 		-DPython3_EXECUTABLE="${PYTHON}"
 		-DINSTALL_GTEST=OFF
