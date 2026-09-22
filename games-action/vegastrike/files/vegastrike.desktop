@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Vega Strike
+GenericName=3D Space Flight Simulator
+Comment=Open-source 3D space flight simulator
+Exec=vegastrike
+Icon=vegastrike
+Categories=Game;Simulation;
+Keywords=space;flight;simulation;trading;
+Terminal=false

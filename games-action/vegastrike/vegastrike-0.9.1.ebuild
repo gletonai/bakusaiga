@@ -19,6 +19,7 @@ CMAKE_USE_DIR="${S}/engine"
 
 PATCHES=(
 	"${FILESDIR}/${P}-boost-no-system.patch"
+	"${FILESDIR}/${P}-window-icon.patch"
 )
 
 LICENSE="GPL-3"
@@ -61,4 +62,14 @@ src_configure() {
 		-DUSE_GTEST=OFF
 	)
 	cmake_src_configure
+}
+
+src_install() {
+	cmake_src_install
+
+	insinto /usr/share/applications
+	doins "${FILESDIR}/${PN}.desktop"
+
+	insinto /usr/share/pixmaps
+	doins "${FILESDIR}/${PN}.png" "${FILESDIR}/${PN}.bmp"
 }
