@@ -55,8 +55,7 @@ src_prepare() {
 
 	# Switch to the llama.cpp source directory
 	pushd "${llama_src}" > /dev/null || die
-	eapply "${llama_patch_dir}"/*.patch \
-		"${llama_patch_dir}"/models/*.patch
+	eapply "${llama_patch_dir}"/*.patch
 
 	# Remove vendored
 	cmake_comment_add_subdirectory -f vendor stb
