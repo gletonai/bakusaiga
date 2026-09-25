@@ -8,7 +8,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="|| (
-	sys-libs/libsystemd
 	sys-libs/elogind-libsystemd
+	sys-libs/libsystemd
 	sys-apps/systemd
 )"

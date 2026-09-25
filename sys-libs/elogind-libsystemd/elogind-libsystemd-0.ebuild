@@ -12,9 +12,11 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 # Provides libsystemd.so.0 (as a symlink to libelogind.so.0), so it is
-# mutually exclusive with the other libsystemd providers.
+# mutually exclusive with the other libsystemd providers. Binaries may link
+# symbols versioned up to @LIBSYSTEMD_240, so require an elogind tracking
+# systemd >= 240 (elogind skipped 240, hence 241).
 RDEPEND="
-	sys-auth/elogind
+	>=sys-auth/elogind-241
 	!sys-apps/systemd
 	!sys-libs/libsystemd
 "
