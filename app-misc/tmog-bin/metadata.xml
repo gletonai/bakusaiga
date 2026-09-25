@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		TMOG (Task Manager OG) is a native system monitor and task manager by
+		Dave Plummer (Plummers' Software LLC). This package installs the
+		proprietary upstream binary (x86_64 only) and is intentionally never
+		submitted to the GURU overlay.
+	</longdescription>
+</pkgmetadata>

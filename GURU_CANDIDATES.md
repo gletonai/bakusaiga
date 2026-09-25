@@ -78,6 +78,7 @@ These packages already exist in other overlays but might benefit from being in G
 |---|---|
 | `dev-vcs/gitkraken` | Proprietary binary |
 | `media-gfx/weasis-bin` | Proprietary binary |
+| `app-misc/tmog-bin` | Proprietary binary (Plummers' Software LLC) |
 | `games-fps/vkQuake` | Already in GoGoOverlay |
 | `media-video/vkcube` | Trivial Vulkan demo |
 | `app-admin/keepassxc` | Already in main Gentoo tree |

@@ -1,0 +1,74 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit desktop multilib xdg
+
+DESCRIPTION="Native system monitor and task manager (proprietary precompiled binary)"
+HOMEPAGE="https://tmog.org/"
+SRC_URI="https://tmog.org/rtm/downloads/TaskManagerOG-${PV}-linux-x86_64.tar.gz"
+S="${WORKDIR}/TaskManagerOG-${PV}-linux-x86_64"
+
+# Proprietary freeware by Plummers' Software LLC; binary-only, so this
+# package is intentionally never submitted to the GURU overlay.
+LICENSE="all-rights-reserved"
+SLOT="0"
+KEYWORDS="-* ~amd64"
+
+# Binary-only: do not rehost (no redistribution grant) or strip the blob.
+RESTRICT="mirror strip"
+
+IUSE="screensaver"
+
+# The upstream binary hard-links libsystemd.so.0 (ldd shows it as a direct
+# dependency), so sys-apps/systemd-utils provides it on OpenRC without
+# pulling in the systemd init system.
+RDEPEND="
+	dev-qt/qtbase:6
+	dev-qt/qtsvg:6
+	sys-apps/systemd-utils
+	screensaver? ( x11-misc/xscreensaver )
+"
+
+src_install() {
+	dobin bin/tmog-task-manager
+
+	# Upstream .desktop has a [Desktop Action Summon] block and the
+	# reverse-DNS app-id that the metainfo links to, so install it verbatim.
+	domenu share/applications/com.tmog.taskmanager.desktop
+
+	insinto /usr/share/metainfo
+	doins share/metainfo/com.tmog.taskmanager.metainfo.xml
+
+	local size
+	for size in 32x32 48x48 64x64 128x128 256x256 512x512; do
+		insinto "/usr/share/icons/hicolor/${size}/apps"
+		doins "share/icons/hicolor/${size}/apps/tmog-task-manager.png"
+	done
+
+	insinto /usr/share/pixmaps
+	doins share/pixmaps/tmog-task-manager.png
+
+	if use screensaver; then
+		dobin bin/tmog-screensaver bin/tmog-register-screensaver
+
+		# Matches x11-misc/xscreensaver's --with-hackdir
+		exeinto "/usr/$(get_libdir)/misc/xscreensaver"
+		doexe libexec/xscreensaver/tmog-screensaver
+
+		insinto /usr/share/xscreensaver/config
+		doins share/xscreensaver/config/tmog-screensaver.xml
+
+		insinto /usr/share/applications/screensavers
+		doins share/applications/screensavers/tmog-screensaver.desktop
+
+		domenu share/applications/tmog-register-screensaver.desktop
+	fi
+
+	dodoc share/doc/tmog/LICENSE.txt share/doc/tmog/THIRD_PARTY_NOTICES.md
+}
+
+pkg_postinst() {
+	xdg_pkg_postinst
+}
