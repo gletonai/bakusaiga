@@ -1,0 +1,25 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit multilib
+
+DESCRIPTION="Provide standalone libsystemd.so without systemd by linking libelogind.so"
+HOMEPAGE="https://github.com/elogind/elogind"
+
+SLOT="0"
+KEYWORDS="~amd64"
+
+# Provides libsystemd.so.0 (as a symlink to libelogind.so.0), so it is
+# mutually exclusive with the other libsystemd providers.
+RDEPEND="
+	sys-auth/elogind
+	!sys-apps/systemd
+	!sys-libs/libsystemd
+"
+
+src_install() {
+	dosym libelogind.so.0 "/usr/$(get_libdir)/libsystemd.so.0"
+	dosym libsystemd.so.0 "/usr/$(get_libdir)/libsystemd.so"
+}

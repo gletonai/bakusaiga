@@ -15,9 +15,12 @@ LICENSE="LGPL-2.1+"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# Ships the same libsystemd.so.0 as sys-apps/systemd, so the two are
-# mutually exclusive.
-RDEPEND="!sys-apps/systemd"
+# Ships the same libsystemd.so.0 as sys-apps/systemd and
+# sys-libs/elogind-libsystemd, so the three are mutually exclusive.
+RDEPEND="
+	!sys-apps/systemd
+	!sys-libs/elogind-libsystemd
+"
 DEPEND="${RDEPEND}"
 BDEPEND="
 	dev-util/gperf
