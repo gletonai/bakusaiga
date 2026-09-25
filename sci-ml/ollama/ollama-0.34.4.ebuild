@@ -12,7 +12,7 @@ LLAMA_CPP_tag=b11081
 
 SRC_URI="
 	https://github.com/ollama/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
-	https://github.com/gentoo-golang-dist/${PN}/releases/download/v${PV}-rc0/${P}-rc0-deps.tar.xz
+	https://github.com/gentoo-golang-dist/${PN}/releases/download/v${PV}/${P}-deps.tar.xz
 		-> ${P}-deps.tar.xz
 	https://github.com/ggml-org/llama.cpp/archive/refs/tags/${LLAMA_CPP_tag}.tar.gz
 		-> llama.cpp-${LLAMA_CPP_tag}.tar.gz
