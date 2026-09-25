@@ -27,7 +27,7 @@ RDEPEND="
 	dev-qt/qtbase:6
 	dev-qt/qtsvg:6
 	sys-libs/libsystemd
-	screensaver? ( x11-misc/xscreensaver )
+	screensaver? ( || ( x11-misc/xscreensaver mate-extra/mate-screensaver xfce-extra/xfce4-screensaver ) )
 "
 
 src_install() {
@@ -50,7 +50,7 @@ src_install() {
 	doins share/pixmaps/tmog-task-manager.png
 
 	if use screensaver; then
-		dobin bin/tmog-screensaver bin/tmog-register-screensaver
+		dobin bin/tmog-screensaver
 
 		# Matches x11-misc/xscreensaver's --with-hackdir
 		exeinto "/usr/$(get_libdir)/misc/xscreensaver"
@@ -62,7 +62,10 @@ src_install() {
 		insinto /usr/share/applications/screensavers
 		doins share/applications/screensavers/tmog-screensaver.desktop
 
-		domenu share/applications/tmog-register-screensaver.desktop
+		# Hide it from the app launcher menu — it belongs to the screensaver
+		# settings, not the launcher.
+		sed -i '/^OnlyShowIn=/a NoDisplay=true' \
+			"${ED}"/usr/share/applications/screensavers/tmog-screensaver.desktop || die
 	fi
 
 	dodoc share/doc/tmog/LICENSE.txt share/doc/tmog/THIRD_PARTY_NOTICES.md
@@ -70,4 +73,9 @@ src_install() {
 
 pkg_postinst() {
 	xdg_pkg_postinst
+
+	if use screensaver; then
+		einfo "TMOG screensaver installed. Enable it in xscreensaver-settings,"
+		einfo "or in the MATE/XFCE screensaver preferences."
+	fi
 }
