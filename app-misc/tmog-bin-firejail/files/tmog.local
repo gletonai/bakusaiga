@@ -1,0 +1,12 @@
+# Persistent local customizations for tmog.profile
+
+# TMOG is locked down by default: no home access, filtered network.
+# Add per-machine overrides here.
+
+# To persist TMOG settings across runs, whitelist its config dir, e.g.:
+# mkdir ${HOME}/.config/tmog
+# noblacklist ${HOME}/.config/tmog
+# whitelist ${HOME}/.config/tmog
+
+# To also isolate /tmp (if X11/Wayland stays connected on your setup):
+# private-tmp

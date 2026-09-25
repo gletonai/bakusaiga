@@ -1,0 +1,69 @@
+# Firejail profile for tmog-bin (Task Manager TMOG)
+# Description: Sandbox profile for TMOG, a Qt6 GUI system monitor
+#
+# TMOG is a graphical task manager / system monitor that needs:
+# - GUI access (X11/Wayland; GPU via /dev/dri for OpenGL/EGL)
+# - D-Bus session bus (GlobalShortcuts portal for the "Summon" action)
+# - Read access to /proc and /sys (process and system counters)
+# - Filtered network (update checks)
+#
+# SECURITY: Blocks the home directory and restricts network to a netfilter.
+
+# =============================================================================
+# DEVICE / TMP NOTES
+# =============================================================================
+
+# NOTE: no private-dev here — TMOG links libOpenGL/libEGL/libGLX to read GPU
+# usage, so it needs /dev/dri; private-dev would strip the GPU devices.
+#
+# NOTE: no private-tmp either — keeps the X11/Wayland socket reachable so the
+# GUI stays connected. Add it back in tmog.local if you prefer the isolation.
+
+# =============================================================================
+# PERSISTENT LOCAL / GLOBAL OVERRIDES
+# =============================================================================
+
+include tmog.local
+include globals.local
+
+# =============================================================================
+# SECURITY RESTRICTIONS — broad blacklists, then full home lockdown
+# =============================================================================
+
+include disable-common.inc
+include disable-programs.inc
+
+# TMOG has no business reading user files — block the whole home directory.
+blacklist ${HOME}
+
+# =============================================================================
+# SYSTEM MONITORING — keep /proc and /sys readable
+# =============================================================================
+
+# firejail does not hide host processes from the sandbox, and /proc//sys are
+# not blacklisted by default, so the process list and CPU/memory/GPU counters
+# stay complete. Explicit noblacklist documents the intent.
+noblacklist /proc
+noblacklist /sys
+
+# =============================================================================
+# SECURITY HARDENING
+# =============================================================================
+
+caps.drop all
+nodvd
+noinput
+nonewprivs
+noroot
+notv
+nou2f
+protocol unix,inet,inet6
+seccomp
+restrict-namespaces
+
+# Filtered network — update checks only, everything else dropped.
+netfilter /etc/firejail/tmog.netfilter
+
+# Block the system bus; keep the session bus for the GlobalShortcuts portal
+# and Qt platform integration.
+dbus-system none

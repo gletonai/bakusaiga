@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Firejail sandbox profile for Task Manager TMOG. This package installs
+		/etc/firejail/tmog.profile plus local override and netfilter
+		configuration files, with a symlink for the tmog-task-manager binary.
+	</longdescription>
+</pkgmetadata>
