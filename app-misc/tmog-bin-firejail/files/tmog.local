@@ -1,7 +1,0 @@
-# Persistent local customizations for tmog.profile
-
-# TMOG is locked down by default: sensitive home subdirs blacklisted,
-# filtered network. Add per-machine overrides here.
-
-# To also isolate /tmp (if X11/Wayland stays connected on your setup):
-# private-tmp
