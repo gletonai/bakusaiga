@@ -22,12 +22,11 @@ RESTRICT="mirror strip"
 IUSE="screensaver"
 
 # The upstream binary hard-links libsystemd.so.0 (readelf shows it as a
-# direct NEEDED entry). virtual/libsystemd pulls in one of the standalone
-# providers (libsystemd / elogind-libsystemd) or sys-apps/systemd.
+# direct NEEDED entry), provided by the standalone sys-libs/libsystemd.
 RDEPEND="
 	dev-qt/qtbase:6
 	dev-qt/qtsvg:6
-	virtual/libsystemd
+	sys-libs/libsystemd
 	screensaver? ( x11-misc/xscreensaver )
 "
 
