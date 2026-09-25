@@ -4,6 +4,9 @@
 EAPI=8
 
 DESCRIPTION="Virtual for libsystemd.so"
+
+S="${WORKDIR}"
+
 SLOT="0"
 KEYWORDS="~amd64"
 

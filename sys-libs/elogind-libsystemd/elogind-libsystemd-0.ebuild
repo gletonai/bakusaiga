@@ -8,6 +8,8 @@ inherit multilib
 DESCRIPTION="Provide standalone libsystemd.so without systemd by linking libelogind.so"
 HOMEPAGE="https://github.com/elogind/elogind"
 
+S="${WORKDIR}"
+
 SLOT="0"
 KEYWORDS="~amd64"
 
