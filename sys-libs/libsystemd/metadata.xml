@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Standalone build of systemd's libsystemd client library
+		(libsystemd.so.0) for systems that do not run systemd as init. Provides
+		the runtime library needed by binaries that link libsystemd without
+		installing the full sys-apps/systemd package. Mutually exclusive with
+		sys-apps/systemd.
+	</longdescription>
+</pkgmetadata>

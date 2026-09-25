@@ -21,13 +21,13 @@ RESTRICT="mirror strip"
 
 IUSE="screensaver"
 
-# The upstream binary hard-links libsystemd.so.0 (ldd shows it as a direct
-# dependency), so sys-apps/systemd-utils provides it on OpenRC without
-# pulling in the systemd init system.
+# The upstream binary hard-links libsystemd.so.0 (readelf shows it as a
+# direct NEEDED entry). That library is provided by either sys-apps/systemd
+# or the standalone sys-libs/libsystemd (mutually exclusive).
 RDEPEND="
 	dev-qt/qtbase:6
 	dev-qt/qtsvg:6
-	sys-apps/systemd-utils
+	|| ( sys-libs/libsystemd sys-apps/systemd )
 	screensaver? ( x11-misc/xscreensaver )
 "
 
