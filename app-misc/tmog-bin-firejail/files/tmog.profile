@@ -70,7 +70,9 @@ noroot
 notv
 nou2f
 protocol unix,inet,inet6
-seccomp
+# No seccomp: TMOG is a task manager and needs process introspection
+# (ptrace / process_vm_readv / perf_event_open), which the default
+# seccomp filter blocks.
 restrict-namespaces
 
 # Filtered network — update checks only, everything else dropped.
