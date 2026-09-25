@@ -7,7 +7,7 @@
 # - Read access to /proc and /sys (process and system counters)
 # - Filtered network (update checks)
 #
-# SECURITY: Blocks the home directory and restricts network to a netfilter.
+# SECURITY: Blocks sensitive home subdirs and restricts network to a netfilter.
 
 # =============================================================================
 # DEVICE / TMP NOTES
@@ -27,14 +27,26 @@ include tmog.local
 include globals.local
 
 # =============================================================================
-# SECURITY RESTRICTIONS — broad blacklists, then full home lockdown
+# SECURITY RESTRICTIONS — broad blacklists
 # =============================================================================
 
 include disable-common.inc
 include disable-programs.inc
 
-# TMOG has no business reading user files — block the whole home directory.
-blacklist ${HOME}
+# Note: don't blacklist ${HOME} itself — firejail needs it as cwd; the
+# sensitive subdirs are covered by disable-common.inc/disable-programs.inc.
+
+# =============================================================================
+# TMOG CONFIG / DATA — allow the app's own settings to persist
+# =============================================================================
+
+mkdir ${HOME}/.config/TMOG
+noblacklist ${HOME}/.config/TMOG
+whitelist ${HOME}/.config/TMOG
+
+mkdir ${HOME}/.local/share/TMOG
+noblacklist ${HOME}/.local/share/TMOG
+whitelist ${HOME}/.local/share/TMOG
 
 # =============================================================================
 # SYSTEM MONITORING — keep /proc and /sys readable
