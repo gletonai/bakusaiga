@@ -13,7 +13,7 @@ DESCRIPTION="Privacy-respecting metasearch engine"
 HOMEPAGE="https://docs.searxng.org/ https://github.com/searxng/searxng"
 
 MY_PN="searxng"
-MY_PV="05cd77f71b466b7674658429d834a8db3b26811f"
+MY_PV="d4f00d15d4c2b8260124a9039b80bc9c1c26499b"
 SRC_URI="https://github.com/searxng/searxng/archive/${MY_PV}.tar.gz -> ${MY_PN}-${MY_PV}.gh.tar.gz"
 S="${WORKDIR}/searxng-${MY_PV}"
 
@@ -34,11 +34,10 @@ RDEPEND="
 		dev-python/babel[${PYTHON_USEDEP}]
 		dev-python/certifi[${PYTHON_USEDEP}]
 		dev-python/click[${PYTHON_USEDEP}]
-		dev-python/cloudscraper[${PYTHON_USEDEP}]
+		dev-python/curl-cffi[${PYTHON_USEDEP}]
 		dev-python/flask[${PYTHON_USEDEP}]
 		dev-python/flask-babel[${PYTHON_USEDEP}]
-		dev-python/httpx[${PYTHON_USEDEP}]
-		dev-python/httpx-socks[${PYTHON_USEDEP}]
+		dev-python/isodate[${PYTHON_USEDEP}]
 		dev-python/itsdangerous[${PYTHON_USEDEP}]
 		dev-python/jinja2[${PYTHON_USEDEP}]
 		dev-python/lxml[${PYTHON_USEDEP}]
@@ -49,8 +48,6 @@ RDEPEND="
 		dev-python/python-dateutil[${PYTHON_USEDEP}]
 		dev-python/pyyaml[${PYTHON_USEDEP}]
 		dev-python/regex[${PYTHON_USEDEP}]
-		dev-python/requests[${PYTHON_USEDEP}]
-		dev-python/requests-oauthlib[${PYTHON_USEDEP}]
 		dev-python/typer[${PYTHON_USEDEP}]
 		dev-python/typing-extensions[${PYTHON_USEDEP}]
 		dev-python/uvloop[${PYTHON_USEDEP}]
@@ -112,7 +109,7 @@ src_compile() {
 	git config user.email "searxng@localhost" || die
 	git config user.name "SearXNG" || die
 	git add -A || die
-	git commit -q -m "snapshot ${MY_PV}" --date="2026-09-02T14:52:59Z" || die
+	git commit -q -m "snapshot ${MY_PV}" --date="2026-09-12T16:20:51Z" || die
 
 	"${EPYTHON}" -m searx.version freeze || die "Failed to freeze version"
 
@@ -207,11 +204,4 @@ pkg_postinst() {
 	einfo "  systemd: systemctl enable --now searxng"
 	einfo ""
 	einfo "SearXNG will listen on http://127.0.0.1:8888"
-
-	if [[ ${PV} == *9999 ]]; then
-		einfo ""
-		einfo "Note: the live 9999 ebuild tracks upstream master and may require"
-		einfo "additional runtime dependencies not yet packaged in Gentoo."
-		einfo "If startup fails, try the pinned snapshot version instead."
-	fi
 }
