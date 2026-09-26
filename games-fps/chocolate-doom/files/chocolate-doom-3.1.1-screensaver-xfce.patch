@@ -1,0 +1,9 @@
+--- a/src/Doom_Screensaver.desktop.in
++++ b/src/Doom_Screensaver.desktop.in
+@@ -6,5 +6,5 @@
+ StartupNotify=false
+ Terminal=false
+ Type=Application
+-OnlyShowIn=GNOME;MATE;
++OnlyShowIn=GNOME;MATE;XFCE;
+ Categories=Screensaver;
