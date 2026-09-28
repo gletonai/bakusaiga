@@ -26,7 +26,7 @@ RDEPEND="
 	app-text/calibre
 	sse? ( net-libs/nodejs )
 	$(python_gen_cond_dep '
-		dev-python/mcp[${PYTHON_USEDEP}]
+		<dev-python/mcp-2[${PYTHON_USEDEP}]
 		dev-python/python-dateutil[${PYTHON_USEDEP}]
 		dev-python/nltk[nltk_data_tokenizers,${PYTHON_USEDEP}]
 	')
