@@ -18,6 +18,7 @@ S="${WORKDIR}/Vega-Strike-Engine-Source-${PV}"
 CMAKE_USE_DIR="${S}/engine"
 
 PATCHES=(
+	"${FILESDIR}/${P}-aligned-cstdint.patch"
 	"${FILESDIR}/${P}-boost-no-system.patch"
 	"${FILESDIR}/${P}-window-icon.patch"
 )
