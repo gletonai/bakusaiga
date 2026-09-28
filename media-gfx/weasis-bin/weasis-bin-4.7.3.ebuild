@@ -18,10 +18,10 @@ LICENSE="EPL-2.0"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
 
-# Weasis requires JDK 22+; Gentoo only ships 21, 25, 26, 27
+# Weasis requires JDK 22+; use the JDK virtual (openjdk or openjdk-bin, slot >= 25)
 RDEPEND="
 	dev-java/felix-framework:0
-	|| ( dev-java/openjdk-bin:25 dev-java/openjdk-bin:26 dev-java/openjdk-bin:27 )
+	|| ( virtual/jdk:25 virtual/jdk:27 )
 	x11-misc/shared-mime-info
 "
 DEPEND="dev-java/felix-framework:0"
@@ -70,17 +70,12 @@ src_install() {
 		echo '{"URLWhitelist": ["weasis://*"]}' > "${ED}"/${urlwlpath}weasis.json || die
 	done
 
-	# Helper to find the highest installed openjdk-bin >= 25
+	# Helper to resolve the active JDK (slot >= 25) via java-config
 	mkdir -p "${ED}"/opt/weasis/bin || die
 	cat > "${ED}"${WEASIS_JAVA_HELPER} <<'HELPER' || die
 #!/bin/sh
-# Find the highest installed openjdk-bin >= 25
-for v in 27 26 25; do
-	java="/opt/openjdk-bin-${v}/bin/java"
-	[ -x "${java}" ] && echo "${java}" && exit 0
-done
-echo "ERROR: no openjdk-bin >= 25 found" >&2
-exit 1
+# Resolve the active JVM's java executable via java-config
+exec java-config -J
 HELPER
 	fperms a+x ${WEASIS_JAVA_HELPER}
 
