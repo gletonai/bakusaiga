@@ -68,9 +68,8 @@ src_configure() {
 src_install() {
 	cmake_src_install
 
-	insinto /usr/share/applications
-	doins "${FILESDIR}/${PN}.desktop"
-
+	# Window icon referenced by the window-icon patch; the .desktop launcher and
+	# .png icon are installed by vegastrike-data-vsutcs (upstream Assets-Production).
 	insinto /usr/share/pixmaps
-	doins "${FILESDIR}/${PN}.png" "${FILESDIR}/${PN}.bmp"
+	doins "${FILESDIR}/${PN}.bmp"
 }
