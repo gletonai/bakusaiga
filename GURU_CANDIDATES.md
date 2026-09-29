@@ -69,6 +69,7 @@ These packages already exist in other overlays but might benefit from being in G
 | `games-emulation/dosbox-x` | GURU | Verify if our version is newer |
 | `games-util/xone` | GURU | Verify if our version is newer |
 | `dev-python/anthropic` | ha-bleeding-edge | Consider migrating to GURU |
+| `media-gfx/rnote` | stuff | GTK4/libadwaita Rust note-taking app; verify build + deps in main tree |
 | `dev-python/whitenoise` | inode64 | Consider migrating to GURU |
 | `net-wireless/hcxtools` | pentoo | Consider migrating to GURU |
 

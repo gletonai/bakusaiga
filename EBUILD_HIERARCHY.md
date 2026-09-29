@@ -75,6 +75,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `games-fps/vkQuake` — vkQuake-1.35.0
 - `games-util/ProtonUp-Qt` — ProtonUp-Qt-2.15.1
 - `media-gfx/mandel` — mandel-1.0.0
+- `media-gfx/rnote` — rnote-0.14.2
 - `media-gfx/weasis-bin` — weasis-bin-4.7.1, weasis-bin-4.7.3
 - `media-libs/feather-tk` — feather-tk-0.9.0
 - `media-libs/oidn` — oidn-2.3.3-r1, oidn-2.5.1

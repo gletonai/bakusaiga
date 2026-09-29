@@ -27,7 +27,7 @@
 | app-accessibility | 3 | Accessibility tools |
 | media-video | 2 | Video tools |
 | www-client | 2 | Web browser Firejail profiles |
-| media-gfx | 2 | Graphics tools |
+| media-gfx | 3 | Graphics tools |
 | dev-embedded | 1 | Embedded development |
 | dev-libs | 1 | Development libraries |
 | dev-qt | 1 | Qt development |
@@ -269,11 +269,12 @@
 
 ---
 
-### media-gfx (2)
+### media-gfx (3)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
 | mandel | 1.0.0 | — |
+| rnote | 0.14.2 | `>=gui-libs/gtk-4.18:4`, `>=gui-libs/libadwaita-1.7:1`, `>=dev-libs/glib-2.76:2`, `media-libs/alsa-lib`, `>=x11-libs/cairo-1.18[glib]`, `>=x11-libs/pango-1.50` |
 | weasis-bin | 4.7.0 | — |
 
 ### media-libs (8) — Graphics/Media Stack with Internal Dependencies
