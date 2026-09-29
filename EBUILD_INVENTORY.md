@@ -254,11 +254,10 @@
 | c64-ultimate-toolbox | 0.0.1_p20260414 | — |
 | retrodebugger | 0.64.76 | — |
 
-### games-fps (2)
+### games-fps (1)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
-| gzdoom | 4.14.2 | `media-libs/libsdl2[gles2?,opengl,vulkan?]`, `media-libs/libvpx:=`, `media-libs/openal`, `media-libs/zmusic`, `gtk? ( x11-libs/gtk+:3 )` |
 | vkQuake | 1.34.1 | `virtual/pkgconfig` |
 
 ### games-util (2)

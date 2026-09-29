@@ -72,7 +72,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-vcs/mercurial` — mercurial-7.1.2-r1
 - `games-emulation/c64-ultimate-toolbox` — c64-ultimate-toolbox-0.0.1_p20260414
 - `games-emulation/retrodebugger` — retrodebugger-0.64.76
-- `games-fps/gzdoom` — gzdoom-4.14.2
 - `games-fps/vkQuake` — vkQuake-1.35.0
 - `games-util/ProtonUp-Qt` — ProtonUp-Qt-2.15.1
 - `media-gfx/mandel` — mandel-1.0.0
