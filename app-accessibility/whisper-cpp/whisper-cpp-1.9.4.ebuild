@@ -23,17 +23,17 @@ S="${WORKDIR}/${MyP}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="blas cuda +examples ffmpeg hip opencl sdl2 system-ggml vulkan"
+IUSE="blas cuda +examples ffmpeg opencl rocm sdl2 system-ggml vulkan"
 
 DEPEND="
 	blas? ( sci-libs/openblas )
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	ffmpeg? ( media-video/ffmpeg:= )
-	hip? ( sci-libs/hipBLAS:= )
+	rocm? ( sci-libs/hipBLAS:= )
 	opencl? ( virtual/opencl )
 	sdl2? ( media-libs/libsdl2:= )
 	system-ggml? (
-		sci-ml/ggml:=[backend-dl,blas?,cuda?,hip?,opencl?,vulkan?]
+		sci-ml/ggml:=[cuda?,rocm?,vulkan?]
 	)
 	vulkan? ( dev-util/vulkan-headers )
 "
@@ -41,11 +41,11 @@ RDEPEND="
 	blas? ( sci-libs/openblas )
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	ffmpeg? ( media-video/ffmpeg:= )
-	hip? ( sci-libs/hipBLAS:= )
+	rocm? ( sci-libs/hipBLAS:= )
 	opencl? ( dev-libs/opencl-icd-loader )
 	sdl2? ( media-libs/libsdl2:= )
 	system-ggml? (
-		sci-ml/ggml:=[backend-dl,blas?,cuda?,hip?,opencl?,vulkan?]
+		sci-ml/ggml:=[cuda?,rocm?,vulkan?]
 	)
 	vulkan? ( media-libs/vulkan-loader )
 "
@@ -65,7 +65,7 @@ src_configure() {
 	)
 
 	if use system-ggml; then
-		# Backends are provided at runtime by sci-ml/ggml via backend_dl.
+		# Backends are provided by the system sci-ml/ggml.
 		# Do not pass GGML_* backend flags to the bundled (skipped) ggml build.
 		mycmakeargs+=(
 			-DGGML_BLAS=OFF
@@ -79,7 +79,7 @@ src_configure() {
 			-DCMAKE_POSITION_INDEPENDENT_CODE=ON
 			-DGGML_BLAS=$(usex blas)
 			-DGGML_CUDA=$(usex cuda)
-			-DGGML_HIP=$(usex hip)
+			-DGGML_HIP=$(usex rocm)
 			-DGGML_OPENCL=$(usex opencl)
 			-DGGML_VULKAN=$(usex vulkan)
 		)

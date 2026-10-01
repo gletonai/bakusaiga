@@ -10,7 +10,7 @@
 		<flag name="cuda">Enable NVIDIA CUDA GPU acceleration</flag>
 		<flag name="examples">Build and install example applications (whisper-cli, whisper-server, etc.)</flag>
 		<flag name="ffmpeg">Enable FFmpeg audio input support</flag>
-		<flag name="hip">Build a HIP (ROCm) backend</flag>
+		<flag name="rocm">Build a ROCm backend</flag>
 		<flag name="opencl">Enable OpenCL GPU acceleration</flag>
 		<flag name="sdl2">Build example applications that use media-libs/libsdl2</flag>
 		<flag name="system-ggml">Use the system-wide sci-ml/ggml library instead of the bundled copy (experimental)</flag>
