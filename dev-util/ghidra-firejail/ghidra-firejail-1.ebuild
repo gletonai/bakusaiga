@@ -25,6 +25,7 @@ src_install() {
 	newins "${FILESDIR}/ghidra.local" "ghidra.local"
 	newins "${FILESDIR}/ghidra.netfilter" "ghidra.netfilter"
 	dosym ghidra.profile /etc/firejail/ghidra-headless.profile
+	dosym ghidra.profile /etc/firejail/ghidra-pyghidra.profile
 }
 
 pkg_postinst() {
