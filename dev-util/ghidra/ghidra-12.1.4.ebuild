@@ -724,7 +724,11 @@ ghidra_z3_libdir() {
 # Replace a jar shipped inside Ghidra with a symlink to the packaged copy.
 # <packaged jar> <jar as installed under /usr/share/ghidra>
 ghidra_dedup() {
-	[[ -f ${ED}${2} ]] || return 0
+	# The paths carry the versions Ghidra bundles, so a bump upstream invalidates them.
+	# Fail rather than quietly leaving a duplicate behind.
+	[[ -f ${ED}${2} ]] ||
+		die "ghidra_dedup: ${2} is not in this installation; update the path"
+
 	rm -f "${ED}${2}" || die
 	dosym "${EPREFIX}${1}" "${2}"
 }
@@ -768,7 +772,7 @@ src_install() {
 		/usr/share/ghidra/Ghidra/Features/BSim/lib/h2-2.2.220.jar
 
 	ghidra_dedup /usr/share/flatlaf/flatlaf-3.5.4.jar \
-		/usr/share/ghidra/Framework/Gui/lib/flatlaf-3.5.4.jar
+		/usr/share/ghidra/Ghidra/Framework/Gui/lib/flatlaf-3.5.4.jar
 
 	if use z3; then
 		local z3so=/usr/share/ghidra/Ghidra/Extensions/SymbolicSummaryZ3/os/linux_x86_64
