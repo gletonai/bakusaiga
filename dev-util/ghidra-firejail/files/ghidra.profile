@@ -25,7 +25,6 @@ whitelist ${HOME}/Downloads
 read-only ${HOME}/Downloads
 noblacklist ${HOME}/Projects/ghidra
 whitelist ${HOME}/Projects/ghidra
-mkdir ${HOME}/.config/ghidra
 noblacklist ${HOME}/.config/ghidra
 whitelist ${HOME}/.config/ghidra
 
