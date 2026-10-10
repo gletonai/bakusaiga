@@ -72,6 +72,14 @@ inherit edo
 
 : "${GHIDRA_EXT_GRADLE_SLOT:=9.7.0}"
 
+# @ECLASS_VARIABLE: GHIDRA_EXT_DISTDIR
+# @PRE_INHERIT
+# @DESCRIPTION:
+# Where buildExtension leaves its archive, relative to S. Upstream's own
+# buildExtension task writes to dist/, but an extension with a hand-written one may
+# differ; ghidra-mcp uses build/distributions.
+: "${GHIDRA_EXT_DISTDIR:=dist}"
+
 [[ -n ${GHIDRA_EXT_PV} ]] ||
 	die "${ECLASS}: GHIDRA_EXT_PV is not set"
 
@@ -95,7 +103,7 @@ ghidra-extension_src_prepare() {
 	debug-print-function ${FUNCNAME} "$@"
 
 	default
-	rm -rf dist || die
+	rm -rf "${GHIDRA_EXT_DISTDIR}" || die
 }
 
 # @FUNCTION: ghidra-extension_src_compile
@@ -136,8 +144,9 @@ ghidra-extension_src_compile() {
 ghidra-extension_src_install() {
 	debug-print-function ${FUNCNAME} "$@"
 
-	local zips=( dist/*.zip )
-	[[ -f ${zips[0]} ]] || die "${ECLASS}: no extension archive produced in ${PWD}/dist"
+	local zips=( "${GHIDRA_EXT_DISTDIR}"/*.zip )
+	[[ -f ${zips[0]} ]] ||
+		die "${ECLASS}: no extension archive produced in ${PWD}/${GHIDRA_EXT_DISTDIR}"
 
 	insinto /usr/share/ghidra/Ghidra/Extensions
 	unzip -q -o "${zips[0]}" -d "${ED}/usr/share/ghidra/Ghidra/Extensions" || die
