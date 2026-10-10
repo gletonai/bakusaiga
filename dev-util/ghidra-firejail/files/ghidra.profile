@@ -17,8 +17,12 @@ include disable-programs.inc
 # elsewhere on the filesystem stay readable, /tmp is private (private-tmp below), and a sample
 # that lives in the home has to be under Downloads or Projects/ghidra. Whitelisting the
 # nested path mounts the tmpfs on ~/Projects, so its other entries are hidden too.
+# Visible so a sample can be analysed where it landed, but read-only: a tool whose job is
+# parsing hostile input has no business writing into Downloads. claude.profile does the same
+# for shell rc files. Drop these three lines if you would rather not see it at all.
 noblacklist ${HOME}/Downloads
 whitelist ${HOME}/Downloads
+read-only ${HOME}/Downloads
 noblacklist ${HOME}/Projects/ghidra
 whitelist ${HOME}/Projects/ghidra
 mkdir ${HOME}/.config/ghidra
