@@ -32,6 +32,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/dirtyjson` — dirtyjson-1.0.8
 - `dev-python/ghidrecomp` — ghidrecomp-0.5.9
 - `dev-python/ghidriff` — ghidriff-1.0.0
+- `dev-python/ghidra-mcp-bridge` — ghidra-mcp-bridge-6.0.0
 - `dev-python/durationpy` — durationpy-0.10, durationpy-0.11
 - `dev-python/grep-ast` — grep-ast-0.9.0
 - `dev-python/hydra-core` — hydra-core-1.3.2
@@ -65,6 +66,9 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/wassima` — wassima-2.1.1, wassima-2.1.4
 - `dev-qt/qt-creator` — qt-creator-20.0.0
 - `dev-util/claude-code-firejail` — claude-code-firejail-1
+- `dev-util/ghidra-mcp`
+  - `dev-util/ghidra`
+  - `dev-python/ghidra-mcp-bridge` (the MCP client side, not a package dependency)
 - `dev-util/codex-firejail` — codex-firejail-1
 
 - `dev-util/ghidra-emotionengine-reloaded` — ghidra-emotionengine-reloaded-2.1.38
@@ -75,6 +79,9 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/ghidra-nativeaot` — ghidra-nativeaot-1.1.0
 - `dev-util/ghidra-superfx` — ghidra-superfx-0.3.2
 - `dev-util/ghidra-switch-loader` — ghidra-switch-loader-1.6.1_p20260921
+- `dev-util/ghidra-mcp` — ghidra-mcp-6.0.0
+- `dev-util/recoverjumptable` — recoverjumptable-0_p20260716
+- `dev-util/ghidra-retro-machines` — ghidra-retro-machines-0_p20261010
 - `dev-util/kernelshark` — kernelshark-2.4.0-r1
 - `dev-util/kickassembler` — kickassembler-5.25
 - `dev-util/kimi-code` — kimi-code-0.43.1
@@ -167,7 +174,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/mdutils` — mdutils-1.6.0 → consumed by: `dev-python/ghidriff`
 - `dev-python/pyghidra` — pyghidra-3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
 - `dev-util/claude-code` — claude-code-2.1.263 → consumed by: `dev-util/claude-code-firejail`
-- `dev-util/ghidra` — ghidra-12.1.4 → consumed by: `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`
+- `dev-util/ghidra` — ghidra-12.1.4 → consumed by: `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-retro-machines`, `dev-util/recoverjumptable`
 - `media-libs/lunasvg` — lunasvg-3.5.0 → consumed by: `media-libs/feather-tk`
 - `media-libs/opensubdiv` — opensubdiv-3.6.1 → consumed by: `media-libs/openusd`
 - `media-libs/openusd` — openusd-26.05 → consumed by: `media-libs/tlrender`

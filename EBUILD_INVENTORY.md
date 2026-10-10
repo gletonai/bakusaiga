@@ -12,13 +12,13 @@
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| dev-python | 92 | Python packages (ML/AI, web, utilities, Ghidra tooling) |
+| dev-python | 94 | Python packages (ML/AI, web, utilities, Ghidra tooling) |
 | sci-ml | 16 | Core ML/AI stack (ggml, ollama, temporary caffe2-drop / pytorch typo-fix copies, etc.) |
 | app-misc | 8 | Miscellaneous applications |
 | acct-group | 6 | System group definitions |
 | acct-user | 6 | System user definitions |
 | media-libs | 8 | Media/graphics libraries |
-| dev-util | 17 | Development tools, incl. Ghidra and its extensions |
+| dev-util | 20 | Development tools, incl. Ghidra and its extensions |
 | dev-vcs | 3 | Version control |
 | games-emulation | 2 | Emulation tools |
 | games-fps | 2 | FPS games |
@@ -114,7 +114,7 @@ jar once and both packages share it.
 
 ---
 
-### dev-python (92) — Largest Category
+### dev-python (94) — Largest Category
 
 #### Core ML/AI Stack (Internal Cross-Reference Dependencies)
 
@@ -231,6 +231,8 @@ jar once and both packages share it.
 | mdutils | 1.6.0 | — |
 | **ghidriff** | 1.0.0 | `>=dev-python/pyghidra-2.0.0`, `=dev-python/mdutils-1.6.0` |
 | **ghidrecomp** | 0.5.9 | `>=dev-python/pyghidra-2.2.1` |
+| **ghidra-mcp-bridge** | 6.0.0 | `>=dev-python/mcp-1.28.1`, `<dev-python/mcp-2`, `dev-python/pydantic` |
+| **il2cpp-ghidrah** | 0.2.0 | `>=dev-util/ghidra-12.0`; also needs TurboHeader, Il2CppDumper and Cpp2IL at runtime |
 
 `pyghidra` bridges CPython to Ghidra's Java API; `ghidriff` and `ghidrecomp` are the
 command-line tools built on it (binary diffing, bulk decompilation), and `mdutils` exists
@@ -248,7 +250,7 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 
 ---
 
-### dev-util (17)
+### dev-util (20)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
@@ -269,6 +271,9 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 | **kimi-code** | 0.43.1 | `net-libs/nodejs` (24.15+, `[npm]`, `[corepack]`), `RESTRICT="network-sandbox"` for `pnpm install` |
 | relaunch64 | 3.3.7 | — |
 | **rz-ghidra** | 0.9.0 | `=dev-util/rizin-0.9*:=`, `dev-libs/pugixml`, `virtual/zlib:=`, `>=dev-util/cutter-2.5` (`cutter`) |
+| **ghidra-mcp** | 6.0.0 | `~dev-util/ghidra-12.1.4`; source build with its own `buildExtension` task, writing to `build/distributions` |
+| **ghidra-retro-machines** | 0_p20261010 | `~dev-util/ghidra-12.1.4`; commit pin, `snakeyaml` via `GRADLE_DEPS` |
+| **recoverjumptable** | 0_p20260716 | `~dev-util/ghidra-12.1.4`; upstream script wrapped in a minimal extension |
 
 The extensions build with `eclass/ghidra-extension.eclass` against an installed `dev-util/ghidra`
 and install into its `Ghidra/Extensions`; the dependency is pinned exactly because Ghidra does not
