@@ -64,10 +64,20 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-qt/qt-creator` — qt-creator-20.0.0
 - `dev-util/claude-code-firejail` — claude-code-firejail-1
 - `dev-util/codex-firejail` — codex-firejail-1
+
+- `dev-util/ghidra-emotionengine-reloaded` — ghidra-emotionengine-reloaded-2.1.38
+- `dev-util/ghidra-frida-hook-gen` — ghidra-frida-hook-gen-2026.09.03
+- `dev-util/ghidra-gamecube-loader` — ghidra-gamecube-loader-1.3.1
+- `dev-util/ghidra-golang-analyzer` — ghidra-golang-analyzer-1.4.0
+- `dev-util/ghidra-lx-loader` — ghidra-lx-loader-12.0.1
+- `dev-util/ghidra-nativeaot` — ghidra-nativeaot-1.1.0
+- `dev-util/ghidra-superfx` — ghidra-superfx-0.3.2
+- `dev-util/ghidra-switch-loader` — ghidra-switch-loader-1.6.1_p20260921
 - `dev-util/kernelshark` — kernelshark-2.4.0-r1
 - `dev-util/kickassembler` — kickassembler-5.25
 - `dev-util/kimi-code` — kimi-code-0.43.1
 - `dev-util/relaunch64` — relaunch64-3.3.7
+- `dev-util/rz-ghidra` — rz-ghidra-0.9.0
 - `dev-vcs/gitte` — gitte-0.10.0, gitte-0.10.1
 - `dev-vcs/mercurial` — mercurial-7.1.2-r1
 - `games-emulation/c64-ultimate-toolbox` — c64-ultimate-toolbox-0.0.1_p20260414
@@ -110,6 +120,9 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-user/searxng` — searxng-0 → consumed by: `net-misc/searxng`
 - `app-misc/hermes-agent` — hermes-agent-2026.7.20, hermes-agent-2026.9.14 → consumed by: `app-misc/hermes-agent-firejail`
 - `dev-java/appframework` — appframework-1.0.3 → consumed by: `dev-util/relaunch64`
+- `dev-java/flatlaf` — flatlaf-3.5.4 → consumed by: `dev-util/ghidra`
+- `dev-java/h2` — h2-2.2.220 → consumed by: `dev-util/ghidra` (`bsim`)
+- `dev-java/jython` — jython-2.7.4 → consumed by: `dev-util/ghidra` (`jython`)
 - `dev-java/swing-worker` — swing-worker-1.1 → consumed by: `dev-java/appframework`
 - `dev-libs/libvalkey` — libvalkey-0.4.0 → consumed by: `dev-python/libvalkey`
 - `dev-python/annoy` — annoy-1.17.3 → consumed by: `dev-python/pacmap`
@@ -149,6 +162,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/whitenoise` — whitenoise-6.12.0 → consumed by: `net-misc/searxng`
 - `dev-python/word2vec` — word2vec-0.11.1 → consumed by: `dev-python/lm-eval`
 - `dev-util/claude-code` — claude-code-2.1.263 → consumed by: `dev-util/claude-code-firejail`
+- `dev-util/ghidra` — ghidra-12.1.4 → consumed by: `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`
 - `media-libs/lunasvg` — lunasvg-3.5.0 → consumed by: `media-libs/feather-tk`
 - `media-libs/opensubdiv` — opensubdiv-3.6.1 → consumed by: `media-libs/openusd`
 - `media-libs/openusd` — openusd-26.05 → consumed by: `media-libs/tlrender`
@@ -246,6 +260,18 @@ Overlay-internal dependency trees rooted at each master.  Only dependencies that
 ### `dev-util/claude-code-firejail`
 
 - `dev-util/claude-code`
+
+### `dev-util/ghidra-*` (the extension family)
+
+Each extension builds with `eclass/ghidra-extension.eclass` against an installed
+`dev-util/ghidra`, which is itself built with `eclass/gradle.eclass`. Ghidra uses the
+packaged runtimes instead of shipping its own copies of them.
+
+- `dev-util/ghidra`
+  - `dev-java/flatlaf`
+  - `dev-java/h2` (`bsim`)
+  - `dev-java/jython` (`jython`)
+  - `sci-mathematics/z3[java]` (`z3`)
 
 ### `dev-util/relaunch64`
 

@@ -35,6 +35,7 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | `dev-vcs/gitte` | `dev-vcs` | GTK4/libadwaita Git client for GNOME | Verify full build on amd64 |
 | `net-misc/searxng` | `net-misc` | Privacy metasearch engine | Now tracks `net-misc/searxng` in ::guru (2026-08-01); keep local enhanced variant |
 | `sci-ml/torchaudio` | `sci-ml` | PyTorch audio toolkit | Verify torch ecosystem deps |
+| `dev-util/ghidra` | `dev-util` | Software reverse engineering framework (source build) | 1. Depends on `eclass/gradle.eclass` being submitted alongside it, since that is what serves its several hundred Maven artifacts offline<br>2. Upstream publishes no source release asset, so the source is a GitHub tag archive<br>3. `USE=z3` additionally needs `sci-mathematics/z3[java]` |
 
 ## Needs cleanup before submission
 
@@ -48,6 +49,8 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | `dev-python/sentence-transformers` | `dev-python` | Sentence embeddings library | Heavy ML dep stack; verify all are in tree |
 | `media-libs/openusd` | `media-libs` | Pixar Universal Scene Description | Complex build system; verify all deps in tree |
 | `app-misc/openclaw` | `app-misc` | Multi-channel AI assistant and agent gateway | 1. `npm install` at build time requires `RESTRICT="network-sandbox"`; needs vendored `node_modules` or offline dependency resolution before GURU<br>2. Build uses Corepack-provided npm via `net-libs/nodejs[corepack]`<br>3. Native npm packages (`koffi`, `tree-sitter`, `sqlite-vec`, `playwright-core`, etc.) need system-library verification<br>4. Aggregate dependency licenses for bundled runtime |
+| `dev-util/ghidra-*` (8 extensions) | `dev-util` | Ghidra loaders and analyzers, built with `eclass/ghidra-extension.eclass` | Blocked on `dev-util/ghidra` landing first; `ghidra-golang-analyzer` also needs a Ghidra built with `bsim`. Five further extensions were left unpackaged entirely because upstream grants no licence |
+| `dev-java/flatlaf`, `dev-java/h2`, `dev-java/jython` | `dev-java` | Runtimes pinned to the versions Ghidra declares | Only meaningful alongside `dev-util/ghidra`, and each pins an older version than other overlays carry (jython 2.7.4 vs pentoo's 2.7.5), so GURU would likely prefer the dedup dropped rather than a second version |
 | `dev-util/kimi-code` | `dev-util` | Moonshot AI command-line coding agent (source build) | 1. `pnpm install` at build time requires `RESTRICT="network-sandbox"`; needs vendored `node_modules` or offline dependency resolution before GURU<br>2. Build uses Corepack-provided pnpm via `net-libs/nodejs[corepack]`<br>3. Native optional dependencies (`node-pty`, `@mariozechner/clipboard`) need verification |
 
 ## Borrowed from other overlays (update/verify before submitting)
@@ -66,6 +69,7 @@ These packages already exist in other overlays but might benefit from being in G
 | `dev-python/steam` | GURU | Verify if our version is newer |
 | `dev-python/tiktoken` | GURU | Verify if our version is newer |
 | `dev-util/codex` | GURU | Verify if our version is newer |
+| `dev-util/rz-ghidra` | GURU | GURU carries 0.8.0, ours is 0.9.0; prefer GURU's unless the newer version is wanted |
 | `games-emulation/dosbox-x` | GURU | Verify if our version is newer |
 | `games-util/xone` | GURU | Verify if our version is newer |
 | `dev-python/anthropic` | ha-bleeding-edge | Consider migrating to GURU |
@@ -120,4 +124,4 @@ Before filing a bug at https://bugs.gentoo.org/:
 
 ---
 
-*Last updated: 2026-05-02*
+*Last updated: 2026-10-10*

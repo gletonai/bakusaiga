@@ -18,12 +18,12 @@
 | acct-group | 6 | System group definitions |
 | acct-user | 6 | System user definitions |
 | media-libs | 8 | Media/graphics libraries |
-| dev-util | 6 | Development utilities |
+| dev-util | 17 | Development tools, incl. Ghidra and its extensions |
 | dev-vcs | 3 | Version control |
 | games-emulation | 2 | Emulation tools |
 | games-fps | 2 | FPS games |
 | games-util | 2 | Game utilities |
-| dev-java | 2 | Java libraries |
+| dev-java | 5 | Java libraries |
 | app-accessibility | 3 | Accessibility tools |
 | media-video | 2 | Video tools |
 | www-client | 2 | Web browser Firejail profiles |
@@ -92,12 +92,19 @@
 |---------|---------|--------------|
 | cc65 | 2.19 | — |
 
-### dev-java (2)
+### dev-java (5)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
 | appframework | 1.0.3 | — |
+| **flatlaf** | 3.5.4 | `dev-util/ghidra` uses it instead of bundling; `|| ( virtual/jre:* virtual/jdk:* )` |
+| **h2** | 2.2.220 | as `flatlaf` (`bsim`) |
+| **jython** | 2.7.4 | as `flatlaf` (`jython`) |
 | swing-worker | 1.1 | — |
+
+The three in bold exist only so `dev-util/ghidra` need not bundle those runtimes. Each names
+its distfile the way `eclass/gradle.eclass` renames Maven artifacts, so portage fetches the
+jar once and both packages share it.
 
 ### dev-libs (1)
 
@@ -223,17 +230,31 @@
 
 ---
 
-### dev-util (7)
+### dev-util (17)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
 | **claude-code** | 2.1.263 | `sys-apps/ripgrep` |
 | claude-code-firejail | 1 | `sys-apps/firejail`, `dev-util/claude-code` |
 | codex-firejail | 1 | `sys-apps/firejail`, `dev-util/codex` |
+| **ghidra** | 12.1.4 | `dev-java/flatlaf`, `dev-java/jython` (`jython`), `dev-java/h2` (`bsim`), `sci-mathematics/z3[java]` (`z3`); Gradle offline via `eclass/gradle.eclass` |
+| ghidra-emotionengine-reloaded | 2.1.38 | `~dev-util/ghidra-12.1.4` |
+| ghidra-frida-hook-gen | 2026.09.03 | `~dev-util/ghidra-12.1.4` |
+| ghidra-gamecube-loader | 1.3.1 | `~dev-util/ghidra-12.1.4`; `files/drop-git-rev-parse.patch`; `org.lz4:lz4-java` via `GRADLE_DEPS` |
+| ghidra-golang-analyzer | 1.4.0 | `~dev-util/ghidra-12.1.4[bsim]` (needs a Ghidra built with `bsim`) |
+| ghidra-lx-loader | 12.0.1 | `~dev-util/ghidra-12.1.4` |
+| ghidra-nativeaot | 1.1.0 | `~dev-util/ghidra-12.1.4` |
+| ghidra-superfx | 0.3.2 | `~dev-util/ghidra-12.1.4`; SLEIGH-only module, no Gradle build |
+| ghidra-switch-loader | 1.6.1_p20260921 | `~dev-util/ghidra-12.1.4`; `files/drop-git-rev-parse.patch`; lz4-java, zstd-jni, commons-primitives via `GRADLE_DEPS` |
 | kernelshark | 2.4.0-r1 | — |
 | kickassembler | 5.25 | — |
 | **kimi-code** | 0.43.1 | `net-libs/nodejs` (24.15+, `[npm]`, `[corepack]`), `RESTRICT="network-sandbox"` for `pnpm install` |
 | relaunch64 | 3.3.7 | — |
+| **rz-ghidra** | 0.9.0 | `=dev-util/rizin-0.9*:=`, `dev-libs/pugixml`, `virtual/zlib:=`, `>=dev-util/cutter-2.5` (`cutter`) |
+
+The extensions build with `eclass/ghidra-extension.eclass` against an installed `dev-util/ghidra`
+and install into its `Ghidra/Extensions`; the dependency is pinned exactly because Ghidra does not
+enforce the version match at load time.
 
 ---
 
