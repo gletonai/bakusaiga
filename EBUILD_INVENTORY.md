@@ -12,7 +12,7 @@
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| dev-python | 87 | Python packages (ML/AI, web, utilities) |
+| dev-python | 92 | Python packages (ML/AI, web, utilities, Ghidra tooling) |
 | sci-ml | 16 | Core ML/AI stack (ggml, ollama, temporary caffe2-drop / pytorch typo-fix copies, etc.) |
 | app-misc | 8 | Miscellaneous applications |
 | acct-group | 6 | System group definitions |
@@ -114,7 +114,7 @@ jar once and both packages share it.
 
 ---
 
-### dev-python (87) — Largest Category
+### dev-python (92) — Largest Category
 
 #### Core ML/AI Stack (Internal Cross-Reference Dependencies)
 
@@ -219,6 +219,24 @@ jar once and both packages share it.
 | wassima | 2.1.1 |
 | whitenoise | 6.12.0 |
 | word2vec | 0.11.1 |
+
+---
+
+#### Ghidra Tooling (5 packages)
+
+| Package | Version | Internal Deps |
+|---------|---------|---------------|
+| **jpype** | 1.5.2 | `virtual/jdk` |
+| **pyghidra** | 3.1.0 | `=dev-python/jpype-1.5.2`, `dev-python/packaging`, `>=dev-util/ghidra-12.0` |
+| mdutils | 1.6.0 | — |
+| **ghidriff** | 1.0.0 | `>=dev-python/pyghidra-2.0.0`, `=dev-python/mdutils-1.6.0` |
+| **ghidrecomp** | 0.5.9 | `>=dev-python/pyghidra-2.2.1` |
+
+`pyghidra` bridges CPython to Ghidra's Java API; `ghidriff` and `ghidrecomp` are the
+command-line tools built on it (binary diffing, bulk decompilation), and `mdutils` exists
+only as `ghidriff`'s Markdown renderer. `jpype` is pinned to the 1.5.2 that `pyghidra`
+requires — also the version Ghidra itself ships jpype1 wheels for, where ::guru carries
+1.6.0.
 
 ---
 

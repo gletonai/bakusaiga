@@ -30,6 +30,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/ctranslate2` — ctranslate2-4.7.2
 - `dev-python/dataclasses-json` — dataclasses-json-0.6.7
 - `dev-python/dirtyjson` — dirtyjson-1.0.8
+- `dev-python/ghidrecomp` — ghidrecomp-0.5.9
+- `dev-python/ghidriff` — ghidriff-1.0.0
 - `dev-python/durationpy` — durationpy-0.10, durationpy-0.11
 - `dev-python/grep-ast` — grep-ast-0.9.0
 - `dev-python/hydra-core` — hydra-core-1.3.2
@@ -161,6 +163,9 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/typing-inspect` — typing-inspect-0.9.0 → consumed by: `dev-python/dataclasses-json`
 - `dev-python/whitenoise` — whitenoise-6.12.0 → consumed by: `net-misc/searxng`
 - `dev-python/word2vec` — word2vec-0.11.1 → consumed by: `dev-python/lm-eval`
+- `dev-python/jpype` — jpype-1.5.2 → consumed by: `dev-python/pyghidra`
+- `dev-python/mdutils` — mdutils-1.6.0 → consumed by: `dev-python/ghidriff`
+- `dev-python/pyghidra` — pyghidra-3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
 - `dev-util/claude-code` — claude-code-2.1.263 → consumed by: `dev-util/claude-code-firejail`
 - `dev-util/ghidra` — ghidra-12.1.4 → consumed by: `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`
 - `media-libs/lunasvg` — lunasvg-3.5.0 → consumed by: `media-libs/feather-tk`
@@ -256,6 +261,17 @@ Overlay-internal dependency trees rooted at each master.  Only dependencies that
 ### `dev-python/ultralytics-thop`
 
 - `sci-ml/pytorch`
+
+### `dev-python/ghidriff` and `dev-python/ghidrecomp`
+
+Both drive Ghidra headless through `pyghidra`, which needs a Ghidra install and the jpype
+version that Ghidra's PyGhidra is built against.
+
+- `dev-python/pyghidra`
+  - `dev-python/jpype`
+  - `dev-python/packaging`
+  - `dev-util/ghidra`
+- `dev-python/mdutils` (`ghidriff` only)
 
 ### `dev-util/claude-code-firejail`
 
