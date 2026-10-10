@@ -12,13 +12,13 @@
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| dev-python | 94 | Python packages (ML/AI, web, utilities, Ghidra tooling) |
+| dev-python | 86 | Python packages (ML/AI, web, utilities, Ghidra tooling) |
 | sci-ml | 16 | Core ML/AI stack (ggml, ollama, temporary caffe2-drop / pytorch typo-fix copies, etc.) |
 | app-misc | 8 | Miscellaneous applications |
 | acct-group | 6 | System group definitions |
 | acct-user | 6 | System user definitions |
 | media-libs | 8 | Media/graphics libraries |
-| dev-util | 20 | Development tools, incl. Ghidra and its extensions |
+| dev-util | 21 | Development tools, incl. Ghidra and its extensions |
 | dev-vcs | 3 | Version control |
 | games-emulation | 2 | Emulation tools |
 | games-fps | 2 | FPS games |
@@ -114,7 +114,7 @@ jar once and both packages share it.
 
 ---
 
-### dev-python (94) — Largest Category
+### dev-python (86) — Largest Category
 
 #### Core ML/AI Stack (Internal Cross-Reference Dependencies)
 
@@ -250,7 +250,7 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 
 ---
 
-### dev-util (20)
+### dev-util (21)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
