@@ -15,10 +15,13 @@ noblacklist ${HOME}/Projects/ghidra
 include disable-common.inc
 include disable-programs.inc
 
-# A sample to analyse can live anywhere, so reading stays open, but only
-# ~/Projects/ghidra is writable; disable-common.inc still hides the sensitive paths.
+# A sample to analyse can live anywhere, so reading stays open; writes go to Ghidra's own
+# settings and project directories, and disable-common.inc still hides the sensitive paths.
+# read-write under ~/.config did not take effect there, so the settings directory is carved
+# out of the read-only home with firejail's own idiom instead - see firefox.profile, which
+# does the same for ~/.mozilla.
 read-only ${HOME}
-read-write ${HOME}/.config/ghidra
+ignore read-only ${HOME}/.config/ghidra
 read-write ${HOME}/Projects/ghidra
 
 caps.drop all
