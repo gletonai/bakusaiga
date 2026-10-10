@@ -15,11 +15,12 @@ include disable-programs.inc
 # The home directory is a tmpfs with only the paths below visible, so Ghidra can neither read
 # nor write anything else in it - the same shape dev-util/claude-code-firejail uses. Samples
 # elsewhere on the filesystem stay readable, /tmp is private (private-tmp below), and a sample
-# that lives in the home has to be under Downloads or Projects.
+# that lives in the home has to be under Downloads or Projects/ghidra. Whitelisting the
+# nested path mounts the tmpfs on ~/Projects, so its other entries are hidden too.
 noblacklist ${HOME}/Downloads
 whitelist ${HOME}/Downloads
-noblacklist ${HOME}/Projects
-whitelist ${HOME}/Projects
+noblacklist ${HOME}/Projects/ghidra
+whitelist ${HOME}/Projects/ghidra
 mkdir ${HOME}/.config/ghidra
 noblacklist ${HOME}/.config/ghidra
 whitelist ${HOME}/.config/ghidra
