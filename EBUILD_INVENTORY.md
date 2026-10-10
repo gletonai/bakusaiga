@@ -332,7 +332,7 @@ enforce the version match at load time.
 | **plutovg** | 1.3.3 | — |
 | **tlrender** | 0.18.0 | `dev-libs/imath:=`, `dev-cpp/nlohmann_json`, `sys-libs/zlib`, `sys-libs/minizip-ng:=`, `>=media-libs/opentimelineio-0.15:=`, **`>=media-libs/feather-tk-0.9.0[sdl2?,sdl3?]`**, `opencolorio? ( media-libs/opencolorio )`, `sdl2? ( media-libs/libsdl2 )`, `sdl3? ( media-libs/libsdl3 )`, `jpeg? ( media-libs/libjpeg-turbo )`, `tiff? ( media-libs/tiff )`, `png? ( media-libs/libpng )`, `openexr? ( media-libs/openexr )`, `ffmpeg? ( media-video/ffmpeg )`, `openimageio? ( media-libs/openimageio )`, **`openusd? ( media-libs/openusd )`**, `python? ( dev-python/pybind11 )` |
 | **vkdevicechooser** | 1.0 | **`media-libs/vulkan-loader`** |
-| **vulkan-loader** | 1.4.341.0 | `~dev-util/vulkan-headers-${PV}`, `wayland? ( dev-libs/wayland )`, `X? ( x11-base/xorg-proto, x11-libs/libX11, x11-libs/libXrandr )` |
+| **vulkan-loader** | 1.4.363.0 | `~dev-util/vulkan-headers-${PV}`, `wayland? ( dev-libs/wayland )`, `X? ( x11-base/xorg-proto, x11-libs/libX11, x11-libs/libXrandr )` |
 
 ---
 

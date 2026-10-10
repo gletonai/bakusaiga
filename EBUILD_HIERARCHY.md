@@ -178,7 +178,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/lunasvg` — lunasvg-3.5.0 → consumed by: `media-libs/feather-tk`
 - `media-libs/opensubdiv` — opensubdiv-3.6.1 → consumed by: `media-libs/openusd`
 - `media-libs/openusd` — openusd-26.05 → consumed by: `media-libs/tlrender`
-- `media-libs/vulkan-loader` — vulkan-loader-1.4.341.0, vulkan-loader-1.4.350.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`, `sci-ml/ggml`
+- `media-libs/vulkan-loader` — vulkan-loader-1.4.357.0, vulkan-loader-1.4.363.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`, `sci-ml/ggml`
 - `net-libs/usockets` — usockets-0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `sci-ml/accelerate` — accelerate-1.13.0-r1 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — bitsandbytes-0.49.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
