@@ -24,3 +24,10 @@ RDEPEND="
 	<dev-python/mcp-2[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2[${PYTHON_USEDEP}]
 "
+
+pkg_postinst() {
+	elog "The bridge only speaks MCP: it drives a Ghidra instance running the GhidraMCP"
+	elog "extension, which this overlay provides as dev-util/ghidra-mcp. The two are not"
+	elog "package dependencies, because the bridge can drive an instance on another"
+	elog "machine, so install that too if you want it local."
+}
