@@ -1,0 +1,22 @@
+--- a/build.gradle
++++ b/build.gradle
+@@ -35,16 +35,9 @@
+ //----------------------END "DO NOT MODIFY" SECTION-------------------------------
+ 
+ def getGitHash = {
+-    def stdout = new ByteArrayOutputStream()
+-    exec {
+-        if (System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('windows')) {
+-            commandLine 'cmd', '/c', 'git', 'rev-parse', '--short', 'HEAD'
+-        } else {
+-            commandLine 'git', 'rev-parse', '--short', 'HEAD'
+-        }
+-        standardOutput = stdout
+-    }
+-    return stdout.toString().trim()
++    // A source archive carries no git metadata, and the hash only ever names the
++    // output archive, so return a fixed marker instead of shelling out to git.
++    return 'nogit'
+ }
+ 
+ repositories {
