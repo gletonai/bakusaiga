@@ -1,0 +1,9 @@
+DEFINED_PHASES=compile install postinst
+DESCRIPTION=Firejail sandbox profile confining Ghidra to one directory
+EAPI=8
+HOMEPAGE=https://ghidra-sre.org
+KEYWORDS=~amd64
+LICENSE=GPL-2
+RDEPEND=sys-apps/firejail ~dev-util/ghidra-12.1.4
+SLOT=0
+_md5_=f109dc2c3b340d8a8727c3c18e80b357

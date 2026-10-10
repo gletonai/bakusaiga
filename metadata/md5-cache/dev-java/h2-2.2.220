@@ -1,0 +1,10 @@
+DEFINED_PHASES=install unpack
+DESCRIPTION=Java SQL database, embedded and server modes
+EAPI=8
+HOMEPAGE=https://h2database.com/
+KEYWORDS=~amd64
+LICENSE=MPL-2.0
+RDEPEND=|| ( virtual/jre:* virtual/jdk:* )
+SLOT=0
+SRC_URI=https://repo1.maven.org/maven2/com/h2database/h2/2.2.220/h2-2.2.220.jar -> com.h2database-h2-2.2.220.jar
+_md5_=37a7507f71bf9a2a679c8ae9ca17ed74

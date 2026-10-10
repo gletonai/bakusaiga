@@ -1,0 +1,13 @@
+BDEPEND=~dev-util/ghidra-12.1.4 app-arch/unzip dev-java/gradle-bin:9.7.0
+DEFINED_PHASES=compile install prepare
+DESCRIPTION=Ghidra support for the PlayStation 2 Emotion Engine
+EAPI=8
+HOMEPAGE=https://github.com/chaoticgd/ghidra-emotionengine-reloaded
+INHERIT=ghidra-extension
+KEYWORDS=~amd64
+LICENSE=Apache-2.0
+RDEPEND=~dev-util/ghidra-12.1.4
+SLOT=0
+SRC_URI=https://github.com/chaoticgd/ghidra-emotionengine-reloaded/archive/refs/tags/v2.1.38.tar.gz -> ghidra-emotionengine-reloaded-2.1.38.tar.gz
+_eclasses_=edo	e472083829a6e7ff43a197cf536728a2	edob	357e125b8c5cad0deccb625e537ea831	ghidra-extension	1c4b574d9dd041cebb45e3e3402a5678
+_md5_=8a8bee9e64144a6af95c6057803f6197
