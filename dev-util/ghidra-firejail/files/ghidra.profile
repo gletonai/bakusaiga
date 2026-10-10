@@ -9,20 +9,20 @@ include globals.local
 # to a path under the home: Ghidra then rejects it as not absolute. Its settings therefore
 # stay in ~/.config/ghidra, which is permitted below. Anyone who wants them under
 # ~/Projects/ghidra instead can symlink ~/.config/ghidra to ~/Projects/ghidra/config.
-noblacklist ${HOME}/.config/ghidra
-noblacklist ${HOME}/Projects/ghidra
-
 include disable-common.inc
 include disable-programs.inc
 
-# A sample to analyse can live anywhere, so reading stays open; writes go to Ghidra's own
-# settings and project directories, and disable-common.inc still hides the sensitive paths.
-# read-write under ~/.config did not take effect there, so the settings directory is carved
-# out of the read-only home with firejail's own idiom instead - see firefox.profile, which
-# does the same for ~/.mozilla.
-read-only ${HOME}
-ignore read-only ${HOME}/.config/ghidra
-read-write ${HOME}/Projects/ghidra
+# The home directory is a tmpfs with only the paths below visible, so Ghidra can neither read
+# nor write anything else in it - the same shape dev-util/claude-code-firejail uses. Samples
+# elsewhere on the filesystem stay readable, /tmp is private (private-tmp below), and a sample
+# that lives in the home has to be under Downloads or Projects.
+noblacklist ${HOME}/Downloads
+whitelist ${HOME}/Downloads
+noblacklist ${HOME}/Projects
+whitelist ${HOME}/Projects
+mkdir ${HOME}/.config/ghidra
+noblacklist ${HOME}/.config/ghidra
+whitelist ${HOME}/.config/ghidra
 
 caps.drop all
 netfilter

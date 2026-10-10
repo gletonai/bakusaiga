@@ -31,7 +31,8 @@ src_install() {
 pkg_postinst() {
 	einfo "Firejail profile for Ghidra installed."
 	einfo "  Run 'firejail ghidra' to start a sandboxed session."
-	einfo "  Ghidra may only write under ~/Projects/ghidra, so projects must live there;"
-	einfo "  samples can be read from anywhere. Network access is denied outright."
+	einfo "  The home directory is a tmpfs: only ~/Downloads, ~/Projects and ~/.config/ghidra"
+	einfo "  are visible, so a project or sample inside the home must live under one of those."
+	einfo "  Samples elsewhere on the filesystem are readable. Network access is denied."
 	einfo "  Edit /etc/firejail/ghidra.local for local overrides."
 }
