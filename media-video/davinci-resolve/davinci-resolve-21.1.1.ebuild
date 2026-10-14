@@ -167,6 +167,14 @@ src_install() {
 	dodir "${RESOLVE_DIR}" || die
 	cp -a "${MY_PAYLOAD}"/. "${d}"/ || die
 
+	# That cp -a copies the source directory's own mode onto the destination as well, and
+	# the AppImage extractor creates squashfs-root 0700, unsquashfs having that as its
+	# default. Left alone the installed tree is untraversable, and every launcher in
+	# /usr/bin is dead for anyone but root while still looking correct. post_install.sh
+	# closes with a chmod 0755 on the install directory for the same reason. Everything
+	# below it comes out of the archive and is already 0755, so this is the only one.
+	fperms 0755 "${RESOLVE_DIR}" || die
+
 	# The payload marks 31 files 0444 and the panel libraries 0555. A read-only
 	# root-owned tree loads fine, but Resolve writes into LUT and easyDCP, and the aux
 	# binaries below get rewritten, so grant the owner write access. u+rwX leaves every
