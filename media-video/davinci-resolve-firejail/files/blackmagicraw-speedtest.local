@@ -1,7 +1,14 @@
 # Persistent local customizations for blackmagicraw-speedtest.profile.
-
-# Nothing here should need changing. If you keep benchmarking clips of your own somewhere
-# outside the application tree, they are readable already; the only reason to add
-# anything is if you want to pin one down as read-only for clarity:
+#
+# Nothing here should need changing. The benchmark reads the clip that ships beside it and
+# the CUDA cache in ~/.nv, and writes nothing, so its home holds ~/.nv and nothing else.
+#
+# If you keep benchmarking clips of your own somewhere, whitelist that directory and the
+# benchmark can be pointed at them:
+#
 #noblacklist ${HOME}/Videos/benchmarks
+#whitelist ${HOME}/Videos/benchmarks
 #read-only ${HOME}/Videos/benchmarks
+#
+# A clip on removable media needs no line at all: /media, /mnt and /run/media are already
+# whitelisted read-only, and they sit outside the home.

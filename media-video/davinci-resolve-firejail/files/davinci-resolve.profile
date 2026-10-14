@@ -12,13 +12,6 @@ include globals.local
 # open a browser to reach the Blackmagic site.
 include disable-common.inc
 
-# Note on whitelist: this profile deliberately does not use it for anything under the
-# home directory. Whitelisting a path inside $HOME makes firejail swap the whole home
-# out for a tmpfs with only the whitelisted entries visible, which would hide the
-# projects and footage the application exists to work on. Media is restricted with
-# read-only and read-write instead, which enforces the same policy and leaves the rest
-# of the home alone.
-
 # --- GPU, display and CUDA ---------------------------------------------------
 # Resolve is little without the GPU: CUDA for compute, GL for the interface.
 ignore no3d
@@ -31,11 +24,6 @@ whitelist /dev/nvidiactl
 
 noblacklist /dev/dri
 noblacklist /dev/nvidia*
-
-# CUDA keeps its JIT and device caches here. Without this the driver recompiles its
-# kernels on every start, which is exactly the kind of slowdown a sandbox gets blamed
-# for.
-noblacklist ${HOME}/.nv
 
 # --- Audio (Fairlight) ------------------------------------------------------
 noblacklist /dev/snd
@@ -50,18 +38,56 @@ whitelist /opt/davinci-resolve
 noblacklist /var/BlackmagicDesign
 whitelist /var/BlackmagicDesign
 
-# --- Media ------------------------------------------------------------------
-# Read-only, plus one writable project directory. Resolve writes sidecar files and a
-# "Resolve Data" folder next to footage, so anything it should be able to write to has
-# to live under resolve-projects; footage you only read can sit anywhere else.
+# --- The home directory -----------------------------------------------------
+# Whitelisting anything inside $HOME is what makes firejail replace the whole home with a
+# temporary filesystem, so from here on Resolve sees the paths below and nothing else of
+# yours: no browser profiles, no documents, no keyrings beyond what disable-common.inc
+# already takes away. That is the point, and the cost is that footage kept outside these
+# directories is invisible - a line of its own in davinci-resolve.local brings any path
+# back. This is the shape dev-util/ghidra-firejail uses.
+#
+# Everything below is a real directory bind-mounted into that temporary home, so the
+# contents are the ones on disk.
+#
+# Footage, read-only. Media is something to read; the one place Resolve may write is
+# resolve-projects. ~/Videos is assumed to exist, since whitelisting a directory that is
+# not there mounts nothing and the application would only recreate it inside the temporary
+# home - a home without one has no writable media directory at all, so add a mkdir line
+# here or point resolve-projects somewhere that does exist.
 noblacklist ${HOME}/Videos
+whitelist ${HOME}/Videos
 read-only ${HOME}/Videos
 
+# Audio, for Fairlight, read-only for the same reason.
+noblacklist ${HOME}/Music
+whitelist ${HOME}/Music
+read-only ${HOME}/Music
+
+# Projects, renders, sidecar files and "Resolve Data" folders: the only writable place.
 noblacklist ${HOME}/Videos/resolve-projects
+whitelist ${HOME}/Videos/resolve-projects
 read-write ${HOME}/Videos/resolve-projects
 
-# Removable and network media, read-only. Comment out any you would rather Resolve
-# could not see at all.
+# Configs, logs and project databases. script.getlogs.v4 in the payload names this as the
+# application support directory, and BMD_RESOLVE_SUPPORT_DIR, BMD_RESOLVE_CONFIG_DIR and
+# BMD_RESOLVE_LOGS_DIRS can move it. mkdir creates it in the real home if it is not there,
+# which matters because whitelisting a path that does not exist would leave the sandbox
+# with nowhere to keep its settings.
+noblacklist ${HOME}/.local/share/DaVinciResolve
+mkdir ${HOME}/.local/share/DaVinciResolve
+whitelist ${HOME}/.local/share/DaVinciResolve
+
+# CUDA's JIT and device caches. Without this the driver recompiles its kernels on every
+# start, which is exactly the kind of slowdown a sandbox gets blamed for.
+noblacklist ${HOME}/.nv
+whitelist ${HOME}/.nv
+
+# --- Removable and network media --------------------------------------------
+# Outside the home, so the temporary home does not touch them, and read-only as the media
+# above is. Deliberately read-only rather than whitelisted: whitelisting privitises the top
+# directory of the path, so whitelisting /run/media would put a temporary filesystem over
+# /run and take the display, audio and session sockets with it. Nothing blacklists these in
+# the first place, so read-only is both sufficient and the form upstream profiles use.
 noblacklist /media
 read-only /media
 
@@ -70,13 +96,6 @@ read-only /mnt
 
 noblacklist /run/media
 read-only /run/media
-
-# --- User data --------------------------------------------------------------
-# Configs, logs and project databases. script.getlogs.v4 documents ~/.local/share/
-# DaVinciResolve as the application support directory, and BMD_RESOLVE_SUPPORT_DIR,
-# BMD_RESOLVE_CONFIG_DIR and BMD_RESOLVE_LOGS_DIRS can move it.
-noblacklist ${HOME}/.local/share/DaVinciResolve
-mkdir ${HOME}/.local/share/DaVinciResolve
 
 # --- Desktop integration ----------------------------------------------------
 # xdg-desktop-portal, for the file chooser and for open-with.
@@ -88,6 +107,7 @@ dbus-user.talk org.freedesktop.portal.OpenURI
 
 noblacklist ${HOME}/.config/mimeapps.list
 mkfile ${HOME}/.config/mimeapps.list
+whitelist ${HOME}/.config/mimeapps.list
 
 # --- Hardening --------------------------------------------------------------
 caps.drop all

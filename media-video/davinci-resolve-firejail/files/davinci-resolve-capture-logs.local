@@ -1,14 +1,26 @@
 # Persistent local customizations for davinci-resolve-capture-logs.profile.
+#
+# The script collects Resolve's logs into ~/.local/share/DaVinciResolve/log_archive and
+# writes the finished archive beside them, in
+#   ~/.local/share/DaVinciResolve/logs/
+# That directory is whitelisted, so the archive is there to find afterwards. The vendor's
+# version of the script prefers ~/Desktop when that directory exists, which is why the
+# archive lands in the logs directory here instead - the Desktop is not whitelisted, since
+# collecting logs is no reason to hand a vendor script the contents of it. To get the
+# vendor's behaviour, uncomment these two lines:
+#
+#noblacklist ${HOME}/Desktop
+#whitelist ${HOME}/Desktop
 
-# The script packages logs and leaves the archive in the directory it ran from. If you
-# start it from the menu that is the home directory, which is writable; if you would
-# rather it always landed somewhere specific, run it from a shell in that directory or
-# add the location here.
-
-# Logs that Resolve has already rotated out live under the shared data directory, and
-# some installations put more of them in /var/log:
+# The script also looks for system logs, which disable-common.inc keeps out of sight, so
+# the archive will be missing /var/log/messages, the Xorg logs and /etc/X11. That is worth
+# knowing before sending one to Blackmagic support, and worth reopening when you do:
 #noblacklist /var/log
 #whitelist /var/log
+#read-only /var/log
+#noblacklist /etc/X11
+#whitelist /etc/X11
+#read-only /etc/X11
 
-# It has no need of the network beyond what it writes:
+# It has no need of the network:
 #netfilter

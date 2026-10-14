@@ -8,13 +8,18 @@ include globals.local
 include disable-common.inc
 
 # This one configures Blackmagic control surfaces, which means it is the profile in this
-# package that needs raw device access rather than less of it. It needs no media, no
-# audio and no CUDA, so everything else stays shut.
+# package that needs raw device access rather than less of it. It needs no media, no audio,
+# no CUDA and nothing out of your home, so everything else stays shut.
+
+# --- The home directory -----------------------------------------------------
+# There is no home path worth whitelisting here, so the temporary filesystem is asked for
+# outright rather than as a side effect of a whitelist. A configuration tool for a piece of
+# hardware has no business reading your documents.
+private
 
 # --- Panels and keyboards ---------------------------------------------------
-# The surfaces are USB devices, and the keyboard variants also expose a hidraw node.
-# The udev rules that make them writable come with USE=panels on
-# media-video/davinci-resolve.
+# The surfaces are USB devices, and the keyboard variants also expose a hidraw node. The
+# udev rules that make them writable come with USE=panels on media-video/davinci-resolve.
 noblacklist /dev/hidraw*
 whitelist /dev/hidraw*
 

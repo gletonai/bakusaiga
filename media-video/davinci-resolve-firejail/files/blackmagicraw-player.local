@@ -1,11 +1,19 @@
 # Persistent local customizations for blackmagicraw-player.profile.
+#
+# The profile gives the player a temporary home holding only ~/Videos, ~/Music, ~/.nv and
+# the removable media it already whitelists, because whitelisting anything inside $HOME is
+# what reduces the home to a temporary filesystem. A clip handed to it from the file
+# manager has to live somewhere visible, so that is the line to add for footage kept
+# anywhere else:
+#
+#noblacklist ${HOME}/Documents
+#whitelist ${HOME}/Documents
+#read-only ${HOME}/Documents
 
-# The player only reads clips, so there is little to widen. Uncomment to stop it
-# reaching the network, which it has no reason to need:
-#netfilter
-
-# Panels and the Speed Editor are visible to this application only if their raw input
-# devices are restored:
+# Panels and the Speed Editor, if you want them visible to the player:
 #ignore noinput
 #noblacklist /dev/hidraw*
 #whitelist /dev/hidraw*
+
+# It has no reason to reach the network:
+#netfilter
