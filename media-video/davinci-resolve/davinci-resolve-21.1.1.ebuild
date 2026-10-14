@@ -203,8 +203,13 @@ tree_owner_fixup() {
 
 	fperms 0777 "${RESOLVE_DIR}/LUT" || die
 
+	# keepdir and not dodir. Portage does not install a directory it finds empty, so a
+	# dodir'd one never appears at all - a first install run confirmed it, .license and
+	# easyDCP missing from the package's own file list while a keepdir'd sibling was
+	# recorded with its .keep. keepdir leaves a .keep file behind, which is harmless in
+	# both directories.
 	for d in .license easyDCP; do
-		dodir "${RESOLVE_DIR}/${d}" || die
+		keepdir "${RESOLVE_DIR}/${d}" || die
 		fperms 0777 "${RESOLVE_DIR}/${d}" || die
 	done
 
