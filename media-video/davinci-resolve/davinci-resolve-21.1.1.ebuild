@@ -31,7 +31,14 @@ IUSE="cuda opencl panels"
 # bindist: same, and the tree is prebuilt vendor code.
 # strip: 14 GiB of signed binaries, and stripping them is a waste of I/O.
 RESTRICT="fetch mirror bindist strip test"
-QA_PREBUILT="/opt/davinci-resolve/*"
+# Paths relative to /, without the leading slash, as portage records them. The two panel
+# libraries and the lib/ of runtime pieces beside them are only installed with USE=panels.
+QA_PREBUILT="
+	opt/davinci-resolve/*
+	usr/lib*/libDaVinciPanelAPI.so
+	usr/lib*/libFairlightPanelAPI.so
+	usr/lib*/lib/*
+"
 
 # The tree is 14 GiB installed, and unpacking peaks at the 3.82 GiB extracted AppImage
 # with the .run still alongside it, so the build needs roughly twice the installed size.
@@ -177,14 +184,21 @@ src_install() {
 	fi
 }
 
-# The vendor installer chowns these to the user who ran it, so Resolve can write there.
-# A package cannot know that user, and post_install.sh creates its own data directory
-# 0777 for the same reason, so world-writable is the faithful translation. easyDCP and
-# LUT already exist in the payload; .license does not.
+# post_install.sh mkdirs easyDCP, LUT and .license 0775 and then chowns them to the
+# installing user, so Resolve can write there. A package has no user to chown to, and the
+# same script creates its own data directory 0777 for the same reason, so world-writable
+# is the faithful translation. Only LUT is in the payload - there is a libs/easyDCP
+# directory, which is the Fraunhofer SDK's data and not this - so the other two have to
+# be made rather than chmodded.
 tree_owner_fixup() {
-	dodir "${RESOLVE_DIR}/.license" || die
-	fperms 0777 "${RESOLVE_DIR}/.license" || die
-	fperms 0777 "${RESOLVE_DIR}/LUT" "${RESOLVE_DIR}/easyDCP" || die
+	local d
+
+	fperms 0777 "${RESOLVE_DIR}/LUT" || die
+
+	for d in .license easyDCP; do
+		dodir "${RESOLVE_DIR}/${d}" || die
+		fperms 0777 "${RESOLVE_DIR}/${d}" || die
+	done
 
 	keepdir "/var/BlackmagicDesign/DaVinci Resolve" || die
 	fperms 0777 "/var/BlackmagicDesign/DaVinci Resolve" || die
@@ -221,10 +235,18 @@ install_launchers() {
 		[[ -f ${d}/${f} ]] || continue
 
 		cur=$(patchelf --print-rpath "${d}/${f}") || die "patchelf failed on ${f}"
-		if [[ ${cur} != *"${RESOLVE_DIR}/libs"* ]]; then
-			patchelf --force-rpath --set-rpath "${cur}:${RESOLVE_DIR}/libs" \
-				"${d}/${f}" || die "patchelf failed on ${f}"
+		[[ ${cur} == *"${RESOLVE_DIR}/libs"* ]] && continue
+
+		# Nothing to keep must not turn into a leading colon: an empty entry in an
+		# rpath list means the current directory, which is no place to look for a
+		# library to load.
+		if [[ -z ${cur} ]]; then
+			cur="${RESOLVE_DIR}/libs"
+		else
+			cur="${cur}:${RESOLVE_DIR}/libs"
 		fi
+		patchelf --force-rpath --set-rpath "${cur}" "${d}/${f}" \
+			|| die "patchelf failed on ${f}"
 	done
 }
 
@@ -334,7 +356,11 @@ install_icons() {
 # chmods any attached devices; this ebuild does neither, so create that group yourself
 # if you want the panels to be group-accessible rather than world-writable.
 install_panels() {
-	local d=$1 tmp="${WORKDIR}/dvpanel" libdir=/usr/lib64
+	local d=$1 tmp="${WORKDIR}/dvpanel"
+	local libdir=/usr/lib64
+
+	# post_install.sh falls back to /usr/lib for distributions that do not use lib64.
+	[[ -e ${EROOT}/usr/lib64 ]] || libdir=/usr/lib
 
 	[[ -f ${d}/share/panels/dvpanel-framework-linux-x86_64.tgz ]] || return 0
 
