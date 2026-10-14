@@ -1,0 +1,370 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# Blackmagic ship no source and no .deb. The Linux download is a zip containing a
+# type-2 AppImage, i.e. an ELF header glued to a squashfs, so there is nothing to
+# build: this ebuild unpacks the AppImage and installs the tree to /opt/davinci-resolve.
+#
+# Everything below that looks like installer behaviour is taken from the vendor's own
+# scripts/post_install.sh inside the payload, which is the authoritative description of
+# what a DaVinci Resolve install is. Where this file diverges it says so and why.
+#
+# The download is behind a registration form, so it cannot be fetched automatically.
+
+EAPI=8
+
+inherit check-reqs desktop xdg-utils
+
+DESCRIPTION="Editing, visual effects, colour correction and audio post production"
+HOMEPAGE="https://www.blackmagicdesign.com/products/davinciresolve"
+SRC_URI="DaVinci_Resolve_${PV}_Linux.zip"
+S="${WORKDIR}"
+
+# The vendor licence file exists in ::gentoo as "all-rights-reserved".
+LICENSE="all-rights-reserved"
+SLOT="0"
+KEYWORDS="-* ~amd64"
+IUSE="panels video_cards_amdgpu video_cards_intel video_cards_nvidia"
+
+# fetch: the download needs a registration form.
+# mirror: the vendor forbids redistribution.
+# bindist: same, and the tree is prebuilt vendor code.
+# strip: 14 GiB of signed binaries, and stripping them is a waste of I/O.
+RESTRICT="fetch mirror bindist strip test"
+QA_PREBUILT="/opt/davinci-resolve/*"
+
+# The tree is 14 GiB installed, and unpacking peaks at the 3.82 GiB extracted AppImage
+# with the .run still alongside it, so the build needs roughly twice the installed size.
+CHECKREQS_DISK_BUILD="20G"
+
+RESOLVE_DIR="/opt/davinci-resolve"
+
+# --appimage-extract always writes to squashfs-root in the working directory.
+MY_PAYLOAD="${WORKDIR}/squashfs-root"
+
+BDEPEND="
+	app-arch/unzip
+	dev-util/patchelf
+"
+
+# The union of three separate sets, because checking only one would be wrong. The
+# payload ships 120 of bin/resolve's 138 DT_NEEDED libraries, including its own libc++
+# and a complete CUDA 12.8, and the three sources of what it does NOT ship are:
+#
+#   - bin/resolve itself: the X11, GL, lzma, udev, uuid and OpenCL libraries.
+#   - libs/plugins/platforms/libqxcb.so, the Qt xcb platform plugin: the xcb-util,
+#     xkbcommon, fontconfig and freetype libraries.
+#   - libraries the auxiliary applications load, above all
+#     libQt6WebEngineCore.so.6 in the Control Panels Setup, which additionally needs
+#     alsa, nss, nspr, expat, drm, xkbfile and Xi. Missing any of these makes that
+#     application fail at load time rather than degrade.
+#
+# libc, libm, libstdc++ and the loader are assumed to come from the base system.
+# libOpenCL is the OpenCL path; CUDA is bundled and needs only the driver.
+#
+# Note that the vendor's own CentOSUpdate RPM list, which an ebuild could be tempted to
+# copy, covers only a subset of all three and omits glu, OpenCL, libXxf86vm, lzma, udev,
+# uuid, zlib, nss, nspr, expat, alsa and xkbfile.
+RDEPEND="
+	app-arch/xz-utils
+	dev-libs/expat
+	dev-libs/nspr
+	dev-libs/nss
+	media-libs/alsa-lib
+	media-libs/fontconfig
+	media-libs/freetype
+	media-libs/glu
+	media-libs/libglvnd
+	sys-apps/dbus
+	sys-apps/util-linux
+	virtual/libudev
+	virtual/opengl
+	virtual/opencl
+	virtual/zlib
+	x11-libs/libICE
+	x11-libs/libSM
+	x11-libs/libX11
+	x11-libs/libXext
+	x11-libs/libXi
+	x11-libs/libXxf86vm
+	x11-libs/libdrm
+	x11-libs/libxcb
+	x11-libs/libxkbcommon
+	x11-libs/libxkbfile
+	x11-libs/xcb-util
+	x11-libs/xcb-util-image
+	x11-libs/xcb-util-keysyms
+	x11-libs/xcb-util-renderutil
+	x11-libs/xcb-util-wm
+	video_cards_amdgpu? ( dev-libs/rocm-opencl-runtime )
+	video_cards_intel? ( dev-libs/intel-compute-runtime )
+"
+
+pkg_nofetch() {
+	einfo "DaVinci Resolve is downloaded from a registration form, so it cannot be"
+	einfo "fetched automatically. Visit"
+	einfo ""
+	einfo "  https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion"
+	einfo ""
+	einfo "pick DaVinci Resolve and then the Linux build, and place the resulting zip in"
+	einfo "your DISTDIR as"
+	einfo ""
+	einfo "  ${SRC_URI}"
+}
+
+pkg_pretend() {
+	check-reqs_pkg_pretend
+}
+
+pkg_setup() {
+	check-reqs_pkg_setup
+}
+
+src_unpack() {
+	default
+
+	cd "${WORKDIR}" || die
+	local run="DaVinci_Resolve_${PV}_Linux.run"
+
+	[[ -f ${run} ]] || die "expected ${run} inside ${SRC_URI}"
+
+	# --appimage-extract needs neither FUSE nor root; it just unsquashes.
+	chmod +x "${run}" || die
+	"./${run}" --appimage-extract >/dev/null || die
+
+	[[ -d ${MY_PAYLOAD} ]] || die "--appimage-extract produced no ${MY_PAYLOAD}"
+}
+
+src_install() {
+	local d="${ED}${RESOLVE_DIR}"
+
+	# The GUI installer, its data file and the AppImage entry point belong to the
+	# vendor's own install flow. CentOSUpdate is 22 RHEL 7 RPMs that post_install.sh
+	# would yum-install on a CentOS target, and filelist.txt is the installer's own
+	# manifest. None of it belongs in a package.
+	rm -rf "${MY_PAYLOAD}"/{installer,installer.dat,AppRun,AppRun.desktop,CentOSUpdate,filelist.txt} || die
+
+	# cp -a rather than doins: doins flattens everything to 0644 and there are 1108
+	# vendor executables in this tree. Symlinks are preserved too.
+	dodir "${RESOLVE_DIR}" || die
+	cp -a "${MY_PAYLOAD}"/. "${d}"/ || die
+
+	# The payload marks 31 files 0444 and the panel libraries 0555. A read-only
+	# root-owned tree loads fine, but Resolve writes into LUT and easyDCP, and the aux
+	# binaries below get rewritten, so grant the owner write access. u+rwX leaves every
+	# execute bit exactly as the vendor set it.
+	chmod -R u+rwX "${d}" || die
+
+	tree_owner_fixup
+	install_launchers "${d}"
+	install_desktop_entries "${d}"
+	install_icons "${d}"
+	install_mime "${d}"
+
+	if use panels; then
+		install_panels "${d}"
+	fi
+}
+
+# The vendor installer chowns these to the user who ran it, so Resolve can write there.
+# A package cannot know that user, and post_install.sh creates its own data directory
+# 0777 for the same reason, so world-writable is the faithful translation. easyDCP and
+# LUT already exist in the payload; .license does not.
+tree_owner_fixup() {
+	dodir "${RESOLVE_DIR}/.license" || die
+	fperms 0777 "${RESOLVE_DIR}/.license" || die
+	fperms 0777 "${RESOLVE_DIR}/LUT" "${RESOLVE_DIR}/easyDCP" || die
+
+	keepdir "/var/BlackmagicDesign/DaVinci Resolve" || die
+	fperms 0777 "/var/BlackmagicDesign/DaVinci Resolve" || die
+}
+
+# One launcher per GUI entry point, each also the name its firejail profile is keyed on,
+# so media-video/davinci-resolve-firejail can confine them individually. The desktop
+# entries below call these bare names, which is what lets firecfg's /usr/local/bin shim
+# put a sandbox in front of them without this package knowing anything about firejail.
+install_launchers() {
+	local d=$1 f cur
+
+	dosym -r "${RESOLVE_DIR}/bin/resolve" /usr/bin/davinci-resolve
+	dosym -r "${RESOLVE_DIR}/BlackmagicRAWPlayer/BlackmagicRAWPlayer" \
+		/usr/bin/blackmagicraw-player
+	dosym -r "${RESOLVE_DIR}/BlackmagicRAWSpeedTest/BlackmagicRAWSpeedTest" \
+		/usr/bin/blackmagicraw-speedtest
+	dosym -r "${RESOLVE_DIR}/DaVinci Control Panels Setup/DaVinci Control Panels Setup" \
+		/usr/bin/davinci-control-panels
+	dosym -r "${RESOLVE_DIR}/scripts/script.getlogs.v4" \
+		/usr/bin/davinci-resolve-capture-logs
+
+	# Every ELF under bin/ already carries a correct DT_RPATH, so resolve and the
+	# helpers need nothing. These four are the exception: they have an empty RPATH and
+	# rely on DT_RUNPATH instead, and a bare-name dlopen honours RPATH but not RUNPATH.
+	# force-rpath converts the RUNPATH, and the original entries go first so their own
+	# resolution is unchanged.
+	for f in \
+		"BlackmagicRAWPlayer/BlackmagicRAWPlayer" \
+		"BlackmagicRAWSpeedTest/BlackmagicRAWSpeedTest" \
+		"DaVinci Control Panels Setup/DaVinci Control Panels Setup" \
+		"DaVinci Control Panels Setup/QtWebEngineProcess"
+	do
+		[[ -f ${d}/${f} ]] || continue
+
+		cur=$(patchelf --print-rpath "${d}/${f}") || die "patchelf failed on ${f}"
+		if [[ ${cur} != *"${RESOLVE_DIR}/libs"* ]]; then
+			patchelf --force-rpath --set-rpath "${cur}:${RESOLVE_DIR}/libs" \
+				"${d}/${f}" || die "patchelf failed on ${f}"
+		fi
+	done
+}
+
+# The vendor desktop files carry RESOLVE_INSTALL_LOCATION placeholders that
+# post_install.sh rewrites, and name their own absolute icon paths. They are installed
+# under the vendor's com.blackmagicdesign names, with the Exec line reduced to the
+# launcher installed above so that PATH decides whether a sandbox gets in front of it,
+# and with Path and Icon pointed at the tree we installed rather than at a placeholder.
+#
+# The Uninstaller entry is deliberately absent: it runs the "installer" we pruned.
+install_desktop_entries() {
+	local d=$1 w="${WORKDIR}/desktop"
+
+	mkdir -p "${w}" || die
+
+	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
+		-e "s:^Exec=.*:Exec=davinci-resolve %u:" \
+		-e "s:^Icon=.*:Icon=DaVinci-Resolve:" \
+		-e "s:^Path=.*:Path=${RESOLVE_DIR}/:" \
+		"${d}/share/DaVinciResolve.desktop" \
+		> "${w}/com.blackmagicdesign.resolve.desktop" || die
+
+	# No Path line: the script's own output lands beside the logs it collects, and a
+	# Path pointing into the read-only application tree would only mislead anything
+	# that did write relative to the working directory.
+	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
+		-e "s:^Exec=.*:Exec=davinci-resolve-capture-logs:" \
+		-e "/^Path=/d" \
+		"${d}/share/DaVinciResolveCaptureLogs.desktop" \
+		> "${w}/com.blackmagicdesign.resolve-CaptureLogs.desktop" || die
+
+	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
+		-e "s:^Exec=.*:Exec=davinci-control-panels:" \
+		-e "s:^Icon=.*:Icon=DV_Panels:" \
+		-e "s:^Path=.*:Path=${RESOLVE_DIR}/:" \
+		"${d}/share/DaVinciControlPanelsSetup.desktop" \
+		> "${w}/com.blackmagicdesign.resolve-Panels.desktop" || die
+
+	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
+		-e "s:^Exec=.*:Exec=blackmagicraw-player %f:" \
+		-e "s:^Path=.*:Path=${RESOLVE_DIR}/BlackmagicRAWPlayer/:" \
+		"${d}/share/blackmagicraw-player.desktop" \
+		> "${w}/com.blackmagicdesign.rawplayer.desktop" || die
+
+	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
+		-e "s:^Exec=.*:Exec=blackmagicraw-speedtest %f:" \
+		-e "s:^Path=.*:Path=${RESOLVE_DIR}/BlackmagicRAWSpeedTest:" \
+		"${d}/share/blackmagicraw-speedtest.desktop" \
+		> "${w}/com.blackmagicdesign.rawspeedtest.desktop" || die
+
+	insinto /usr/share/applications
+	doins "${w}"/*.desktop
+}
+
+# MIME types for Resolve's project files and for Blackmagic RAW. post_install.sh runs
+# xdg-mime on both; the mime database is rebuilt in pkg_postinst.
+install_mime() {
+	local d=$1
+
+	insinto /usr/share/mime/packages
+	newins "${d}/share/resolve.xml" davinci-resolve.xml
+	newins "${d}/share/blackmagicraw.xml" blackmagicraw.xml
+}
+
+# The payload names its icons <name>_<size>_<context>.png, which is exactly the layout
+# needed to install them as theme icons; post_install.sh does the same through
+# xdg-icon-resource. The two Blackmagic RAW entries need these by name, because unlike
+# the Resolve entries their Icon= is a theme name and not an absolute path.
+install_icons() {
+	local d=$1 g="${d}/graphics"
+
+	newicon -s 128 "${g}/DV_Resolve.png" DaVinci-Resolve.png
+	newicon -s 128 "${g}/DV_Panels.png" DV_Panels.png
+
+	newicon -s 256 "${g}/blackmagicraw-player_256x256_apps.png" blackmagicraw-player.png
+	newicon -s 48 "${g}/blackmagicraw-player_48x48_apps.png" blackmagicraw-player.png
+	newicon -s 256 "${g}/blackmagicraw-speedtest_256x256_apps.png" blackmagicraw-speedtest.png
+	newicon -s 48 "${g}/blackmagicraw-speedtest_48x48_apps.png" blackmagicraw-speedtest.png
+
+	newicon -s 256 -c mimetypes \
+		"${g}/application-x-braw-clip_256x256_mimetypes.png" application-x-braw-clip.png
+	newicon -s 48 -c mimetypes \
+		"${g}/application-x-braw-clip_48x48_mimetypes.png" application-x-braw-clip.png
+	newicon -s 256 -c mimetypes \
+		"${g}/application-x-braw-sidecar_256x256_mimetypes.png" application-x-braw-sidecar.png
+	newicon -s 48 -c mimetypes \
+		"${g}/application-x-braw-sidecar_48x48_mimetypes.png" application-x-braw-sidecar.png
+
+	local pair
+	while read -r src name; do
+		[[ -f ${g}/${src} ]] || continue
+		newicon -s 128 -c mimetypes "${g}/${src}" "${name}.png"
+	done <<-EOF
+		DV_ResolveBin.png application-x-resolvebin
+		DV_ResolveProj.png application-x-resolveproj
+		DV_ResolveTimeline.png application-x-resolvetimeline
+		DV_ServerAccess.png application-x-resolvedbkey
+		DV_TemplateBundle.png application-x-resolvetemplatebundle
+	EOF
+}
+
+# Shared libraries for Blackmagic's control surfaces, plus its udev rules. This puts
+# vendor libraries into /usr/lib64 and widens permissions on Blackmagic USB and hidraw
+# devices, so it is behind a flag: only enable it if you own the hardware.
+#
+# post_install.sh additionally appends a rule referencing a group named "resolve" and
+# chmods any attached devices; this ebuild does neither, so create that group yourself
+# if you want the panels to be group-accessible rather than world-writable.
+install_panels() {
+	local d=$1 tmp="${WORKDIR}/dvpanel" libdir=/usr/lib64
+
+	[[ -f ${d}/share/panels/dvpanel-framework-linux-x86_64.tgz ]] || return 0
+
+	# The tarball carries libDaVinciPanelAPI.so, libFairlightPanelAPI.so and its own
+	# lib/ of clang-12 runtime pieces. post_install.sh untars it straight into
+	# /usr/lib64, so the lib/ subdirectory is intentional and is reproduced here.
+	mkdir -p "${tmp}" || die
+	# --no-same-owner: the archive stores the vendor's build uid and gid.
+	tar -xf "${d}/share/panels/dvpanel-framework-linux-x86_64.tgz" \
+		-C "${tmp}" --no-same-owner || die
+
+	exeinto "${libdir}"
+	doexe "${tmp}/libDaVinciPanelAPI.so" "${tmp}/libFairlightPanelAPI.so"
+
+	insinto "${libdir}/lib"
+	doins "${tmp}"/lib/*
+
+	# post_install.sh overwrites the clang-12 libc++ the tarball ships with the clang-20
+	# one the application tree carries, which libDaVinciPanelAPI.so links against.
+	cp -f "${d}"/libs/libc++*.so.1 "${ED}${libdir}/lib/" || die
+
+	insinto /usr/lib/udev/rules.d
+	newins "${d}/share/etc/udev/rules.d/99-BlackmagicDevices.rules" 75-davincipanel.rules
+	newins "${d}/share/etc/udev/rules.d/99-ResolveKeyboardHID.rules" 75-davincikb.rules
+}
+
+pkg_postinst() {
+	xdg_icon_cache_update
+	xdg_desktop_database_update
+	xdg_mimeinfo_database_update
+
+	einfo "DaVinci Resolve is installed in ${RESOLVE_DIR}."
+	einfo ""
+	einfo "LUT, easyDCP, .license and /var/BlackmagicDesign/DaVinci Resolve are world"
+	einfo "writable because the vendor's installer chowns them to the installing user and"
+	einfo "the application writes to them; a package has no user to chown to."
+	einfo ""
+	einfo "To make .drp, .drb, .drt, .drfx and .braw files open in Resolve or the Blackmagic"
+	einfo "RAW Player by default, set that per user:"
+	einfo "  xdg-mime default com.blackmagicdesign.resolve.desktop application/x-resolveproj"
+	einfo ""
+	einfo "The vendor's GUI installer, its bundled CentOS 7 RPMs and its uninstaller entry"
+	einfo "are not installed; remove the package with emerge -C instead."
+}

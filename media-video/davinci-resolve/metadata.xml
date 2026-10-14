@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<use>
+		<flag name="panels">Install Blackmagic's control surface support: the panel driver libraries into /usr/lib64 and udev rules granting world write access to Blackmagic USB and hidraw devices</flag>
+		<flag name="video_cards_amdgpu">Pull in the ROCm OpenCL runtime for GPU acceleration on AMD hardware</flag>
+		<flag name="video_cards_intel">Pull in the Intel OpenCL runtime for GPU acceleration on Intel hardware</flag>
+		<flag name="video_cards_nvidia">No effect; the application's CUDA runtime is bundled and only needs the proprietary driver to be loaded</flag>
+	</use>
+	<upstream>
+		<remote-id type="generic">blackmagicdesign:davinci-resolve</remote-id>
+	</upstream>
+	<longdescription>
+		DaVinci Resolve is Blackmagic Design's editing, colour grading, visual effects
+		and audio post production application.
+
+		Blackmagic publish no source and no distribution packages: the Linux download is
+		a zip containing a type-2 AppImage, which is a squashfs. This package unpacks it
+		and installs the tree under /opt/davinci-resolve, together with launchers, desktop
+		entries, icons and MIME types for Resolve and for the auxiliary applications it
+		ships (Blackmagic RAW Player, Blackmagic RAW Speed Test, DaVinci Control Panels
+		Setup and Capture Logs).
+
+		The download is behind a registration form, so it has to be placed in DISTDIR by
+		hand; see pkg_nofetch for the details.
+
+		A sandbox for the GUI applications is packaged separately as
+		media-video/davinci-resolve-firejail.
+	</longdescription>
+</pkgmetadata>
