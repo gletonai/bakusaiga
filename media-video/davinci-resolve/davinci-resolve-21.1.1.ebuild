@@ -236,12 +236,14 @@ tree_owner_fixup() {
 
 	fperms 0777 "${RESOLVE_DIR}/LUT" || die
 
-	# keepdir and not dodir. Portage does not install a directory it finds empty, so a
-	# dodir'd one never appears at all - a first install run confirmed it, .license and
-	# easyDCP missing from the package's own file list while a keepdir'd sibling was
-	# recorded with its .keep. keepdir leaves a .keep file behind, which is harmless in
-	# both directories.
-	for d in .license easyDCP; do
+	# The vendor's GUI installer creates these in the install tree, and Resolve writes into
+	# them on first run. Without them it prints "Failed to create application support
+	# directories" and exits, because /opt/davinci-resolve belongs to root and it cannot
+	# make them for itself. keepdir and not dodir: portage does not install an empty
+	# directory, so a dodir'd one never appears - a first install run confirmed it, .license
+	# and easyDCP missing from the package's own file list while a keepdir'd sibling was
+	# recorded with its .keep. keepdir leaves a .keep file behind, harmless in all of these.
+	for d in .license configs DolbyVision easyDCP logs; do
 		keepdir "${RESOLVE_DIR}/${d}" || die
 		fperms 0777 "${RESOLVE_DIR}/${d}" || die
 	done
