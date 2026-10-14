@@ -174,7 +174,7 @@ src_unpack() {
 
 	[[ -d ${MY_PAYLOAD} ]] || die "--appimage-extract produced no ${MY_PAYLOAD}"
 
-	# Said loudly rather than discovered after installing 14 GiB that will not run: the
+	# Said loudly rather than discovered after installing 7 GiB that will not run: the
 	# execute bit on the entry point is the first thing a restricted umask takes away, and
 	# if it is gone here then nothing downstream can put it back.
 	[[ -x ${MY_PAYLOAD}/bin/resolve ]] || ewarn \
