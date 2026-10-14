@@ -252,9 +252,17 @@ install_launchers() {
 
 # The vendor desktop files carry RESOLVE_INSTALL_LOCATION placeholders that
 # post_install.sh rewrites, and name their own absolute icon paths. They are installed
-# under the vendor's com.blackmagicdesign names, with the Exec line reduced to the
-# launcher installed above so that PATH decides whether a sandbox gets in front of it,
-# and with Path and Icon pointed at the tree we installed rather than at a placeholder.
+# under the vendor's com.blackmagicdesign names, with the Exec line reduced to the launcher
+# installed above so that PATH decides whether a sandbox gets in front of it, and with Icon
+# pointed at the icon this package installs instead of at a placeholder.
+#
+# The Path line is dropped rather than rewritten. The vendor points it at the install tree
+# because their installer leaves parts of that tree writable, but on a distribution package
+# /opt/davinci-resolve belongs to root, so every one of these applications would start in a
+# working directory it cannot write to. Anything done relative to the working directory then
+# either fails with a permission error or, where the tree is world-writable, quietly drops
+# files into a system directory. Omitting the line leaves the desktop environment's usual
+# choice of the user's home.
 #
 # The Uninstaller entry is deliberately absent: it runs the "installer" we pruned.
 install_desktop_entries() {
@@ -265,13 +273,11 @@ install_desktop_entries() {
 	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
 		-e "s:^Exec=.*:Exec=davinci-resolve %u:" \
 		-e "s:^Icon=.*:Icon=DaVinci-Resolve:" \
-		-e "s:^Path=.*:Path=${RESOLVE_DIR}/:" \
+		-e "/^Path=/d" \
 		"${d}/share/DaVinciResolve.desktop" \
 		> "${w}/com.blackmagicdesign.resolve.desktop" || die
 
-	# No Path line: the script's own output lands beside the logs it collects, and a
-	# Path pointing into the read-only application tree would only mislead anything
-	# that did write relative to the working directory.
+	# This one's own output lands beside the logs it collects, so it wants no Path either.
 	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
 		-e "s:^Exec=.*:Exec=davinci-resolve-capture-logs:" \
 		-e "/^Path=/d" \
@@ -281,19 +287,19 @@ install_desktop_entries() {
 	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
 		-e "s:^Exec=.*:Exec=davinci-control-panels:" \
 		-e "s:^Icon=.*:Icon=DV_Panels:" \
-		-e "s:^Path=.*:Path=${RESOLVE_DIR}/:" \
+		-e "/^Path=/d" \
 		"${d}/share/DaVinciControlPanelsSetup.desktop" \
 		> "${w}/com.blackmagicdesign.resolve-Panels.desktop" || die
 
 	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
 		-e "s:^Exec=.*:Exec=blackmagicraw-player %f:" \
-		-e "s:^Path=.*:Path=${RESOLVE_DIR}/BlackmagicRAWPlayer/:" \
+		-e "/^Path=/d" \
 		"${d}/share/blackmagicraw-player.desktop" \
 		> "${w}/com.blackmagicdesign.rawplayer.desktop" || die
 
 	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
 		-e "s:^Exec=.*:Exec=blackmagicraw-speedtest %f:" \
-		-e "s:^Path=.*:Path=${RESOLVE_DIR}/BlackmagicRAWSpeedTest:" \
+		-e "/^Path=/d" \
 		"${d}/share/blackmagicraw-speedtest.desktop" \
 		> "${w}/com.blackmagicdesign.rawspeedtest.desktop" || die
 
