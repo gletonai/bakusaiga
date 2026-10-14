@@ -24,7 +24,7 @@ S="${WORKDIR}"
 LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="-* ~amd64"
-IUSE="panels video_cards_amdgpu video_cards_intel video_cards_nvidia"
+IUSE="cuda opencl panels"
 
 # fetch: the download needs a registration form.
 # mirror: the vendor forbids redistribution.
@@ -60,7 +60,18 @@ BDEPEND="
 #     application fail at load time rather than degrade.
 #
 # libc, libm, libstdc++ and the loader are assumed to come from the base system.
-# libOpenCL is the OpenCL path; CUDA is bundled and needs only the driver.
+#
+# The two compute backends are chosen by the cuda and opencl flags, and neither drags in a
+# toolkit this package does not need. Resolve ships its own CUDA 12.8 userland, so cuda
+# wants only the driver that provides libcuda.so.1 - the tree's cuda dependencies are
+# almost all dev-util/nvidia-cuda-toolkit, but those build against CUDA and there is
+# nothing to build here. opencl takes the virtual, which supplies the ICD loader and
+# nothing else; the runtime for the card is deliberately left to the user, because
+# virtual/opencl already enumerates the choices in its own pkg_postinst - ROCm or Mesa's
+# Rusticl for AMD, the compute runtime for Intel, and the NVIDIA driver again for NVIDIA.
+# Choosing one by VIDEO_CARDS flag would be wrong twice over: video_cards_amdgpu is a
+# libdrm sub-flag rather than a statement that an AMD card is in use, and forcing ROCm on
+# a card it does not support is not this package's call.
 #
 # Note that the vendor's own CentOSUpdate RPM list, which an ebuild could be tempted to
 # copy, covers only a subset of all three and omits glu, OpenCL, libXxf86vm, lzma, udev,
@@ -96,8 +107,8 @@ RDEPEND="
 	x11-libs/xcb-util-keysyms
 	x11-libs/xcb-util-renderutil
 	x11-libs/xcb-util-wm
-	video_cards_amdgpu? ( dev-libs/rocm-opencl-runtime )
-	video_cards_intel? ( dev-libs/intel-compute-runtime )
+	cuda? ( x11-drivers/nvidia-drivers )
+	opencl? ( virtual/opencl )
 "
 
 pkg_nofetch() {
@@ -360,6 +371,20 @@ pkg_postinst() {
 	einfo "LUT, easyDCP, .license and /var/BlackmagicDesign/DaVinci Resolve are world"
 	einfo "writable because the vendor's installer chowns them to the installing user and"
 	einfo "the application writes to them; a package has no user to chown to."
+	einfo ""
+	einfo "Resolve computes on the GPU, through CUDA or through OpenCL, and the use flags"
+	einfo "decide which it is allowed to use:"
+	einfo ""
+	einfo "  USE=cuda    pulls in x11-drivers/nvidia-drivers, which is what provides"
+	einfo "              libcuda.so.1. Resolve's own CUDA is bundled, so nothing else is"
+	einfo "              wanted, and in particular not nvidia-cuda-toolkit."
+	einfo "  USE=opencl  pulls in virtual/opencl for the ICD loader. The runtime for your"
+	einfo "              card is yours to choose - ROCm or Mesa's Rusticl for AMD, the"
+	einfo "              compute runtime for Intel, and the NVIDIA driver again for NVIDIA."
+	einfo "              Read that virtual's pkg_postinst, or 'equery d virtual/opencl',"
+	einfo "              for the current list."
+	einfo ""
+	einfo "With neither flag Resolve installs but has no GPU backend to compute on."
 	einfo ""
 	einfo "To make .drp, .drb, .drt, .drfx and .braw files open in Resolve or the Blackmagic"
 	einfo "RAW Player by default, set that per user:"

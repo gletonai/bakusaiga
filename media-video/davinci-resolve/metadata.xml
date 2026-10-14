@@ -6,10 +6,9 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<use>
+		<flag name="cuda">Pull in the NVIDIA driver for libcuda.so.1. Resolve's CUDA 12.8 is bundled, so neither the CUDA toolkit nor cuDNN is needed</flag>
+		<flag name="opencl">Pull in virtual/opencl for the ICD loader. The runtime for the card is a separate choice, which that virtual enumerates</flag>
 		<flag name="panels">Install Blackmagic's control surface support: the panel driver libraries into /usr/lib64 and udev rules granting world write access to Blackmagic USB and hidraw devices</flag>
-		<flag name="video_cards_amdgpu">Pull in the ROCm OpenCL runtime for GPU acceleration on AMD hardware</flag>
-		<flag name="video_cards_intel">Pull in the Intel OpenCL runtime for GPU acceleration on Intel hardware</flag>
-		<flag name="video_cards_nvidia">No effect; the application's CUDA runtime is bundled and only needs the proprietary driver to be loaded</flag>
 	</use>
 	<upstream>
 		<remote-id type="generic">blackmagicdesign:davinci-resolve</remote-id>
