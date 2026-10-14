@@ -1,0 +1,14 @@
+# Persistent local customizations for davinci-resolve-capture-logs.profile.
+
+# The script packages logs and leaves the archive in the directory it ran from. If you
+# start it from the menu that is the home directory, which is writable; if you would
+# rather it always landed somewhere specific, run it from a shell in that directory or
+# add the location here.
+
+# Logs that Resolve has already rotated out live under the shared data directory, and
+# some installations put more of them in /var/log:
+#noblacklist /var/log
+#whitelist /var/log
+
+# It has no need of the network beyond what it writes:
+#netfilter

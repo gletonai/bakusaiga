@@ -1,0 +1,7 @@
+# Persistent local customizations for blackmagicraw-speedtest.profile.
+
+# Nothing here should need changing. If you keep benchmarking clips of your own somewhere
+# outside the application tree, they are readable already; the only reason to add
+# anything is if you want to pin one down as read-only for clarity:
+#noblacklist ${HOME}/Videos/benchmarks
+#read-only ${HOME}/Videos/benchmarks

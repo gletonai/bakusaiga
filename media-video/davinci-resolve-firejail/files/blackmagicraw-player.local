@@ -1,0 +1,11 @@
+# Persistent local customizations for blackmagicraw-player.profile.
+
+# The player only reads clips, so there is little to widen. Uncomment to stop it
+# reaching the network, which it has no reason to need:
+#netfilter
+
+# Panels and the Speed Editor are visible to this application only if their raw input
+# devices are restored:
+#ignore noinput
+#noblacklist /dev/hidraw*
+#whitelist /dev/hidraw*

@@ -1,0 +1,58 @@
+# Persistent local customizations for davinci-resolve.profile.
+#
+# This file is read by davinci-resolve.profile and is the right place for anything you
+# want to change; the profile itself is shipped by the package. Everything here is
+# commented out, so nothing changes until you uncomment it.
+
+# ---------------------------------------------------------------------------
+# Network
+# ---------------------------------------------------------------------------
+# The free build checks in with Blackmagic on start and Studio has to reach the
+# activation servers, so the profile does not filter the network. To lock it down
+# instead, uncomment this line, which loads davinci-resolve.netfilter from this
+# directory:
+#netfilter
+
+# ---------------------------------------------------------------------------
+# Blackmagic control surfaces
+# ---------------------------------------------------------------------------
+# The profile turns off raw input devices, so panels, the Speed Editor and the Editor
+# Keyboard are invisible to Resolve. Uncomment these to hand them back. The udev rules
+# that make the devices world-writable come with USE=panels on media-video/davinci-resolve.
+#ignore noinput
+#noblacklist /dev/hidraw*
+#whitelist /dev/hidraw*
+#noblacklist /dev/bus/usb
+#whitelist /dev/bus/usb
+
+# ---------------------------------------------------------------------------
+# More places to keep footage
+# ---------------------------------------------------------------------------
+# Anything not listed in the profile is still readable, but the profile makes
+# ${HOME}/Videos read-only, and read-only on a parent cannot be undone for a child, so
+# a writeable project directory has to be somewhere the profile does not already cover.
+# A sibling of Videos is the simplest arrangement:
+#noblacklist ${HOME}/resolve-projects
+#whitelist ${HOME}/resolve-projects
+
+# To let Resolve write next to footage on an external drive, drop the read-only there
+# and give it one directory of its own:
+#read-write /run/media/yourname/drivename
+#noblacklist /run/media/yourname/drivename/projects
+#whitelist /run/media/yourname/drivename/projects
+
+# ---------------------------------------------------------------------------
+# Media cache
+# ---------------------------------------------------------------------------
+# If you point Resolve's cache at a directory of its own rather than the default, it
+# needs to be visible here too, and private-cache hides ~/.cache.
+#noblacklist ${HOME}/.cache/DaVinciResolve
+#whitelist ${HOME}/.cache/DaVinciResolve
+
+# ---------------------------------------------------------------------------
+# If the sandbox gets in the way
+# ---------------------------------------------------------------------------
+# Two escape hatches, in increasing order of bluntness:
+#  - run it once without a profile, firejail --noprofile davinci-resolve
+#  - run /usr/bin/davinci-resolve directly, which never involves firejail
+# Both of those are also what a firecfg shim is bypassing when it is in place.

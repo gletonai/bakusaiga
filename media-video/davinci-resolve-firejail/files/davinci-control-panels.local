@@ -1,0 +1,13 @@
+# Persistent local customizations for davinci-control-panels.profile.
+
+# This application exists to talk to Blackmagic hardware over USB, so the profile keeps
+# /dev/hidraw* and /dev/bus/usb open. If your panels are not detected, the two usual
+# causes are the devices not being writable, which USE=panels on
+# media-video/davinci-resolve fixes with its udev rules, and the permissions changing
+# after the rules load, which re-plugging the panel fixes.
+
+# The vendor's installer also installs a rule for the SDI capture devices that are not
+# part of this tree, and creates a group named "resolve" for the panels. This profile
+# does not assume that group exists. If you create it, the devices can be group-writable
+# rather than world-writable:
+#nogroups

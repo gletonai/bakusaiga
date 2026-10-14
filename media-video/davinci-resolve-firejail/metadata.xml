@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		Firejail sandbox profiles for DaVinci Resolve and the auxiliary applications it
+		ships: Blackmagic RAW Player, Blackmagic RAW Speed Test, DaVinci Control Panels
+		Setup and Capture Logs.
+
+		Each profile is keyed on the launcher name installed by media-video/davinci-resolve,
+		so 'firejail davinci-resolve' and a firecfg shim both work, and each is tuned to
+		what that particular binary does: the editor and the player get GPU and audio
+		access, the benchmark gets almost nothing, the control panel setup needs raw USB
+		devices, and the log collector needs only its own data directories. Media is
+		read-only apart from a single writable project directory.
+	</longdescription>
+</pkgmetadata>
