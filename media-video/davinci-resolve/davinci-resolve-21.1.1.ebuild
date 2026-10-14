@@ -29,8 +29,12 @@ IUSE="cuda opencl panels"
 # fetch: the download needs a registration form.
 # mirror: the vendor forbids redistribution.
 # bindist: same, and the tree is prebuilt vendor code.
-# strip: 14 GiB of signed binaries, and stripping them is a waste of I/O.
-RESTRICT="fetch mirror bindist strip test"
+# binchecks: skip the ELF checks. Everything they raise here concerns the vendor's own signed
+# binaries - a relative "./" RPATH in two libraries, @loader_path build paths left behind in
+# the kaldi set, null RUNPATHs - and none of it is fixable without patching that code.
+# "binchecks strip" is the established pairing for a prebuilt package.
+# strip: 7 GiB of signed binaries, and stripping them is a waste of I/O.
+RESTRICT="fetch mirror bindist binchecks strip test"
 # Paths relative to /, without the leading slash, as portage records them. The two panel
 # libraries and the lib/ of runtime pieces beside them are only installed with USE=panels.
 QA_PREBUILT="
