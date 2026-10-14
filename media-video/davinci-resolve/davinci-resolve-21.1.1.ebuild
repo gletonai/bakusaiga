@@ -235,7 +235,10 @@ src_install() {
 tree_owner_fixup() {
 	local d
 
-	fperms 0777 "${RESOLVE_DIR}/LUT" || die
+	# LUT is in the payload rather than created, and it is one of the three directories
+	# post_install.sh chowns - people keep their own LUTs in it, so it needs the group.
+	fowners root:resolve "${RESOLVE_DIR}/LUT" || die
+	fperms 0775 "${RESOLVE_DIR}/LUT" || die
 
 	# The vendor's GUI installer creates these in the install tree, and Resolve writes into
 	# them on first run. Without them it prints "Failed to create application support
@@ -467,9 +470,8 @@ pkg_postinst() {
 	einfo ""
 	einfo "  sudo gpasswd -a \${USER} resolve"
 	einfo ""
-	einfo "and log out and back in for the new membership to take effect. LUT is left as the"
-	einfo "payload shipped it: world-readable, not writable, since only the vendor's own"
-	einfo "tools put anything there."
+	einfo "and log out and back in for the new membership to take effect. LUT is in the"
+	einfo "group as well, since that is where your own lookup tables go."
 	einfo ""
 	einfo "Resolve computes on the GPU, through CUDA or through OpenCL, and the use flags"
 	einfo "decide which it is allowed to use:"
