@@ -94,6 +94,7 @@ BDEPEND="
 # copy, covers only a subset of all three and omits glu, OpenCL, libXxf86vm, lzma, udev,
 # uuid, zlib, nss, nspr, expat, alsa and xkbfile.
 RDEPEND="
+	acct-group/resolve
 	app-arch/xz-utils
 	dev-libs/expat
 	dev-libs/nspr
@@ -225,12 +226,12 @@ src_install() {
 	fi
 }
 
-# post_install.sh mkdirs easyDCP, LUT and .license 0775 and then chowns them to the
-# installing user, so Resolve can write there. A package has no user to chown to, and the
-# same script creates its own data directory 0777 for the same reason, so world-writable
-# is the faithful translation. Only LUT is in the payload - there is a libs/easyDCP
-# directory, which is the Fraunhofer SDK's data and not this - so the other two have to
-# be made rather than chmodded.
+# post_install.sh makes these 0775 and chowns them to whoever ran it, so Resolve can write
+# there; it creates its own shared data directory 0777. A package has no user to chown to,
+# and world-writable directories inside a root-owned tree are not something to ship, so
+# they go to the resolve group instead - which upstream expects to exist anyway, since the
+# same script writes GROUP="resolve" into the panel udev rule. Only LUT is in the payload;
+# there is a libs/easyDCP directory, but that is the Fraunhofer SDK's data and not this.
 tree_owner_fixup() {
 	local d
 
@@ -245,11 +246,13 @@ tree_owner_fixup() {
 	# recorded with its .keep. keepdir leaves a .keep file behind, harmless in all of these.
 	for d in .license configs DolbyVision easyDCP logs; do
 		keepdir "${RESOLVE_DIR}/${d}" || die
-		fperms 0777 "${RESOLVE_DIR}/${d}" || die
+		fowners root:resolve "${RESOLVE_DIR}/${d}" || die
+		fperms 0775 "${RESOLVE_DIR}/${d}" || die
 	done
 
 	keepdir "/var/BlackmagicDesign/DaVinci Resolve" || die
-	fperms 0777 "/var/BlackmagicDesign/DaVinci Resolve" || die
+	fowners root:resolve "/var/BlackmagicDesign/DaVinci Resolve" || die
+	fperms 0775 "/var/BlackmagicDesign/DaVinci Resolve" || die
 }
 
 # One launcher per GUI entry point, each also the name its firejail profile is keyed on,
@@ -456,9 +459,17 @@ pkg_postinst() {
 
 	einfo "DaVinci Resolve is installed in ${RESOLVE_DIR}."
 	einfo ""
-	einfo "LUT, easyDCP, .license and /var/BlackmagicDesign/DaVinci Resolve are world"
-	einfo "writable because the vendor's installer chowns them to the installing user and"
-	einfo "the application writes to them; a package has no user to chown to."
+	einfo "Resolve writes into directories inside its own install tree - .license, configs,"
+	einfo "DolbyVision, easyDCP and logs - and into /var/BlackmagicDesign. The vendor's"
+	einfo "installer chowns those to whoever ran it; a package cannot know that, so they"
+	einfo "belong to the resolve group at 0775 instead. Join it, or Resolve will not be able"
+	einfo "to write its configuration:"
+	einfo ""
+	einfo "  sudo gpasswd -a \${USER} resolve"
+	einfo ""
+	einfo "and log out and back in for the new membership to take effect. LUT is left as the"
+	einfo "payload shipped it: world-readable, not writable, since only the vendor's own"
+	einfo "tools put anything there."
 	einfo ""
 	einfo "Resolve computes on the GPU, through CUDA or through OpenCL, and the use flags"
 	einfo "decide which it is allowed to use:"
