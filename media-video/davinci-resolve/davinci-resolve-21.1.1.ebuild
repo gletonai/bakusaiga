@@ -13,7 +13,7 @@
 
 EAPI=8
 
-inherit check-reqs desktop xdg-utils
+inherit check-reqs desktop udev xdg-utils
 
 DESCRIPTION="Editing, visual effects, colour correction and audio post production"
 HOMEPAGE="https://www.blackmagicdesign.com/products/davinciresolve"
@@ -68,6 +68,12 @@ BDEPEND="
 #
 # libc, libm, libstdc++ and the loader are assumed to come from the base system.
 #
+# virtual/libcrypt is the one entry that came from somewhere else: the three sets above
+# miss it, but the bundled Apache runtime libraries (libapr-1, libaprutil-1) link
+# libcrypt.so, and ::gentoo's own QA check asks for it by name - see the "Binary files
+# linked to libcrypt.so" notice and bug 699422. A DT_NEEDED sweep of the entry points does
+# not see it, which is a good reason not to rely on one.
+#
 # The two compute backends are chosen by the cuda and opencl flags, and neither drags in a
 # toolkit this package does not need. Resolve ships its own CUDA 12.8 userland, so cuda
 # wants only the driver that provides libcuda.so.1 - the tree's cuda dependencies are
@@ -95,6 +101,7 @@ RDEPEND="
 	media-libs/libglvnd
 	sys-apps/dbus
 	sys-apps/util-linux
+	virtual/libcrypt:=
 	virtual/libudev
 	virtual/opengl
 	virtual/opencl
@@ -146,11 +153,24 @@ src_unpack() {
 
 	[[ -f ${run} ]] || die "expected ${run} inside ${SRC_URI}"
 
+	# The extractor creates the tree with the process umask applied to it, and a first
+	# install came out with every directory 0700 and the group and other bits cleared from
+	# the files below them. Ask for a sane umask before unpacking; src_install puts back
+	# whatever is still missing afterwards, so this is belt to that braces.
+	umask 022
+
 	# --appimage-extract needs neither FUSE nor root; it just unsquashes.
 	chmod +x "${run}" || die
 	"./${run}" --appimage-extract >/dev/null || die
 
 	[[ -d ${MY_PAYLOAD} ]] || die "--appimage-extract produced no ${MY_PAYLOAD}"
+
+	# Said loudly rather than discovered after installing 14 GiB that will not run: the
+	# execute bit on the entry point is the first thing a restricted umask takes away, and
+	# if it is gone here then nothing downstream can put it back.
+	[[ -x ${MY_PAYLOAD}/bin/resolve ]] || ewarn \
+		"bin/resolve came out of the extractor without its execute bit - if the" \
+		"installed package will not run, this is why"
 }
 
 src_install() {
@@ -180,6 +200,15 @@ src_install() {
 	# binaries below get rewritten, so grant the owner write access. u+rwX leaves every
 	# execute bit exactly as the vendor set it.
 	chmod -R u+rwX "${d}" || die
+
+	# Then put back the group and other bits the extractor took away. It created the tree
+	# under a restrictive umask, so a first install arrived with every directory 0700 and
+	# the group and other bits cleared from everything beneath, which is unusable by
+	# anyone but root - and being below the root directory, the fperms on that one did not
+	# reach them. A umask only clears bits, so the owner's execute bits survived, and X
+	# hands them on to group and other: directories and programs come out 0755, plain
+	# files 0644, and the vendor's 0444 files stay read-only.
+	chmod -R go+rX "${d}" || die
 
 	tree_owner_fixup
 	install_launchers "${d}"
@@ -306,12 +335,14 @@ install_desktop_entries() {
 
 	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
 		-e "s:^Exec=.*:Exec=blackmagicraw-player %f:" \
+		-e "s:^Categories=.*:Categories=AudioVideo;Video;:" \
 		-e "/^Path=/d" \
 		"${d}/share/blackmagicraw-player.desktop" \
 		> "${w}/com.blackmagicdesign.rawplayer.desktop" || die
 
 	sed -e "s:RESOLVE_INSTALL_LOCATION:${RESOLVE_DIR}:g" \
 		-e "s:^Exec=.*:Exec=blackmagicraw-speedtest %f:" \
+		-e "s:^Categories=.*:Categories=AudioVideo;Video;:" \
 		-e "/^Path=/d" \
 		"${d}/share/blackmagicraw-speedtest.desktop" \
 		> "${w}/com.blackmagicdesign.rawspeedtest.desktop" || die
@@ -410,6 +441,8 @@ pkg_postinst() {
 	xdg_icon_cache_update
 	xdg_desktop_database_update
 	xdg_mimeinfo_database_update
+
+	use panels && udev_reload
 
 	einfo "DaVinci Resolve is installed in ${RESOLVE_DIR}."
 	einfo ""
