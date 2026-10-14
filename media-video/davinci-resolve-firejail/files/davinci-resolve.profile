@@ -111,7 +111,8 @@ whitelist ${HOME}/.config/mimeapps.list
 
 # --- Hardening --------------------------------------------------------------
 caps.drop all
-nogroups
+# nogroups is deliberately absent: the directories Resolve writes into are owned by the
+# resolve group, so the supplementary groups have to survive into the sandbox.
 noinput
 nonewprivs
 noroot
