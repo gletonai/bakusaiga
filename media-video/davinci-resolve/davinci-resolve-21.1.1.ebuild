@@ -40,9 +40,13 @@ QA_PREBUILT="
 	usr/lib*/lib/*
 "
 
-# The tree is 14 GiB installed, and unpacking peaks at the 3.82 GiB extracted AppImage
-# with the .run still alongside it, so the build needs roughly twice the installed size.
-CHECKREQS_DISK_BUILD="20G"
+# The tree is 7 GiB installed, and the build peaks at about 11 GiB - the 3.82 GiB the
+# AppImage unpacks to plus the tree that comes out of it. Portage reports both at the end
+# of a build: 10.8 GiB of build directory, 7.0 GiB of installed tree. An earlier version of
+# this file claimed 14 GiB and asked for 20G, which came from summing file sizes over every
+# path found in the squashfs and double-counting some of them.
+CHECKREQS_DISK_BUILD="12G"
+CHECKREQS_DISK_USR="8G"
 
 RESOLVE_DIR="/opt/davinci-resolve"
 
@@ -435,6 +439,10 @@ install_panels() {
 	insinto /usr/lib/udev/rules.d
 	newins "${d}/share/etc/udev/rules.d/99-BlackmagicDevices.rules" 75-davincipanel.rules
 	newins "${d}/share/etc/udev/rules.d/99-ResolveKeyboardHID.rules" 75-davincikb.rules
+}
+
+pkg_postrm() {
+	use panels && udev_reload
 }
 
 pkg_postinst() {
