@@ -6,4 +6,4 @@ KEYWORDS=~amd64 ~arm64
 LICENSE=GPL-2
 RDEPEND=sys-apps/firejail dev-util/claude-code
 SLOT=0
-_md5_=0d9518ada36c516660c0110b235bb1d1
+_md5_=e84f8588fd7c85e083f1f9baf3aba2d2

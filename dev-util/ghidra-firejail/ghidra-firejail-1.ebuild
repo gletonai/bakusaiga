@@ -26,6 +26,12 @@ src_install() {
 	newins "${FILESDIR}/ghidra.netfilter" "ghidra.netfilter"
 	dosym ghidra.profile /etc/firejail/ghidra-headless.profile
 	dosym ghidra.profile /etc/firejail/ghidra-pyghidra.profile
+
+	# firecfg parses firecfg.d/*.conf before firecfg.config, and upstream recommends
+	# putting customizations here rather than editing the latter, which belongs to
+	# sys-apps/firejail. This is what tells firecfg to shim our launcher names.
+	insinto /etc/firejail/firecfg.d
+	newins "${FILESDIR}/ghidra-firecfg.conf" "ghidra.conf"
 }
 
 pkg_postinst() {
@@ -36,4 +42,7 @@ pkg_postinst() {
 	einfo "  are visible, so a project or sample inside the home must live under one of those."
 	einfo "  Samples elsewhere on the filesystem are readable. Network access is denied."
 	einfo "  Edit /etc/firejail/ghidra.local for local overrides."
+	einfo ""
+	einfo "Sandbox 'ghidra', 'ghidra-headless', 'ghidra-pyghidra' too:"
+	einfo "  sudo firecfg   (undo: sudo firecfg --clean)"
 }

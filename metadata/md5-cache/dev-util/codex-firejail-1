@@ -6,4 +6,4 @@ KEYWORDS=~amd64 ~arm64
 LICENSE=GPL-2
 RDEPEND=sys-apps/firejail dev-util/codex
 SLOT=0
-_md5_=0a625cfa164df7abe4eaf3cda9568a16
+_md5_=75c38f34f7ae4b34e8ac039af450e57a

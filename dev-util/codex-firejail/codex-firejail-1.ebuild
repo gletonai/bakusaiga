@@ -24,10 +24,18 @@ src_install() {
 	doins "${FILESDIR}/codex.profile"
 	newins "${FILESDIR}/codex.local" "codex.local"
 	newins "${FILESDIR}/codex.netfilter" "codex.netfilter"
+
+	# firecfg parses firecfg.d/*.conf before firecfg.config, and upstream recommends
+	# putting customizations here rather than editing the latter, which belongs to
+	# sys-apps/firejail. This is what tells firecfg to shim our launcher names.
+	insinto /etc/firejail/firecfg.d
+	newins "${FILESDIR}/codex-firecfg.conf" "codex.conf"
 }
 
 pkg_postinst() {
 	einfo "Firejail profile for Codex installed."
 	einfo "  Run 'firejail codex' for auto-application."
 	einfo "  Edit /etc/firejail/codex.local as needed for local overrides."
+	einfo ""
+	einfo "Sandbox 'codex' too: sudo firecfg (undo: sudo firecfg --clean)"
 }
