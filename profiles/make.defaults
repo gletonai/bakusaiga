@@ -1,0 +1,6 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# USE_EXPAND groups this overlay defines. Layout follows the science overlay:
+# the group names live here and their values in profiles/desc/<group>.desc.
+USE_EXPAND="WHISPER_MODELS NLTK_DATA"

@@ -1,0 +1,15 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# This file contains descriptions of NLTK_DATA USE_EXPAND flags.
+
+chunkers - Download the chunkers NLTK data package
+corpora - Download the corpora NLTK data package
+grammars - Download the grammars NLTK data package
+help - Download the help NLTK data package
+misc - Download the misc NLTK data package
+models - Download the models NLTK data package
+sentiment - Download the sentiment NLTK data package
+stemmers - Download the stemmers NLTK data package
+taggers - Download the taggers NLTK data package
+tokenizers - Download the tokenizers NLTK data package

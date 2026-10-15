@@ -1,0 +1,38 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# This file contains descriptions of WHISPER_MODELS USE_EXPAND flags.
+
+tiny - Install the tiny ggml model
+tiny_en - Install the tiny.en ggml model
+tiny-q5_1 - Install the tiny-q5_1 ggml model
+tiny-q8_0 - Install the tiny-q8_0 ggml model
+tiny_en-q5_1 - Install the tiny.en-q5_1 ggml model
+tiny_en-q8_0 - Install the tiny.en-q8_0 ggml model
+base - Install the base ggml model
+base_en - Install the base.en ggml model
+base-q5_1 - Install the base-q5_1 ggml model
+base-q8_0 - Install the base-q8_0 ggml model
+base_en-q5_1 - Install the base.en-q5_1 ggml model
+base_en-q8_0 - Install the base.en-q8_0 ggml model
+small - Install the small ggml model
+small_en - Install the small.en ggml model
+small-q5_1 - Install the small-q5_1 ggml model
+small-q8_0 - Install the small-q8_0 ggml model
+small_en-q5_1 - Install the small.en-q5_1 ggml model
+small_en-q8_0 - Install the small.en-q8_0 ggml model
+medium - Install the medium ggml model
+medium_en - Install the medium.en ggml model
+medium-q5_0 - Install the medium-q5_0 ggml model
+medium-q8_0 - Install the medium-q8_0 ggml model
+medium_en-q5_0 - Install the medium.en-q5_0 ggml model
+medium_en-q8_0 - Install the medium.en-q8_0 ggml model
+large-v1 - Install the large-v1 ggml model
+large-v2 - Install the large-v2 ggml model
+large-v2-q5_0 - Install the large-v2-q5_0 ggml model
+large-v2-q8_0 - Install the large-v2-q8_0 ggml model
+large-v3 - Install the large-v3 ggml model
+large-v3-q5_0 - Install the large-v3-q5_0 ggml model
+large-v3-turbo - Install the large-v3-turbo ggml model
+large-v3-turbo-q5_0 - Install the large-v3-turbo-q5_0 ggml model
+large-v3-turbo-q8_0 - Install the large-v3-turbo-q8_0 ggml model
