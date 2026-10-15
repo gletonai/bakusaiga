@@ -1,0 +1,191 @@
+Backport CUDA 13 support from openvdb 12.1.1.
+
+CUDA 13 changed cudaMemAdvise() and cudaMemPrefetchAsync() to take a
+cudaMemLocation instead of an integer device id, and CCCL removed
+cub::TransformInputIterator. 12.0.1 predates both, so it fails to build
+against CUDA 13.
+
+This is upstream's own fix, taken verbatim from the 12.1.1 sources:
+
+  nanovdb/nanovdb/util/cuda/Util.h
+    the CUDART_VERSION < 13000 compatibility shim (memAdvise,
+    memPrefetchAsync, deviceToLocation) - byte-identical to upstream
+
+  nanovdb/nanovdb/cuda/UnifiedBuffer.h
+    the ten call sites repointed at util::cuda::memAdvise and
+    util::cuda::memPrefetchAsync
+
+  nanovdb/nanovdb/tools/cuda/PointsToGrid.cuh
+    <cub/util_allocator.cuh> -> <thrust/iterator/transform_iterator.h>,
+    the ShiftRightIterator wrapper dropped, and its two call sites
+    switched to thrust::make_transform_iterator
+
+The shim is version-gated, so CUDA 12 builds keep the old code paths.
+
+--- a/nanovdb/nanovdb/cuda/UnifiedBuffer.h
++++ b/nanovdb/nanovdb/cuda/UnifiedBuffer.h
+@@ -61,8 +61,8 @@
+     UnifiedBuffer(uint64_t size, uint64_t capacity, int device, cudaStream_t stream = 0) : mPtr(nullptr), mSize(size), mCapacity(size)
+     {
+         cudaCheck(cudaMallocManaged(&mPtr, mCapacity, cudaMemAttachGlobal));
+-        cudaCheck(cudaMemAdvise(mPtr, size, cudaMemAdviseSetPreferredLocation, device));
+-        cudaCheck(cudaMemPrefetchAsync(mPtr, size, device, stream));
++        cudaCheck(util::cuda::memAdvise(mPtr, size, cudaMemAdviseSetPreferredLocation, device));
++        cudaCheck(util::cuda::memPrefetchAsync(mPtr, size, device, stream));
+     }
+ 
+     /// @brief Constructor with a specified device
+@@ -113,8 +113,8 @@
+     {
+         const size_t capacity = (reference && reference->capacity()) ? reference->capacity() : size;
+         UnifiedBuffer buffer(size, capacity);
+-        cudaCheck(cudaMemAdvise(buffer.mPtr, size, cudaMemAdviseSetPreferredLocation, device));
+-        cudaCheck(cudaMemPrefetchAsync(buffer.mPtr, size, device, stream));
++        cudaCheck(util::cuda::memAdvise(buffer.mPtr, size, cudaMemAdviseSetPreferredLocation, device));
++        cudaCheck(util::cuda::memPrefetchAsync(buffer.mPtr, size, device, stream));
+         return buffer;
+     }
+ 
+@@ -184,7 +184,7 @@
+         } else {
+             void *ptr = 0;
+             cudaCheck(cudaMallocManaged(&ptr, size, cudaMemAttachGlobal));
+-            if (dev > -2) for (auto a : list) cudaCheck(cudaMemAdvise(ptr, size, a, dev));
++            if (dev > -2) for (auto a : list) cudaCheck(util::cuda::memAdvise(ptr, size, a, dev));
+             if (mSize > 0) {// copy over data from the old memory block
+                 cudaCheck(cudaMemcpy(ptr, mPtr, std::min(mSize, size), cudaMemcpyDefault));
+                 cudaCheck(cudaFree(mPtr));
+@@ -201,7 +201,7 @@
+     /// @param adv advice to be applied to the resized range
+     void advise(ptrdiff_t byteOffset, size_t size, int dev, cudaMemoryAdvise adv)
+     {
+-        cudaCheck(cudaMemAdvise(util::PtrAdd(mPtr, byteOffset), size, adv, dev));
++        cudaCheck(util::cuda::memAdvise(util::PtrAdd(mPtr, byteOffset), size, adv, dev));
+     }
+ 
+     /// @brief Apply a list of advices to a memory block
+@@ -212,7 +212,7 @@
+     void advise(ptrdiff_t byteOffset, size_t size, int dev, std::initializer_list<cudaMemoryAdvise> list)
+     {
+         void *ptr = util::PtrAdd(mPtr, byteOffset);
+-        for (auto a : list)  cudaCheck(cudaMemAdvise(ptr, size, a, dev));
++        for (auto a : list)  cudaCheck(util::cuda::memAdvise(ptr, size, a, dev));
+     }
+ 
+     /// @brief Prefetches data to the specified device, i.e. ensure the device has an up-to-date copy of the memory specified
+@@ -222,7 +222,7 @@
+     /// @param stream  cuda stream
+     void prefetch(ptrdiff_t byteOffset = 0, size_t size = 0, int dev = cudaCpuDeviceId, cudaStream_t stream = cudaStreamPerThread)
+     {
+-        cudaCheck(cudaMemPrefetchAsync(util::PtrAdd(mPtr, byteOffset), size ? size : mSize, dev, stream));
++        cudaCheck(util::cuda::memPrefetchAsync(util::PtrAdd(mPtr, byteOffset), size ? size : mSize, dev, stream));
+     }
+ 
+     ///////////////////////////////////////////////////////////////////////
+@@ -234,7 +234,7 @@
+     /// @note Legacy method included for compatibility with DeviceBuffer
+     void deviceUpload(int device = 0, cudaStream_t stream = cudaStreamPerThread, bool sync = false) const
+     {
+-        cudaCheck(cudaMemPrefetchAsync(mPtr, mSize, device, stream));
++        cudaCheck(util::cuda::memPrefetchAsync(mPtr, mSize, device, stream));
+         if (sync) cudaCheck(cudaStreamSynchronize(stream));
+     }
+     void deviceUpload(int device, void* stream, bool sync) const{this->deviceUpload(device, cudaStream_t(stream));}
+@@ -257,7 +257,7 @@
+ 
+     void deviceDownload(cudaStream_t stream = 0, bool sync = false) const
+     {
+-        cudaCheck(cudaMemPrefetchAsync(mPtr, mSize, cudaCpuDeviceId, stream));
++        cudaCheck(util::cuda::memPrefetchAsync(mPtr, mSize, cudaCpuDeviceId, stream));
+         if (sync) cudaCheck(cudaStreamSynchronize(stream));
+     }
+ 
+--- a/nanovdb/nanovdb/tools/cuda/PointsToGrid.cuh
++++ b/nanovdb/nanovdb/tools/cuda/PointsToGrid.cuh
+@@ -16,7 +16,7 @@
+ #define NVIDIA_TOOLS_CUDA_POINTSTOGRID_CUH_HAS_BEEN_INCLUDED
+ 
+ #include <cub/cub.cuh>
+-#include <cub/util_allocator.cuh>
++#include <thrust/iterator/transform_iterator.h>
+ #include <vector>
+ #include <tuple>
+ 
+@@ -550,13 +550,6 @@
+     __hostdev__ inline OutT operator()(const InT& v) const {return static_cast<OutT>(v >> BitCount);}
+ };
+ 
+-template<uint8_t BitCount, typename InT = uint64_t, typename OutT = uint64_t>
+-struct ShiftRightIterator : public cub::TransformInputIterator<OutT, ShiftRight<BitCount, InT, OutT>, InT*>
+-{
+-    using BASE = cub::TransformInputIterator<OutT, ShiftRight<BitCount, InT, OutT>, InT*>;
+-    __hostdev__ inline ShiftRightIterator(uint64_t* input_itr) : BASE(input_itr, ShiftRight<BitCount, InT, OutT>()) {}
+-};
+-
+ //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+ template <typename BuildT>
+@@ -708,7 +701,7 @@
+     CALL_CUBS(DeviceScan::ExclusiveSum, mData.pointsPerVoxel, mData.pointsPerVoxelPrefix, mData.voxelCount);
+ 
+     mData.pointsPerLeaf = mMemPool.template alloc<uint32_t>(pointCount, mStream);
+-    CALL_CUBS(DeviceRunLengthEncode::Encode, ShiftRightIterator<9>(mData.d_keys), d_keys, mData.pointsPerLeaf, d_node_count, pointCount);
++    CALL_CUBS(DeviceRunLengthEncode::Encode, thrust::make_transform_iterator(mData.d_keys, ShiftRight<9>()), d_keys, mData.pointsPerLeaf, d_node_count, pointCount);
+     cudaCheck(cudaMemcpyAsync(mData.nodeCount, d_node_count, sizeof(uint32_t), cudaMemcpyDeviceToHost, mStream));
+     cudaCheck(cudaEventRecord(copyEvent, mStream));
+ 
+@@ -732,7 +725,7 @@
+     mData.d_leaf_keys = mMemPool.template alloc<uint64_t>(mData.nodeCount[0], mStream);
+     cudaCheck(cudaMemcpyAsync(mData.d_leaf_keys, d_keys, mData.nodeCount[0]*sizeof(uint64_t), cudaMemcpyDeviceToDevice, mStream));
+ 
+-    CALL_CUBS(DeviceSelect::Unique, ShiftRightIterator<12>(mData.d_leaf_keys), d_keys, d_node_count+1, mData.nodeCount[0]);// count lower nodes
++    CALL_CUBS(DeviceSelect::Unique, thrust::make_transform_iterator(mData.d_leaf_keys, ShiftRight<12>()), d_keys, d_node_count+1, mData.nodeCount[0]);// count lower nodes
+     cudaCheck(cudaMemcpyAsync(mData.nodeCount+1, d_node_count+1, sizeof(uint32_t), cudaMemcpyDeviceToHost, mStream));
+     cudaCheck(cudaStreamSynchronize(mStream));
+     mData.d_lower_keys = mMemPool.template alloc<uint64_t>(mData.nodeCount[1], mStream);
+--- a/nanovdb/nanovdb/util/cuda/Util.h
++++ b/nanovdb/nanovdb/util/cuda/Util.h
+@@ -197,6 +197,43 @@
+     return (numItems + threadsPerBlock - 1) / threadsPerBlock;
+ }
+ 
++// CUDA 13.0 changes cudaMemPrefetchAsync and cudaMemPrefetch to use a cudaMemLocation as an argument as
++// opposed to an integer device id. This function provides compatibility by returning the corresponding
++// location in CUDA 13.0 and above while passing through the device in earlier versions.
++#if (CUDART_VERSION < 13000)
++/// @brief Compatbility wrapper for cudaMemAdvise/cudaMemAdvise
++inline cudaError_t memAdvise(const void* devPtr, size_t count, cudaMemoryAdvise advice, int device) {
++    return cudaMemAdvise(devPtr, count, advice, device);
++}
++
++/// @brief Compatbility wrapper for cudaMemPrefetchAsync/cudaMemPrefetchAsync
++inline cudaError_t memPrefetchAsync(const void* devPtr, size_t count, int dstDevice, cudaStream_t stream) {
++    return cudaMemPrefetchAsync(devPtr, count, dstDevice, stream);
++}
++#else
++/// @brief Helper function that converts a device id to a cudaMemLocation
++/// @param device Integer device id
++/// @return cudaMemLocation corresponding to the device id
++inline cudaMemLocation deviceToLocation(int device) {
++    if (device < cudaCpuDeviceId) {
++        return {cudaMemLocationTypeInvalid, device};
++    } else if (device == cudaCpuDeviceId) {
++        return {cudaMemLocationTypeHost, device};
++    } else {
++        return {cudaMemLocationTypeDevice, device};
++    }
++}
++
++/// @brief Compatbility wrapper for cudaMemAdvise/cudaMemAdvise
++inline cudaError_t memAdvise(const void* devPtr, size_t count, cudaMemoryAdvise advice, int device) {
++    return cudaMemAdvise(devPtr, count, advice, deviceToLocation(device));
++}
++
++/// @brief Compatbility wrapper for cudaMemPrefetchAsync/cudaMemPrefetchAsync
++inline cudaError_t memPrefetchAsync(const void* devPtr, size_t count, int dstDevice, cudaStream_t stream) {
++    return cudaMemPrefetchAsync(devPtr, count, deviceToLocation(dstDevice), 0u, stream);
++}
++#endif
+ 
+ #if defined(__CUDACC__)// the following functions only run on the GPU!
+ 
