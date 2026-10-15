@@ -12,7 +12,7 @@ HOMEPAGE="https://github.com/grizzlypeak3d/tlRender"
 SRC_URI="https://github.com/grizzlypeak3d/tlRender/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/tlRender-${PV}"
 
-LICENSE="BSD-3-Clause"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64"
 

@@ -13,6 +13,6 @@ HOMEPAGE="https://github.com/pymupdf/pymupdf-fonts"
 
 S="${WORKDIR}/pymupdf_fonts-${PV}"
 
-LICENSE="SIL-OFL-1.1"
+LICENSE="OFL-1.1"
 SLOT="0"
 KEYWORDS="~amd64"

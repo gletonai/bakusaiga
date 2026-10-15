@@ -336,7 +336,7 @@ SRC_URI="
 
 LICENSE="MIT"
 LICENSE+="
-	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD-3 ISC MIT MPL-2.0
+	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD ISC MIT MPL-2.0
 	Unicode-3.0
 "
 SLOT="0"

@@ -33,7 +33,7 @@ LICENSE="GPL-3 MIT Apache-2.0 BSD-2"
 SLOT="0"
 KEYWORDS="~amd64"
 
-RESTRICT="strip network-sandbox"
+RESTRICT="strip"
 
 DEPEND="virtual/libudev"
 RDEPEND="acct-group/openlinkhub

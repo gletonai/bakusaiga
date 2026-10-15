@@ -16,7 +16,7 @@ EGIT_REPO_URI="https://github.com/FaceDeer/calibre_full_mcp_server.git"
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS=""
 
 IUSE="+sse"
 

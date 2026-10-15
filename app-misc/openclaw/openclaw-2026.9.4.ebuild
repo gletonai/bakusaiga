@@ -14,7 +14,7 @@ S="${WORKDIR}/package"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-RESTRICT="network-sandbox test"
+RESTRICT="test"
 
 RDEPEND="
 	|| (
@@ -30,11 +30,10 @@ BDEPEND="
 "
 
 src_compile() {
-	# OpenClaw ships pre-built JavaScript in dist/ but the package still
-	# declares runtime dependencies on native npm packages (koffi, tree-sitter,
-	# sqlite-vec, playwright-core, etc.).  npm is used here to resolve and
-	# build those dependencies.  Network access is required and declared via
-	# RESTRICT="network-sandbox".
+	# OpenClaw ships pre-built JavaScript in dist/ but still declares runtime
+	# dependencies on native npm packages, so npm resolves and builds them here.
+	# That needs network, so build with FEATURES="-network-sandbox"; there is no
+	# per-ebuild way to lift the sandbox.
 	corepack npm install \
 		--omit=dev \
 		--no-audit \

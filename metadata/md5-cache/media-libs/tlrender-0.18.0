@@ -7,10 +7,10 @@ HOMEPAGE=https://github.com/grizzlypeak3d/tlRender
 INHERIT=cmake python-single-r1
 IUSE=+opencolorio +sdl2 sdl3 jpeg tiff png +openexr +ffmpeg +openimageio openusd qt6 python programs tests python_single_target_python3_12 python_single_target_python3_13 python_single_target_python3_14
 KEYWORDS=~amd64
-LICENSE=BSD-3-Clause
+LICENSE=BSD
 RDEPEND=dev-libs/imath:= dev-cpp/nlohmann_json virtual/zlib sys-libs/minizip-ng:= >=media-libs/opentimelineio-0.15:= >=media-libs/feather-tk-0.9.0[sdl2?,sdl3?] opencolorio? ( media-libs/opencolorio ) sdl2? ( media-libs/libsdl2 ) sdl3? ( media-libs/libsdl3 ) jpeg? ( media-libs/libjpeg-turbo:0= ) tiff? ( media-libs/tiff:0= ) png? ( media-libs/libpng:0= ) openexr? ( media-libs/openexr:0= ) ffmpeg? ( media-video/ffmpeg ) openimageio? ( media-libs/openimageio ) openusd? ( media-libs/openusd ) python? ( python_single_target_python3_12? ( dev-lang/python:3.12 ) python_single_target_python3_13? ( dev-lang/python:3.13 ) python_single_target_python3_14? ( dev-lang/python:3.14 ) python_single_target_python3_12? ( dev-python/pybind11[python_targets_python3_12(-)] ) python_single_target_python3_13? ( dev-python/pybind11[python_targets_python3_13(-)] ) python_single_target_python3_14? ( dev-python/pybind11[python_targets_python3_14(-)] ) )
 REQUIRED_USE=^^ ( sdl2 sdl3 ) python? ( ^^ ( python_single_target_python3_12 python_single_target_python3_13 python_single_target_python3_14 ) )
 SLOT=0
 SRC_URI=https://github.com/grizzlypeak3d/tlRender/archive/refs/tags/0.18.0.tar.gz -> tlrender-0.18.0.tar.gz
 _eclasses_=cmake	3530055400d05e64deaba3042af30af6	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	python-single-r1	47d8ac9be330c9366112b78fd4f8ce57	python-utils-r1	025367880f07ae6444e6035a49db0dab	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
-_md5_=50955d8d723b302ac5089af0db5372c1
+_md5_=9ce73560a478d09bd0acf37a93fc996f

@@ -17,7 +17,7 @@ SRC_URI="https://github.com/p-e-w/heretic/archive/refs/tags/v${PV}.tar.gz
 	-> ${P}.gh.tar.gz"
 S="${WORKDIR}/heretic-${PV}"
 
-LICENSE="AGPL-3.0-or-later"
+LICENSE="AGPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="cuda doc research"

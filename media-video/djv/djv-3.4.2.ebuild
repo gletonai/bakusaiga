@@ -10,7 +10,7 @@ HOMEPAGE="https://github.com/grizzlypeak3d/DJV"
 SRC_URI="https://github.com/grizzlypeak3d/DJV/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/DJV-${PV}"
 
-LICENSE="BSD-3-Clause"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64"
 

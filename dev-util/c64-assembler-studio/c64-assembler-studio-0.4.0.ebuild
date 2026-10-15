@@ -27,7 +27,7 @@ src_install() {
 	insinto /opt/${PN}
 	doins -r ./*
 	fperms 0755 /opt/${PN}/C64AssemblerStudio
-	dosym /opt/${PN}/C64AssemblerStudio /usr/bin/${PN}
+	dosym ../../opt/${PN}/C64AssemblerStudio /usr/bin/${PN}
 
 	newicon -s 256 "${FILESDIR}/c64-assembler-studio.png" c64-assembler-studio.png
 	make_desktop_entry "${PN}" "C64 Assembler Studio" c64-assembler-studio "Development;IDE;"

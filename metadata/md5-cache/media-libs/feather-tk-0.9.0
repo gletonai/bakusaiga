@@ -7,10 +7,10 @@ HOMEPAGE=https://github.com/grizzlypeak3d/feather-tk
 INHERIT=cmake python-single-r1
 IUSE=+sdl2 sdl3 python python_single_target_python3_12 python_single_target_python3_13 python_single_target_python3_14
 KEYWORDS=~amd64
-LICENSE=BSD-3-Clause
+LICENSE=BSD
 RDEPEND=dev-cpp/nlohmann_json media-libs/freetype media-libs/libpng:0= virtual/zlib media-libs/lunasvg:= media-libs/libglvnd sdl2? ( media-libs/libsdl2 ) sdl3? ( media-libs/libsdl3 ) python? ( python_single_target_python3_12? ( dev-lang/python:3.12 ) python_single_target_python3_13? ( dev-lang/python:3.13 ) python_single_target_python3_14? ( dev-lang/python:3.14 ) python_single_target_python3_12? ( dev-python/pybind11[python_targets_python3_12(-)] ) python_single_target_python3_13? ( dev-python/pybind11[python_targets_python3_13(-)] ) python_single_target_python3_14? ( dev-python/pybind11[python_targets_python3_14(-)] ) )
 REQUIRED_USE=^^ ( sdl2 sdl3 ) python? ( ^^ ( python_single_target_python3_12 python_single_target_python3_13 python_single_target_python3_14 ) )
 SLOT=0
 SRC_URI=https://github.com/grizzlypeak3d/feather-tk/archive/refs/tags/0.9.0.tar.gz -> feather-tk-0.9.0.tar.gz
 _eclasses_=cmake	3530055400d05e64deaba3042af30af6	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	python-single-r1	47d8ac9be330c9366112b78fd4f8ce57	python-utils-r1	025367880f07ae6444e6035a49db0dab	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
-_md5_=d02cb0b8dd9f5467104d8a26bc54de5e
+_md5_=d431ba4f2eb6a65834a0a371006aff87

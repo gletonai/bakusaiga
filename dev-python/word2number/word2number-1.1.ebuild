@@ -16,6 +16,8 @@ HOMEPAGE="
 SRC_URI="https://files.pythonhosted.org/packages/4a/29/a31940c848521f0725f0df6b25dca8917f13a2025b0e8fcbe5d0457e45e6/word2number-${PV}.zip"
 S="${WORKDIR}/word2number-${PV}"
 
+BDEPEND="app-arch/unzip"
+
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"

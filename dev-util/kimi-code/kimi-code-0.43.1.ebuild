@@ -18,7 +18,7 @@ S="${WORKDIR}/MoonshotAI-kimi-code-a3c66ba"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-RESTRICT="network-sandbox test"
+RESTRICT="test"
 
 RDEPEND="
 	>=net-libs/nodejs-24.15.0:0/24[npm]
@@ -33,9 +33,10 @@ BDEPEND="
 src_prepare() {
 	default
 
-	# Fetch workspace dependencies.  Network access is required and declared
-	# via RESTRICT="network-sandbox".  Lifecycle scripts are disabled so
-	# pnpm does not touch git hooks or the legacy Python CLI migration.
+	# Fetch workspace dependencies; that needs network, so build with
+	# FEATURES="-network-sandbox" - there is no per-ebuild way to lift it.
+	# Lifecycle scripts are disabled so pnpm does not touch git hooks or the
+	# legacy Python CLI migration.
 	# Corepack downloads the pnpm version declared in packageManager.
 	npm_config_ignore-scripts=true corepack pnpm install \
 		--frozen-lockfile \

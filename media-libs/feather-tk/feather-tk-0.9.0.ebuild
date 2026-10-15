@@ -11,7 +11,7 @@ DESCRIPTION="Lightweight C++ toolkit for building professional film, VFX and ani
 HOMEPAGE="https://github.com/grizzlypeak3d/feather-tk"
 SRC_URI="https://github.com/grizzlypeak3d/feather-tk/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="BSD-3-Clause"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64"
 
