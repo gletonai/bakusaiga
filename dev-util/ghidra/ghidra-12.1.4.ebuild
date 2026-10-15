@@ -730,7 +730,7 @@ ghidra_dedup() {
 		die "ghidra_dedup: ${2} is not in this installation; update the path"
 
 	rm -f "${ED}${2}" || die
-	dosym "${EPREFIX}${1}" "${2}"
+	dosym "$(realpath -m --relative-to="${ED}$(dirname "${2}")" "${ED}${1}")" "${2}"
 }
 
 src_install() {

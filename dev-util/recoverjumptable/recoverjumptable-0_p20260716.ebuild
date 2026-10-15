@@ -26,7 +26,9 @@ src_install() {
 	insinto "${ext}"
 	doins LICENSE
 	newins "${FILESDIR}/extension.properties" extension.properties
-	newins "${FILESDIR}/Module.manifest" Module.manifest
+	# Ghidra takes the mere presence of Module.manifest as the mark of an installed
+	# extension, and a simple one has nothing to declare, so it stays empty.
+	touch "${ED}${ext}/Module.manifest" || die
 
 	insinto "${ext}/ghidra_scripts"
 	doins RecoverJumpTable.java
