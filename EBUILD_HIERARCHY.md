@@ -173,7 +173,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/jpype` — jpype-1.5.2 → consumed by: `dev-python/pyghidra`
 - `dev-python/mdutils` — mdutils-1.6.0 → consumed by: `dev-python/ghidriff`
 - `dev-python/pyghidra` — pyghidra-3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
-- `dev-util/claude-code` — claude-code-2.1.263 → consumed by: `dev-util/claude-code-firejail`
 - `dev-util/ghidra` — ghidra-12.1.4 → consumed by: `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-retro-machines`, `dev-util/recoverjumptable`
 - `media-libs/lunasvg` — lunasvg-3.5.0 → consumed by: `media-libs/feather-tk`
 - `media-libs/opensubdiv` — opensubdiv-3.6.1 → consumed by: `media-libs/openusd`
@@ -282,7 +281,7 @@ version that Ghidra's PyGhidra is built against.
 
 ### `dev-util/claude-code-firejail`
 
-- `dev-util/claude-code`
+- `dev-util/claude-code` (from ::gentoo)
 
 ### `dev-util/ghidra-*` (the extension family)
 

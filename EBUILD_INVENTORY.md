@@ -250,11 +250,10 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 
 ---
 
-### dev-util (21)
+### dev-util (20)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
-| **claude-code** | 2.1.263 | `sys-apps/ripgrep` |
 | claude-code-firejail | 1 | `sys-apps/firejail`, `dev-util/claude-code` |
 | codex-firejail | 1 | `sys-apps/firejail`, `dev-util/codex` |
 | **ghidra** | 12.1.4 | `dev-java/flatlaf`, `dev-java/jython` (`jython`), `dev-java/h2` (`bsim`), `sci-mathematics/z3[java]` (`z3`); Gradle offline via `eclass/gradle.eclass` |
@@ -499,7 +498,6 @@ Each service has matching `acct-group/*` + `acct-user/*` pairs:
 
 Per `GURU_CANDIDATES.md` and project memory, packages ready for GURU submission include:
 
-- **dev-util/claude-code** (mature, popular)
 - **sci-ml/ollama** (with ggml integration)
 - **dev-python/mcp** (Model Context Protocol)
 - **app-misc/calibre-full-mcp** (unique integration)
