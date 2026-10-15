@@ -13,7 +13,7 @@
 | Category | Count | Description |
 |----------|-------|-------------|
 | dev-python | 86 | Python packages (ML/AI, web, utilities, Ghidra tooling) |
-| sci-ml | 16 | Core ML/AI stack (ggml, ollama, temporary caffe2-drop / pytorch typo-fix copies, etc.) |
+| sci-ml | 12 | Core ML/AI stack (ggml, ollama, temporary caffe2-drop copies, etc.) |
 | app-misc | 8 | Miscellaneous applications |
 | acct-group | 6 | System group definitions |
 | acct-user | 6 | System user definitions |
@@ -382,7 +382,6 @@ enforce the version match at load time.
 | **ollama** | 0.34.0 | `>=sci-ml/ggml-0.20.0:=`, `acct-group/ollama`, `acct-user/ollama`, `net-misc/curl:=`, `>=dev-lang/go-1.26.0`, `dev-libs/stb` |
 | **onnxruntime** | 1.26.0 | `dev-python/flatbuffers`, `dev-python/numpy`, `dev-python/packaging`, `dev-python/protobuf` |
 | **peft** | 0.19.1 | **`sci-ml/accelerate`**, **`sci-ml/pytorch`**, `test? ( sci-ml/bitsandbytes )` |
-| **pytorch** | 2.13.0-r3 | `!sci-ml/caffe2` *(temporary overlay copy; fixes `${TORCH_CUDA_ARCH_LIST:7.0}` typo in Gentoo ebuild)* |
 
 ---
 
@@ -444,7 +443,7 @@ app-misc/calibre-full-mcp ──► dev-python/mcp
 
 **Hermes Agent Stack:**
 ```
-app-misc/hermes-agent ──► sci-ml/pytorch
+app-misc/hermes-agent ──► sci-ml/pytorch (external)
        (via torch USE)
 ```
 
@@ -488,7 +487,7 @@ Each service has matching `acct-group/*` + `acct-user/*` pairs:
 | **GPU Compute** | `dev-util/nvidia-cuda-toolkit`, `dev-util/hip`, `sci-libs/hipBLAS`, `sci-libs/rocBLAS` |
 | **BLAS** | `sci-libs/openblas`, `sci-libs/blis`, `sci-libs/mkl`, `sci-libs/flexiblas` |
 | **Vulkan** | `media-libs/vulkan-loader`, `dev-util/vulkan-headers`, `media-libs/shaderc` |
-| **ML Frameworks** | `sci-ml/pytorch` (temporary overlay copy for 2.13.0-r3 typo fix), `sci-ml/tokenizers` (external), `sci-ml/safetensors` (external), `sci-ml/huggingface_hub` (external), `sci-ml/transformers` (external) |
+| **ML Frameworks** | `sci-ml/pytorch` (external), `sci-ml/tokenizers` (external), `sci-ml/safetensors` (external), `sci-ml/huggingface_hub` (external), `sci-ml/transformers` (external) |
 | **Media/USD** | `media-libs/openusd`, `media-libs/opencolorio`, `media-libs/openimageio`, `media-video/ffmpeg` |
 | **System** | `sys-apps/ripgrep`, `sys-apps/firejail`, `virtual/libudev`, `virtual/udev` |
 
@@ -515,7 +514,7 @@ Per `GURU_CANDIDATES.md` and project memory, packages ready for GURU submission 
 - **Internal cross-dependencies**: ~24 packages reference other bakusaiga packages
 - **Key dependency hubs**:
   - `sci-ml/ggml` (GPU backend provider)
-  - `sci-ml/pytorch` (temporary overlay copy, central ML framework)
+  - `sci-ml/pytorch` (external, central ML framework)
   - `sci-ml/accelerate`, `sci-ml/datasets`, `sci-ml/gloo` (temporary caffe2-drop copies)
 
 ---

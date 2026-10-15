@@ -187,7 +187,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/kernels` — kernels-0.14.1 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/kernels-data` — kernels-data-0.15.2 → consumed by: `sci-ml/kernels`
 - `sci-ml/peft` — peft-0.19.1 → consumed by: `sci-ml/heretic-llm`
-- `sci-ml/pytorch` — pytorch-2.13.0-r3 → consumed by: `app-misc/hermes-agent`, `dev-python/torchcodec`, `dev-python/ultralytics-thop`, `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/peft`
 
 ## Local dependency chains by master
 
@@ -222,7 +221,7 @@ Overlay-internal dependency trees rooted at each master.  Only dependencies that
   - `dev-python/openai`
   - `dev-python/openai-whisper`
   - `dev-python/sounddevice`
-  - `sci-ml/pytorch`
+  - `sci-ml/pytorch` (external)
 
 ### `dev-python/banks`
 
@@ -262,11 +261,11 @@ Overlay-internal dependency trees rooted at each master.  Only dependencies that
 
 ### `dev-python/torchcodec`
 
-- `sci-ml/pytorch`
+- `sci-ml/pytorch` (external)
 
 ### `dev-python/ultralytics-thop`
 
-- `sci-ml/pytorch`
+- `sci-ml/pytorch` (external)
 
 ### `dev-python/ghidriff` and `dev-python/ghidrecomp`
 
@@ -360,22 +359,22 @@ packaged runtimes instead of shipping its own copies of them.
   - `dev-python/annoy`
 - `dev-python/questionary`
 - `sci-ml/accelerate`
-  - `sci-ml/pytorch`
+  - `sci-ml/pytorch` (external)
 - `sci-ml/bitsandbytes`
-  - `sci-ml/pytorch`
+  - `sci-ml/pytorch` (external)
 - `sci-ml/datasets`
-  - `sci-ml/pytorch`
+  - `sci-ml/pytorch` (external)
 - `sci-ml/hf-transfer`
 - `sci-ml/kernels`
   - `sci-ml/kernels-data`
-  - `sci-ml/pytorch`
+  - `sci-ml/pytorch` (external)
 - `sci-ml/peft`
   - `sci-ml/accelerate`
-    - `sci-ml/pytorch`
+    - `sci-ml/pytorch` (external)
   - `sci-ml/bitsandbytes`
-    - `sci-ml/pytorch`
-  - `sci-ml/pytorch`
-- `sci-ml/pytorch`
+    - `sci-ml/pytorch` (external)
+  - `sci-ml/pytorch` (external)
+- `sci-ml/pytorch` (external)
 
 ### `sci-ml/ollama`
 
