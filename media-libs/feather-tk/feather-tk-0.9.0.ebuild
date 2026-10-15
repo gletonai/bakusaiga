@@ -30,7 +30,7 @@ RDEPEND="
 	dev-cpp/nlohmann_json
 	media-libs/freetype
 	media-libs/libpng:0=
-	sys-libs/zlib
+	virtual/zlib
 	media-libs/lunasvg:=
 	media-libs/libglvnd
 	sdl2? ( media-libs/libsdl2 )

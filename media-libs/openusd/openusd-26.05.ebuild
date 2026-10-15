@@ -43,7 +43,7 @@ REQUIRED_USE="
 # - Boost is required when openvdb is enabled
 RDEPEND="
 	dev-cpp/tbb:=
-	sys-libs/zlib
+	virtual/zlib
 	dev-libs/imath:=
 	python? (
 		${PYTHON_DEPS}

@@ -36,7 +36,7 @@ IUSE="
 RDEPEND="
 	dev-libs/imath:=
 	dev-cpp/nlohmann_json
-	sys-libs/zlib
+	virtual/zlib
 	sys-libs/minizip-ng:=
 	>=media-libs/opentimelineio-0.15:=
 	>=media-libs/feather-tk-0.9.0[sdl2?,sdl3?]

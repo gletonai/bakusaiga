@@ -39,7 +39,7 @@ RDEPEND="
 	media-libs/libpng
 	media-libs/libvorbis
 	media-libs/openal
-	sys-libs/zlib
+	virtual/zlib
 	virtual/opengl
 "
 DEPEND="${RDEPEND}"

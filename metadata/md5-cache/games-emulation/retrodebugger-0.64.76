@@ -1,14 +1,14 @@
 BDEPEND=dev-build/cmake virtual/pkgconfig app-alternatives/ninja >=dev-build/cmake-3.28.5
 DEFINED_PHASES=compile configure install prepare test unpack
-DEPEND=media-libs/alsa-lib media-libs/freetype media-libs/glew:= media-libs/libsdl2 net-libs/usockets sys-libs/zlib virtual/opengl x11-libs/gtk+:3 x11-libs/libX11
+DEPEND=media-libs/alsa-lib media-libs/freetype media-libs/glew:= media-libs/libsdl2 net-libs/usockets virtual/zlib virtual/opengl x11-libs/gtk+:3 x11-libs/libX11
 DESCRIPTION=Multiplatform debugger APIs host for retro computers
 EAPI=8
 HOMEPAGE=https://github.com/slajerek/RetroDebugger
 INHERIT=cmake desktop
 KEYWORDS=~amd64
 LICENSE=all-rights-reserved
-RDEPEND=media-libs/alsa-lib media-libs/freetype media-libs/glew:= media-libs/libsdl2 net-libs/usockets sys-libs/zlib virtual/opengl x11-libs/gtk+:3 x11-libs/libX11
+RDEPEND=media-libs/alsa-lib media-libs/freetype media-libs/glew:= media-libs/libsdl2 net-libs/usockets virtual/zlib virtual/opengl x11-libs/gtk+:3 x11-libs/libX11
 SLOT=0
 SRC_URI=https://github.com/slajerek/RetroDebugger/archive/0.64.76.tar.gz -> retrodebugger-0.64.76.tar.gz https://github.com/slajerek/MTEngineSDL/archive/ec7210506abc23556baf7f244c817ebdeff5e164.tar.gz -> MTEngineSDL-ec72105.tar.gz
 _eclasses_=cmake	3530055400d05e64deaba3042af30af6	desktop	e447b5f77146d69797e9f03ff177f3f1	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
-_md5_=034aef82214332b2463c6f4a1951994f
+_md5_=d6649d2b4ee943175f87b0ef126f0b5a

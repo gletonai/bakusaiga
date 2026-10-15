@@ -13,7 +13,7 @@ KEYWORDS="~amd64 ~arm64 ~x86"
 
 DEPEND="
 	>=dev-libs/openssl-3.0.8:=
-	sys-libs/zlib
+	virtual/zlib
 	net-misc/curl
 	virtual/pkgconfig
 "

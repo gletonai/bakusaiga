@@ -34,7 +34,7 @@ RDEPEND="virtual/opengl
 		dev-libs/nspr
 		media-libs/libpng:0
 		media-libs/openal
-		sys-libs/zlib[minizip]"
+		virtual/zlib[minizip]"
 
 DEPEND="${RDEPEND}
 		gnustep-base/gnustep-make[-libobjc2]"

@@ -26,7 +26,7 @@ RDEPEND="
 	media-libs/glew:=
 	media-libs/libsdl2
 	net-libs/usockets
-	sys-libs/zlib
+	virtual/zlib
 	virtual/opengl
 	x11-libs/gtk+:3
 	x11-libs/libX11
