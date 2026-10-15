@@ -9,16 +9,4 @@
 		<remote-id type="pypi">nltk</remote-id>
 		<remote-id type="github">nltk/nltk</remote-id>
 	</upstream>
-	<use>
-		<flag name="nltk_data_chunkers">Download the chunkers NLTK data package</flag>
-		<flag name="nltk_data_corpora">Download the corpora NLTK data package</flag>
-		<flag name="nltk_data_grammars">Download the grammars NLTK data package</flag>
-		<flag name="nltk_data_help">Download the help NLTK data package</flag>
-		<flag name="nltk_data_misc">Download the misc NLTK data package</flag>
-		<flag name="nltk_data_models">Download the models NLTK data package</flag>
-		<flag name="nltk_data_sentiment">Download the sentiment NLTK data package</flag>
-		<flag name="nltk_data_stemmers">Download the stemmers NLTK data package</flag>
-		<flag name="nltk_data_taggers">Download the taggers NLTK data package</flag>
-		<flag name="nltk_data_tokenizers">Download the tokenizers NLTK data package</flag>
-	</use>
 </pkgmetadata>
