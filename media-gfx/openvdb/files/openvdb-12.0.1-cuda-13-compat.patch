@@ -18,7 +18,10 @@ This is upstream's own fix, taken verbatim from the 12.1.1 sources:
   nanovdb/nanovdb/tools/cuda/PointsToGrid.cuh
     <cub/util_allocator.cuh> -> <thrust/iterator/transform_iterator.h>,
     the ShiftRightIterator wrapper dropped, and its two call sites
-    switched to thrust::make_transform_iterator
+    switched to thrust::make_transform_iterator. ShiftRightIterator is
+    where the default template arguments lived, so ShiftRight gains them
+    ("typename InT = uint64_t, typename OutT = uint64_t") - without that,
+    ShiftRight<9> has too few arguments.
 
 The shim is version-gated, so CUDA 12 builds keep the old code paths.
 
@@ -111,7 +114,14 @@ The shim is version-gated, so CUDA 12 builds keep the old code paths.
  #include <vector>
  #include <tuple>
  
-@@ -550,13 +550,6 @@
+@@ -544,19 +544,12 @@
+ //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+ // --- CUB helpers ---
+-template<uint8_t BitCount, typename InT, typename OutT>
++template<uint8_t BitCount, typename InT = uint64_t, typename OutT = uint64_t>
+ struct ShiftRight
+ {
      __hostdev__ inline OutT operator()(const InT& v) const {return static_cast<OutT>(v >> BitCount);}
  };
  
