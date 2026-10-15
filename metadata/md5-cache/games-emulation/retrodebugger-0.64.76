@@ -11,4 +11,4 @@ RDEPEND=media-libs/alsa-lib media-libs/freetype media-libs/glew:= media-libs/lib
 SLOT=0
 SRC_URI=https://github.com/slajerek/RetroDebugger/archive/0.64.76.tar.gz -> retrodebugger-0.64.76.tar.gz https://github.com/slajerek/MTEngineSDL/archive/ec7210506abc23556baf7f244c817ebdeff5e164.tar.gz -> MTEngineSDL-ec72105.tar.gz
 _eclasses_=cmake	3530055400d05e64deaba3042af30af6	desktop	e447b5f77146d69797e9f03ff177f3f1	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
-_md5_=52eee0b7c10cd65d0406da20cd53f7d0
+_md5_=c61934fe6666f6960dea5eefe2e083dc

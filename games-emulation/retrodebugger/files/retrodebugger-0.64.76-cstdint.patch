@@ -5,13 +5,17 @@ into nonsense errors about Char and aChar, which are typedefs defined further do
 
 Reported against GCC 16.2.1.
 
+The file ships with CRLF endings. patch(1) strips CRs from the patch but not from
+the file, so the ebuild strips them from this one header in src_prepare first -
+otherwise the hunk fails with "different line endings".
+
 --- a/src/Tools/TextEditor/TextEditor.h
 +++ b/src/Tools/TextEditor/TextEditor.h
-@@ -3,6 +3,7 @@
- #include <string>
+@@ -4,6 +4,7 @@
  #include <vector>
  #include <array>
  #include <memory>
 +#include <cstdint>
  #include <unordered_set>
  #include <unordered_map>
+ #include <map>

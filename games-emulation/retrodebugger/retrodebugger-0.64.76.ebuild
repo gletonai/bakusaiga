@@ -51,6 +51,14 @@ src_unpack() {
 		"${WORKDIR}/MTEngineSDL" || die
 }
 
+src_prepare() {
+	# TextEditor.h ships with CRLF endings, which patch(1) cannot match: it strips
+	# CRs from the patch but not from the file.
+	sed -i 's/\r$//' "${S}/src/Tools/TextEditor/TextEditor.h" || die
+
+	cmake_src_prepare
+}
+
 src_configure() {
 	# Nothing to configure here; each subproject has its own cmake.
 	:;
