@@ -9,4 +9,7 @@
 		<remote-id type="github">EleutherAI/lm-evaluation-harness</remote-id>
 		<remote-id type="pypi">lm-eval</remote-id>
 	</upstream>
+	<use>
+		<flag name="hf">Evaluate models from the Hugging Face Hub, pulling in huggingface_hub and transformers</flag>
+	</use>
 </pkgmetadata>

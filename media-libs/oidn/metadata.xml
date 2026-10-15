@@ -13,4 +13,9 @@ Framework.
 <upstream>
 	<remote-id type="github">OpenImageDenoise/oidn</remote-id>
 </upstream>
+	<use>
+		<flag name="apps">Build the example applications, oidnDenoise and oidnTest</flag>
+		<flag name="hip">Enable AMD HIP (ROCm) device support</flag>
+		<flag name="openimageio">Build the OpenImageIO plugin for the example applications</flag>
+	</use>
 </pkgmetadata>

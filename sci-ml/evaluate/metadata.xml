@@ -9,4 +9,9 @@
 		<remote-id type="github">huggingface/evaluate</remote-id>
 		<remote-id type="pypi">evaluate</remote-id>
 	</upstream>
+	<use>
+		<flag name="evaluator">Enable the evaluator, which needs SciPy and Transformers</flag>
+		<flag name="template">Enable the evaluate-cli templates, which need cookiecutter</flag>
+		<flag name="torch">Enable PyTorch-backed evaluators</flag>
+	</use>
 </pkgmetadata>

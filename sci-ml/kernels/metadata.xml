@@ -9,4 +9,8 @@
 		<remote-id type="github">FlagOpen/FlagGems</remote-id>
 		<remote-id type="pypi">kernels</remote-id>
 	</upstream>
+	<use>
+		<flag name="hub">Allow fetching kernels from the Hugging Face Hub; disabling keeps it to local files</flag>
+		<flag name="rocm">Enable AMD ROCm support</flag>
+	</use>
 </pkgmetadata>

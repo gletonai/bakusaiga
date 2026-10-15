@@ -48,7 +48,7 @@ RDEPEND="
 		sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
 	)
 	torch? (
-		sci-ml/pytorch[${PYTHON_SINGLE_USEDEP},distributed]
+		>=sci-ml/pytorch-2.13[${PYTHON_SINGLE_USEDEP},distributed]
 	)
 "
 BDEPEND="test? (

@@ -11,4 +11,7 @@
 		proprietary upstream binary (x86_64 only) and is intentionally never
 		submitted to the GURU overlay.
 	</longdescription>
+	<use>
+		<flag name="screensaver">Install the tmog-screensaver helper and depend on an X screensaver</flag>
+	</use>
 </pkgmetadata>

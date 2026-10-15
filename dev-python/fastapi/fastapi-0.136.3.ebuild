@@ -107,7 +107,6 @@ python_prepare_all() {
 }
 
 pkg_postinst() {
-	optfeature "commandline interface" dev-python/fastapi-cli
 	optfeature "validate emails" dev-python/email-validator
 	optfeature "settings management" dev-python/pydantic-settings
 	optfeature "extra Pydantic data types" dev-python/pydantic-extra-types

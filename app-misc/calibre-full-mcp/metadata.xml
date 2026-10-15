@@ -8,4 +8,7 @@
 	<upstream>
 		<remote-id type="github">FaceDeer/calibre_full_mcp_server</remote-id>
 	</upstream>
+	<use>
+		<flag name="sse">Enable the SSE transport, which needs Node.js</flag>
+	</use>
 </pkgmetadata>
