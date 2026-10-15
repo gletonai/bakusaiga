@@ -5,3 +5,5 @@
 .DS_Store
 .aider*
 scan-result.txt
+pkgcheck.log
+error.log
