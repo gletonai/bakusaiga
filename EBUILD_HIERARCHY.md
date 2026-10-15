@@ -106,7 +106,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `net-misc/ntfy` — ntfy-2.24.0
 - `net-misc/searxng` — searxng-0_p20260902, searxng-9999
 - `net-wireless/hcxtools` — hcxtools-7.1.2
-- `sci-ml/gloo` — gloo-2025.12.02
 - `sci-ml/heretic-llm` — heretic-llm-1.4.0
 - `sci-ml/hf_xet` — hf_xet-1.5.0
 - `sci-ml/netron` — netron-9.1.9, netron-9.2.8
@@ -175,11 +174,9 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/pyghidra` — pyghidra-3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
 - `dev-util/ghidra` — ghidra-12.1.4 → consumed by: `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-retro-machines`, `dev-util/recoverjumptable`
 - `media-libs/lunasvg` — lunasvg-3.5.0 → consumed by: `media-libs/feather-tk`
-- `media-libs/opensubdiv` — opensubdiv-3.6.1 → consumed by: `media-libs/openusd`
 - `media-libs/openusd` — openusd-26.05 → consumed by: `media-libs/tlrender`
 - `media-libs/vulkan-loader` — vulkan-loader-1.4.357.0, vulkan-loader-1.4.363.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`, `sci-ml/ggml`
 - `net-libs/usockets` — usockets-0.8.8 → consumed by: `games-emulation/retrodebugger`
-- `sci-ml/accelerate` — accelerate-1.13.0-r1 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — bitsandbytes-0.49.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/datasets` — datasets-4.8.5 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/ggml` — ggml-0.18.1, ggml-0.19.0, ggml-0.20.2, ggml-0.21.0, ggml-0.22.0, ggml-0.23.0, ggml-0.24.0 → consumed by: `app-accessibility/whisper-cpp`, `sci-ml/ollama`
@@ -314,7 +311,7 @@ packaged runtimes instead of shipping its own copies of them.
 ### `media-libs/tlrender`
 
 - `media-libs/openusd`
-  - `media-libs/opensubdiv`
+  - `media-libs/opensubdiv` (external)
 
 ### `media-libs/vkdevicechooser`
 
@@ -358,7 +355,7 @@ packaged runtimes instead of shipping its own copies of them.
 - `dev-python/pacmap`
   - `dev-python/annoy`
 - `dev-python/questionary`
-- `sci-ml/accelerate`
+- `sci-ml/accelerate` (external)
   - `sci-ml/pytorch` (external)
 - `sci-ml/bitsandbytes`
   - `sci-ml/pytorch` (external)
@@ -369,7 +366,7 @@ packaged runtimes instead of shipping its own copies of them.
   - `sci-ml/kernels-data`
   - `sci-ml/pytorch` (external)
 - `sci-ml/peft`
-  - `sci-ml/accelerate`
+  - `sci-ml/accelerate` (external)
     - `sci-ml/pytorch` (external)
   - `sci-ml/bitsandbytes`
     - `sci-ml/pytorch` (external)
