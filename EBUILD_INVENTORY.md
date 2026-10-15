@@ -114,7 +114,7 @@ jar once and both packages share it.
 
 ---
 
-### dev-python (86) — Largest Category
+### dev-python (84) — Largest Category
 
 #### Core ML/AI Stack (Internal Cross-Reference Dependencies)
 
@@ -150,7 +150,6 @@ jar once and both packages share it.
 
 | Package | Version | Internal Deps |
 |---------|---------|---------------|
-| fastapi | 0.136.3 | — |
 | flask-limiter | 4.1.1 | `dev-python/limits` |
 | mcp | 1.27.2 | — |
 
@@ -208,7 +207,6 @@ jar once and both packages share it.
 | sounddevice | 0.5.5 |
 | steam | 2.0.0-r1 |
 | tabledata | 1.3.5 |
-| tiktoken | 0.13.0 |
 | tinytag | 2.2.1 |
 | torchcodec | 0.14.0 |
 | tree-sitter-language-pack | 1.8.1 |

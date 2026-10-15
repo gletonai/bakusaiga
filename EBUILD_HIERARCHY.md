@@ -58,7 +58,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/pypika` — pypika-0.51.1
 - `dev-python/sam2` — sam2-1.1.0
 - `dev-python/steam` — steam-2.0.0-r1
-- `dev-python/tiktoken` — tiktoken-0.13.0
 - `dev-python/tinytag` — tinytag-2.2.1, tinytag-2.3.2
 - `dev-python/torchcodec` — torchcodec-0.15.0, torchcodec-0.16.0
 - `dev-python/ultralytics` — ultralytics-8.4.110, ultralytics-8.4.155
@@ -137,7 +136,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/anthropic` — anthropic-0.104.1, anthropic-1.6.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/cobble` — cobble-0.1.4 → consumed by: `dev-python/mammoth`
 - `dev-python/dataproperty` — dataproperty-1.1.0, dataproperty-1.1.1 → consumed by: `dev-python/pytablewriter`, `dev-python/tabledata`
-- `dev-python/fastapi` — fastapi-0.136.3 → consumed by: `app-misc/hermes-agent`
 - `dev-python/faster-whisper` — faster-whisper-1.2.1 → consumed by: `app-misc/hermes-agent`
 - `dev-python/fire` — fire-0.7.1 → consumed by: `app-misc/hermes-agent`
 - `dev-python/flask-limiter` — flask-limiter-4.1.1 → consumed by: `net-misc/searxng`
@@ -211,7 +209,7 @@ Overlay-internal dependency trees rooted at each master.  Only dependencies that
 
 - `app-misc/hermes-agent`
   - `dev-python/anthropic`
-  - `dev-python/fastapi`
+  - `dev-python/fastapi` (external, ::gentoo)
   - `dev-python/faster-whisper`
   - `dev-python/fire`
   - `dev-python/mcp`
