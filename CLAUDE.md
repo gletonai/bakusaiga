@@ -2,7 +2,7 @@
 
 ## Identity
 - **Repo name:** bakusaiga
-- **Host:** BitBucket (`ssh://git@bitbucket.org/letonga/bakusaiga.git`)
+- **Host:** GitHub (`ssh://git@github.com/gletonai/bakusaiga.git`)
 - **Masters:** gentoo
 - **Priority:** 50, quality: experimental, status: unofficial
 

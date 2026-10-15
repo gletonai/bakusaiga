@@ -3,7 +3,7 @@
 **Generated:** 2026-08-10 (updated 2026-09-16)  
 **Total ebuilds:** 148  
 **Categories:** 24  
-**Repository:** `ssh://git@bitbucket.org/letonga/bakusaiga.git`  
+**Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
 
 ---
@@ -525,7 +525,7 @@ Per `GURU_CANDIDATES.md` and project memory, packages ready for GURU submission 
 ## Repository Metadata
 
 - **Maintainer**: Letonai Gáspár <gletonai@gmail.com>
-- **Host**: BitBucket (`ssh://git@bitbucket.org/letonga/bakusaiga.git`)
+- **Host**: GitHub (`ssh://git@github.com/gletonai/bakusaiga.git`)
 - **Masters**: gentoo
 - **Priority**: 50
 - **Quality**: experimental

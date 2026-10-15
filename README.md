@@ -14,11 +14,11 @@ Paste the following into /etc/layman/overlays/bakusaiga.xml:
         <repo priority="50" quality="experimental" status="unofficial">
                 <name>bakusaiga</name>
                 <description>Letonga"s bugfixes and unofficial ebuilds</description>
-                <homepage>https://bitbucket.org/letonga/letonga-overlay</homepage>
+                <homepage>https://github.com/gletonai/bakusaiga</homepage>
                 <owner>
                         <email>gletonai@gmail.com</email>
                 </owner>
-                <source type="git">ssh://git@bitbucket.org/letonga/bakusaiga.git</source>
+                <source type="git">ssh://git@github.com/gletonai/bakusaiga.git</source>
         </repo>
 </repositories>
 ```
