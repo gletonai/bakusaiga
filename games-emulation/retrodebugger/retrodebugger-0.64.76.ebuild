@@ -39,6 +39,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}/${P}-fix-build.patch"
+	"${FILESDIR}/${P}-cstdint.patch"
 )
 
 src_unpack() {

@@ -1,0 +1,17 @@
+TextEditor.h uses uint8_t and uint64_t without including <cstdint>. Older libstdc++
+pulled it in transitively through <memory> and friends; newer ones do not, so the
+header fails with "'uint8_t' does not name a type" - and everything after it cascades
+into nonsense errors about Char and aChar, which are typedefs defined further down.
+
+Reported against GCC 16.2.1.
+
+--- a/src/Tools/TextEditor/TextEditor.h
++++ b/src/Tools/TextEditor/TextEditor.h
+@@ -3,6 +3,7 @@
+ #include <string>
+ #include <vector>
+ #include <array>
+ #include <memory>
++#include <cstdint>
+ #include <unordered_set>
+ #include <unordered_map>
