@@ -101,8 +101,7 @@ python_install_all() {
 	distutils-r1_python_install_all
 
 	if [[ -f "cli-config.yaml.example" ]]; then
-		insinto /usr/share/doc/${PF}
-		newins cli-config.yaml.example hermes-config.yaml.example
+		newdoc cli-config.yaml.example hermes-config.yaml.example
 	fi
 
 	if use whisper; then

@@ -37,21 +37,23 @@ CRATES="
 	tower-service@0.3.3	tracing@0.1.41	tracing-core@0.1.33	try-lock@0.2.5	unicode-ident@1.0.14
 	unindent@0.2.3	untrusted@0.9.0	url@2.5.4	utf16_iter@1.0.5	utf8_iter@1.0.4
 	vcpkg@0.2.15	want@0.3.1	wasi@0.11.0+wasi-snapshot-preview1	wasm-bindgen@0.2.99	wasm-bindgen-backend@0.2.99
-	wasm-bindgen-futures@0.4.49	wasm-bindgen-macro@0.2.99	wasm-bindgen-macro-support@0.2.99	wasm-bindgen-shared@0.2.99	wasm-streams@0.4.2
+	wasm-bindgen-futures@0.4.49	wasm-bindgen-macro@0.2.99	wasm-bindgen-macro-support@0.2.99
+	wasm-bindgen-shared@0.2.99	wasm-streams@0.4.2
 	web-sys@0.3.76	windows-registry@0.2.0	windows-result@0.2.0	windows-strings@0.1.0	windows-sys@0.52.0
-	windows-sys@0.59.0	windows-targets@0.52.6	windows_aarch64_gnullvm@0.52.6	windows_aarch64_msvc@0.52.6	windows_i686_gnu@0.52.6
-	windows_i686_gnullvm@0.52.6	windows_i686_msvc@0.52.6	windows_x86_64_gnu@0.52.6	windows_x86_64_gnullvm@0.52.6	windows_x86_64_msvc@0.52.6
+	windows-sys@0.59.0	windows-targets@0.52.6	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_msvc@0.52.6	windows_i686_gnu@0.52.6
+	windows_i686_gnullvm@0.52.6	windows_i686_msvc@0.52.6	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnullvm@0.52.6	windows_x86_64_msvc@0.52.6
 	write16@1.0.0	writeable@0.5.5	yoke@0.7.5	yoke-derive@0.7.5	zerocopy@0.7.35
 	zerocopy-derive@0.7.35	zerofrom@0.1.5	zerofrom-derive@0.1.5	zeroize@1.8.1	zerovec@0.10.4
 	zerovec-derive@0.10.3
 "
 
-inherit cargo distutils-r1
+inherit cargo distutils-r1 pypi
 
 DESCRIPTION="Speed up file transfers to and from the Hugging Face Hub"
 HOMEPAGE="https://github.com/huggingface/hf-transfer"
-SRC_URI="https://files.pythonhosted.org/packages/source/h/hf-transfer/hf_transfer-${PV}.tar.gz
-	${CARGO_CRATE_URIS}"
+SRC_URI+=" ${CARGO_CRATE_URIS}"
 
 S="${WORKDIR}/hf_transfer-${PV}"
 

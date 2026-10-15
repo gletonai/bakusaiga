@@ -17,5 +17,5 @@ KEYWORDS="~amd64"
 
 RDEPEND="
 	>=dev-python/pyghidra-2.0.0[${PYTHON_USEDEP}]
-	=dev-python/mdutils-1.6.0[${PYTHON_USEDEP}]
+	~dev-python/mdutils-1.6.0[${PYTHON_USEDEP}]
 "

@@ -13,7 +13,7 @@ HOMEPAGE="
 	https://github.com/akshaynagpal/w2n
 	https://pypi.org/project/word2number/
 "
-SRC_URI="https://files.pythonhosted.org/packages/4a/29/a31940c848521f0725f0df6b25dca8917f13a2025b0e8fcbe5d0457e45e6/word2number-${PV}.zip -> ${P}.zip"
+SRC_URI="https://files.pythonhosted.org/packages/4a/29/a31940c848521f0725f0df6b25dca8917f13a2025b0e8fcbe5d0457e45e6/word2number-${PV}.zip"
 S="${WORKDIR}/word2number-${PV}"
 
 LICENSE="MIT"

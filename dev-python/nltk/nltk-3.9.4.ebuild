@@ -33,50 +33,77 @@ SRC_URI+="
 	${NLTK_DATA_URI}/chunkers/maxent_ne_chunker_tab.zip -> nltk-maxent_ne_chunker_tab.zip )
 	nltk_data_corpora?
 	( ${NLTK_DATA_URI}/corpora/abc.zip -> nltk-abc.zip ${NLTK_DATA_URI}/corpora/alpino.zip -> nltk-alpino.zip
-	${NLTK_DATA_URI}/corpora/bcp47.zip -> nltk-bcp47.zip ${NLTK_DATA_URI}/corpora/biocreative_ppi.zip -> nltk-biocreative_ppi.zip
+	${NLTK_DATA_URI}/corpora/bcp47.zip -> nltk-bcp47.zip
+	${NLTK_DATA_URI}/corpora/biocreative_ppi.zip -> nltk-biocreative_ppi.zip
 	${NLTK_DATA_URI}/corpora/brown.zip -> nltk-brown.zip ${NLTK_DATA_URI}/corpora/brown_tei.zip -> nltk-brown_tei.zip
 	${NLTK_DATA_URI}/corpora/cess_cat.zip -> nltk-cess_cat.zip ${NLTK_DATA_URI}/corpora/cess_esp.zip -> nltk-cess_esp.zip
-	${NLTK_DATA_URI}/corpora/chat80.zip -> nltk-chat80.zip ${NLTK_DATA_URI}/corpora/city_database.zip -> nltk-city_database.zip
-	${NLTK_DATA_URI}/corpora/cmudict.zip -> nltk-cmudict.zip ${NLTK_DATA_URI}/corpora/comparative_sentences.zip -> nltk-comparative_sentences.zip
+	${NLTK_DATA_URI}/corpora/chat80.zip -> nltk-chat80.zip
+	${NLTK_DATA_URI}/corpora/city_database.zip -> nltk-city_database.zip
+	${NLTK_DATA_URI}/corpora/cmudict.zip -> nltk-cmudict.zip
+	${NLTK_DATA_URI}/corpora/comparative_sentences.zip -> nltk-comparative_sentences.zip
 	${NLTK_DATA_URI}/corpora/comtrans.zip -> nltk-comtrans.zip ${NLTK_DATA_URI}/corpora/conll2000.zip -> nltk-conll2000.zip
-	${NLTK_DATA_URI}/corpora/conll2002.zip -> nltk-conll2002.zip ${NLTK_DATA_URI}/corpora/conll2007.zip -> nltk-conll2007.zip
-	${NLTK_DATA_URI}/corpora/crubadan.zip -> nltk-crubadan.zip ${NLTK_DATA_URI}/corpora/dependency_treebank.zip -> nltk-dependency_treebank.zip
-	${NLTK_DATA_URI}/corpora/dolch.zip -> nltk-dolch.zip ${NLTK_DATA_URI}/corpora/english_wordnet.zip -> nltk-english_wordnet.zip
-	${NLTK_DATA_URI}/corpora/europarl_raw.zip -> nltk-europarl_raw.zip ${NLTK_DATA_URI}/corpora/extended_omw.zip -> nltk-extended_omw.zip
-	${NLTK_DATA_URI}/corpora/floresta.zip -> nltk-floresta.zip ${NLTK_DATA_URI}/corpora/framenet_v15.zip -> nltk-framenet_v15.zip
-	${NLTK_DATA_URI}/corpora/framenet_v17.zip -> nltk-framenet_v17.zip ${NLTK_DATA_URI}/corpora/gazetteers.zip -> nltk-gazetteers.zip
+	${NLTK_DATA_URI}/corpora/conll2002.zip -> nltk-conll2002.zip
+	${NLTK_DATA_URI}/corpora/conll2007.zip -> nltk-conll2007.zip
+	${NLTK_DATA_URI}/corpora/crubadan.zip -> nltk-crubadan.zip
+	${NLTK_DATA_URI}/corpora/dependency_treebank.zip -> nltk-dependency_treebank.zip
+	${NLTK_DATA_URI}/corpora/dolch.zip -> nltk-dolch.zip
+	${NLTK_DATA_URI}/corpora/english_wordnet.zip -> nltk-english_wordnet.zip
+	${NLTK_DATA_URI}/corpora/europarl_raw.zip -> nltk-europarl_raw.zip
+	${NLTK_DATA_URI}/corpora/extended_omw.zip -> nltk-extended_omw.zip
+	${NLTK_DATA_URI}/corpora/floresta.zip -> nltk-floresta.zip
+	${NLTK_DATA_URI}/corpora/framenet_v15.zip -> nltk-framenet_v15.zip
+	${NLTK_DATA_URI}/corpora/framenet_v17.zip -> nltk-framenet_v17.zip
+	${NLTK_DATA_URI}/corpora/gazetteers.zip -> nltk-gazetteers.zip
 	${NLTK_DATA_URI}/corpora/genesis.zip -> nltk-genesis.zip ${NLTK_DATA_URI}/corpora/gutenberg.zip -> nltk-gutenberg.zip
 	${NLTK_DATA_URI}/corpora/ieer.zip -> nltk-ieer.zip ${NLTK_DATA_URI}/corpora/inaugural.zip -> nltk-inaugural.zip
 	${NLTK_DATA_URI}/corpora/indian.zip -> nltk-indian.zip ${NLTK_DATA_URI}/corpora/jeita.zip -> nltk-jeita.zip
 	${NLTK_DATA_URI}/corpora/kimmo.zip -> nltk-kimmo.zip ${NLTK_DATA_URI}/corpora/knbc.zip -> nltk-knbc.zip
-	${NLTK_DATA_URI}/corpora/lin_thesaurus.zip -> nltk-lin_thesaurus.zip ${NLTK_DATA_URI}/corpora/mac_morpho.zip -> nltk-mac_morpho.zip
-	${NLTK_DATA_URI}/corpora/machado.zip -> nltk-machado.zip ${NLTK_DATA_URI}/corpora/masc_tagged.zip -> nltk-masc_tagged.zip
-	${NLTK_DATA_URI}/corpora/mock_corpus.zip -> nltk-mock_corpus.zip ${NLTK_DATA_URI}/corpora/movie_reviews.zip -> nltk-movie_reviews.zip
+	${NLTK_DATA_URI}/corpora/lin_thesaurus.zip -> nltk-lin_thesaurus.zip
+	${NLTK_DATA_URI}/corpora/mac_morpho.zip -> nltk-mac_morpho.zip
+	${NLTK_DATA_URI}/corpora/machado.zip -> nltk-machado.zip
+	${NLTK_DATA_URI}/corpora/masc_tagged.zip -> nltk-masc_tagged.zip
+	${NLTK_DATA_URI}/corpora/mock_corpus.zip -> nltk-mock_corpus.zip
+	${NLTK_DATA_URI}/corpora/movie_reviews.zip -> nltk-movie_reviews.zip
 	${NLTK_DATA_URI}/corpora/mte_teip5.zip -> nltk-mte_teip5.zip ${NLTK_DATA_URI}/corpora/names.zip -> nltk-names.zip
-	${NLTK_DATA_URI}/corpora/nombank.1.0.zip -> nltk-nombank.1.0.zip ${NLTK_DATA_URI}/corpora/nonbreaking_prefixes.zip -> nltk-nonbreaking_prefixes.zip
+	${NLTK_DATA_URI}/corpora/nombank.1.0.zip -> nltk-nombank.1.0.zip
+	${NLTK_DATA_URI}/corpora/nonbreaking_prefixes.zip -> nltk-nonbreaking_prefixes.zip
 	${NLTK_DATA_URI}/corpora/nps_chat.zip -> nltk-nps_chat.zip ${NLTK_DATA_URI}/corpora/omw-1.4.zip -> nltk-omw-1.4.zip
-	${NLTK_DATA_URI}/corpora/omw.zip -> nltk-omw.zip ${NLTK_DATA_URI}/corpora/opinion_lexicon.zip -> nltk-opinion_lexicon.zip
-	${NLTK_DATA_URI}/corpora/panlex_swadesh.zip -> nltk-panlex_swadesh.zip ${NLTK_DATA_URI}/corpora/paradigms.zip -> nltk-paradigms.zip
+	${NLTK_DATA_URI}/corpora/omw.zip -> nltk-omw.zip
+	${NLTK_DATA_URI}/corpora/opinion_lexicon.zip -> nltk-opinion_lexicon.zip
+	${NLTK_DATA_URI}/corpora/panlex_swadesh.zip -> nltk-panlex_swadesh.zip
+	${NLTK_DATA_URI}/corpora/paradigms.zip -> nltk-paradigms.zip
 	${NLTK_DATA_URI}/corpora/pe08.zip -> nltk-pe08.zip ${NLTK_DATA_URI}/corpora/pil.zip -> nltk-pil.zip
 	${NLTK_DATA_URI}/corpora/pl196x.zip -> nltk-pl196x.zip ${NLTK_DATA_URI}/corpora/ppattach.zip -> nltk-ppattach.zip
-	${NLTK_DATA_URI}/corpora/problem_reports.zip -> nltk-problem_reports.zip ${NLTK_DATA_URI}/corpora/product_reviews_1.zip -> nltk-product_reviews_1.zip
-	${NLTK_DATA_URI}/corpora/product_reviews_2.zip -> nltk-product_reviews_2.zip ${NLTK_DATA_URI}/corpora/propbank.zip -> nltk-propbank.zip
+	${NLTK_DATA_URI}/corpora/problem_reports.zip -> nltk-problem_reports.zip
+	${NLTK_DATA_URI}/corpora/product_reviews_1.zip -> nltk-product_reviews_1.zip
+	${NLTK_DATA_URI}/corpora/product_reviews_2.zip -> nltk-product_reviews_2.zip
+	${NLTK_DATA_URI}/corpora/propbank.zip -> nltk-propbank.zip
 	${NLTK_DATA_URI}/corpora/pros_cons.zip -> nltk-pros_cons.zip ${NLTK_DATA_URI}/corpora/ptb.zip -> nltk-ptb.zip
 	${NLTK_DATA_URI}/corpora/qc.zip -> nltk-qc.zip ${NLTK_DATA_URI}/corpora/reuters.zip -> nltk-reuters.zip
 	${NLTK_DATA_URI}/corpora/rte.zip -> nltk-rte.zip ${NLTK_DATA_URI}/corpora/semcor.zip -> nltk-semcor.zip
-	${NLTK_DATA_URI}/corpora/senseval.zip -> nltk-senseval.zip ${NLTK_DATA_URI}/corpora/sentence_polarity.zip -> nltk-sentence_polarity.zip
-	${NLTK_DATA_URI}/corpora/sentiwordnet.zip -> nltk-sentiwordnet.zip ${NLTK_DATA_URI}/corpora/shakespeare.zip -> nltk-shakespeare.zip
-	${NLTK_DATA_URI}/corpora/sinica_treebank.zip -> nltk-sinica_treebank.zip ${NLTK_DATA_URI}/corpora/smultron.zip -> nltk-smultron.zip
-	${NLTK_DATA_URI}/corpora/state_union.zip -> nltk-state_union.zip ${NLTK_DATA_URI}/corpora/stopwords.zip -> nltk-stopwords.zip
-	${NLTK_DATA_URI}/corpora/subjectivity.zip -> nltk-subjectivity.zip ${NLTK_DATA_URI}/corpora/swadesh.zip -> nltk-swadesh.zip
+	${NLTK_DATA_URI}/corpora/senseval.zip -> nltk-senseval.zip
+	${NLTK_DATA_URI}/corpora/sentence_polarity.zip -> nltk-sentence_polarity.zip
+	${NLTK_DATA_URI}/corpora/sentiwordnet.zip -> nltk-sentiwordnet.zip
+	${NLTK_DATA_URI}/corpora/shakespeare.zip -> nltk-shakespeare.zip
+	${NLTK_DATA_URI}/corpora/sinica_treebank.zip -> nltk-sinica_treebank.zip
+	${NLTK_DATA_URI}/corpora/smultron.zip -> nltk-smultron.zip
+	${NLTK_DATA_URI}/corpora/state_union.zip -> nltk-state_union.zip
+	${NLTK_DATA_URI}/corpora/stopwords.zip -> nltk-stopwords.zip
+	${NLTK_DATA_URI}/corpora/subjectivity.zip -> nltk-subjectivity.zip
+	${NLTK_DATA_URI}/corpora/swadesh.zip -> nltk-swadesh.zip
 	${NLTK_DATA_URI}/corpora/switchboard.zip -> nltk-switchboard.zip ${NLTK_DATA_URI}/corpora/timit.zip -> nltk-timit.zip
 	${NLTK_DATA_URI}/corpora/toolbox.zip -> nltk-toolbox.zip ${NLTK_DATA_URI}/corpora/treebank.zip -> nltk-treebank.zip
-	${NLTK_DATA_URI}/corpora/twitter_samples.zip -> nltk-twitter_samples.zip ${NLTK_DATA_URI}/corpora/udhr.zip -> nltk-udhr.zip
-	${NLTK_DATA_URI}/corpora/udhr2.zip -> nltk-udhr2.zip ${NLTK_DATA_URI}/corpora/unicode_samples.zip -> nltk-unicode_samples.zip
-	${NLTK_DATA_URI}/corpora/universal_treebanks_v20.zip -> nltk-universal_treebanks_v20.zip ${NLTK_DATA_URI}/corpora/verbnet.zip -> nltk-verbnet.zip
+	${NLTK_DATA_URI}/corpora/twitter_samples.zip -> nltk-twitter_samples.zip
+	${NLTK_DATA_URI}/corpora/udhr.zip -> nltk-udhr.zip
+	${NLTK_DATA_URI}/corpora/udhr2.zip -> nltk-udhr2.zip
+	${NLTK_DATA_URI}/corpora/unicode_samples.zip -> nltk-unicode_samples.zip
+	${NLTK_DATA_URI}/corpora/universal_treebanks_v20.zip -> nltk-universal_treebanks_v20.zip
+	${NLTK_DATA_URI}/corpora/verbnet.zip -> nltk-verbnet.zip
 	${NLTK_DATA_URI}/corpora/verbnet3.zip -> nltk-verbnet3.zip ${NLTK_DATA_URI}/corpora/webtext.zip -> nltk-webtext.zip
-	${NLTK_DATA_URI}/corpora/wordnet.zip -> nltk-wordnet.zip ${NLTK_DATA_URI}/corpora/wordnet2021.zip -> nltk-wordnet2021.zip
-	${NLTK_DATA_URI}/corpora/wordnet2022.zip -> nltk-wordnet2022.zip ${NLTK_DATA_URI}/corpora/wordnet31.zip -> nltk-wordnet31.zip
+	${NLTK_DATA_URI}/corpora/wordnet.zip -> nltk-wordnet.zip
+	${NLTK_DATA_URI}/corpora/wordnet2021.zip -> nltk-wordnet2021.zip
+	${NLTK_DATA_URI}/corpora/wordnet2022.zip -> nltk-wordnet2022.zip
+	${NLTK_DATA_URI}/corpora/wordnet31.zip -> nltk-wordnet31.zip
 	${NLTK_DATA_URI}/corpora/wordnet_ic.zip -> nltk-wordnet_ic.zip ${NLTK_DATA_URI}/corpora/words.zip -> nltk-words.zip
 	${NLTK_DATA_URI}/corpora/ycoe.zip -> nltk-ycoe.zip )
 	nltk_data_grammars?

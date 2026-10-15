@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake cuda desktop
+inherit cmake cuda
 
 PATCHES=(
 	"${FILESDIR}/${P}-cuda-architectures.patch"

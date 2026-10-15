@@ -6,6 +6,7 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<upstream>
+		<remote-id type="github">clearbluejar/ghidriff</remote-id>
 		<remote-id type="pypi">ghidriff</remote-id>
 	</upstream>
 </pkgmetadata>

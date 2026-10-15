@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit meson multilib
+inherit meson
 
 DESCRIPTION="systemd's libsystemd client library (standalone build for OpenRC)"
 HOMEPAGE="https://systemd.io/"

@@ -10,7 +10,7 @@ inherit ghidra-extension
 
 DESCRIPTION="Ghidra extension for analysing Golang binaries"
 HOMEPAGE="https://github.com/mooncat-greenpy/Ghidra_GolangAnalyzerExtension"
-SRC_URI="https://github.com/mooncat-greenpy/Ghidra_GolangAnalyzerExtension/archive/refs/tags/1.4.0.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://github.com/mooncat-greenpy/Ghidra_GolangAnalyzerExtension/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/Ghidra_GolangAnalyzerExtension-1.4.0/GolangAnalyzerExtension"
 
 LICENSE="MIT"

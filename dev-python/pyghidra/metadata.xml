@@ -7,5 +7,6 @@
 	</maintainer>
 	<upstream>
 		<remote-id type="github">NationalSecurityAgency/ghidra</remote-id>
+		<remote-id type="pypi">pyghidra</remote-id>
 	</upstream>
 </pkgmetadata>

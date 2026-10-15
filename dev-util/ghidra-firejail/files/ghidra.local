@@ -1,0 +1,2 @@
+# Local overrides for /etc/firejail/ghidra.profile. Applied on top of the shipped
+# profile at runtime; keep it short and add only what this host needs.

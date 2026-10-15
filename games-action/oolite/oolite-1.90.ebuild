@@ -11,10 +11,11 @@ BINRES_REV=1fe395fe185611b2de54b027cda6c29f15a9f3a0
 OOLITE_REV=1.90
 SDLDEL_REV=dd17796b2ee1257bea04aeffaec660f6c75eadf2
 SM_REV=c463e95ea5d1d780301e7f3792783771381125f0
-SRC_URI="https://github.com/OoliteProject/oolite/archive/${OOLITE_REV}.tar.gz -> ${P}.tar.gz
-	https://github.com/OoliteProject/oolite-binary-resources/archive/${BINRES_REV}.tar.gz -> oolite-binary-resources-${PV}.tar.gz
-	https://github.com/OoliteProject/oolite-sdl-dependencies/archive/${SDLDEL_REV}.tar.gz -> oolite-sdl-dependencies-${PV}.tar.gz
-	https://github.com/OoliteProject/spidermonkey-ff4/archive/${SM_REV}.tar.gz -> oolite-spidermonkey-${PV}.tar.gz
+OOLITE_GH="https://github.com/OoliteProject"
+SRC_URI="${OOLITE_GH}/oolite/archive/${OOLITE_REV}.tar.gz -> ${P}.tar.gz
+	${OOLITE_GH}/oolite-binary-resources/archive/${BINRES_REV}.tar.gz -> oolite-binary-resources-${PV}.tar.gz
+	${OOLITE_GH}/oolite-sdl-dependencies/archive/${SDLDEL_REV}.tar.gz -> oolite-sdl-dependencies-${PV}.tar.gz
+	${OOLITE_GH}/spidermonkey-ff4/archive/${SM_REV}.tar.gz -> oolite-spidermonkey-${PV}.tar.gz
 "
 S="${WORKDIR}/${PN}-${OOLITE_REV}"
 SPIDERMONKEY_SRC="${WORKDIR}/spidermonkey-ff4-${SM_REV}/js/src"
@@ -54,7 +55,9 @@ src_prepare() {
 		"${S}"/GNUmakefile || die
 	sed "/void png_error/d" -i src/Core/Materials/OOPNGTextureLoader.m
 	rm -rf src/Core/MiniZip/
-	eapply -d $SPIDERMONKEY_SRC -- "${FILESDIR}/${PN}-recent-compiler-compat.patch" "${FILESDIR}/${PN}-python3-compat.patch"
+	eapply -d $SPIDERMONKEY_SRC -- \
+		"${FILESDIR}/${PN}-recent-compiler-compat.patch" \
+		"${FILESDIR}/${PN}-python3-compat.patch"
 }
 
 src_compile() {

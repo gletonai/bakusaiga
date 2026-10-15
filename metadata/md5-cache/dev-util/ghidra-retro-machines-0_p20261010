@@ -1,6 +1,6 @@
 BDEPEND=~dev-util/ghidra-12.1.4 app-arch/unzip dev-java/gradle-bin:9.7.0
 DEFINED_PHASES=compile install prepare
-DESCRIPTION=Ghidra loaders for retro computers and consoles, driven by YAML machine descriptors
+DESCRIPTION=Ghidra loaders for retro computers and consoles, driven by YAML descriptors
 EAPI=8
 HOMEPAGE=https://github.com/CBongo/ghidra-retro-machines
 INHERIT=gradle ghidra-extension
@@ -10,4 +10,4 @@ RDEPEND=~dev-util/ghidra-12.1.4
 SLOT=0
 SRC_URI=https://github.com/CBongo/ghidra-retro-machines/archive/06f6e2c41c95cad5dc754f59b8693d5eeffe8a09.tar.gz -> ghidra-retro-machines-0_p20261010.tar.gz https://repo1.maven.org/maven2/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar -> org.yaml-snakeyaml-2.2.jar https://repo1.maven.org/maven2/org/yaml/snakeyaml/2.2/snakeyaml-2.2.pom -> org.yaml-snakeyaml-2.2.pom
 _eclasses_=edo	e472083829a6e7ff43a197cf536728a2	edob	357e125b8c5cad0deccb625e537ea831	ghidra-extension	1c4b574d9dd041cebb45e3e3402a5678	gradle	dc05e661a849a618120603972de2516b	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399
-_md5_=f6cf51d20a79c58dcfb579dc7a41f04f
+_md5_=48239251be38745772a8fcdfae5a73b2

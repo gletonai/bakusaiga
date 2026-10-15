@@ -10,4 +10,4 @@ RDEPEND=~dev-util/ghidra-12.1.4[bsim]
 SLOT=0
 SRC_URI=https://github.com/mooncat-greenpy/Ghidra_GolangAnalyzerExtension/archive/refs/tags/1.4.0.tar.gz -> ghidra-golang-analyzer-1.4.0.tar.gz
 _eclasses_=edo	e472083829a6e7ff43a197cf536728a2	edob	357e125b8c5cad0deccb625e537ea831	ghidra-extension	1c4b574d9dd041cebb45e3e3402a5678
-_md5_=5e2486eefcf20b857fd0dafc6f5ad793
+_md5_=37fe05442e3b40b97f6a3fe266b39e02

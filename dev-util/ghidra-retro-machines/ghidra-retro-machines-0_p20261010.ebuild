@@ -14,7 +14,7 @@ GRADLE_DEPS="
 
 inherit gradle ghidra-extension
 
-DESCRIPTION="Ghidra loaders for retro computers and consoles, driven by YAML machine descriptors"
+DESCRIPTION="Ghidra loaders for retro computers and consoles, driven by YAML descriptors"
 HOMEPAGE="https://github.com/CBongo/ghidra-retro-machines"
 # Upstream publishes no releases and no tags, so this pins main as of 2026-10-10.
 SRC_URI="

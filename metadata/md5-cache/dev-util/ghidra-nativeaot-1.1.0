@@ -10,4 +10,4 @@ RDEPEND=~dev-util/ghidra-12.1.4
 SLOT=0
 SRC_URI=https://github.com/Washi1337/ghidra-nativeaot/archive/refs/tags/v1.1.0.tar.gz -> ghidra-nativeaot-1.1.0.tar.gz
 _eclasses_=edo	e472083829a6e7ff43a197cf536728a2	edob	357e125b8c5cad0deccb625e537ea831	ghidra-extension	1c4b574d9dd041cebb45e3e3402a5678
-_md5_=461aa326e5ae89a848a0b319a24e1176
+_md5_=21d4f7a5d109326ef3ae8f2b53fe2bd8

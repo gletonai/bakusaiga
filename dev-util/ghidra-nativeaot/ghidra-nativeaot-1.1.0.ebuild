@@ -9,7 +9,7 @@ inherit ghidra-extension
 
 DESCRIPTION="Ghidra analyzers for binaries compiled with .NET NativeAOT"
 HOMEPAGE="https://github.com/Washi1337/ghidra-nativeaot"
-SRC_URI="https://github.com/Washi1337/ghidra-nativeaot/archive/refs/tags/v1.1.0.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://github.com/Washi1337/ghidra-nativeaot/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/ghidra-nativeaot-1.1.0"
 
 LICENSE="MIT"

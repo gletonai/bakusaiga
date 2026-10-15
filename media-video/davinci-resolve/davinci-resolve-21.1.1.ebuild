@@ -363,8 +363,7 @@ install_desktop_entries() {
 		"${d}/share/blackmagicraw-speedtest.desktop" \
 		> "${w}/com.blackmagicdesign.rawspeedtest.desktop" || die
 
-	insinto /usr/share/applications
-	doins "${w}"/*.desktop
+	domenu "${w}"/*.desktop
 }
 
 # MIME types for Resolve's project files and for Blackmagic RAW. post_install.sh runs

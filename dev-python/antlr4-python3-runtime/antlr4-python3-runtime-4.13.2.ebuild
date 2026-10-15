@@ -14,4 +14,3 @@ HOMEPAGE="https://www.antlr.org/ https://pypi.org/project/antlr4-python3-runtime
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
-

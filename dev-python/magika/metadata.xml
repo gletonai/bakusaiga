@@ -5,7 +5,6 @@
 		<name>Letonai Gáspár</name>
 		<email>gletonai@gmail.com</email>
 	</maintainer>
-	<longdescription>Content-type detection based on deep learning (ONNX model).</longdescription>
 	<upstream>
 		<remote-id type="github">google/magika</remote-id>
 		<remote-id type="pypi">magika</remote-id>

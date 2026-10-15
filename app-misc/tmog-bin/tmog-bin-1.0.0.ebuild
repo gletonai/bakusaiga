@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit desktop multilib xdg
+inherit desktop xdg
 
 DESCRIPTION="Native system monitor and task manager (proprietary precompiled binary)"
 HOMEPAGE="https://tmog.org/"
@@ -16,10 +16,10 @@ LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 
+IUSE="screensaver"
+
 # Binary-only: do not rehost (no redistribution grant) or strip the blob.
 RESTRICT="mirror strip"
-
-IUSE="screensaver"
 
 # The upstream binary hard-links libsystemd.so.0 (readelf shows it as a
 # direct NEEDED entry), provided by the standalone sys-libs/libsystemd.

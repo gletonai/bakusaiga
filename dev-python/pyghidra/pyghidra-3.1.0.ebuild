@@ -18,7 +18,7 @@ KEYWORDS="~amd64"
 # Upstream pins Jpype1 exactly at 1.5.2, which is also the version Ghidra itself
 # ships jpype1 wheels for. Ghidra 12.0 or later is what upstream requires.
 RDEPEND="
-	=dev-python/jpype-1.5.2
+	~dev-python/jpype-1.5.2
 	dev-python/packaging[${PYTHON_USEDEP}]
 	>=dev-util/ghidra-12.0
 "

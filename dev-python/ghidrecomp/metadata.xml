@@ -6,6 +6,7 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<upstream>
+		<remote-id type="github">clearbluejar/ghidrecomp</remote-id>
 		<remote-id type="pypi">ghidrecomp</remote-id>
 	</upstream>
 </pkgmetadata>

@@ -9,7 +9,7 @@ inherit ghidra-extension
 
 DESCRIPTION="Loader for Linear Executable (LE/LX) files: OS/2 LX, DOS/4 LE, DOS/16 LE, VxD"
 HOMEPAGE="https://github.com/yetmorecode/ghidra-lx-loader"
-SRC_URI="https://github.com/yetmorecode/ghidra-lx-loader/archive/refs/tags/v12.0.1.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://github.com/yetmorecode/ghidra-lx-loader/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/ghidra-lx-loader-12.0.1"
 
 LICENSE="Apache-2.0"

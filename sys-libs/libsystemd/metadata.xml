@@ -12,4 +12,7 @@
 		installing the full sys-apps/systemd package. Mutually exclusive with
 		sys-apps/systemd.
 	</longdescription>
+	<upstream>
+		<remote-id type="github">systemd/systemd</remote-id>
+	</upstream>
 </pkgmetadata>

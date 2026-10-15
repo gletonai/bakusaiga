@@ -10,7 +10,7 @@ inherit distutils-r1
 
 DESCRIPTION="Bridge allowing Python programs full access to Java class libraries"
 HOMEPAGE="https://github.com/jpype-project/jpype/"
-SRC_URI="https://github.com/jpype-project/jpype/archive/refs/tags/v${PV}.tar.gz"
+SRC_URI="https://github.com/jpype-project/jpype/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="Apache-2.0"
 SLOT="0"
