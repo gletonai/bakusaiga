@@ -278,17 +278,24 @@ install_launchers() {
 		/usr/bin/davinci-control-panels
 	dosym -r "${RESOLVE_DIR}/scripts/script.getlogs.v4" \
 		/usr/bin/davinci-resolve-capture-logs
+	dosym -r "${RESOLVE_DIR}/Fairlight Studio Utility/Fairlight Studio Utility" \
+		/usr/bin/fairlight-studio-utility
+	dosym -r "${RESOLVE_DIR}/Onboarding/DaVinci_Resolve_Welcome" \
+		/usr/bin/davinci-resolve-welcome
 
 	# Every ELF under bin/ already carries a correct DT_RPATH, so resolve and the
-	# helpers need nothing. These four are the exception: they have an empty RPATH and
-	# rely on DT_RUNPATH instead, and a bare-name dlopen honours RPATH but not RUNPATH.
+	# helpers need nothing, and neither does Onboarding/DaVinci_Resolve_Welcome, which
+	# has its own ($ORIGIN/../libs). These five are the exception: they rely on
+	# DT_RUNPATH instead, and a bare-name dlopen honours RPATH but not RUNPATH.
 	# force-rpath converts the RUNPATH, and the original entries go first so their own
-	# resolution is unchanged.
+	# resolution is unchanged. For Fairlight Studio Utility that original entry is
+	# $ORIGIN, which is where its own Qt6 libraries actually are.
 	for f in \
 		"BlackmagicRAWPlayer/BlackmagicRAWPlayer" \
 		"BlackmagicRAWSpeedTest/BlackmagicRAWSpeedTest" \
 		"DaVinci Control Panels Setup/DaVinci Control Panels Setup" \
-		"DaVinci Control Panels Setup/QtWebEngineProcess"
+		"DaVinci Control Panels Setup/QtWebEngineProcess" \
+		"Fairlight Studio Utility/Fairlight Studio Utility"
 	do
 		[[ -f ${d}/${f} ]] || continue
 
@@ -363,6 +370,13 @@ install_desktop_entries() {
 		"${d}/share/blackmagicraw-speedtest.desktop" \
 		> "${w}/com.blackmagicdesign.rawspeedtest.desktop" || die
 
+	# The two the vendor ships no entry for, and so the only ones written here rather than
+	# rewritten from the payload: post_install.sh installs no shortcut for either the
+	# Fairlight Studio Utility or the onboarding application, and neither has an icon of its
+	# own in graphics/, so both fall back to the icon this package installs for Resolve.
+	cp "${FILESDIR}"/com.blackmagicdesign.resolve-Fairlight.desktop \
+		"${FILESDIR}"/com.blackmagicdesign.resolve-Welcome.desktop "${w}/" || die
+
 	domenu "${w}"/*.desktop
 }
 
@@ -414,14 +428,21 @@ install_icons() {
 }
 
 # Shared libraries for Blackmagic's control surfaces, plus its udev rules. This puts
-# vendor libraries into /usr/lib64 and widens permissions on Blackmagic USB and hidraw
+# vendor libraries into /usr/lib64 and hands group access to Blackmagic USB and hidraw
 # devices, so it is behind a flag: only enable it if you own the hardware.
 #
-# post_install.sh additionally appends a rule referencing a group named "resolve" and
-# chmods any attached devices; this ebuild does neither, so create that group yourself
-# if you want the panels to be group-accessible rather than world-writable.
+# The rules are the vendor's own with one change. It ships them MODE="0666" - the panels
+# and the Editor and Speed Editor keyboards readable and writable by every process on the
+# machine - while post_install.sh appends a rule of its own that names a "resolve" group.
+# That group is the one this package already puts the writable directories in the install
+# tree under, so the devices go to it at 0660 rather than to everyone.
+#
+# post_install.sh also chmods devices that happen to be attached and writes a rule for SDI
+# capture hardware that is not part of this tree; this ebuild does neither. udev applies a
+# rule when a device is added, so one that was plugged in under older rules keeps its old
+# mode until it is replugged.
 install_panels() {
-	local d=$1 tmp="${WORKDIR}/dvpanel"
+	local d=$1 tmp="${WORKDIR}/dvpanel" r
 	local libdir=/usr/lib64
 
 	# post_install.sh falls back to /usr/lib for distributions that do not use lib64.
@@ -447,9 +468,20 @@ install_panels() {
 	# one the application tree carries, which libDaVinciPanelAPI.so links against.
 	cp -f "${d}"/libs/libc++*.so.1 "${ED}${libdir}/lib/" || die
 
+	# The vendor's rule files with the world-writable modes replaced. Asserting the result
+	# rather than the substitution, so that a vendor change to the wording fails the build
+	# instead of quietly installing MODE="0666".
+	for r in 99-BlackmagicDevices 99-ResolveKeyboardHID; do
+		sed -e 's/MODE="0666"/MODE="0660", GROUP="resolve"/g' \
+			"${d}/share/etc/udev/rules.d/${r}.rules" > "${tmp}/${r}.rules" || die
+
+		grep -q 'MODE="0660", GROUP="resolve"' "${tmp}/${r}.rules" \
+			|| die "${r}.rules came out without the group mode - the vendor's rule text has changed"
+	done
+
 	insinto /usr/lib/udev/rules.d
-	newins "${d}/share/etc/udev/rules.d/99-BlackmagicDevices.rules" 75-davincipanel.rules
-	newins "${d}/share/etc/udev/rules.d/99-ResolveKeyboardHID.rules" 75-davincikb.rules
+	newins "${tmp}/99-BlackmagicDevices.rules" 75-davincipanel.rules
+	newins "${tmp}/99-ResolveKeyboardHID.rules" 75-davincikb.rules
 }
 
 pkg_postrm() {
@@ -475,6 +507,12 @@ pkg_postinst() {
 	einfo ""
 	einfo "and log out and back in for the new membership to take effect. LUT is in the"
 	einfo "group as well, since that is where your own lookup tables go."
+	einfo ""
+	einfo "With USE=panels the udev rules for the Blackmagic control surfaces name the same"
+	einfo "group, and give the devices to it at 0660 rather than to everyone as the vendor"
+	einfo "shipped them. So a panel needs that membership too, and a panel that was already"
+	einfo "plugged in when the rules changed needs replugging or 'udevadm trigger': udev"
+	einfo "applies a rule when a device is added, not when the rule is."
 	einfo ""
 	einfo "Resolve computes on the GPU, through CUDA or through OpenCL, and the use flags"
 	einfo "decide which it is allowed to use:"
