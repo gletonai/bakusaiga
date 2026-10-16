@@ -184,10 +184,17 @@ If `repoman` or `pkgcheck` reports errors, fix them. Warnings may be discussed w
 
 Use this section to track the active task. Reset it when the task finishes or the session ends.
 
-- **Active task**: _none_
-- **Files touched**: _none_
-- **Blockers**: _none_
-- **Next step**: _none_
+- **Active task**: finishing the DaVinci Resolve firejail work — netfilter wiring, panel udev modes,
+  Fairlight and Welcome launchers/profiles.
+- **Files touched**: `media-video/davinci-resolve/` (ebuild, new `files/*.desktop`, Manifest),
+  `media-video/davinci-resolve-firejail/` (ebuild, six new `files/`, five edited, Manifest), both
+  `metadata/md5-cache` entries.
+- **Blockers**: the sandbox cannot install or run any of it — no `emerge`/`ebuild` (exec-blocked), and
+  this session is itself inside a firejail sandbox, so nested firejail refuses to sandbox and no
+  profile can be exercised. Every runtime claim still needs the maintainer's desktop.
+- **Next step**: maintainer runs `emerge -av media-video/davinci-resolve media-video/davinci-resolve-firejail`
+  and then the three runtime checks: `davinci-resolve` after the application-support-directories fix,
+  `blackmagicraw-player` (GL context failure), and the two new launchers.
 
 ---
 
