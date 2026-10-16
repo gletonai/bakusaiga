@@ -222,6 +222,7 @@ src_install() {
 	tree_owner_fixup
 	install_launchers "${d}"
 	install_desktop_entries "${d}"
+	install_menu
 	install_icons "${d}"
 	install_mime "${d}"
 
@@ -378,6 +379,29 @@ install_desktop_entries() {
 		"${FILESDIR}"/com.blackmagicdesign.resolve-Welcome.desktop "${w}/" || die
 
 	domenu "${w}"/*.desktop
+}
+
+# What puts all of the above under one "DaVinci Resolve" heading in the application menu,
+# rather than leaving the entries scattered through AudioVideo with everything else. The
+# vendor's installer writes both halves of it, system-wide, when it runs as root: the menu
+# fragment to /etc/xdg/menus/applications-merged and the directory entry it is labelled by
+# to /usr/share/desktop-directories.
+#
+# These are its files with three changes. The icon is the theme name this package installs
+# rather than an absolute path into the install tree, which is what the desktop entries
+# above do with theirs. The entry for the uninstaller is gone, since this package does not
+# install one, and the two launchers added above are listed so that they join the group
+# rather than sitting outside it.
+#
+# Desktops that follow the XDG menu spec - KDE, XFCE - honour this; GNOME Shell ignores
+# menu layout and shows the entries by category either way. It adds a submenu, it does not
+# move the entries out of the categories they declare.
+install_menu() {
+	insinto /usr/share/desktop-directories
+	doins "${FILESDIR}/com.blackmagicdesign.resolve.directory"
+
+	insinto /etc/xdg/menus/applications-merged
+	doins "${FILESDIR}/com.blackmagicdesign.resolve.menu"
 }
 
 # MIME types for Resolve's project files and for Blackmagic RAW. post_install.sh runs
