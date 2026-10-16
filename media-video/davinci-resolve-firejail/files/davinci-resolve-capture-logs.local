@@ -22,5 +22,7 @@
 #whitelist /etc/X11
 #read-only /etc/X11
 
-# It has no need of the network:
-#netfilter
+# It has no need of the network, and the filter it would load allows loopback only. The
+# file has to be named: a bare "netfilter" loads the netfilter-default from firejail.config,
+# not a file of this name.
+#netfilter /etc/firejail/davinci-resolve-capture-logs.netfilter

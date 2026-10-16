@@ -10,7 +10,7 @@
 # that, the sandbox itself is worth suspecting:
 #   firejail --noprofile davinci-control-panels
 #
-# The vendor's installer also creates a group named "resolve" for the panels and installs a
-# rule for SDI capture devices that are not part of this tree. This profile assumes no such
-# group exists; if you create it, the devices can be group-writable rather than
-# world-writable, and its whitelists here would need the group's access left intact.
+# The panel and keyboard rules that come with USE=panels on media-video/davinci-resolve hand
+# the devices to the resolve group at 0660, rather than to everyone as the vendor shipped
+# them. Re-plug a panel, or run 'udevadm trigger', if it was connected while the old rules
+# were in force: udev applies a rule only when the device is added.

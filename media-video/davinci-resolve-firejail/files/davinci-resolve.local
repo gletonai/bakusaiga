@@ -40,9 +40,12 @@
 # Network
 # ---------------------------------------------------------------------------
 # The free build checks in with Blackmagic on start and Studio has to reach the activation
-# servers, so the profile does not filter the network. To lock it down instead, uncomment
-# this line, which loads davinci-resolve.netfilter from this directory:
-#netfilter
+# servers, so the profile leaves the network alone. To cut both off instead, uncomment
+# this, which names the file explicitly - a bare "netfilter" loads the netfilter-default
+# from firejail.config, not a file of this name:
+#netfilter /etc/firejail/davinci-resolve.netfilter
+#
+# The filter it points at allows loopback only, so Resolve loses the network entirely.
 
 # ---------------------------------------------------------------------------
 # Blackmagic control surfaces

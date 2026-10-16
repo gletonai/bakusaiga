@@ -63,8 +63,11 @@ read-only /run/media
 
 # --- Hardening --------------------------------------------------------------
 # No output of its own, so nothing writable in the home beyond the CUDA cache above.
+# nogroups is deliberately absent, as in the editor profile: the GPU nodes and the sound
+# devices are group-owned, and on a machine where firejail honours nogroups - one with
+# logind and without an NVIDIA card - dropping the supplementary groups takes them away and
+# playback fails to get a GL context.
 caps.drop all
-nogroups
 noinput
 nonewprivs
 noroot

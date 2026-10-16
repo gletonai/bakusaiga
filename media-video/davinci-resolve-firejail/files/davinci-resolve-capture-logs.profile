@@ -39,7 +39,9 @@ noblacklist /var/BlackmagicDesign
 whitelist /var/BlackmagicDesign
 
 # --- Hardening --------------------------------------------------------------
-# Nothing here needs the network or a device, so this is as tight as the speed test.
+# Nothing here needs the network or a device, so this is the one profile of the set that can
+# keep nogroups: every other one reaches a group-owned device and would lose access to it on
+# a machine where firejail honours that command.
 caps.drop all
 nogroups
 noinput

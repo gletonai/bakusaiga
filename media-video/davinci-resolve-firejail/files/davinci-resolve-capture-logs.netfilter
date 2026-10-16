@@ -1,0 +1,9 @@
+# Loopback only. The script packages logs that are already on disk, and sends nothing
+# anywhere itself.
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT DROP [0:0]
+-A INPUT -i lo -j ACCEPT
+-A OUTPUT -o lo -j ACCEPT
+COMMIT

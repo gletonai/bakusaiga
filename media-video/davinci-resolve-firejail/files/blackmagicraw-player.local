@@ -15,5 +15,7 @@
 #noblacklist /dev/hidraw*
 #whitelist /dev/hidraw*
 
-# It has no reason to reach the network:
-#netfilter
+# It has no reason to reach the network, and the filter it would load allows loopback only.
+# The file has to be named: a bare "netfilter" loads the netfilter-default from
+# firejail.config, not a file of this name.
+#netfilter /etc/firejail/blackmagicraw-player.netfilter

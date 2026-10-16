@@ -36,9 +36,11 @@ whitelist ${HOME}/.nv
 
 # --- Hardening --------------------------------------------------------------
 # No media, no audio and no reason to write anything: it consumes the clip that ships with
-# it and reports a number.
+# it and reports a number. nogroups is deliberately absent even so, because the benchmark is
+# measuring the GPU and the GPU nodes are group-owned: firejail ignores nogroups on an
+# NVIDIA card, but on a logind machine with an AMD or Intel one it would leave the benchmark
+# unable to open the device it exists to measure.
 caps.drop all
-nogroups
 noinput
 nonewprivs
 noroot

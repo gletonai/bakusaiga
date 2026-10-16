@@ -51,8 +51,8 @@ whitelist /var/BlackmagicDesign
 # noinput is deliberately absent here: reading the panels is the whole job. Everything
 # else is turned off, since firmware and configuration writes go over USB.
 caps.drop all
-# nogroups is deliberately absent: the panel devices are meant to be group-accessible
-# through the group the vendor's own udev rule names.
+# nogroups is deliberately absent: the panel devices belong to the resolve group, which the
+# udev rules name, and dropping supplementary groups would take that access away.
 nonewprivs
 noroot
 notv

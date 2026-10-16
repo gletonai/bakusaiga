@@ -32,6 +32,18 @@ PROFILES=(
 	blackmagicraw-speedtest
 	davinci-control-panels
 	davinci-resolve-capture-logs
+	davinci-resolve-welcome
+	fairlight-studio-utility
+)
+
+# The filters a profile's "netfilter" directive can be pointed at. Resolve's is there to cut
+# it off from Blackmagic deliberately; the other two have no reason to reach anywhere. One
+# file per application rather than one shared: each says which application it is for, and
+# loosening the rules for one of them leaves the other two alone.
+NETFILTERS=(
+	davinci-resolve
+	blackmagicraw-player
+	davinci-resolve-capture-logs
 )
 
 # Where media-video/davinci-resolve installs the tree; only used in the closing message.
@@ -48,10 +60,13 @@ src_install() {
 		newins "${FILESDIR}/${p}.local" "${p}.local"
 	done
 
-	# Loaded by the "netfilter" directive, which is commented out in the profile by
-	# default because the free build checks in with Blackmagic on start and Studio
-	# needs the network to activate.
-	newins "${FILESDIR}/davinci-resolve.netfilter" "davinci-resolve.netfilter"
+	# Loaded only by an explicit "netfilter /etc/firejail/<name>.netfilter", which every
+	# profile leaves commented out. A bare "netfilter" does not look for a file of this
+	# name at all: it takes the netfilter-default setting from firejail.config, or falls
+	# back to the filter built into fnetfilter. Naming the file is what makes these count.
+	for p in "${NETFILTERS[@]}"; do
+		newins "${FILESDIR}/${p}.netfilter" "${p}.netfilter"
+	done
 
 	# firecfg parses firecfg.d/*.conf before firecfg.config, and upstream recommends
 	# putting customizations here rather than editing the latter, which belongs to
@@ -78,12 +93,14 @@ pkg_postinst() {
 	elog "it exposes runs unjailed by default. Edit that file to narrow the list."
 	elog "'sudo firecfg --clean' removes the shims again."
 	elog ""
-	elog "Two of them have a sandbox that can look like a bug, so know the knob: a panel"
+	elog "Three of them have a sandbox that can look like a bug, so know the knobs: a panel"
 	elog "that is not detected is worth testing with"
 	elog "  firejail --noprofile davinci-control-panels"
-	elog "and the log archive may be thinner than expected because"
+	elog "the log archive may be thinner than expected because"
 	elog "davinci-resolve-capture-logs.profile leaves /var/log out of sight; add it to"
-	elog "/etc/firejail/davinci-resolve-capture-logs.local if you need it."
+	elog "/etc/firejail/davinci-resolve-capture-logs.local if you need it; and when"
+	elog "davinci-resolve-welcome starts Resolve for you, that Resolve inherits this sandbox,"
+	elog "firejail refusing to nest, and so sees none of your media."
 	elog ""
 	elog "This only ever covers the launcher names. Running the application's own binaries"
 	elog "by path is not sandboxed, because those names match no profile; name one"

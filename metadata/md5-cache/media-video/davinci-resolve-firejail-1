@@ -6,4 +6,4 @@ KEYWORDS=-* ~amd64
 LICENSE=GPL-2
 RDEPEND=sys-apps/firejail ~media-video/davinci-resolve-21.1.1
 SLOT=0
-_md5_=f5171dc6275333dd33d876c73677b08b
+_md5_=3fdf97185ea97438e38f5845f3f8dde7
