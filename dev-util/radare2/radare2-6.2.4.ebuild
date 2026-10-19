@@ -17,10 +17,10 @@ if [[ ${PV} == *9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/radareorg/radare2"
 else
-	SRC_URI="mirror+https://github.com/radareorg/radare2/archive/${PV}.tar.gz -> ${P}.tar.gz
-		mirror+https://github.com/capstone-engine/capstone/archive/${CAPSTONE_COMMIT}.tar.gz -> ${P}-capstone.tar.gz
-		mirror+https://github.com/quickjs-ng/quickjs/archive/${QJS_COMMIT}.tar.gz -> ${P}-qjs.tar.gz
-		mirror+https://github.com/radareorg/sdb/archive/${SDB_COMMIT}.tar.gz -> ${P}-sdb.tar.gz
+	SRC_URI="https://github.com/radareorg/radare2/archive/${PV}.tar.gz -> ${P}.tar.gz
+		https://github.com/capstone-engine/capstone/archive/${CAPSTONE_COMMIT}.tar.gz -> ${P}-capstone.tar.gz
+		https://github.com/quickjs-ng/quickjs/archive/${QJS_COMMIT}.tar.gz -> ${P}-qjs.tar.gz
+		https://github.com/radareorg/sdb/archive/${SDB_COMMIT}.tar.gz -> ${P}-sdb.tar.gz
 		test? ( https://github.com/radareorg/radare2-testbins/archive/${BINS_COMMIT}.tar.gz \
 			-> radare2-testbins-${BINS_COMMIT}.tar.gz )
 	"
@@ -32,7 +32,9 @@ LICENSE="Apache-2.0 BSD BSD-2 GPL-2+ GPL-3 LGPL-2 LGPL-3 MIT ZLIB"
 SLOT="0"
 IUSE="ssl test"
 
-RESTRICT="fetch !test? ( test )"
+# RESTRICT applies to the whole package, so gate it on USE=test: the sources
+# fetch normally, and only the unlicensed testbins need a manual download.
+RESTRICT="!test? ( test ) test? ( fetch )"
 
 RDEPEND="
 	app-arch/lz4
