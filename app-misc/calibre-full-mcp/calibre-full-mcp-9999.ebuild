@@ -41,6 +41,14 @@ BDEPEND="
 src_prepare() {
 	distutils-r1_src_prepare
 	eapply "${FILESDIR}/calibre-full-mcp-9999-env-config.patch"
+
+	# upstream installs a top-level "src" package, which shadows all
+	# implicit-namespace "src" packages (perfetto's, during qtwebengine builds)
+	mv src calibre_full_mcp || die
+	sed -i \
+		-e 's/"src\./"calibre_full_mcp./g' \
+		-e 's/\["src"\]/["calibre_full_mcp"]/g' \
+		pyproject.toml || die
 }
 
 python_install_all() {
