@@ -1,9 +1,9 @@
 DEFINED_PHASES=compile install postinst
-DESCRIPTION=Firejail local override for Chromium/Chrome with MIME and portal support
+DESCRIPTION=Firejail local override for Chromium/Chrome with MIME, portal and power management support
 EAPI=8
 HOMEPAGE=https://wiki.gentoo.org/wiki/Firejail
 KEYWORDS=~amd64 ~arm64
 LICENSE=GPL-2
 RDEPEND=sys-apps/firejail
 SLOT=0
-_md5_=5899d89089fb9651ac3469df9123492b
+_md5_=21c5b8fa1b2ba27b65c3c95db66aa8be

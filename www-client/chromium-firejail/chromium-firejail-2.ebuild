@@ -3,7 +3,7 @@
 
 EAPI=8
 
-DESCRIPTION="Firejail local override for Chromium/Chrome with MIME and portal support"
+DESCRIPTION="Firejail local override for Chromium/Chrome with MIME, portal and power management support"
 HOMEPAGE="https://wiki.gentoo.org/wiki/Firejail"
 
 S="${WORKDIR}"

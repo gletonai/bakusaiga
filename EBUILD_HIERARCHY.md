@@ -110,8 +110,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/netron` — netron-9.1.9, netron-9.2.8
 - `sci-ml/ollama` — ollama-0.32.11, ollama-0.32.15, ollama-0.32.6, ollama-0.33.2, ollama-0.33.3, ollama-0.34.0, ollama-0.34.1, ollama-0.34.2
 - `sci-ml/onnxruntime` — onnxruntime-1.26.0, onnxruntime-1.30.0
-- `www-client/chromium-firejail` — chromium-firejail-1
-- `www-client/firefox-firejail` — firefox-firejail-1
+- `www-client/chromium-firejail` — chromium-firejail-2
+- `www-client/firefox-firejail` — firefox-firejail-2
 
 ## Dependencies (consumed by other overlay packages)
 

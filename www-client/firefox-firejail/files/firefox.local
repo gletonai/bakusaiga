@@ -83,3 +83,5 @@ dbus-user filter
 dbus-user.talk org.freedesktop.portal.Desktop
 dbus-user.talk org.freedesktop.portal.FileChooser
 dbus-user.talk org.freedesktop.portal.OpenURI
+# xfce4-power-manager only honours this legacy interface for DPMS.
+dbus-user.talk org.freedesktop.PowerManagement

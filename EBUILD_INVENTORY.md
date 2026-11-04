@@ -385,8 +385,8 @@ enforce the version match at load time.
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
-| firefox-firejail | 1 | `sys-apps/firejail` |
-| chromium-firejail | 1 | `sys-apps/firejail` |
+| firefox-firejail | 2 | `sys-apps/firejail` |
+| chromium-firejail | 2 | `sys-apps/firejail` |
 
 ---
 
