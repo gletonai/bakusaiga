@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit cmake python-single-r1
 
@@ -59,12 +59,6 @@ src_prepare() {
 	sed \
 		-e "s|\(set(OTIO_RESOLVED_CXX_DYLIB_INSTALL_DIR \"\${CMAKE_INSTALL_PREFIX}/\)lib\")|\1$(get_libdir)\")|" \
 		-i CMakeLists.txt || die
-
-	# ::gentoo's minizip-ng exports MINIZIP::minizip-ng, but OTIO links
-	# MINIZIP::minizip. Alias the target so either spelling resolves.
-	sed -i \
-		-e '/find_package(minizip-ng REQUIRED)/a\    if(TARGET MINIZIP::minizip-ng AND NOT TARGET MINIZIP::minizip)\n        add_library(MINIZIP::minizip ALIAS MINIZIP::minizip-ng)\n    endif()' \
-		CMakeLists.txt || die
 
 	# minizip-ng's cmake config calls find_dependency() for ZLIBNG and
 	# zstd, which don't provide cmake config files under those names.

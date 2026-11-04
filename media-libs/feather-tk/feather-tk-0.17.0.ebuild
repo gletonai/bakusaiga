@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit cmake python-single-r1
 
@@ -11,7 +11,7 @@ DESCRIPTION="Lightweight C++ toolkit for building professional film, VFX and ani
 HOMEPAGE="https://github.com/grizzlypeak3d/feather-tk"
 SRC_URI="https://github.com/grizzlypeak3d/feather-tk/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 
-LICENSE="BSD-3-Clause OFL-1.1"
+LICENSE="BSD OFL-1.1"
 SLOT="0"
 KEYWORDS="~amd64"
 
@@ -30,7 +30,7 @@ RDEPEND="
 	dev-cpp/nlohmann_json
 	media-libs/freetype
 	media-libs/libpng:0=
-	sys-libs/zlib
+	virtual/zlib
 	media-libs/lunasvg:=
 	media-libs/libglvnd
 	sdl2? ( media-libs/libsdl2 )
@@ -114,7 +114,9 @@ src_install() {
 			rel="${f#"${ED}/usr/lib/"}"
 			mkdir -p "$(dirname "${libdir_target}/${rel}")" || die
 			mv "${f}" "${libdir_target}/${rel}" || die
-		done < <(find "${ED}/usr/lib" -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.a' \) ! -path '*/site-packages/*' -print0)
+		done < <(find "${ED}/usr/lib" -type f \
+			\( -name '*.so' -o -name '*.so.*' -o -name '*.a' \) \
+			! -path '*/site-packages/*' -print0)
 		find "${ED}/usr/lib" -type d -empty -delete 2>/dev/null || true
 	fi
 }

@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit cmake python-single-r1
 
@@ -12,7 +12,7 @@ HOMEPAGE="https://github.com/grizzlypeak3d/tlRender"
 SRC_URI="https://github.com/grizzlypeak3d/tlRender/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/tlRender-${PV}"
 
-LICENSE="BSD-3-Clause"
+LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64"
 
@@ -35,7 +35,7 @@ REQUIRED_USE="
 RDEPEND="
 	dev-libs/imath:=
 	dev-cpp/nlohmann_json
-	sys-libs/zlib
+	virtual/zlib
 	sys-libs/minizip-ng:=
 	>=media-libs/opentimelineio-0.19.0_pre20260922:=[python=]
 	>=media-libs/feather-tk-0.17
@@ -88,7 +88,7 @@ src_prepare() {
 	# provides UsdUtilsGetPrimaryCameraName.
 	if use openusd; then
 		sed -i \
-			-e 's|target_link_libraries(tlIO PRIVATE tf usd usdGeom usdImagingGL usdAppUtils hd)|target_link_libraries(tlIO PRIVATE tf usd usdGeom usdImagingGL usdAppUtils hd usdUtils)|g' \
+			-e 's|usdAppUtils hd)|usdAppUtils hd usdUtils)|' \
 			"${S}/lib/tlRender/IO/CMakeLists.txt" || die
 	fi
 
@@ -178,7 +178,9 @@ src_install() {
 			rel="${f#"${ED}/usr/lib/"}"
 			mkdir -p "$(dirname "${libdir_target}/${rel}")" || die
 			mv "${f}" "${libdir_target}/${rel}" || die
-		done < <(find "${ED}/usr/lib" -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.a' \) ! -path '*/site-packages/*' -print0)
+		done < <(find "${ED}/usr/lib" -type f \
+			\( -name '*.so' -o -name '*.so.*' -o -name '*.a' \) \
+			! -path '*/site-packages/*' -print0)
 		find "${ED}/usr/lib" -type d -empty -delete 2>/dev/null || true
 	fi
 }
