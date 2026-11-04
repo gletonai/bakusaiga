@@ -335,7 +335,7 @@ enforce the version match at load time.
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
-| djv | 3.7.5 | — |
+| djv | 3.7.5-r1 | — |
 | mp4analyser | 1.1 | `dev-lang/python[tk]` |
 
 ---

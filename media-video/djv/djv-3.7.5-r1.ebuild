@@ -82,10 +82,8 @@ src_install() {
 		rm -rf "${ED}/usr/lib" || die
 	fi
 
-	# Install desktop entry so DJV appears in application menus.
-	make_desktop_entry djv DJV djv Graphics
-
-	# Install icons for the desktop entry.
+	# Upstream installs etc/Linux/djv.desktop itself; only the icons that
+	# entry refers to are missing.
 	newicon -s scalable "${S}/etc/Icons/DJV_Icon.svg" djv.svg
 	local size
 	for size in 16 32 64 128 256 512 1024; do

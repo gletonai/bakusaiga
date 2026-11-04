@@ -99,7 +99,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/plutovg` — plutovg-1.3.3
 - `media-libs/tlrender` — tlrender-0.25.0
 - `media-libs/vkdevicechooser` — vkdevicechooser-1.0
-- `media-video/djv` — djv-3.7.5
+- `media-video/djv` — djv-3.7.5-r1
 - `media-video/mp4analyser` — mp4analyser-1.1
 - `net-misc/ntfy` — ntfy-2.24.0
 - `net-misc/searxng` — searxng-0_p20261102, searxng-9999
