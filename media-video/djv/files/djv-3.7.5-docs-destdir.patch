@@ -1,0 +1,11 @@
+--- a/docs/CMakeLists.txt	2026-11-04 18:08:58.588116746 +0100
++++ b/docs/CMakeLists.txt	2026-11-04 18:08:58.599108978 +0100
+@@ -51,7 +51,7 @@
+ # that link, since the page it points at is made by a build.
+ install(
+     CODE "
+-        set(NAV_DIR \"\${CMAKE_INSTALL_PREFIX}/${DEST}\")
++        set(NAV_DIR \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/${DEST}\")
+         set(NAV_LIST \"${CMAKE_CURRENT_SOURCE_DIR}/nav.txt\")
+         set(NAV_EXTRA \"${CMAKE_CURRENT_SOURCE_DIR}/nav-install.txt\")"
+     COMPONENT docs)

@@ -42,6 +42,10 @@ BDEPEND="
 src_prepare() {
 	cmake_src_prepare
 
+	# The docs install script edits the pages under CMAKE_INSTALL_PREFIX
+	# without honouring DESTDIR, so it writes into /usr during an emerge.
+	eapply "${FILESDIR}"/djv-3.7.5-docs-destdir.patch
+
 	# DJV hardcodes "lib" as the library install directory in
 	# all CMakeLists.txt and Package.cmake, ignoring CMAKE_INSTALL_LIBDIR.
 	# Patch them so targets are generated with correct lib64/ paths.
