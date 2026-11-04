@@ -71,6 +71,11 @@ mkdir ${HOME}/.hermes
 noblacklist ${HOME}/.hermes
 whitelist ${HOME}/.hermes
 
+# Gateway locks and update recovery state
+mkdir ${HOME}/.local/state/hermes
+noblacklist ${HOME}/.local/state/hermes
+whitelist ${HOME}/.local/state/hermes
+
 # Allow git config for repo access
 mkfile ${HOME}/.gitconfig
 noblacklist ${HOME}/.gitconfig

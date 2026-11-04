@@ -19,7 +19,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/OpenLinkHub` — OpenLinkHub-0.9.4
 - `app-misc/ani-cli` — ani-cli-4.15, ani-cli-5.1
 - `app-misc/calibre-full-mcp` — calibre-full-mcp-9999
-- `app-misc/hermes-agent-firejail` — hermes-agent-firejail-1
+- `app-misc/hermes-agent-firejail` — hermes-agent-firejail-1-r1
 - `app-misc/openclaw` — openclaw-2026.9.4
 - `app-misc/tealdeer` — tealdeer-1.8.1
 - `dev-embedded/cc65` — cc65-2.19

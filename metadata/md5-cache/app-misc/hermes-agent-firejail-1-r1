@@ -6,4 +6,5 @@ KEYWORDS=~amd64 ~arm64
 LICENSE=GPL-2
 RDEPEND=sys-apps/firejail app-misc/hermes-agent
 SLOT=0
+_eclasses_=
 _md5_=1e3f7fdfe72656645fc15d9fd9bc8e9e
