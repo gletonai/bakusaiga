@@ -172,7 +172,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/pyghidra` — pyghidra-3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
 - `dev-util/ghidra` — ghidra-12.1.4 → consumed by: `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-retro-machines`, `dev-util/recoverjumptable`
 - `media-libs/lunasvg` — lunasvg-3.5.0 → consumed by: `media-libs/feather-tk`, `media-libs/tlrender`
-- `media-libs/opentimelineio` — opentimelineio-0.19.0_pre20260922 → consumed by: `media-libs/tlrender`
+- `media-libs/opentimelineio` — opentimelineio-0.18.1 → consumed by: `media-libs/tlrender`
 - `media-libs/openusd` — openusd-26.05-r1 → consumed by: `media-libs/tlrender`
 - `media-libs/vulkan-loader` — vulkan-loader-1.4.357.0, vulkan-loader-1.4.363.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`, `sci-ml/ggml`
 - `net-libs/usockets` — usockets-0.8.8 → consumed by: `games-emulation/retrodebugger`
