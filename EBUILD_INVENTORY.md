@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-08-10 (updated 2026-09-16)  
-**Total ebuilds:** 144  
-**Categories:** 23  
+**Total ebuilds:** 146  
+**Categories:** 24  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
 
@@ -84,6 +84,12 @@
 | tealdeer | 1.8.1 | `!app-text/tldr` |
 
 ---
+
+### dev-cpp (1)
+
+| Package | Version | Dependencies |
+|---------|---------|--------------|
+| subprocess-h | 0.0_p20260814 | — |
 
 ### dev-embedded (1)
 
@@ -309,16 +315,17 @@ enforce the version match at load time.
 | rnote | 0.14.2 | `>=gui-libs/gtk-4.18:4`, `>=gui-libs/libadwaita-1.7:1`, `>=dev-libs/glib-2.76:2`, `media-libs/alsa-lib`, `>=x11-libs/cairo-1.18[glib]`, `>=x11-libs/pango-1.50` |
 | weasis-bin | 4.7.0 | — |
 
-### media-libs (8) — Graphics/Media Stack with Internal Dependencies
+### media-libs (9) — Graphics/Media Stack with Internal Dependencies
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
-| **feather-tk** | 0.9.0 | `dev-cpp/nlohmann_json`, `media-libs/freetype`, `media-libs/libpng`, `sys-libs/zlib`, **`media-libs/lunasvg:=`**, `media-libs/libglvnd`, `sdl2? ( media-libs/libsdl2 )`, `sdl3? ( media-libs/libsdl3 )`, `python? ( dev-python/pybind11 )` |
+| **feather-tk** | 0.17.0 | `dev-cpp/nlohmann_json`, `media-libs/freetype`, `media-libs/libpng`, `sys-libs/zlib`, **`media-libs/lunasvg:=`**, `media-libs/libglvnd`, `sdl2? ( media-libs/libsdl2 )`, `sdl3? ( media-libs/libsdl3 )`, `python? ( dev-python/nanobind )` |
 | **lunasvg** | 3.5.0 | **`>=media-libs/plutovg-1.3.0`** |
 | **oidn** | 2.3.3-r1 | `dev-cpp/tbb:=`, `dev-lang/ispc`, `cuda? ( nvidia-cuda-toolkit, dev-libs/cutlass )`, `hip? ( dev-util/hip )` |
 | **openusd** | 26.05 | `dev-cpp/tbb:=`, `sys-libs/zlib`, `dev-libs/imath:=`, `python? ( dev-python/jinja2 )`, `imaging? ( media-libs/libglvnd, media-libs/opensubdiv, x11-libs/libX11, ptex? ( media-libs/ptex ), opencolorio? ( media-libs/opencolorio ), openimageio? ( media-libs/openimageio ), embree? ( media-libs/embree ), openvdb? ( media-gfx/openvdb, dev-libs/boost ) )`, `usdview? ( dev-python/pyside, dev-python/pyopengl )` |
+| **opentimelineio** | 0.19.0_pre20260922 | `dev-libs/imath:=`, `sys-libs/minizip-ng:=`, `python? ( dev-python/pybind11 )` |
 | **plutovg** | 1.3.3 | — |
-| **tlrender** | 0.18.0 | `dev-libs/imath:=`, `dev-cpp/nlohmann_json`, `sys-libs/zlib`, `sys-libs/minizip-ng:=`, `>=media-libs/opentimelineio-0.15:=`, **`>=media-libs/feather-tk-0.9.0[sdl2?,sdl3?]`**, `opencolorio? ( media-libs/opencolorio )`, `sdl2? ( media-libs/libsdl2 )`, `sdl3? ( media-libs/libsdl3 )`, `jpeg? ( media-libs/libjpeg-turbo )`, `tiff? ( media-libs/tiff )`, `png? ( media-libs/libpng )`, `openexr? ( media-libs/openexr )`, `ffmpeg? ( media-video/ffmpeg )`, `openimageio? ( media-libs/openimageio )`, **`openusd? ( media-libs/openusd )`**, `python? ( dev-python/pybind11 )` |
+| **tlrender** | 0.25.0 | `dev-libs/imath:=`, `dev-cpp/nlohmann_json`, `sys-libs/zlib`, `sys-libs/minizip-ng:=`, **`>=media-libs/opentimelineio-0.19.0_pre20260922:=[python=]`**, **`>=media-libs/feather-tk-0.17`**, `opencolorio? ( media-libs/opencolorio )`, `openexr? ( media-libs/openexr )`, `ffmpeg? ( media-video/ffmpeg dev-cpp/subprocess-h )`, `openimageio? ( media-libs/openimageio )`, `svg? ( media-libs/lunasvg )`, **`openusd? ( media-libs/openusd )`**, `python? ( dev-python/nanobind )` |
 | **vkdevicechooser** | 1.0 | **`media-libs/vulkan-loader`** |
 | **vulkan-loader** | 1.4.363.0 | `~dev-util/vulkan-headers-${PV}`, `wayland? ( dev-libs/wayland )`, `X? ( x11-base/xorg-proto, x11-libs/libX11, x11-libs/libXrandr )` |
 
@@ -328,7 +335,7 @@ enforce the version match at load time.
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
-| djv | 3.4.2 | — |
+| djv | 3.7.5 | — |
 | mp4analyser | 1.1 | `dev-lang/python[tk]` |
 
 ---

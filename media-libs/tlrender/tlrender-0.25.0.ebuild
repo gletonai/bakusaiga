@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the BSD-3-Clause License
 
 EAPI=8
@@ -12,58 +12,48 @@ HOMEPAGE="https://github.com/grizzlypeak3d/tlRender"
 SRC_URI="https://github.com/grizzlypeak3d/tlRender/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/tlRender-${PV}"
 
-LICENSE="BSD"
+LICENSE="BSD-3-Clause"
 SLOT="0"
 KEYWORDS="~amd64"
 
 IUSE="
 	+opencolorio
-	+sdl2
-	sdl3
-	jpeg
-	tiff
-	png
 	+openexr
 	+ffmpeg
 	+openimageio
+	+svg
 	openusd
-	qt6
 	python
-	programs
+	+programs
 	tests
+"
+
+REQUIRED_USE="
+	python? ( ${PYTHON_REQUIRED_USE} )
 "
 
 RDEPEND="
 	dev-libs/imath:=
 	dev-cpp/nlohmann_json
-	virtual/zlib
+	sys-libs/zlib
 	sys-libs/minizip-ng:=
-	>=media-libs/opentimelineio-0.15:=
-	>=media-libs/feather-tk-0.9.0[sdl2?,sdl3?]
+	>=media-libs/opentimelineio-0.19.0_pre20260922:=[python=]
+	>=media-libs/feather-tk-0.17
 	opencolorio? ( media-libs/opencolorio )
-	sdl2? ( media-libs/libsdl2 )
-	sdl3? ( media-libs/libsdl3 )
-	jpeg? ( media-libs/libjpeg-turbo:0= )
-	tiff? ( media-libs/tiff:0= )
-	png? ( media-libs/libpng:0= )
 	openexr? ( media-libs/openexr:0= )
-	ffmpeg? ( media-video/ffmpeg )
+	ffmpeg? ( media-video/ffmpeg dev-cpp/subprocess-h )
 	openimageio? ( media-libs/openimageio )
+	svg? ( media-libs/lunasvg )
 	openusd? ( media-libs/openusd )
 	python? (
 		${PYTHON_DEPS}
-		$(python_gen_cond_dep 'dev-python/pybind11[${PYTHON_USEDEP}]')
+		$(python_gen_cond_dep '>=dev-python/nanobind-3.0.1[${PYTHON_USEDEP}]')
 	)
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
 	dev-build/cmake
 	virtual/pkgconfig
-"
-
-REQUIRED_USE="
-	^^ ( sdl2 sdl3 )
-	python? ( ${PYTHON_REQUIRED_USE} )
 "
 
 pkg_setup() {
@@ -94,34 +84,16 @@ src_prepare() {
 		set(zstd_FOUND TRUE)
 	EOF
 
-	# tlrender hardcodes SDL2 includes in source files even when
-	# TLRENDER_SDL3 is enabled. Patch them to use SDL3 headers.
-	if use sdl3; then
-		find "${S}" -type f \( -name "*.cpp" -o -name "*.h" \) -exec \
-			sed -i -e 's|#include <SDL2/SDL.h>|#include <SDL3/SDL.h>|g' {} + || die
-
-		# SDL3 renamed SDL_GL_DeleteContext to SDL_GL_DestroyContext.
-		sed -i -e 's/SDL_GL_DeleteContext/SDL_GL_DestroyContext/g' \
-			"${S}/lib/tlRender/IO/USDRender.cpp" || die
-
-		# SDL3 changed SDL_CreateWindow signature from
-		# (title, x, y, w, h, flags) to (title, w, h, flags).
-		sed -i \
-			-e '/SDL_WINDOWPOS_UNDEFINED/d' \
-			"${S}/lib/tlRender/IO/USDRender.cpp" || die
-	fi
-
 	# tlIO links against USD libraries but misses usdUtils which
 	# provides UsdUtilsGetPrimaryCameraName.
 	if use openusd; then
 		sed -i \
-			-e 's|list(APPEND LIBRARIES_PRIVATE tf usd usdGeom usdImagingGL usdAppUtils hd)|list(APPEND LIBRARIES_PRIVATE tf usd usdGeom usdImagingGL usdAppUtils hd usdUtils)|g' \
+			-e 's|target_link_libraries(tlIO PRIVATE tf usd usdGeom usdImagingGL usdAppUtils hd)|target_link_libraries(tlIO PRIVATE tf usd usdGeom usdImagingGL usdAppUtils hd usdUtils)|g' \
 			"${S}/lib/tlRender/IO/CMakeLists.txt" || die
 	fi
 
 	# tlrender hardcodes "lib" as the library install directory in
 	# all CMakeLists.txt files, ignoring CMAKE_INSTALL_LIBDIR.
-	# Patch them so targets are generated with correct lib64/ paths.
 	# Some use quotes (DESTINATION "lib/...) and some don't.
 	find "${S}" -name "CMakeLists.txt" -exec \
 		sed -i \
@@ -132,27 +104,18 @@ src_prepare() {
 
 src_configure() {
 	local mycmakeargs=(
+		-DTLRENDER_FTK_PACKAGE=ON
 		-DTLRENDER_OCIO=$(usex opencolorio ON OFF)
-		-DTLRENDER_SDL2=$(usex sdl2 ON OFF)
-		-DTLRENDER_SDL3=$(usex sdl3 ON OFF)
-		-DTLRENDER_JPEG=$(usex jpeg ON OFF)
-		-DTLRENDER_TIFF=$(usex tiff ON OFF)
-		-DTLRENDER_PNG=$(usex png ON OFF)
 		-DTLRENDER_EXR=$(usex openexr ON OFF)
 		-DTLRENDER_FFMPEG=$(usex ffmpeg ON OFF)
-		-DTLRENDER_FFMPEG_MINIMAL=OFF
 		-DTLRENDER_FFMPEG_PLUGIN=$(usex ffmpeg ON OFF)
 		-DTLRENDER_OIIO=$(usex openimageio ON OFF)
+		-DTLRENDER_SVG=$(usex svg ON OFF)
 		-DTLRENDER_USD=$(usex openusd ON OFF)
-		-DTLRENDER_QT6=$(usex qt6 ON OFF)
 		-DTLRENDER_PYTHON=$(usex python ON OFF)
 		-DTLRENDER_PROGRAMS=$(usex programs ON OFF)
 		-DTLRENDER_TESTS=$(usex tests ON OFF)
 		-DTLRENDER_EXAMPLES=$(usex tests ON OFF)
-		-DTLRENDER_NET=OFF
-		-DTLRENDER_WMF=OFF
-		-DTLRENDER_AVF=OFF
-		-DTLRENDER_BMD=OFF
 		-DBUILD_SHARED_LIBS=ON
 		-DCMAKE_INSTALL_LIBDIR=$(get_libdir)
 		-DZLIBNG_DIR="${BUILD_DIR}/cmake"
@@ -160,8 +123,16 @@ src_configure() {
 	)
 
 	if use python; then
+		# nanobind ships its CMake config inside the Python site-packages
+		# rather than a standard cmake location; point find_package() at it.
+		local nanobind_dir sitedir
+		nanobind_dir="$("${PYTHON}" -c 'import nanobind; print(nanobind.cmake_dir())')" || die
+		sitedir="$("${PYTHON}" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')" || die
+		sitedir="${sitedir#"${EPREFIX}/usr/"}"
 		mycmakeargs+=(
 			-DPython3_EXECUTABLE="${PYTHON}"
+			-Dnanobind_DIR="${nanobind_dir}"
+			-DTLRENDER_PYTHON_INSTALL_DIR="${sitedir}/tlrender"
 		)
 	fi
 
@@ -197,12 +168,17 @@ src_install() {
 		set(zstd_FOUND TRUE)
 	EOF
 
-	# Safety net: if any CMakeLists.txt was missed and still
-	# hardcodes lib/, move the files to the correct multilib path.
+	# Safety net: if any CMakeLists.txt was missed and still hardcodes
+	# lib/, move only stray libraries to the multilib path; leave Python
+	# modules and other non-library files (site-packages, pkgconfig) alone.
 	local libdir_target="${ED}/usr/$(get_libdir)"
 	if [[ -d "${ED}/usr/lib" && "${ED}/usr/lib" != "${libdir_target}" ]]; then
-		mkdir -p "${libdir_target}" || die
-		cp -a "${ED}/usr/lib/." "${libdir_target}/" || die
-		rm -rf "${ED}/usr/lib" || die
+		local f rel
+		while IFS= read -r -d '' f; do
+			rel="${f#"${ED}/usr/lib/"}"
+			mkdir -p "$(dirname "${libdir_target}/${rel}")" || die
+			mv "${f}" "${libdir_target}/${rel}" || die
+		done < <(find "${ED}/usr/lib" -type f \( -name '*.so' -o -name '*.so.*' -o -name '*.a' \) ! -path '*/site-packages/*' -print0)
+		find "${ED}/usr/lib" -type d -empty -delete 2>/dev/null || true
 	fi
 }

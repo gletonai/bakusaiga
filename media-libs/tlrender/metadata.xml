@@ -7,16 +7,11 @@
 	</maintainer>
 	<use>
 		<flag name="opencolorio">Enable OpenColorIO color management support</flag>
-		<flag name="sdl2">Enable SDL2 support</flag>
-		<flag name="sdl3">Enable SDL3 support</flag>
-		<flag name="jpeg">Enable JPEG I/O support</flag>
-		<flag name="tiff">Enable TIFF I/O support</flag>
-		<flag name="png">Enable PNG I/O support</flag>
 		<flag name="openexr">Enable OpenEXR I/O support</flag>
 		<flag name="ffmpeg">Enable FFmpeg I/O support</flag>
 		<flag name="openimageio">Enable OpenImageIO support</flag>
+		<flag name="svg">Enable SVG I/O support</flag>
 		<flag name="openusd">Enable USD (Pixar Universal Scene Description) support</flag>
-		<flag name="qt6">Enable Qt6 support</flag>
 		<flag name="python">Enable Python bindings</flag>
 		<flag name="programs">Build command-line tools (tlbake, tlplay)</flag>
 		<flag name="tests">Build and run tests</flag>

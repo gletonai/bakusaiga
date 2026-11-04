@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the BSD-3-Clause License
 
 EAPI=8
@@ -10,7 +10,7 @@ HOMEPAGE="https://github.com/grizzlypeak3d/DJV"
 SRC_URI="https://github.com/grizzlypeak3d/DJV/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/DJV-${PV}"
 
-LICENSE="BSD"
+LICENSE="BSD-3-Clause"
 SLOT="0"
 KEYWORDS="~amd64"
 
@@ -23,7 +23,6 @@ IUSE="
 	+opencolorio
 	openusd
 	+programs
-	qt6
 "
 
 REQUIRED_USE="
@@ -31,8 +30,9 @@ REQUIRED_USE="
 "
 
 RDEPEND="
-	>=media-libs/feather-tk-0.9[sdl2?,sdl3?]
-	>=media-libs/tlrender-0.16[sdl2?,sdl3?,ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,qt6?,programs?]
+	sys-libs/zlib
+	>=media-libs/feather-tk-0.17[sdl2?,sdl3?]
+	>=media-libs/tlrender-0.25[ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,programs?]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
@@ -55,20 +55,17 @@ src_prepare() {
 	sed -i \
 		-e 's|DESTINATION lib)|DESTINATION ${CMAKE_INSTALL_LIBDIR})|g' \
 		"${S}/cmake/Modules/Package.cmake" || die
-
-	# DJV's Package.cmake installs upstream license copies to
-	# etc/DJV/Legal which becomes /usr/etc on Gentoo. Redirect
-	# to a standard doc path instead.
-	sed -i \
-		-e 's|set(DEST etc/DJV/Legal)|set(DEST share/doc/djv)|g' \
-		"${S}/cmake/Modules/Package.cmake" || die
 }
 
 src_configure() {
 	local mycmakeargs=(
+		-DDJV_PACKAGE_DEPS=OFF
+		-DDJV_PROGRAMS=$(usex programs ON OFF)
+		-DDJV_TLRENDER_PACKAGE=ON
 		-DDJV_MACOS_PACKAGE=OFF
 		-DBUILD_SHARED_LIBS=ON
 		-DCMAKE_INSTALL_LIBDIR=$(get_libdir)
+		-DCMAKE_CXX_STANDARD=20
 	)
 	cmake_src_configure
 }
@@ -91,7 +88,7 @@ src_install() {
 	# Install icons for the desktop entry.
 	newicon -s scalable "${S}/etc/Icons/DJV_Icon.svg" djv.svg
 	local size
-	for size in 16 32 64 128 256 512; do
+	for size in 16 32 64 128 256 512 1024; do
 		newicon -s "${size}" "${S}/etc/Icons/DJV_Icon_${size}.png" djv.png
 	done
 }

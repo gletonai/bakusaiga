@@ -5,9 +5,9 @@ A package is a *dependency* if another package in this same overlay declares it 
 Account packages (`acct-group/*`, `acct-user/*`) are treated as dependencies of their paired service even when the consumer uses `enewuser`/`enewgroup` rather than a package atom.  
 Only **overlay-internal** dependency links are considered for this classification.
 
-- Total distinct packages: **148**
+- Total distinct packages: **150**
 - Masters: **83**
-- Dependencies: **65**
+- Dependencies: **67**
 
 ## Masters (no other overlay package depends on them)
 
@@ -94,12 +94,12 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-gfx/mandel` — mandel-1.0.0
 - `media-gfx/rnote` — rnote-0.14.2
 - `media-gfx/weasis-bin` — weasis-bin-4.7.1, weasis-bin-4.7.3
-- `media-libs/feather-tk` — feather-tk-0.9.0
+- `media-libs/feather-tk` — feather-tk-0.17.0
 - `media-libs/oidn` — oidn-2.3.3-r1, oidn-2.5.1
 - `media-libs/plutovg` — plutovg-1.3.3
-- `media-libs/tlrender` — tlrender-0.18.0
+- `media-libs/tlrender` — tlrender-0.25.0
 - `media-libs/vkdevicechooser` — vkdevicechooser-1.0
-- `media-video/djv` — djv-3.4.2, djv-3.6.0
+- `media-video/djv` — djv-3.7.5
 - `media-video/mp4analyser` — mp4analyser-1.1
 - `net-misc/ntfy` — ntfy-2.24.0
 - `net-misc/searxng` — searxng-0_p20261102, searxng-9999
@@ -125,6 +125,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-user/openlinkhub` — openlinkhub-0 → consumed by: `app-misc/OpenLinkHub`
 - `acct-user/searxng` — searxng-0 → consumed by: `net-misc/searxng`
 - `app-misc/hermes-agent` — hermes-agent-2026.9.24 → consumed by: `app-misc/hermes-agent-firejail`
+- `dev-cpp/subprocess-h` — subprocess-h-0.0_p20260814 → consumed by: `media-libs/tlrender`
 - `dev-java/appframework` — appframework-1.0.3 → consumed by: `dev-util/relaunch64`
 - `dev-java/flatlaf` — flatlaf-3.5.4 → consumed by: `dev-util/ghidra`
 - `dev-java/h2` — h2-2.2.220 → consumed by: `dev-util/ghidra` (`bsim`)
@@ -170,7 +171,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/mdutils` — mdutils-1.6.0 → consumed by: `dev-python/ghidriff`
 - `dev-python/pyghidra` — pyghidra-3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
 - `dev-util/ghidra` — ghidra-12.1.4 → consumed by: `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-retro-machines`, `dev-util/recoverjumptable`
-- `media-libs/lunasvg` — lunasvg-3.5.0 → consumed by: `media-libs/feather-tk`
+- `media-libs/lunasvg` — lunasvg-3.5.0 → consumed by: `media-libs/feather-tk`, `media-libs/tlrender`
+- `media-libs/opentimelineio` — opentimelineio-0.19.0_pre20260922 → consumed by: `media-libs/tlrender`
 - `media-libs/openusd` — openusd-26.05 → consumed by: `media-libs/tlrender`
 - `media-libs/vulkan-loader` — vulkan-loader-1.4.357.0, vulkan-loader-1.4.363.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`, `sci-ml/ggml`
 - `net-libs/usockets` — usockets-0.8.8 → consumed by: `games-emulation/retrodebugger`

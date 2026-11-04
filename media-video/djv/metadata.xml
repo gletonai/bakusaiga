@@ -14,7 +14,6 @@
 		<flag name="opencolorio">Enable OpenColorIO color management support</flag>
 		<flag name="openusd">Enable Pixar USD scene format support</flag>
 		<flag name="programs">Build command-line tools (tlbake, tlplay)</flag>
-		<flag name="qt6">Enable Qt6 GUI toolkit support</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">grizzlypeak3d/DJV</remote-id>
