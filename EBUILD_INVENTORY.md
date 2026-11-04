@@ -323,9 +323,9 @@ enforce the version match at load time.
 | **lunasvg** | 3.5.0 | **`>=media-libs/plutovg-1.3.0`** |
 | **oidn** | 2.3.3-r1 | `dev-cpp/tbb:=`, `dev-lang/ispc`, `cuda? ( nvidia-cuda-toolkit, dev-libs/cutlass )`, `hip? ( dev-util/hip )` |
 | **openusd** | 26.05-r1 | `dev-cpp/tbb:=`, `sys-libs/zlib`, `dev-libs/imath:=`, `python? ( dev-python/jinja2 )`, `imaging? ( media-libs/libglvnd, media-libs/opensubdiv, x11-libs/libX11, ptex? ( media-libs/ptex ), opencolorio? ( media-libs/opencolorio ), openimageio? ( media-libs/openimageio ), embree? ( media-libs/embree ), openvdb? ( media-gfx/openvdb, dev-libs/boost ) )`, `usdview? ( dev-python/pyside, dev-python/pyopengl )` |
-| **opentimelineio** | 0.18.1 | `dev-libs/imath:=`, `python? ( dev-python/pybind11 )` |
+| **opentimelineio** | 0.18.1-r1 | `dev-libs/imath:=`, `python? ( dev-python/pybind11 )` |
 | **plutovg** | 1.3.3 | — |
-| **tlrender** | 0.25.0 | `dev-libs/imath:=`, `dev-cpp/nlohmann_json`, `virtual/zlib`, `sys-libs/minizip-ng:=`, **`>=media-libs/opentimelineio-0.18.1:=[python=]`**, **`>=media-libs/feather-tk-0.17`**, `opencolorio? ( media-libs/opencolorio )`, `openexr? ( media-libs/openexr )`, `ffmpeg? ( media-video/ffmpeg dev-cpp/subprocess-h )`, `openimageio? ( media-libs/openimageio )`, `svg? ( media-libs/lunasvg )`, **`openusd? ( media-libs/openusd )`**, `python? ( dev-python/nanobind )` |
+| **tlrender** | 0.25.0 | `dev-libs/imath:=`, `dev-cpp/nlohmann_json`, `virtual/zlib`, `sys-libs/minizip-ng:=`, **`>=media-libs/opentimelineio-0.18.1-r1:=[python=]`**, **`>=media-libs/feather-tk-0.17`**, `opencolorio? ( media-libs/opencolorio )`, `openexr? ( media-libs/openexr )`, `ffmpeg? ( media-video/ffmpeg dev-cpp/subprocess-h )`, `openimageio? ( media-libs/openimageio )`, `svg? ( media-libs/lunasvg )`, **`openusd? ( media-libs/openusd )`**, `python? ( dev-python/nanobind )` |
 | **vkdevicechooser** | 1.0 | **`media-libs/vulkan-loader`** |
 | **vulkan-loader** | 1.4.363.0 | `~dev-util/vulkan-headers-${PV}`, `wayland? ( dev-libs/wayland )`, `X? ( x11-base/xorg-proto, x11-libs/libX11, x11-libs/libXrandr )` |
 

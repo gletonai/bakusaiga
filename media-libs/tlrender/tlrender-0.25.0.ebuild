@@ -37,7 +37,7 @@ RDEPEND="
 	dev-cpp/nlohmann_json
 	virtual/zlib
 	sys-libs/minizip-ng:=
-	>=media-libs/opentimelineio-0.18.1:=[python=]
+	>=media-libs/opentimelineio-0.18.1-r1:=[python=]
 	>=media-libs/feather-tk-0.17
 	opencolorio? ( media-libs/opencolorio )
 	openexr? ( media-libs/openexr:0= )
