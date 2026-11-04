@@ -3,7 +3,9 @@
 
 EAPI=8
 
-inherit desktop xdg
+PYTHON_COMPAT=( python3_{12..15} )
+
+inherit desktop python-single-r1 xdg
 
 DESCRIPTION="Native system monitor and task manager (proprietary precompiled binary)"
 HOMEPAGE="https://tmog.org/"
@@ -18,20 +20,29 @@ KEYWORDS="-* ~amd64"
 
 IUSE="screensaver"
 
+REQUIRED_USE="screensaver? ( ${PYTHON_REQUIRED_USE} )"
+
 # Binary-only: do not rehost (no redistribution grant) or strip the blob.
 RESTRICT="mirror strip"
 
-# The upstream binary hard-links libsystemd.so.0 (readelf shows it as a
-# direct NEEDED entry), provided by the standalone sys-libs/libsystemd.
+# The upstream binaries dlopen libsystemd.so.0 for optional sd-bus/journald
+# integration. Provide the standalone library since this overlay targets
+# non-systemd systems, where nothing else supplies it.
 RDEPEND="
 	dev-qt/qtbase:6
 	dev-qt/qtsvg:6
 	sys-libs/libsystemd
-	screensaver? ( || ( x11-misc/xscreensaver mate-extra/mate-screensaver xfce-extra/xfce4-screensaver ) )
+	screensaver? (
+		${PYTHON_DEPS}
+		|| ( x11-misc/xscreensaver mate-extra/mate-screensaver xfce-extra/xfce4-screensaver )
+	)
 "
 
 src_install() {
 	dobin bin/tmog-task-manager
+
+	insinto /usr/share/man/man1
+	doins share/man/man1/tmog-task-manager.1.gz
 
 	# Upstream .desktop has a [Desktop Action Summon] block and the
 	# reverse-DNS app-id that the metainfo links to, so install it verbatim.
@@ -51,6 +62,13 @@ src_install() {
 
 	if use screensaver; then
 		dobin bin/tmog-screensaver
+		python_doscript bin/tmog-register-screensaver
+
+		insinto /usr/share/man/man1
+		doins share/man/man1/tmog-screensaver.1.gz
+		doins share/man/man1/tmog-register-screensaver.1.gz
+
+		domenu share/applications/tmog-register-screensaver.desktop
 
 		# Matches x11-misc/xscreensaver's --with-hackdir
 		exeinto "/usr/$(get_libdir)/misc/xscreensaver"
@@ -77,5 +95,7 @@ pkg_postinst() {
 	if use screensaver; then
 		einfo "TMOG screensaver installed. Enable it in xscreensaver-settings,"
 		einfo "or in the MATE/XFCE screensaver preferences."
+		einfo "To add it to the XScreenSaver program list without changing your"
+		einfo "idle or locking settings, run: tmog-register-screensaver"
 	fi
 }

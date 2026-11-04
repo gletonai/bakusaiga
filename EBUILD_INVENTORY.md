@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-08-10 (updated 2026-09-16)  
-**Total ebuilds:** 148  
-**Categories:** 24  
+**Total ebuilds:** 144  
+**Categories:** 23  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
 
@@ -30,7 +30,6 @@
 | media-gfx | 3 | Graphics tools |
 | dev-embedded | 1 | Embedded development |
 | dev-libs | 1 | Development libraries |
-| dev-qt | 1 | Qt development |
 | net-libs | 1 | Network libraries |
 | net-misc | 1 | Network misc |
 | net-wireless | 1 | Wireless tools |
@@ -69,14 +68,14 @@
 | Package | Version | Dependencies |
 |---------|---------|--------------|
 | speech-dispatcher | 0.12.1-r1 | `python? ( ${PYTHON_DEPS} )` |
-| whisper-cpp | 1.9.1-r1 | — |
+| whisper-cpp | 1.9.5 | — |
 | whisper-ggml-models | 20250319 | — |
 
 ### app-misc (9)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
-| **OpenLinkHub** | 0.8.8 | `acct-group/openlinkhub`, `acct-user/openlinkhub`, `virtual/libudev`, `virtual/udev`, `sys-apps/usbutils`, `media-video/pipewire` |
+| **OpenLinkHub** | 0.9.4 | `acct-group/openlinkhub`, `acct-user/openlinkhub`, `virtual/libudev`, `virtual/udev`, `sys-apps/usbutils`, `media-video/pipewire` |
 | ani-cli | 4.14 | `app-shells/fzf`, `media-video/mpv`, `net-misc/aria2[adns]`, `net-misc/curl`, `net-misc/yt-dlp` |
 | **calibre-full-mcp** | 9999 | `acct-group/calibre`, `acct-user/calibre`, `app-text/calibre`, `dev-python/mcp`, `dev-python/python-dateutil`, `dev-python/nltk[nltk_data_tokenizers]`, `sse? ( net-libs/nodejs )` |
 | hermes-agent | 2026.6.19 | **Heavy deps**: `dev-python/anthropic`, `dev-python/click`, `dev-python/croniter`, `dev-python/fastapi`, `dev-python/fire`, `dev-python/httpx`, `dev-python/jinja2`, `dev-python/markdown`, `dev-python/openai`, `dev-python/pathspec`, `dev-python/pillow`, `dev-python/prompt-toolkit`, `dev-python/psutil`, `dev-python/ptyprocess`, `dev-python/pydantic`, `dev-python/pyjwt`, `dev-python/python-dotenv`, `dev-python/pyyaml`, `dev-python/requests`, `dev-python/rich`, `dev-python/ruamel-yaml`, `dev-python/tenacity`, `dev-python/typer`, `dev-python/uvicorn`, `dev-python/websockets`; `mcp? ( dev-python/mcp )`; `torch? ( sci-ml/pytorch )`; `whisper? ( dev-python/openai-whisper )`; `voice? ( dev-python/faster-whisper )`; `whatsapp? ( dev-python/cryptography )`; `PDEPEND: sys-apps/ripgrep, media-video/ffmpeg` |
@@ -130,7 +129,7 @@ jar once and both packages share it.
 | kernels | 0.14.1 | `sci-ml/kernels-data`, `sci-ml/pytorch` |
 | kernels-data | 0.15.2 | — |
 | llama-index-instrumentation | 0.5.0 | `>=dev-python/deprecated-1.2.18`, `>=dev-python/pydantic-2.11.5` |
-| llama-index-workflows | 2.22.2 | `dev-python/llama-index-instrumentation`, `>=dev-python/pydantic-2.11.5`, `>=dev-python/typing-extensions-4.6.0` |
+| llama-index-workflows | 2.26.1 | `>=dev-python/llama-index-instrumentation-0.4.3`, `>=dev-python/pydantic-2.11.5`, `>=dev-python/typing-extensions-4.6.0` |
 | lm-eval | 0.4.12 | — |
 | netron | 9.0.9 | — |
 | ollama | 0.6.2 | `>=dev-python/httpx-0.27.0`, `>=dev-python/pydantic-2.9.0` |
@@ -177,12 +176,12 @@ jar once and both packages share it.
 | json-logic | 0.7.0_alpha0 |
 | kubernetes | 33.1.0 |
 | langdetect | 1.0.9 |
-| **libvalkey** | 4.0.1 | **`dev-libs/libvalkey:=`** |
+| **libvalkey** | 4.2.1 | **`dev-libs/libvalkey:=`** |
 | limits | 5.8.0 |
 | magika | 0.6.1 |
 | mammoth | 1.12.0 |
 | markdownify | 1.2.3 |
-| markitdown | 0.1.6 |
+| markitdown | 0.1.9 |
 | mbstrdecoder | 1.1.5 |
 | mmh3 | 5.2.1 |
 | mslex | 1.3.0 |
@@ -240,14 +239,6 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 
 ---
 
-### dev-qt (1)
-
-| Package | Version | Dependencies |
-|---------|---------|--------------|
-| qt-creator | 20.0.0 | — |
-
----
-
 ### dev-util (20)
 
 | Package | Version | Dependencies |
@@ -299,7 +290,7 @@ enforce the version match at load time.
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
-| vkQuake | 1.34.1 | `virtual/pkgconfig` |
+| vkQuake | 1.37.0 | `virtual/pkgconfig` |
 
 ### games-util (2)
 

@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_SINGLE_IMPL=1
-PYTHON_COMPAT=( python3_{13..15} )
+PYTHON_COMPAT=( python3_{13..14} )
 
 inherit distutils-r1 systemd
 
@@ -13,7 +13,7 @@ DESCRIPTION="Privacy-respecting metasearch engine"
 HOMEPAGE="https://docs.searxng.org/ https://github.com/searxng/searxng"
 
 MY_PN="searxng"
-MY_PV="d4f00d15d4c2b8260124a9039b80bc9c1c26499b"
+MY_PV="cccbc9e158b0ac3bb2158e9841a647a5bec57b57"
 SRC_URI="https://github.com/searxng/searxng/archive/${MY_PV}.tar.gz -> ${MY_PN}-${MY_PV}.gh.tar.gz"
 S="${WORKDIR}/searxng-${MY_PV}"
 
@@ -109,7 +109,7 @@ src_compile() {
 	git config user.email "searxng@localhost" || die
 	git config user.name "SearXNG" || die
 	git add -A || die
-	git commit -q -m "snapshot ${MY_PV}" --date="2026-09-12T16:20:51Z" || die
+	git commit -q -m "snapshot ${MY_PV}" --date="2026-11-02T17:38:48Z" || die
 
 	"${EPYTHON}" -m searx.version freeze || die "Failed to freeze version"
 

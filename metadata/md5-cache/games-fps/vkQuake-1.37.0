@@ -10,5 +10,5 @@ LICENSE=GPL-2+
 RDEPEND=media-libs/libsdl2[vulkan] media-libs/vulkan-loader x11-libs/libX11 flac? ( media-libs/flac ) mad? ( media-libs/libmad ) mpg123? ( media-sound/mpg123 ) tremor? ( media-libs/tremor ) vorbis? ( media-libs/libvorbis ) mikmod? ( media-libs/libmikmod ) modplug? ( media-libs/libmodplug ) xmp? ( media-libs/libxmp )
 REQUIRED_USE=^^ ( mad mpg123 ) ^^ ( vorbis tremor ) ^^ ( modplug mikmod xmp umx )
 SLOT=0
-SRC_URI=https://github.com/Novum/vkQuake/archive/refs/tags/1.35.0.tar.gz -> vkQuake-1.35.0.tar.gz
+SRC_URI=https://github.com/Novum/vkQuake/archive/refs/tags/1.37.0.tar.gz -> vkQuake-1.37.0.tar.gz
 _md5_=884eb12ec07c9b51ec3984da17ab650f

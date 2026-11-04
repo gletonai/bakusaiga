@@ -8,7 +8,10 @@ inherit cmake
 
 MyPN="whisper.cpp"
 
-PATCHES=( "${FILESDIR}/${P}-bundled-ggml-no-collision.patch" )
+PATCHES=(
+	"${FILESDIR}"/whisper-cpp-1.9.4-bundled-ggml-no-collision.patch
+	"${FILESDIR}/whisper-cpp-1.9.1-system-ggml-skip-talk-llama.patch"
+)
 MyP="${MyPN}-${PV}"
 
 DESCRIPTION="Port of OpenAI's Whisper model in C/C++"
@@ -20,7 +23,7 @@ S="${WORKDIR}/${MyP}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="blas cuda ffmpeg opencl rocm sdl2 system-ggml vulkan"
+IUSE="blas cuda +examples ffmpeg opencl rocm sdl2 system-ggml vulkan"
 
 DEPEND="
 	blas? ( sci-libs/openblas )
@@ -54,9 +57,10 @@ src_configure() {
 	# When using bundled ggml it is built static and linked into libwhisper,
 	# so it must be position-independent to satisfy the shared-library link.
 	local mycmakeargs=(
-		-DWHISPER_BUILD_EXAMPLES=ON
+		-DWHISPER_BUILD_EXAMPLES=$(usex examples)
+		-DWHISPER_BUILD_TESTS=OFF
 		-DWHISPER_USE_SYSTEM_GGML=$(usex system-ggml)
-		-DWHISPER_FFMPEG=$(usex ffmpeg)
+		-DWHISPER_COMMON_FFMPEG=$(usex ffmpeg)
 		-DWHISPER_SDL2=$(usex sdl2)
 	)
 
@@ -88,6 +92,8 @@ src_configure() {
 src_install() {
 	cmake_src_install
 
-	newinitd "${FILESDIR}/${PN}.init" "${PN}"
-	newconfd "${FILESDIR}/${PN}.confd" "${PN}"
+	if use examples; then
+		newinitd "${FILESDIR}/${PN}.init" "${PN}"
+		newconfd "${FILESDIR}/${PN}.confd" "${PN}"
+	fi
 }

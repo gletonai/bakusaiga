@@ -8,7 +8,7 @@ inherit autotools cmake flag-o-matic
 DESCRIPTION="An active fork of curl-impersonate with more versions and build targets"
 HOMEPAGE="https://github.com/lexiforest/curl-impersonate"
 BORINGSSL_SHA="156c7b75ae9b8c3b3f847acf264f17594c3859fb"
-CURL_VERSION="curl-8_21_0"
+CURL_VERSION="curl-8_23_0"
 # Needed for HTTP/3. Versions + patches are what the fork's CMakeLists pins;
 # curl.patch uses APIs (nghttp3_settings_entry, ngtcp2_transport_params_raw) that
 # only exist after patches/nghttp3.patch and patches/ngtcp2.patch are applied.

@@ -5,8 +5,8 @@ A package is a *dependency* if another package in this same overlay declares it 
 Account packages (`acct-group/*`, `acct-user/*`) are treated as dependencies of their paired service even when the consumer uses `enewuser`/`enewgroup` rather than a package atom.  
 Only **overlay-internal** dependency links are considered for this classification.
 
-- Total distinct packages: **149**
-- Masters: **84**
+- Total distinct packages: **148**
+- Masters: **83**
 - Dependencies: **65**
 
 ## Masters (no other overlay package depends on them)
@@ -14,9 +14,9 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-group/litellm` — litellm-0
 - `acct-user/litellm` — litellm-0
 - `app-accessibility/speech-dispatcher` — speech-dispatcher-0.12.1-r1
-- `app-accessibility/whisper-cpp` — whisper-cpp-1.9.1-r1, whisper-cpp-1.9.1-r2, whisper-cpp-1.9.4
+- `app-accessibility/whisper-cpp` — whisper-cpp-1.9.5
 - `app-accessibility/whisper-ggml-models` — whisper-ggml-models-20250319
-- `app-misc/OpenLinkHub` — OpenLinkHub-0.8.9
+- `app-misc/OpenLinkHub` — OpenLinkHub-0.9.4
 - `app-misc/ani-cli` — ani-cli-4.15, ani-cli-5.1
 - `app-misc/calibre-full-mcp` — calibre-full-mcp-9999
 - `app-misc/hermes-agent-firejail` — hermes-agent-firejail-1
@@ -41,11 +41,11 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/iopath` — iopath-0.1.10
 - `dev-python/json-logic` — json-logic-0.7.0_alpha0
 - `dev-python/kubernetes` — kubernetes-33.1.0
-- `dev-python/libvalkey` — libvalkey-4.0.1
+- `dev-python/libvalkey` — libvalkey-4.2.1
 - `dev-python/limits` — limits-5.8.0
-- `dev-python/llama-index-workflows` — llama-index-workflows-2.22.2
+- `dev-python/llama-index-workflows` — llama-index-workflows-2.26.1
 - `dev-python/magika` — magika-0.6.1
-- `dev-python/markitdown` — markitdown-0.1.6, markitdown-0.1.7
+- `dev-python/markitdown` — markitdown-0.1.9
 - `dev-python/mmh3` — mmh3-5.2.1, mmh3-5.3.0
 - `dev-python/mslex` — mslex-1.3.0
 - `dev-python/ollama` — ollama-0.6.2
@@ -63,7 +63,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/ultralytics` — ultralytics-8.4.110, ultralytics-8.4.155
 - `dev-python/ultralytics-thop` — ultralytics-thop-2.0.19
 - `dev-python/wassima` — wassima-2.1.1, wassima-2.1.4
-- `dev-qt/qt-creator` — qt-creator-20.0.0
 - `dev-util/claude-code-firejail` — claude-code-firejail-1
 - `dev-util/ghidra-mcp`
   - `dev-util/ghidra`
@@ -90,7 +89,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-vcs/mercurial` — mercurial-7.1.2-r1
 - `games-emulation/c64-ultimate-toolbox` — c64-ultimate-toolbox-0.0.1_p20260414
 - `games-emulation/retrodebugger` — retrodebugger-0.64.76
-- `games-fps/vkQuake` — vkQuake-1.35.0
+- `games-fps/vkQuake` — vkQuake-1.37.0
 - `games-util/ProtonUp-Qt` — ProtonUp-Qt-2.15.1
 - `media-gfx/mandel` — mandel-1.0.0
 - `media-gfx/rnote` — rnote-0.14.2
@@ -103,7 +102,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-video/djv` — djv-3.4.2, djv-3.6.0
 - `media-video/mp4analyser` — mp4analyser-1.1
 - `net-misc/ntfy` — ntfy-2.24.0
-- `net-misc/searxng` — searxng-0_p20260902, searxng-9999
+- `net-misc/searxng` — searxng-0_p20261102, searxng-9999
 - `net-wireless/hcxtools` — hcxtools-7.1.2
 - `sci-ml/heretic-llm` — heretic-llm-1.4.0
 - `sci-ml/hf_xet` — hf_xet-1.5.0
