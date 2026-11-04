@@ -11,10 +11,10 @@ inherit distutils-r1
 DESCRIPTION="Self-improving AI agent with persistent memory and skills"
 HOMEPAGE="https://hermes-agent.nousresearch.com/ https://github.com/NousResearch/hermes-agent"
 
-MY_TAG="v2026.9.14"
+MY_TAG="v2026.9.24"
 SRC_URI="https://github.com/NousResearch/hermes-agent/archive/refs/tags/${MY_TAG}.tar.gz -> ${P}.tar.gz"
 
-S="${WORKDIR}/hermes-agent-2026.9.14"
+S="${WORKDIR}/hermes-agent-2026.9.24"
 
 LICENSE="MIT"
 SLOT="0"
@@ -31,6 +31,8 @@ RDEPEND="
 		dev-python/fastapi[${PYTHON_USEDEP}]
 		dev-python/fire[${PYTHON_USEDEP}]
 		dev-python/httpx[${PYTHON_USEDEP}]
+		>=dev-python/httptools-0.6.3[${PYTHON_USEDEP}]
+		<dev-python/httptools-0.9[${PYTHON_USEDEP}]
 		dev-python/jinja2[${PYTHON_USEDEP}]
 		dev-python/markdown[${PYTHON_USEDEP}]
 		dev-python/openai[${PYTHON_USEDEP}]
@@ -49,6 +51,7 @@ RDEPEND="
 		dev-python/tenacity[${PYTHON_USEDEP}]
 		dev-python/typer[${PYTHON_USEDEP}]
 		dev-python/uvicorn[${PYTHON_USEDEP}]
+		dev-python/watchfiles[${PYTHON_USEDEP}]
 		dev-python/websockets[${PYTHON_USEDEP}]
 		mcp? (
 			dev-python/mcp[${PYTHON_USEDEP}]

@@ -124,7 +124,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-user/ollama` — ollama-3 → consumed by: `sci-ml/ollama`
 - `acct-user/openlinkhub` — openlinkhub-0 → consumed by: `app-misc/OpenLinkHub`
 - `acct-user/searxng` — searxng-0 → consumed by: `net-misc/searxng`
-- `app-misc/hermes-agent` — hermes-agent-2026.7.20, hermes-agent-2026.9.14 → consumed by: `app-misc/hermes-agent-firejail`
+- `app-misc/hermes-agent` — hermes-agent-2026.9.24 → consumed by: `app-misc/hermes-agent-firejail`
 - `dev-java/appframework` — appframework-1.0.3 → consumed by: `dev-util/relaunch64`
 - `dev-java/flatlaf` — flatlaf-3.5.4 → consumed by: `dev-util/ghidra`
 - `dev-java/h2` — h2-2.2.220 → consumed by: `dev-util/ghidra` (`bsim`)
