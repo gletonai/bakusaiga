@@ -104,7 +104,10 @@ BDEPEND="
 	ccache? ( dev-util/ccache )
 "
 
-CHECKREQS_DISK_BUILD="50G"
+# Same heuristic as ::gentoo's chromium ebuild: the unpacked source tarball,
+# rounded up, plus a little headroom for the build tree. The two Helium source
+# layers unpack to 13.49 GB.
+CHECKREQS_DISK_BUILD="14G"
 CHECKREQS_MEMORY="8G"
 
 QA_FLAGS_IGNORED="opt/helium/.*"
