@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		Helium is a Chromium-based browser with Google service dependencies
+		removed, an ungoogled-chromium derived patch set, and its own branding,
+		translations and uBlock Origin integration. This package builds it from
+		source using the prepared Chromium source archives and patch trees
+		published by upstream; the resulting binary is unbranded and carries no
+		Widevine support.
+	</longdescription>
+	<use>
+		<flag name="ccache">Wrap the bundled toolchain with ccache to speed up rebuilds</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">imputnet/helium</remote-id>
+		<remote-id type="github">imputnet/helium-linux</remote-id>
+		<bugs-to>https://github.com/imputnet/helium/issues</bugs-to>
+	</upstream>
+</pkgmetadata>
