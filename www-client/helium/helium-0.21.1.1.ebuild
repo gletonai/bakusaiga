@@ -108,12 +108,11 @@ BDEPEND="
 	ccache? ( dev-util/ccache )
 "
 
-# ::gentoo's chromium ebuild sizes this from the unpacked source alone, which
-# does not hold for a from-tarball release build: an observed build filled a
-# 32G tmpfs (12.56 GiB source + out/Default + install image) before the
-# install phase could run.
-CHECKREQS_DISK_BUILD="50G"
-CHECKREQS_DISK_USR="3G"
+# Sized for a symbol-less build tree: source (12.56 GiB) plus out/Default
+# plus the install image. With upstream's symbol_level=1 the same build needs
+# close to 35G and will not fit a 32G tmpfs.
+CHECKREQS_DISK_BUILD="26G"
+CHECKREQS_DISK_USR="1G"
 CHECKREQS_MEMORY="8G"
 
 QA_FLAGS_IGNORED="opt/helium/.*"
@@ -213,11 +212,16 @@ src_configure() {
 	mkdir -p "${HOME}" "${XDG_CACHE_HOME}" || die
 
 	mkdir -p "${S}/out/Default" || die
-	cat "${HELIUM_SRC}/flags.gn" "${HELIUM_LINUX_SRC}/flags.linux.gn" \
+	# Upstream builds with symbol_level=1, which roughly doubles out/Default.
+	# Portage strips the installed binaries anyway, so build without symbols;
+	# that keeps the tree within a 32G build filesystem.
+	sed '/^symbol_level[[:space:]]*=/d' \
+		"${HELIUM_SRC}/flags.gn" "${HELIUM_LINUX_SRC}/flags.linux.gn" \
 		> "${S}/out/Default/args.gn" || die
 	cat >> "${S}/out/Default/args.gn" <<-EOF || die
 		target_cpu = "x64"
 		v8_target_cpu = "x64"
+		symbol_level = 0
 	EOF
 	if use ccache; then
 		echo 'cc_wrapper = "ccache"' >> "${S}/out/Default/args.gn" || die
