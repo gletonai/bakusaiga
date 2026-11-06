@@ -27,6 +27,9 @@ SRC_URI="
 		-> helium-${HELIUM_COMMIT}.tar.gz
 	https://github.com/imputnet/helium-linux/archive/${HELIUM_LINUX_COMMIT}.tar.gz
 		-> helium-linux-${HELIUM_LINUX_COMMIT}.tar.gz
+	https://github.com/imputnet/helium-nonfree-assets/releases/download/202609082320/nonfree-search-engines-data-202609082320.tar.gz
+	https://github.com/imputnet/helium-onboarding/releases/download/202610161403/helium-onboarding-202610161403.tar.gz
+	https://github.com/imputnet/uBlock/releases/download/1.75.4/uBlock0_1.75.4.chromium.zip
 "
 S="${WORKDIR}/chromium-${CHROMIUM_PV}"
 
@@ -87,6 +90,7 @@ RDEPEND="${COMMON_DEPEND}
 "
 
 BDEPEND="
+	app-arch/unzip
 	app-arch/zstd
 	dev-lang/perl
 	dev-util/gperf
@@ -141,6 +145,19 @@ src_unpack() {
 
 	unpack "helium-${HELIUM_COMMIT}.tar.gz" \
 		"helium-linux-${HELIUM_LINUX_COMMIT}.tar.gz"
+
+	# Upstream fetches these three components from deps.ini during its own
+	# build; the pruning list and the GN build both expect them in place.
+	local search_engines_dir="${S}/third_party/search_engines_data/resources_internal"
+	mkdir -p "${search_engines_dir}" \
+		"${S}/components/helium_onboarding" \
+		"${S}/third_party/ublock" || die
+	tar -xzf "${DISTDIR}/nonfree-search-engines-data-202609082320.tar.gz" \
+		-C "${search_engines_dir}" || die
+	tar -xzf "${DISTDIR}/helium-onboarding-202610161403.tar.gz" \
+		-C "${S}/components/helium_onboarding" || die
+	unzip -q "${DISTDIR}/uBlock0_1.75.4.chromium.zip" -d "${WORKDIR}/ublock" || die
+	cp -a "${WORKDIR}/ublock/uBlock0.chromium/." "${S}/third_party/ublock/" || die
 }
 
 src_prepare() {
