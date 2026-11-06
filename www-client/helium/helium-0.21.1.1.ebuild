@@ -299,8 +299,14 @@ src_install() {
 	doexe out/Default/helium
 	doexe out/Default/helium_crashpad_handler
 	doexe out/Default/chromedriver
-	doexe out/Default/xdg-mime
-	doexe out/Default/xdg-settings
+	# Upstream's packaging script lists these, but Chromium no longer emits
+	# them; the released tarballs do not contain them either.
+	if [[ -e out/Default/xdg-mime ]]; then
+		doexe out/Default/xdg-mime
+	fi
+	if [[ -e out/Default/xdg-settings ]]; then
+		doexe out/Default/xdg-settings
+	fi
 
 	insinto "${CHROMIUM_HOME}"
 	doins out/Default/*.pak
