@@ -227,6 +227,35 @@ src_configure() {
 		echo 'cc_wrapper = "ccache"' >> "${S}/out/Default/args.gn" || die
 	fi
 
+	# The bundled toolchain ignores the rest of make.conf's flags, but the
+	# optimisation level is worth honouring. Append it through a config that
+	# is registered last, so it overrides Chromium's own -O choice.
+	local optflag
+	optflag=$("${EPYTHON}" - <<-'PY'
+		import os, shlex
+		flags = [f for f in shlex.split(os.environ.get("CFLAGS", "")) if f.startswith("-O")]
+		print(flags[-1] if flags else "")
+	PY
+	)
+	if [[ -n ${optflag} ]]; then
+		{
+			printf 'config("helium_opt_flags") {\n'
+			printf '  cflags = [ "%s" ]\n' "${optflag}"
+			printf '}\n'
+		} >> "${S}/build/config/compiler/BUILD.gn" || die
+		awk '
+			/^default_compiler_configs = \[/ { inlist = 1 }
+			inlist && /^\]/ {
+				print "  \"//build/config/compiler:helium_opt_flags\","
+				inlist = 0
+			}
+			{ print }
+		' "${S}/build/config/BUILDCONFIG.gn" > "${T}/BUILDCONFIG.gn" || die
+		grep -q 'compiler:helium_opt_flags' "${T}/BUILDCONFIG.gn" \
+			|| die "Could not hook the optimisation flag into the GN configs"
+		mv "${T}/BUILDCONFIG.gn" "${S}/build/config/BUILDCONFIG.gn" || die
+	fi
+
 	cd "${S}" || die
 	./buildtools/linux64/gn gen out/Default --fail-on-unused-args || die
 }
