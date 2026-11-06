@@ -15,7 +15,7 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB en-US es-419 es
 	et fa fi fil fr gu he hi hr hu id it ja kn ko lt lv ml mr ms nb nl
 	pl pt-BR pt-PT ro ru sk sl sr sv sw ta te th tr uk ur vi zh-CN zh-TW"
 
-inherit check-reqs chromium-2 desktop pax-utils python-any-r1
+inherit check-reqs chromium-2 desktop multiprocessing pax-utils python-any-r1
 
 DESCRIPTION="Private, fast, and honest web browser based on Chromium"
 HOMEPAGE="https://helium.computer/"
@@ -244,8 +244,15 @@ src_compile() {
 	export DEPOT_TOOLS_METRICS=0 DEPOT_TOOLS_UPDATE=0
 
 	cd "${S}" || die
-	"${EPYTHON}" third_party/depot_tools/autoninja.py -C out/Default \
-		chrome chromedriver || die "Build failed"
+	# autoninja translates -j into siso's -local_jobs, so MAKEOPTS is honoured
+	# when it names a job count. Without one, siso sizes itself to the CPUs.
+	local -a build_args=( -C out/Default )
+	if [[ ${MAKEOPTS} == *-j* ]]; then
+		build_args+=( "-j$(get_makeopts_jobs)" )
+	fi
+	build_args+=( chrome chromedriver )
+	"${EPYTHON}" third_party/depot_tools/autoninja.py "${build_args[@]}" \
+		|| die "Build failed"
 
 	pax-mark m out/Default/helium || die
 	local obj
