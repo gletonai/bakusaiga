@@ -1,0 +1,21 @@
+Backport of upstream's C23 prototype fix (commit 71ee59f, "Fix function
+declaration issue"), reduced to the one line that matters here.
+
+With C23, which gcc-15 and later default to, an empty parameter list means
+(void), so this K&R declaration no longer matches the function, which takes
+a double. configure never checks for lgamma, so HAVE_LGAMMA stays undefined
+and gammln() is always the branch that gets used:
+
+  coadd.c:70:14: error: too many arguments to function 'gammln'; expected 0, have 1
+
+--- a/src/coadd.c
++++ b/src/coadd.c
+@@ -67,7 +67,7 @@
+ #define	LOGGAMMA	lgamma
+ #else
+ #define	LOGGAMMA	gammln
+-static double		gammln();
++static double		gammln(double xx);
+ #endif
+
+  coaddenum	coadd_type;
