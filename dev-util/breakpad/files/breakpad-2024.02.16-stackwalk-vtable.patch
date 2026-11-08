@@ -1,0 +1,175 @@
+The stackwalk tools fail to link with gcc-16 at -O2:
+
+  source_line_resolver_base.o: undefined reference to `vtable for
+  google_breakpad::FastSourceLineResolver::Module'
+
+source_line_resolver_base.cc only needs SourceLineResolverBase, but gcc's
+devirtualisation emits weak copies of the inline FastModuleFactory members
+from module_factory.h, and their bodies reference the Module vtable, which
+lives in fast_source_line_resolver.cc. Every target that links
+source_line_resolver_base.o without that object fails the same way: both
+stackwalk tools, plus the resolver, exploitability, minidump-processor and
+selftest unittests.
+
+Adding -fno-devirtualize to that one object hides it, but would make the
+build depend on an optimisation detail. Add fast_source_line_resolver.o to
+every such LDADD instead; it is already built for src/libbreakpad.a.
+
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -888,24 +888,25 @@
+ 	src/processor/address_map_unittest.cc
+ src_processor_address_map_unittest_LDADD = \
+ 	src/processor/logging.o \
+ 	src/processor/pathname_stripper.o
+ 
+ src_processor_basic_source_line_resolver_unittest_SOURCES = \
+ 	src/processor/basic_source_line_resolver_unittest.cc
+ src_processor_basic_source_line_resolver_unittest_CPPFLAGS = \
+ 	$(AM_CPPFLAGS) $(TEST_CFLAGS)
+ src_processor_basic_source_line_resolver_unittest_LDADD = \
+ 	src/processor/basic_source_line_resolver.o \
+ 	src/processor/cfi_frame_info.o \
++	src/processor/fast_source_line_resolver.o \
+ 	src/processor/pathname_stripper.o \
+ 	src/processor/logging.o \
+ 	src/processor/source_line_resolver_base.o \
+ 	src/processor/tokenize.o \
+ 	$(TEST_LIBS) \
+ 	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS)
+ 
+ src_processor_cfi_frame_info_unittest_SOURCES = \
+ 	src/processor/cfi_frame_info_unittest.cc
+ src_processor_cfi_frame_info_unittest_LDADD = \
+ 	src/processor/cfi_frame_info.o \
+ 	src/processor/logging.o \
+@@ -918,24 +919,25 @@
+ src_processor_contained_range_map_unittest_SOURCES = \
+ 	src/processor/contained_range_map_unittest.cc
+ src_processor_contained_range_map_unittest_LDADD = \
+ 	src/processor/logging.o \
+ 	src/processor/pathname_stripper.o
+ 
+ src_processor_exploitability_unittest_SOURCES = \
+ 	src/processor/exploitability_unittest.cc
+ src_processor_exploitability_unittest_CPPFLAGS = \
+ 	$(AM_CPPFLAGS) $(TEST_CFLAGS)
+ src_processor_exploitability_unittest_LDADD = \
+ 	src/processor/convert_old_arm64_context.o \
++	src/processor/fast_source_line_resolver.o \
+ 	src/processor/minidump_processor.o \
+ 	src/processor/process_state.o \
+ 	src/processor/disassembler_x86.o \
+ 	src/processor/exploitability.o \
+ 	src/processor/exploitability_linux.o \
+ 	src/processor/exploitability_win.o \
+ 	src/processor/basic_code_modules.o \
+ 	src/processor/basic_source_line_resolver.o \
+ 	src/processor/call_stack.o \
+ 	src/processor/cfi_frame_info.o \
+ 	src/processor/dump_context.o \
+ 	src/processor/dump_object.o \
+@@ -1090,24 +1092,25 @@
+ src_processor_minidump_processor_unittest_LDADD = \
+ 	src/processor/basic_code_modules.o \
+ 	src/processor/basic_source_line_resolver.o \
+ 	src/processor/call_stack.o \
+ 	src/processor/cfi_frame_info.o \
+ 	src/processor/convert_old_arm64_context.o \
+ 	src/processor/disassembler_x86.o \
+ 	src/processor/dump_context.o \
+ 	src/processor/dump_object.o \
+ 	src/processor/exploitability.o \
+ 	src/processor/exploitability_linux.o \
+ 	src/processor/exploitability_win.o \
++	src/processor/fast_source_line_resolver.o \
+ 	src/processor/logging.o \
+ 	src/processor/minidump_processor.o \
+ 	src/processor/minidump.o \
+ 	src/processor/pathname_stripper.o \
+ 	src/processor/process_state.o \
+ 	src/processor/proc_maps_linux.o \
+ 	src/processor/source_line_resolver_base.o \
+ 	src/processor/stack_frame_cpu.o \
+ 	src/processor/stack_frame_symbolizer.o \
+ 	src/processor/stackwalker.o \
+ 	src/processor/stackwalker_address_list.o \
+ 	src/processor/stackwalker_amd64.o \
+@@ -1243,24 +1246,25 @@
+ 	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS)
+ 
+ src_processor_stackwalker_selftest_SOURCES = \
+ 	src/processor/stackwalker_selftest.cc
+ src_processor_stackwalker_selftest_LDADD = \
+ 	src/processor/basic_code_modules.o \
+ 	src/processor/basic_source_line_resolver.o \
+ 	src/processor/call_stack.o \
+ 	src/processor/disassembler_x86.o \
+ 	src/processor/exploitability.o \
+ 	src/processor/exploitability_linux.o \
+ 	src/processor/exploitability_win.o \
++	src/processor/fast_source_line_resolver.o \
+ 	src/processor/logging.o \
+ 	src/processor/minidump.o \
+ 	src/processor/pathname_stripper.o \
+ 	src/processor/proc_maps_linux.o \
+ 	src/processor/source_line_resolver_base.o \
+ 	src/processor/stack_frame_cpu.o \
+ 	src/processor/stack_frame_symbolizer.o \
+ 	src/processor/stackwalker.o \
+ 	src/processor/stackwalker_address_list.o \
+ 	src/processor/stackwalker_amd64.o \
+ 	src/processor/stackwalker_arm.o \
+ 	src/processor/stackwalker_arm64.o \
+@@ -1432,24 +1436,25 @@
+ src_processor_microdump_stackwalk_SOURCES = \
+ 	src/processor/microdump_stackwalk.cc
+ src_processor_microdump_stackwalk_LDADD = \
+ 	src/common/path_helper.o \
+ 	src/processor/basic_code_modules.o \
+ 	src/processor/basic_source_line_resolver.o \
+ 	src/processor/call_stack.o \
+ 	src/processor/convert_old_arm64_context.o \
+ 	src/processor/cfi_frame_info.o \
+ 	src/processor/disassembler_x86.o \
+ 	src/processor/dump_context.o \
+ 	src/processor/dump_object.o \
++	src/processor/fast_source_line_resolver.o \
+ 	src/processor/logging.o \
+ 	src/processor/microdump.o \
+ 	src/processor/microdump_processor.o \
+ 	src/processor/pathname_stripper.o \
+ 	src/processor/process_state.o \
+ 	src/processor/simple_symbol_supplier.o \
+ 	src/processor/source_line_resolver_base.o \
+ 	src/processor/stack_frame_cpu.o \
+ 	src/processor/stack_frame_symbolizer.o \
+ 	src/processor/stackwalk_common.o \
+ 	src/processor/stackwalker.o \
+ 	src/processor/stackwalker_address_list.o \
+@@ -1478,24 +1483,25 @@
+ 	src/common/path_helper.o \
+ 	src/processor/basic_code_modules.o \
+ 	src/processor/basic_source_line_resolver.o \
+ 	src/processor/call_stack.o \
+ 	src/processor/cfi_frame_info.o \
+ 	src/processor/convert_old_arm64_context.o \
+ 	src/processor/disassembler_x86.o \
+ 	src/processor/dump_context.o \
+ 	src/processor/dump_object.o \
+ 	src/processor/exploitability.o \
+ 	src/processor/exploitability_linux.o \
+ 	src/processor/exploitability_win.o \
++	src/processor/fast_source_line_resolver.o \
+ 	src/processor/logging.o \
+ 	src/processor/minidump.o \
+ 	src/processor/minidump_processor.o \
+ 	src/processor/pathname_stripper.o \
+ 	src/processor/process_state.o \
+ 	src/processor/proc_maps_linux.o \
+ 	src/processor/simple_symbol_supplier.o \
+ 	src/processor/source_line_resolver_base.o \
+ 	src/processor/stack_frame_cpu.o \
+ 	src/processor/stack_frame_symbolizer.o \
+ 	src/processor/stackwalk_common.o \
+ 	src/processor/stackwalker.o \
