@@ -397,8 +397,7 @@ src_configure() {
 	if use nanovdb; then
 		mycmakeargs+=(
 			-DUSE_NANOVDB="yes"
-			# NOTE intentional so it breaks in sandbox if files are missing
-			-DNANOVDB_ALLOW_FETCHCONTENT="yes"
+			-DNANOVDB_ALLOW_FETCHCONTENT="no"
 			-DNANOVDB_BUILD_EXAMPLES="$(usex examples)"
 			-DNANOVDB_BUILD_TOOLS="$(usex utils)"
 			-DNANOVDB_BUILD_UNITTESTS="$(usex test)"
