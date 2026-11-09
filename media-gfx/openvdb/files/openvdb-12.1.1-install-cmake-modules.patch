@@ -1,0 +1,22 @@
+Stop installing the FindOpenEXR and FindTBB modules
+
+The ebuild deletes cmake/FindOpenEXR.cmake and cmake/FindTBB.cmake so that
+CMake always uses the config packages (CMAKE_FIND_PACKAGE_PREFER_CONFIG is
+already set) instead of the outdated bundled modules. The install list still
+names them, so the install phase fails with
+
+  file INSTALL cannot find ".../cmake/FindOpenEXR.cmake"
+
+Drop both entries, as the 11.0.0-cmake_fixes patch did for earlier versions.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -314,9 +314,7 @@
+     cmake/FindBlosc.cmake
+     cmake/FindJemalloc.cmake
+     cmake/FindLog4cplus.cmake
+-    cmake/FindOpenEXR.cmake
+     cmake/FindOpenVDB.cmake
+-    cmake/FindTBB.cmake
+     cmake/OpenVDBGLFW3Setup.cmake
+     cmake/OpenVDBHoudiniSetup.cmake
+     cmake/OpenVDBMayaSetup.cmake
