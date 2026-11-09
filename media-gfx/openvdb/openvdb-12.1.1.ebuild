@@ -163,6 +163,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-10.0.1-log4cplus-version.patch"
 	"${FILESDIR}/${PN}-12.0.0-fix-linking-of-vdb_tool-with-OpenEXR.patch"
 	"${FILESDIR}/${PN}-12.0.0-loosen-float-equality-tolerances.patch"
+	"${FILESDIR}/${P}-toolkit-cccl.patch"
 )
 
 cuda_get_host_compiler() {
