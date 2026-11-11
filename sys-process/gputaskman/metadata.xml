@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription lang="en">
+		Terminal task manager for GPUs: per-process VRAM and engine load,
+		plus the identity and size of LLM weights and KV cache held by a
+		process. Reads NVML on NVIDIA, DRM fdinfo on AMD and Intel, and
+		falls back to the Windows host counters under WSL.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/shanselman/gputaskman/issues</bugs-to>
+		<remote-id type="pypi">gputaskman</remote-id>
+		<remote-id type="github">shanselman/gputaskman</remote-id>
+	</upstream>
+</pkgmetadata>
