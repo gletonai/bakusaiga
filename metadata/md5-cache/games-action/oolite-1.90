@@ -1,6 +1,6 @@
 BDEPEND=>=gnustep-base/gnustep-make-2.0
 DEFINED_PHASES=compile configure install postinst prepare setup
-DEPEND=virtual/opengl gnustep-base/gnustep-gui media-libs/sdl-mixer media-libs/sdl-image app-accessibility/espeak-ng media-libs/libvorbis dev-libs/nspr media-libs/libpng:0 media-libs/openal sys-libs/zlib[minizip] gnustep-base/gnustep-make[-libobjc2] virtual/gnustep-back
+DEPEND=virtual/opengl gnustep-base/gnustep-gui media-libs/sdl-mixer media-libs/sdl-image app-accessibility/espeak-ng media-libs/libvorbis dev-libs/nspr media-libs/libpng:0 media-libs/openal sys-libs/minizip-ng[compat] gnustep-base/gnustep-make[-libobjc2] virtual/gnustep-back
 DESCRIPTION=Elite space trading & warfare remake
 EAPI=8
 HOMEPAGE=http://oolite.space/
@@ -8,8 +8,8 @@ INHERIT=gnustep-2 desktop
 IUSE=debug debug doc
 KEYWORDS=~amd64 ~x86
 LICENSE=GPL-2
-RDEPEND=virtual/opengl gnustep-base/gnustep-gui media-libs/sdl-mixer media-libs/sdl-image app-accessibility/espeak-ng media-libs/libvorbis dev-libs/nspr media-libs/libpng:0 media-libs/openal sys-libs/zlib[minizip] virtual/gnustep-back
+RDEPEND=virtual/opengl gnustep-base/gnustep-gui media-libs/sdl-mixer media-libs/sdl-image app-accessibility/espeak-ng media-libs/libvorbis dev-libs/nspr media-libs/libpng:0 media-libs/openal sys-libs/minizip-ng[compat] virtual/gnustep-back
 SLOT=0
 SRC_URI=https://github.com/OoliteProject/oolite/archive/1.90.tar.gz -> oolite-1.90.tar.gz https://github.com/OoliteProject/oolite-binary-resources/archive/1fe395fe185611b2de54b027cda6c29f15a9f3a0.tar.gz -> oolite-binary-resources-1.90.tar.gz https://github.com/OoliteProject/oolite-sdl-dependencies/archive/dd17796b2ee1257bea04aeffaec660f6c75eadf2.tar.gz -> oolite-sdl-dependencies-1.90.tar.gz https://github.com/OoliteProject/spidermonkey-ff4/archive/c463e95ea5d1d780301e7f3792783771381125f0.tar.gz -> oolite-spidermonkey-1.90.tar.gz
 _eclasses_=desktop	e447b5f77146d69797e9f03ff177f3f1	flag-o-matic	fd3558f73f6503093adee69adf41020d	gnustep-2	cfafeebb1111f944995a3bb7ae64ce8b	gnustep-base	976868a87e3ff809160bc308ec25ee04	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
-_md5_=aaa9a6f724d360a473bf619e46fddae1
+_md5_=70e0e0357d7876cdf5ffee8f8efe6c2b
