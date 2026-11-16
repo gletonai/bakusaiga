@@ -1,9 +1,9 @@
 DEFINED_PHASES=compile install postinst
-DESCRIPTION=Firejail local override for Firefox with MIME, portal and power management support
+DESCRIPTION=Firejail local override for Firefox: MIME, portal and power management
 EAPI=8
 HOMEPAGE=https://wiki.gentoo.org/wiki/Firejail
 KEYWORDS=~amd64 ~arm64
 LICENSE=GPL-2
 RDEPEND=sys-apps/firejail
 SLOT=0
-_md5_=bd4b865314f6b3686c44320357603547
+_md5_=65841dec3841642caba3c634dda99b24

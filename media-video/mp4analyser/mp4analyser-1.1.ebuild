@@ -19,7 +19,10 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="doc"
 
 RDEPEND="
-	dev-lang/python[tk]
+	|| (
+		dev-lang/python:3.14[tk]
+		dev-lang/python:3.13[tk]
+	)
 "
 
 # Prevent distutils-r1 from auto-installing README.md

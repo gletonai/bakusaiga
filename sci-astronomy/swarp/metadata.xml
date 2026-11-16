@@ -5,6 +5,9 @@
 		<email>sci-astronomy@gentoo.org</email>
 		<name>Gentoo Astronomy Project</name>
 	</maintainer>
+	<upstream>
+		<remote-id type="github">astromatic/swarp</remote-id>
+	</upstream>
 	<use>
 		<flag name="cfitsio">Link with <pkg>sci-libs/cfitsio</pkg></flag>
 	</use>
