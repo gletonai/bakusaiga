@@ -81,6 +81,21 @@ src_prepare() {
 				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
 			)
 		endif()
+		# minizip-ng >=4.2 links these names from its own CMakeLists.
+		if(NOT TARGET zstd::libzstd_shared)
+			add_library(zstd::libzstd_shared SHARED IMPORTED)
+			set_target_properties(zstd::libzstd_shared PROPERTIES
+				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.so"
+				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
+			)
+		endif()
+		if(NOT TARGET zstd::libzstd_static AND EXISTS "/usr/$(get_libdir)/libzstd.a")
+			add_library(zstd::libzstd_static STATIC IMPORTED)
+			set_target_properties(zstd::libzstd_static PROPERTIES
+				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.a"
+				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
+			)
+		endif()
 		set(zstd_FOUND TRUE)
 	EOF
 
@@ -162,6 +177,22 @@ src_install() {
 			add_library(zstd::libzstd SHARED IMPORTED)
 			set_target_properties(zstd::libzstd PROPERTIES
 				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.so"
+				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
+			)
+		endif()
+		# minizip-ng >=4.2 links these names from its own CMakeLists,
+		# so a stub with only zstd::libzstd breaks its configure.
+		if(NOT TARGET zstd::libzstd_shared)
+			add_library(zstd::libzstd_shared SHARED IMPORTED)
+			set_target_properties(zstd::libzstd_shared PROPERTIES
+				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.so"
+				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
+			)
+		endif()
+		if(NOT TARGET zstd::libzstd_static AND EXISTS "/usr/$(get_libdir)/libzstd.a")
+			add_library(zstd::libzstd_static STATIC IMPORTED)
+			set_target_properties(zstd::libzstd_static PROPERTIES
+				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.a"
 				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
 			)
 		endif()
