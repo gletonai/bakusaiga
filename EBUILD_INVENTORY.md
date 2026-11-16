@@ -290,7 +290,7 @@ enforce the version match at load time.
 | Package | Version | Dependencies |
 |---------|---------|--------------|
 | c64-ultimate-toolbox | 0.0.1_p20260414 | — |
-| c64uview | 1.0 | SDL2 video/audio viewer for C64 Ultimate streams; `media-libs/libsdl2[sound,video]`, `media-libs/sdl2-net` |
+| c64uv | 0.2.9 | SDL3 viewer with keyboard/menu control and audio; `media-libs/libsdl3`, `net-misc/curl` |
 | retrodebugger | 0.64.76 | — |
 
 ### games-fps (1)

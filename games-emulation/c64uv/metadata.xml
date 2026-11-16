@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">crustovsky/C64UV</remote-id>
+	</upstream>
+	<longdescription>
+		An SDL3 viewer for the Commodore 64 Ultimate that also controls the
+		machine: VIC video and SID audio from the UDP streams, PETSCII typing
+		into the C64, the Ultimate's own menu mirrored over telnet, and
+		drag-and-drop running of .prg, .crt and .sid files plus mounting of
+		disk images over the REST API. Uses the Ultimate's multicast mode so
+		several viewers can watch one machine.
+	</longdescription>
+</pkgmetadata>
