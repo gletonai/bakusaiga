@@ -63,7 +63,10 @@ src_prepare() {
 src_compile() {
 	egnustep_env
 	local LIBJS_DIR="${SPIDERMONKEY_SRC}/build"
-	emake -f libjs.make \
+	# The bundled SpiderMonkey is from 2011. GCC 16 defaults to C23, where
+	# its old-style declarations (void f(); defined as f(int)) are hard
+	# errors, so build this part as C17.
+	CFLAGS="${CFLAGS} -std=gnu17" emake -f libjs.make \
 		debug=$(usex debug yes no) \
 		LIBJS_BUILD_DIR="${LIBJS_DIR}"
 	# explicit Makefile because there are many and "Makefile" is not choosen by default
