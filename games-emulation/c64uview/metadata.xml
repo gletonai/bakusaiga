@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">Deybacsi/c64uview</remote-id>
+	</upstream>
+	<longdescription>
+		A small SDL2 viewer for the network streams of the Commodore 64
+		Ultimate. It listens for the VIC video stream on UDP port 11000 and
+		the audio stream on UDP port 11001, and can optionally ask the device
+		to start or stop streaming. With -I it leaves the device stream state
+		untouched; S toggles playback. Fork of DusteDdk's u64view with Linux
+		support.
+	</longdescription>
+</pkgmetadata>
