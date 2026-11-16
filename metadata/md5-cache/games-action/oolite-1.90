@@ -12,4 +12,4 @@ RDEPEND=virtual/opengl gnustep-base/gnustep-gui media-libs/sdl-mixer media-libs/
 SLOT=0
 SRC_URI=https://github.com/OoliteProject/oolite/archive/1.90.tar.gz -> oolite-1.90.tar.gz https://github.com/OoliteProject/oolite-binary-resources/archive/1fe395fe185611b2de54b027cda6c29f15a9f3a0.tar.gz -> oolite-binary-resources-1.90.tar.gz https://github.com/OoliteProject/oolite-sdl-dependencies/archive/dd17796b2ee1257bea04aeffaec660f6c75eadf2.tar.gz -> oolite-sdl-dependencies-1.90.tar.gz https://github.com/OoliteProject/spidermonkey-ff4/archive/c463e95ea5d1d780301e7f3792783771381125f0.tar.gz -> oolite-spidermonkey-1.90.tar.gz
 _eclasses_=desktop	e447b5f77146d69797e9f03ff177f3f1	flag-o-matic	fd3558f73f6503093adee69adf41020d	gnustep-2	cfafeebb1111f944995a3bb7ae64ce8b	gnustep-base	976868a87e3ff809160bc308ec25ee04	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
-_md5_=7c1aca1e4ddd780df6636399df241c59
+_md5_=62c080de6aab155c5ce052bd2485dd61

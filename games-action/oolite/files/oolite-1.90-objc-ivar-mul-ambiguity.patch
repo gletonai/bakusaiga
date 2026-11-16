@@ -1,0 +1,171 @@
+diff -ruN oolite-pristine/src/Core/CollisionRegion.m oolite-src/src/Core/CollisionRegion.m
+--- a/src/Core/CollisionRegion.m	2020-08-24 14:40:36.000000000 +0200
++++ b/src/Core/CollisionRegion.m	2026-11-16 18:00:51.014769132 +0100
+@@ -527,7 +527,7 @@
+ 	GLfloat cr_sun = the_sun->collision_radius;
+ 	
+ 	GLfloat cr2_sun_scaled = cr_sun * cr_sun * d2_e2 / d2_sun;
+-	if (cr_e2 * cr_e2 < cr2_sun_scaled)
++	if ((cr_e2) * cr_e2 < cr2_sun_scaled)
+ 	{
+ 		// if solar disc projected to the distance of e2 > collision radius it can't be shaded by e2
+ 		return NO;
+diff -ruN oolite-pristine/src/Core/Entities/PlanetEntity.m oolite-src/src/Core/Entities/PlanetEntity.m
+--- a/src/Core/Entities/PlanetEntity.m	2020-08-24 14:40:36.000000000 +0200
++++ b/src/Core/Entities/PlanetEntity.m	2026-11-16 18:00:51.052543947 +0100
+@@ -764,7 +764,7 @@
+ {
+ 	if ([UNIVERSE breakPatternHide] || translucent || immediate)  return;  // DON'T DRAW
+ 	GLfloat radWithAtmosphere = [self radius] + ATMOSPHERE_DEPTH;
+-	if (radWithAtmosphere * radWithAtmosphere * 1.1 < cam_zero_distance)
++	if ((radWithAtmosphere) * radWithAtmosphere * 1.1 < cam_zero_distance)
+ 	{
+ 		// for some reason this check doesn't work when extremely close to
+ 		// the planet and with the horizon near the side of the frame (FP
+diff -ruN oolite-pristine/src/Core/Entities/PlayerEntity.m oolite-src/src/Core/Entities/PlayerEntity.m
+--- a/src/Core/Entities/PlayerEntity.m	2020-08-24 14:40:36.000000000 +0200
++++ b/src/Core/Entities/PlayerEntity.m	2026-11-16 18:00:51.051742944 +0100
+@@ -11280,7 +11280,7 @@
+ 	{
+ 		purchase = market_quantity;					// limit to what's available
+ 	}
+-	if (purchase * pricePerUnit > credits)
++	if ((purchase) * pricePerUnit > credits)
+ 	{
+ 		purchase = floor (credits / pricePerUnit);	// limit to what's affordable
+ 	}
+diff -ruN oolite-pristine/src/Core/Entities/ShipEntity.m oolite-src/src/Core/Entities/ShipEntity.m
+--- a/src/Core/Entities/ShipEntity.m	2020-08-24 14:40:36.000000000 +0200
++++ b/src/Core/Entities/ShipEntity.m	2026-11-16 18:00:51.040550788 +0100
+@@ -5889,7 +5889,7 @@
+ 		if (dockingInstructions != nil)
+ 		{
+ 			minTurnSpeedFactor /= 10.0;
+-			if (minTurnSpeedFactor * maxFlightSpeed > 20.0)
++			if ((minTurnSpeedFactor) * maxFlightSpeed > 20.0)
+ 			{
+ 				minTurnSpeedFactor /= 10.0;
+ 			}
+@@ -10598,7 +10598,7 @@
+ 	d_up		=   dot_product(relPos, v_up);
+ 	d_forward   =   dot_product(relPos, v_forward);	// == cos of angle between v_forward and vector to target
+ 
+-	if (d_forward * reverse > max_cos)	// on_target!
++	if ((d_forward) * reverse > max_cos)	// on_target!
+ 	{
+ 		return d_forward;
+ 	}
+@@ -10613,7 +10613,7 @@
+ 
+ 	if (pitching_over)
+ 	{
+-		if (reverse * d_up > 0) // pitch up
++		if ((reverse) * d_up > 0) // pitch up
+ 			stick_pitch = -max_flight_pitch;
+ 		else
+ 			stick_pitch = max_flight_pitch;
+@@ -10755,7 +10755,7 @@
+ 	d_up		=   dot_product(relPos, v_up);
+ 	d_forward   =   dot_product(relPos, v_forward);	// == cos of angle between v_forward and vector to target
+ 
+-	if (d_right * reverse > max_cos)	// on_target!
++	if ((d_right) * reverse > max_cos)	// on_target!
+ 	{
+ 		return d_right * reverse;
+ 	}
+@@ -10985,7 +10985,7 @@
+ 	// This allows for immediate pitch corrections instead of first waiting untill roll has completed.
+ 	if (pitching_over)
+ 	{
+-		if (reverse * d_up > 0) // pitch up
++		if ((reverse) * d_up > 0) // pitch up
+ 			stick_pitch = -max_flight_pitch;
+ 		else
+ 			stick_pitch = max_flight_pitch;
+@@ -11893,7 +11893,7 @@
+ 			victim = subent;
+ 		}
+ 
+-		if (hit_at_range * hit_at_range < range_limit2)
++		if ((hit_at_range) * hit_at_range < range_limit2)
+ 		{
+ 			[victim takeEnergyDamage:weapon_damage from:self becauseOf:self weaponIdentifier:[[self weaponTypeForFacing:WEAPON_FACING_FORWARD strict:YES] identifier]];	// a very palpable hit
+ 
+@@ -12001,7 +12001,7 @@
+ 				victim = subent;
+ 			}
+ 		
+-			if (hit_at_range * hit_at_range < range_limit2)
++			if ((hit_at_range) * hit_at_range < range_limit2)
+ 			{
+ 				[victim takeEnergyDamage:effective_damage from:self becauseOf:self weaponIdentifier:weaponIdentifier];	// a very palpable hit
+ 
+diff -ruN oolite-pristine/src/Core/HeadUpDisplay.m oolite-src/src/Core/HeadUpDisplay.m
+--- a/src/Core/HeadUpDisplay.m	2020-08-24 14:40:36.000000000 +0200
++++ b/src/Core/HeadUpDisplay.m	2026-11-16 18:00:51.013014140 +0100
+@@ -839,7 +839,7 @@
+ 	
+ 	OOVerifyOpenGLState();
+ 	
+-	if (_crosshairWidth * lineWidth > 0)
++	if ((_crosshairWidth) * lineWidth > 0)
+ 	{
+ 		OOGL(GLScaledLineWidth(_crosshairWidth * lineWidth));
+ 		[self drawCrosshairs];
+@@ -4146,7 +4146,7 @@
+ 	OOGLVector *points = malloc(sizeof(OOGLVector)*25);
+ 	int i, j;
+ 	
+-	if (radius*radius > centre.y*centre.y)
++	if ((radius)*radius > centre.y*centre.y)
+ 	{
+ 		GLfloat r0 = sqrt(radius*radius-centre.y*centre.y);
+ 		OOGL(glColor4f(1.0, 0.5, 1.0, alpha));
+diff -ruN oolite-pristine/src/Core/OOMesh.m oolite-src/src/Core/OOMesh.m
+--- a/src/Core/OOMesh.m	2020-08-24 14:40:36.000000000 +0200
++++ b/src/Core/OOMesh.m	2026-11-16 18:00:51.004213493 +0100
+@@ -1722,7 +1722,7 @@
+ 		GLfloat dtAB = face->t[1] - face->t[0];
+ 		GLfloat dtAC = face->t[2] - face->t[0];
+ 		
+-		if (dsAC * dtAB > dsAB * dtAC)
++		if ((dsAC) * dtAB > dsAB * dtAC)
+ 		{
+ 			face->tangent = vector_normal(vector_subtract(vector_multiply_scalar(vProjAC, dtAB), vector_multiply_scalar(vProjAB, dtAC)));
+ 		}
+diff -ruN oolite-pristine/src/Core/OOPriorityQueue.m oolite-src/src/Core/OOPriorityQueue.m
+--- a/src/Core/OOPriorityQueue.m	2020-08-24 14:40:36.000000000 +0200
++++ b/src/Core/OOPriorityQueue.m	2026-11-16 18:00:51.000225789 +0100
+@@ -535,7 +535,7 @@
+ 	}
+ 	
+ 	[object autorelease];
+-	if (_count * 2 <= _capacity)  [self shrinkBuffer];
++	if ((_count) * 2 <= _capacity)  [self shrinkBuffer];
+ }
+ 
+ 
+diff -ruN oolite-pristine/src/Core/OXPVerifier/OOFileScannerVerifierStage.m oolite-src/src/Core/OXPVerifier/OOFileScannerVerifierStage.m
+--- a/src/Core/OXPVerifier/OOFileScannerVerifierStage.m	2020-08-24 14:40:36.000000000 +0200
++++ b/src/Core/OXPVerifier/OOFileScannerVerifierStage.m	2026-11-16 18:00:51.027529632 +0100
+@@ -670,7 +670,7 @@
+ 	extensions = [dict oo_arrayForKey:@"extensions"];
+ 	stemCount = [stems count];
+ 	extCount = [extensions count];
+-	if (stemCount * extCount == 0)  return nil;
++	if ((stemCount) * extCount == 0)  return nil;
+ 	
+ 	// Construct all stem+extension permutations
+ 	result = [NSMutableSet setWithCapacity:stemCount * extCount];
+diff -ruN oolite-pristine/src/Core/Universe.m oolite-src/src/Core/Universe.m
+--- a/src/Core/Universe.m	2020-08-24 14:40:36.000000000 +0200
++++ b/src/Core/Universe.m	2026-11-16 18:00:50.992117633 +0100
+@@ -5747,7 +5747,7 @@
+ 					OOScalar du = dot_product(u1, rp);
+ 					OOScalar dr = dot_product(r1, rp);
+ 					OOScalar cr = [e2 collisionRadius];
+-					if (du * du + dr * dr < cr * cr)
++					if ((du) * du + dr * dr < cr * cr)
+ 					{
+ 						hit_entity = e2;
+ 						nearest2 = dist2;

@@ -40,7 +40,9 @@ RDEPEND="virtual/opengl
 DEPEND="${RDEPEND}
 		gnustep-base/gnustep-make[-libobjc2]"
 
-PATCHES=( "${FILESDIR}/${P}-gentoo.patch"  "${FILESDIR}/ignore-callback-incompat.patch" )
+PATCHES=( "${FILESDIR}/${P}-gentoo.patch"
+	"${FILESDIR}/ignore-callback-incompat.patch"
+	"${FILESDIR}/${P}-objc-ivar-mul-ambiguity.patch" )
 
 src_prepare() {
 	gnustep-base_src_prepare
