@@ -7,7 +7,7 @@ DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{12..14} )
 
-inherit distutils-r1 git-r3
+inherit distutils-r1
 
 DESCRIPTION="Interactive-latency autoregressive video diffusion (FastFrames)"
 HOMEPAGE="
@@ -15,12 +15,14 @@ HOMEPAGE="
 	https://apple-aiml-research.github.io/ml-fastframes/
 "
 
-EGIT_REPO_URI="https://github.com/apple-aiml-research/ml-fastframes.git"
-EGIT_COMMIT="6044a56f44bffec500d04f2c21be3c5066891431"
+COMMIT="6044a56f44bffec500d04f2c21be3c5066891431"
+SRC_URI="https://github.com/apple-aiml-research/ml-fastframes/archive/${COMMIT}.tar.gz
+	-> ${P}.gh.tar.gz"
+S="${WORKDIR}/ml-fastframes-${COMMIT}"
 
 LICENSE="Apache-2.0 Apple-Sample-Code"
 SLOT="0"
-KEYWORDS=""
+KEYWORDS="~amd64"
 
 RDEPEND="
 	$(python_gen_cond_dep '
