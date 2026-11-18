@@ -42,6 +42,7 @@ RDEPEND="
 PATCHES=(
 	"${FILESDIR}/fastframes-add-frames-option.patch"
 	"${FILESDIR}/fastframes-use-cpu-text-encoder.patch"
+	"${FILESDIR}/fastframes-add-device-option.patch"
 )
 
 src_install() {

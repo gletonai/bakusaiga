@@ -1,0 +1,73 @@
+--- a/fastframes/pipeline.py
++++ b/fastframes/pipeline.py
+@@ -154,7 +154,7 @@
+ 
+     def autocast(self):
+         if self.config.autocast:
+-            return torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False)
++            return torch.autocast(self.device.type, dtype=torch.bfloat16, cache_enabled=False)
+         return contextlib.nullcontext()
+ 
+     # ------------------------------------------------------------------ text / noise
+@@ -252,7 +252,7 @@
+         """Pixels ``[1, 81, 3, 480, 832]`` in ``[-1, 1]``."""
+         height, width = self.config.latent_size
+         grid = torch.tensor([[modulation.shape[1], height // 2, width // 2]], device=self.device, dtype=torch.long)
+-        with torch.autocast("cuda", dtype=torch.bfloat16):
++        with torch.autocast(self.device.type, dtype=torch.bfloat16):
+             pixels = self.decoder(features, modulation, grid)
+         return align_frames(pixels, self.config.num_pixel_frames)
+ 
+--- a/scripts/generate.py
++++ b/scripts/generate.py
+@@ -11,6 +11,11 @@
+   # one prompt per line, sharded over GPUs (run one process per GPU)
+   CUDA_VISIBLE_DEVICES=3 python scripts/generate.py --model ff-l --checkpoint-dir checkpoints \
+       --prompt-file prompts.txt --output-dir outputs/ff-l --shard 3 --num-shards 8
++
++  # --device places the DiT, KV refiner and pixel decoder; the text encoder
++  # follows FASTFRAMES_TEXT_ENCODER instead (cpu by default)
++  python scripts/generate.py --model ff-s --checkpoint-dir checkpoints --device cuda:1 \
++      --prompt "A corgi surfing a wave at sunset" --output outputs/corgi.mp4
+ """
+ import argparse
+ import dataclasses
+@@ -23,7 +28,7 @@
+ from fastframes.video import save_video  # noqa: E402
+ 
+ 
+-def load_model(name, checkpoint_dir, frames=None):
++def load_model(name, checkpoint_dir, frames=None, device="cuda"):
+     """Build a released model from ``<checkpoint_dir>`` (see docs/installation.md#checkpoints)."""
+     spec = MODELS[name]
+     if frames is not None:
+@@ -32,7 +37,8 @@
+     root = Path(checkpoint_dir)
+     configure_backends(spec.config)
+     return FastFrames.from_pretrained(
+-        spec.config, root / spec.wan_dir, root / spec.dit, root / spec.refiner, root / spec.decoder)
++        spec.config, root / spec.wan_dir, root / spec.dit, root / spec.refiner, root / spec.decoder,
++        device=device)
+ 
+ 
+ def main():
+@@ -49,6 +55,10 @@
+     parser.add_argument("--num-shards", type=int, default=1)
+     parser.add_argument("--frames", type=int, default=None,
+                         help="latent frames to generate (default: the recipe's 21)")
++    parser.add_argument("--device", default="cuda",
++                        help="torch device for the DiT, KV refiner and pixel decoder, e.g. 'cpu' "
++                             "or 'cuda:1' (default: cuda); the text encoder is placed separately "
++                             "by FASTFRAMES_TEXT_ENCODER (default: cpu)")
+     args = parser.parse_args()
+     if args.frames is not None and args.frames < 1:
+         parser.error("--frames must be positive")
+@@ -60,7 +70,7 @@
+         out = args.output_dir or Path("outputs") / args.model
+         jobs = [(p, args.seed + i, out / f"{i:04d}.mp4") for i, p in enumerate(prompts)][args.shard::args.num_shards]
+ 
+-    model = load_model(args.model, args.checkpoint_dir, args.frames)
++    model = load_model(args.model, args.checkpoint_dir, args.frames, args.device)
+     for prompt, seed, path in jobs:
+         start = time.perf_counter()
+         frames = model.generate(prompt, seed)
