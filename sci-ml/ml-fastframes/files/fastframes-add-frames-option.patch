@@ -1,0 +1,47 @@
+diff --git a/scripts/generate.py b/scripts/generate.py
+index a5676c6..9cd330e 100644
+--- a/scripts/generate.py
++++ b/scripts/generate.py
+@@ -13,6 +13,7 @@
+       --prompt-file prompts.txt --output-dir outputs/ff-l --shard 3 --num-shards 8
+ """
+ import argparse
++import dataclasses
+ import sys
+ import time
+ from pathlib import Path
+@@ -22,9 +23,12 @@ from fastframes.pipeline import MODELS, FastFrames, configure_backends  # noqa:
+ from fastframes.video import save_video  # noqa: E402
+ 
+ 
+-def load_model(name, checkpoint_dir):
++def load_model(name, checkpoint_dir, frames=None):
+     """Build a released model from ``<checkpoint_dir>`` (see docs/installation.md#checkpoints)."""
+     spec = MODELS[name]
++    if frames is not None:
++        config = dataclasses.replace(spec.config, num_frames=frames, num_pixel_frames=4 * frames - 3)
++        spec = dataclasses.replace(spec, config=config)
+     root = Path(checkpoint_dir)
+     configure_backends(spec.config)
+     return FastFrames.from_pretrained(
+@@ -43,7 +47,11 @@ def main():
+     parser.add_argument("--output-dir", type=Path, help="output directory for --prompt-file")
+     parser.add_argument("--shard", type=int, default=0)
+     parser.add_argument("--num-shards", type=int, default=1)
++    parser.add_argument("--frames", type=int, default=None,
++                        help="latent frames to generate (default: the recipe's 21)")
+     args = parser.parse_args()
++    if args.frames is not None and args.frames < 1:
++        parser.error("--frames must be positive")
+ 
+     if args.prompt is not None:
+         jobs = [(args.prompt, args.seed, args.output or Path(f"{args.model}_seed{args.seed}.mp4"))]
+@@ -52,7 +60,7 @@ def main():
+         out = args.output_dir or Path("outputs") / args.model
+         jobs = [(p, args.seed + i, out / f"{i:04d}.mp4") for i, p in enumerate(prompts)][args.shard::args.num_shards]
+ 
+-    model = load_model(args.model, args.checkpoint_dir)
++    model = load_model(args.model, args.checkpoint_dir, args.frames)
+     for prompt, seed, path in jobs:
+         start = time.perf_counter()
+         frames = model.generate(prompt, seed)

@@ -1,0 +1,31 @@
+diff --git a/fastframes/pipeline.py b/fastframes/pipeline.py
+index 88829ea..ba51fb6 100644
+--- a/fastframes/pipeline.py
++++ b/fastframes/pipeline.py
+@@ -14,6 +14,7 @@ KV cache of all previous frames. After the frame's final step:
+ from __future__ import annotations
+ 
+ import contextlib
++import os
+ from dataclasses import dataclass
+ from pathlib import Path
+ from typing import Optional, Sequence
+@@ -145,7 +146,8 @@ class FastFrames:
+             decoder_net = PixelDecoder(wan.dim)
+             decoder_state = {k.removeprefix("pixel_head."): v for k, v in decoder_state.items()}
+         decoder_net.load_state_dict(decoder_state, strict=True)
+-        text_encoder = TextEncoder(Path(wan_dir)).to(device, dtype=torch.bfloat16)
++        text_encoder = TextEncoder(Path(wan_dir)).to(
++            os.environ.get("FASTFRAMES_TEXT_ENCODER", "cpu"), dtype=torch.bfloat16)
+         return cls(config, dit, refiner_net.to(device).eval().requires_grad_(False),
+                    decoder_net.to(device, dtype=config.decoder_dtype).eval().requires_grad_(False),
+                    text_encoder)
+@@ -159,7 +161,7 @@ class FastFrames:
+     @torch.inference_mode()
+     def encode_prompt(self, prompt: str):
+         with self.autocast():
+-            return self.text_encoder([prompt])["prompt_embeds"]
++            return self.text_encoder([prompt])["prompt_embeds"].to(self.device)
+ 
+     def _noise(self, seed):
+         cfg = self.config

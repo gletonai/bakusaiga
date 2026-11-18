@@ -1,0 +1,16 @@
+#!/bin/sh
+# Fetch the FastFrames-S checkpoints from the Hugging Face Hub.
+set -eu
+
+dir=${1:-checkpoints}
+case ${dir} in
+	-*) echo "usage: fastframes-fetch-models [DIR]" >&2; exit 2 ;;
+esac
+
+mkdir -p "${dir}"
+
+hf download apple/FastFrames-S --include 'fastframes-s/*' --local-dir "${dir}"
+hf download zhuhz22/Causal-Forcing causal-forcing++/framewise-2step.pt --local-dir "${dir}"
+hf download Wan-AI/Wan2.1-T2V-1.3B --local-dir "${dir}/Wan2.1-T2V-1.3B"
+
+echo "Done. Run fastframes-generate --model ff-s --checkpoint-dir ${dir} ..."
