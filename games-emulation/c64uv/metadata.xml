@@ -16,4 +16,8 @@
 		disk images over the REST API. Uses the Ultimate's multicast mode so
 		several viewers can watch one machine.
 	</longdescription>
+	<use>
+		<flag name="mouse">Add the mouse-as-C64-joystick feature, which
+			drives the GEOS JOYSTICK driver through the REST input API</flag>
+	</use>
 </pkgmetadata>
