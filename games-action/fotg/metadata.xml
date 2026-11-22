@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		Fate of the Galaxy is a free total conversion for the FreeSpace Open
+		engine, set in the Star Wars Original Trilogy. It offers single-player
+		campaigns, stand-alone missions and multiplayer, and does not require
+		the retail FreeSpace 2 data.
+	</longdescription>
+</pkgmetadata>

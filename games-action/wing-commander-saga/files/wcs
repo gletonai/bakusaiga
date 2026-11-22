@@ -1,0 +1,10 @@
+#!/bin/sh
+
+export FSO_PREFERENCES_PATH="${XDG_DATA_HOME:-${HOME}/.local/share}/wcs"
+mkdir -p "${FSO_PREFERENCES_PATH}" || exit 1
+
+export LD_LIBRARY_PATH="/opt/fs2_open${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+
+cd /usr/share/wing-commander-saga || exit 1
+
+exec /opt/fs2_open/fs2_open "$@"

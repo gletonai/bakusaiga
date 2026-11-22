@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Wing Commander Saga
+Comment=Wing Commander total conversion for the FreeSpace Open engine
+Exec=wcs
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=wing commander;space;combat;simulation;

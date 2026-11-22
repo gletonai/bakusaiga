@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Fate of the Galaxy
+Comment=Star Wars total conversion for the FreeSpace Open engine
+Exec=fotg
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=star wars;space;combat;simulation;
