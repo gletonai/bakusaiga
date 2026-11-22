@@ -3,7 +3,7 @@
 ## Identity
 - **Repo name:** bakusaiga
 - **Host:** GitHub (`ssh://git@github.com/gletonai/bakusaiga.git`)
-- **Masters:** gentoo
+- **Masters:** gentoo guru
 - **Priority:** 50, quality: experimental, status: unofficial
 
 ## Maintainer

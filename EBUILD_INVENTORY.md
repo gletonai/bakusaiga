@@ -4,7 +4,7 @@
 **Total ebuilds:** 146  
 **Categories:** 24  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
-**Masters:** gentoo (priority 50, quality: experimental, status: unofficial)
+**Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
 
 ---
 
@@ -516,7 +516,7 @@ Per `GURU_CANDIDATES.md` and project memory, packages ready for GURU submission 
 
 - **Maintainer**: Letonai Gáspár <gletonai@gmail.com>
 - **Host**: GitHub (`ssh://git@github.com/gletonai/bakusaiga.git`)
-- **Masters**: gentoo
+- **Masters**: gentoo guru
 - **Priority**: 50
 - **Quality**: experimental
 - **Status**: unofficial
