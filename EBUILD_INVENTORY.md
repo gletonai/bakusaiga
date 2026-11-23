@@ -1,9 +1,9 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-11-23  
-**Total ebuilds:** 186  
-**Distinct packages:** 183  
-**Categories:** 27  
+**Total ebuilds:** 147  
+**Distinct packages:** 144  
+**Categories:** 26  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
 
@@ -13,15 +13,14 @@
 
 | Category | Ebuilds | Description |
 |----------|---------|-------------|
-| acct-group | 3 | System group definitions |
-| acct-user | 3 | System user definitions |
+| acct-group | 2 | System group definitions |
+| acct-user | 2 | System user definitions |
 | app-accessibility | 3 | Accessibility tools |
 | app-emulation | 1 | Emulators |
-| app-misc | 9 | Miscellaneous applications |
+| app-misc | 8 | Miscellaneous applications |
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 5 | Java libraries |
-| dev-libs | 1 | Development libraries |
-| dev-python | 82 | Python packages |
+| dev-python | 48 | Python packages |
 | dev-util | 25 | Development tools |
 | dev-vcs | 2 | Version control |
 | games-action | 6 | Action games |
@@ -33,7 +32,7 @@
 | media-libs | 10 | Media/graphics libraries |
 | media-video | 2 | Video tools |
 | net-libs | 1 | Network libraries |
-| net-misc | 4 | Network utilities |
+| net-misc | 3 | Network utilities |
 | net-wireless | 1 | Wireless tools |
 | sci-astronomy | 1 | Astronomy tools |
 | sci-ml | 10 | ML/AI stack |
@@ -45,20 +44,18 @@
 
 ## Detailed Package List by Category
 
-### acct-group (3 ebuilds)
+### acct-group (2 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | calibre | 0 | — |
-| ntfy | 0 | — |
 | openlinkhub | 0 | — |
 
-### acct-user (3 ebuilds)
+### acct-user (2 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | calibre | 0 | `acct-group/calibre` |
-| ntfy | 0 | `acct-group/ntfy` |
 | openlinkhub | 0 | `acct-group/openlinkhub` |
 
 ### app-accessibility (3 ebuilds)
@@ -75,7 +72,7 @@
 |---------|---------|-------------------------------|
 | fs-uae | 3.2.35 | — |
 
-### app-misc (9 ebuilds)
+### app-misc (8 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -86,7 +83,6 @@
 | crush-firejail | 1 | `app-misc/crush` |
 | hermes-agent | 2026.9.24 | `dev-python/anthropic`, `dev-python/faster-whisper`, `dev-python/fire`, `dev-python/mcp`, `dev-python/openai`, `dev-python/openai-whisper`, `dev-python/sounddevice` |
 | hermes-agent-firejail | 1-r1 | `app-misc/hermes-agent` |
-| tealdeer | 1.8.1 | — |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
 
 ### dev-cpp (1 ebuilds)
@@ -105,28 +101,16 @@
 | jython | 2.7.4 | — |
 | swing-worker | 1.1 | — |
 
-### dev-libs (1 ebuilds)
-
-| Package | Version | Internal overlay dependencies |
-|---------|---------|-------------------------------|
-| libvalkey | 0.5.0 | — |
-
-### dev-python (82 ebuilds)
+### dev-python (48 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | annoy | 1.17.3 | — |
 | anthropic | 1.6.0 | `dev-python/mcp` |
 | antlr4-python3-runtime | 4.9.3 | — |
-| banks | 2.5.1 | `dev-python/griffe` |
-| chromadb | 1.5.9 | `dev-python/importlib-resources`, `dev-python/kubernetes`, `dev-python/mmh3`, `dev-python/pybase64`, `dev-python/pypika`, `sci-ml/onnxruntime` |
-| cobble | 0.1.4 | — |
 | ctranslate2 | 4.9.1 | — |
 | curl-cffi | 0.17.0 | `net-misc/curl-impersonate` |
-| dataclasses-json | 0.6.7 | — |
 | dataproperty | 1.1.1 | `dev-python/mbstrdecoder`, `dev-python/typepy` |
-| dirtyjson | 1.0.8 | — |
-| durationpy | 0.11 | — |
 | einops | 0.8.2 | — |
 | faster-whisper | 1.2.1 | `dev-python/ctranslate2`, `sci-ml/onnxruntime` |
 | fire | 0.7.1 | — |
@@ -135,32 +119,17 @@
 | ghidra-mcp-bridge | 6.0.0 | `dev-python/mcp` |
 | ghidrecomp | 0.5.9 | `dev-python/pyghidra` |
 | ghidriff | 1.0.0 | `dev-python/mdutils`, `dev-python/pyghidra` |
-| grep-ast | 0.9.0 | `dev-python/tree-sitter-language-pack` |
-| griffe | 2.4.1 | — |
 | hydra-core | 1.3.8 | `dev-python/antlr4-python3-runtime`, `dev-python/omegaconf` |
-| icalendar-searcher | 1.3.0 | — |
 | il2cpp-ghidrah | 0.2.0 | `dev-util/ghidra` |
-| importlib-resources | 7.1.0 | — |
 | inputs | 0.5 | — |
 | iopath | 0.1.10 | — |
 | jpype | 1.5.2 | — |
-| json-logic | 0.7.0_alpha0 | — |
-| kubernetes | 37.0.3 | `dev-python/durationpy` |
-| libvalkey | 4.2.1 | `dev-libs/libvalkey` |
 | limits | 5.8.0 | — |
-| llama-index-instrumentation | 0.6.0 | — |
-| llama-index-workflows | 2.26.1 | `dev-python/llama-index-instrumentation` |
 | lm-eval | 0.4.13 | `dev-python/pytablewriter`, `dev-python/rouge-score`, `dev-python/sacrebleu`, `dev-python/word2number`, `sci-ml/evaluate` |
-| magika | 1.0.3 | `sci-ml/onnxruntime` |
-| mammoth | 1.13.0 | `dev-python/cobble` |
-| markdownify | 1.2.4 | — |
-| markitdown | 0.1.9 | `dev-python/magika`, `dev-python/mammoth`, `dev-python/markdownify`, `dev-python/python-pptx` |
 | mbstrdecoder | 1.1.5 | — |
 | mcp | 1.30.0, 2.3.0 | `dev-python/mcp-types` |
 | mcp-types | 2.3.0 | — |
 | mdutils | 1.6.0 | — |
-| mmh3 | 5.3.0 | — |
-| mslex | 1.3.0 | — |
 | nltk | 3.10.4 | — |
 | nvidia-ml-py | 13.615.71 | — |
 | ollama | 0.6.3 | — |
@@ -169,33 +138,20 @@
 | openai-whisper | 20250625 | — |
 | optuna | 5.1.0 | — |
 | pacmap | 0.9.1 | `dev-python/annoy` |
-| pipcl | 7 | — |
-| py-rust-stemmers | 0.1.8 | — |
-| pybase64 | 1.4.3 | — |
-| pycryptodomex | 3.23.0 | — |
 | pyghidra | 3.1.0 | `dev-python/jpype`, `dev-util/ghidra` |
-| pymupdf | 1.27.2.3 | `dev-python/pipcl`, `dev-python/pymupdf-fonts` |
-| pymupdf-fonts | 1.0.5 | — |
-| pypika | 0.51.1 | — |
 | pytablewriter | 1.2.1 | `dev-python/dataproperty`, `dev-python/mbstrdecoder`, `dev-python/tabledata`, `dev-python/typepy` |
-| python-pptx | 1.0.2 | — |
 | rouge-score | 0.1.2 | `dev-python/nltk` |
 | sacrebleu | 2.6.0 | — |
-| sacremoses | 0.2.0 | — |
 | sam2 | 1.1.0 | `dev-python/antlr4-python3-runtime`, `dev-python/hydra-core`, `dev-python/iopath` |
 | sounddevice | 0.5.6 | — |
 | steam | 2.0.0-r1 | — |
 | tabledata | 1.3.5 | `dev-python/dataproperty`, `dev-python/typepy` |
-| tinytag | 2.3.2 | — |
 | torchcodec | 0.16.0 | — |
-| tree-sitter-language-pack | 1.8.1 | — |
 | typepy | 2.0.0 | `dev-python/mbstrdecoder` |
 | ultralytics | 8.4.216 | `dev-python/nvidia-ml-py`, `dev-python/ultralytics-thop` |
 | ultralytics-thop | 2.2.5 | — |
-| wassima | 2.1.5 | — |
 | whitenoise | 6.12.0 | — |
 | word2number | 1.1 | — |
-| word2vec | 0.11.1 | — |
 
 ### dev-util (25 ebuilds)
 
@@ -308,12 +264,11 @@
 |---------|---------|-------------------------------|
 | usockets | 0.8.8 | — |
 
-### net-misc (4 ebuilds)
+### net-misc (3 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | curl-impersonate | 2.3.2 | — |
-| ntfy | 2.24.0 | `acct-group/ntfy`, `acct-user/ntfy` |
 | searxng | 0_p20261123, 9999 | `dev-python/curl-cffi`, `dev-python/flask-limiter`, `dev-python/whitenoise` |
 
 ### net-wireless (1 ebuilds)
@@ -367,11 +322,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 186
-- **Distinct packages**: 183
-- **Categories**: 27
-- **Largest category**: dev-python (82 ebuilds, 44%)
-- **Masters**: 91; **internal dependencies**: 92
+- **Total ebuilds**: 147
+- **Distinct packages**: 144
+- **Categories**: 26
+- **Largest category**: dev-python (48 ebuilds, 33%)
+- **Masters**: 71; **internal dependencies**: 73
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `dev-python/mcp` — 4 consumer(s)
@@ -379,8 +334,8 @@
   - `dev-python/mbstrdecoder` — 3 consumer(s)
   - `dev-python/typepy` — 3 consumer(s)
   - `media-libs/vulkan-loader` — 3 consumer(s)
-  - `sci-ml/onnxruntime` — 3 consumer(s)
   - `acct-group/calibre` — 2 consumer(s)
+  - `acct-group/openlinkhub` — 2 consumer(s)
 
 ---
 
@@ -395,4 +350,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-23; 186 ebuilds, 183 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-23; 147 ebuilds, 144 packages.*

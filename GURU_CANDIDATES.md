@@ -18,13 +18,10 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 
 | Package | Category | Description | Blocker |
 |---|---|---|---|
-| `dev-python/dataclasses-json` | `dev-python` | JSON serialization for dataclasses | No blockers; just needs submission |
 | `dev-python/flask-limiter` | `dev-python` | Rate limiting for Flask | No blockers; just needs submission |
-| `dev-python/griffe` | `dev-python` | Python API introspection | No blockers; just needs submission |
 | `dev-python/hydra-core` | `dev-python` | Structured config framework (Meta) | No blockers; just needs submission |
 | `dev-python/limits` | `dev-python` | Rate limiting library | No blockers; just needs submission |
 | `dev-python/omegaconf` | `dev-python` | YAML-based structured configs | No blockers; just needs submission |
-| `dev-python/pycryptodomex` | `dev-python` | Standalone crypto library | No blockers; just needs submission |
 | `dev-python/sounddevice` | `dev-python` | PortAudio Python bindings | No blockers; just needs submission |
 | `dev-python/ultralytics` | `dev-python` | YOLO object detection framework | No blockers; just needs submission |
 | `media-video/djv` | `media-video` | Professional video review/player | Verify all runtime deps are in main tree |
@@ -37,7 +34,6 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | Package | Category | Description | Blockers |
 |---|---|---|---|
 | `app-misc/hermes-agent` | `app-misc` | Self-improving AI agent | 1. `daytona-sdk`, `matrix-nio`, `modal`, `edge-tts` need ebuilds or USE flags removed<br>2. Remove `pip install` fallbacks from `pkg_postinst`<br>3. Simplify IUSE to tree-available deps only |
-| `dev-libs/libvalkey` | `dev-libs` | Valkey C client library | No blockers, but should be submitted as a pair with `dev-python/valkey` |
 | `media-libs/openusd` | `media-libs` | Pixar Universal Scene Description | Complex build system; verify all deps in tree |
 | `dev-python/ghidriff`, `dev-python/ghidrecomp` | `dev-python` | Ghidra binary diffing and bulk decompilation | Both are GPL-3 and would need `pyghidra` (and `mdutils` for ghidriff) submitted with them; `pyghidra` is a duplicate of what Ghidra already bundles |
 | `dev-util/ghidra-mcp`, `dev-python/ghidra-mcp-bridge` | `dev-util` / `dev-python` | Ghidra served to MCP clients, and its Python bridge | One repository producing two artifacts; blocked on `dev-util/ghidra` like the extensions, and the bridge needs `mcp` <2 - the 1.30.0 added here, against ::guru's 1.28.1 |
@@ -54,7 +50,6 @@ These packages already exist in other overlays but might benefit from being in G
 |---|---|---|
 | `app-accessibility/whisper-cpp` | GURU | Verify if our version is newer |
 | `app-misc/ani-cli` | GURU | Verify if our version is newer |
-| `app-misc/tealdeer` | GURU | Verify if our version is newer |
 | `dev-python/openai` | GURU | Verify if our version is newer |
 | `dev-python/steam` | GURU | Verify if our version is newer |
 | `dev-python/jpype` | GURU | GURU carries 1.6.0; ours is the 1.5.2 that `pyghidra` pins exactly and that Ghidra ships jpype1 wheels for |
@@ -74,7 +69,6 @@ These packages already exist in other overlays but might benefit from being in G
 | `games-fps/vkQuake` | Already in GoGoOverlay |
 | `app-accessibility/speech-dispatcher` | Already in main Gentoo tree |
 | `dev-python/antlr4-python3-runtime` | Already in main Gentoo tree |
-| `dev-python/importlib-resources` | Already in main Gentoo tree |
 | `dev-util/kernelshark` | Already in main Gentoo tree |
 | `media-libs/plutovg` | Already in main Gentoo tree |
 

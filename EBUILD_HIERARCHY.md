@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **183**
-- Masters: **91**
-- Dependencies: **92**
+- Total distinct packages: **144**
+- Masters: **71**
+- Dependencies: **73**
 
 ## Masters (no other overlay package depends on them)
 
@@ -19,34 +19,15 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/calibre-full-mcp` — 9999
 - `app-misc/crush-firejail` — 1
 - `app-misc/hermes-agent-firejail` — 1-r1
-- `app-misc/tealdeer` — 1.8.1
 - `app-misc/tmog-bin` — 1.1.1
-- `dev-python/banks` — 2.5.1
-- `dev-python/chromadb` — 1.5.9
-- `dev-python/dataclasses-json` — 0.6.7
-- `dev-python/dirtyjson` — 1.0.8
 - `dev-python/ghidra-mcp-bridge` — 6.0.0
 - `dev-python/ghidrecomp` — 0.5.9
 - `dev-python/ghidriff` — 1.0.0
-- `dev-python/grep-ast` — 0.9.0
-- `dev-python/icalendar-searcher` — 1.3.0
 - `dev-python/il2cpp-ghidrah` — 0.2.0
-- `dev-python/json-logic` — 0.7.0_alpha0
-- `dev-python/libvalkey` — 4.2.1
-- `dev-python/llama-index-workflows` — 2.26.1
-- `dev-python/markitdown` — 0.1.9
-- `dev-python/mslex` — 1.3.0
 - `dev-python/ollama` — 0.6.3
-- `dev-python/py-rust-stemmers` — 0.1.8
-- `dev-python/pycryptodomex` — 3.23.0
-- `dev-python/pymupdf` — 1.27.2.3
-- `dev-python/sacremoses` — 0.2.0
 - `dev-python/sam2` — 1.1.0
-- `dev-python/tinytag` — 2.3.2
 - `dev-python/torchcodec` — 0.16.0
 - `dev-python/ultralytics` — 8.4.216
-- `dev-python/wassima` — 2.1.5
-- `dev-python/word2vec` — 0.11.1
 - `dev-util/breakpad` — 2024.02.16
 - `dev-util/c64-assembler-studio` — 0.4.0
 - `dev-util/claude-code-firejail` — 1
@@ -90,7 +71,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/vkdevicechooser` — 1.0
 - `media-video/djv` — 3.7.5-r1
 - `media-video/mp4analyser` — 1.1
-- `net-misc/ntfy` — 2.24.0
 - `net-misc/searxng` — 0_p20261123, 9999
 - `net-wireless/hcxtools` — 8.0.0
 - `sci-astronomy/swarp` — 2.41.5
@@ -105,10 +85,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 ## Dependencies (consumed by other overlay packages)
 
 - `acct-group/calibre` — 0 → consumed by: `acct-user/calibre`, `app-misc/calibre-full-mcp`
-- `acct-group/ntfy` — 0 → consumed by: `acct-user/ntfy`, `net-misc/ntfy`
 - `acct-group/openlinkhub` — 0 → consumed by: `acct-user/openlinkhub`, `app-misc/OpenLinkHub`
 - `acct-user/calibre` — 0 → consumed by: `app-misc/calibre-full-mcp`
-- `acct-user/ntfy` — 0 → consumed by: `net-misc/ntfy`
 - `acct-user/openlinkhub` — 0 → consumed by: `app-misc/OpenLinkHub`
 - `app-misc/crush` — 0.102.0 → consumed by: `app-misc/crush-firejail`
 - `app-misc/hermes-agent` — 2026.9.24 → consumed by: `app-misc/hermes-agent-firejail`
@@ -118,38 +96,27 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-java/h2` — 2.2.220 → consumed by: `dev-util/ghidra`
 - `dev-java/jython` — 2.7.4 → consumed by: `dev-util/ghidra`
 - `dev-java/swing-worker` — 1.1 → consumed by: `dev-java/appframework`
-- `dev-libs/libvalkey` — 0.5.0 → consumed by: `dev-python/libvalkey`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
 - `dev-python/anthropic` — 1.6.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
-- `dev-python/cobble` — 0.1.4 → consumed by: `dev-python/mammoth`
 - `dev-python/ctranslate2` — 4.9.1 → consumed by: `dev-python/faster-whisper`
 - `dev-python/curl-cffi` — 0.17.0 → consumed by: `net-misc/searxng`
 - `dev-python/dataproperty` — 1.1.1 → consumed by: `dev-python/pytablewriter`, `dev-python/tabledata`
-- `dev-python/durationpy` — 0.11 → consumed by: `dev-python/kubernetes`
 - `dev-python/einops` — 0.8.2 → consumed by: `sci-ml/ml-fastframes`
 - `dev-python/faster-whisper` — 1.2.1 → consumed by: `app-misc/hermes-agent`
 - `dev-python/fire` — 0.7.1 → consumed by: `app-misc/hermes-agent`
 - `dev-python/flask-limiter` — 4.1.1 → consumed by: `net-misc/searxng`
 - `dev-python/geom-median` — 0.1.0 → consumed by: `sci-ml/heretic-llm`
-- `dev-python/griffe` — 2.4.1 → consumed by: `dev-python/banks`
 - `dev-python/hydra-core` — 1.3.8 → consumed by: `dev-python/sam2`
-- `dev-python/importlib-resources` — 7.1.0 → consumed by: `dev-python/chromadb`
 - `dev-python/inputs` — 0.5 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/iopath` — 0.1.10 → consumed by: `dev-python/sam2`
 - `dev-python/jpype` — 1.5.2 → consumed by: `dev-python/pyghidra`, `dev-util/ghidra`
-- `dev-python/kubernetes` — 37.0.3 → consumed by: `dev-python/chromadb`
 - `dev-python/limits` — 5.8.0 → consumed by: `dev-python/flask-limiter`
-- `dev-python/llama-index-instrumentation` — 0.6.0 → consumed by: `dev-python/llama-index-workflows`
 - `dev-python/lm-eval` — 0.4.13 → consumed by: `sci-ml/heretic-llm`
-- `dev-python/magika` — 1.0.3 → consumed by: `dev-python/markitdown`
-- `dev-python/mammoth` — 1.13.0 → consumed by: `dev-python/markitdown`
-- `dev-python/markdownify` — 1.2.4 → consumed by: `dev-python/markitdown`
 - `dev-python/mbstrdecoder` — 1.1.5 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/typepy`
 - `dev-python/mcp` — 1.30.0, 2.3.0 → consumed by: `app-misc/calibre-full-mcp`, `app-misc/hermes-agent`, `dev-python/anthropic`, `dev-python/ghidra-mcp-bridge`
 - `dev-python/mcp-types` — 2.3.0 → consumed by: `dev-python/mcp`
 - `dev-python/mdutils` — 1.6.0 → consumed by: `dev-python/ghidriff`
-- `dev-python/mmh3` — 5.3.0 → consumed by: `dev-python/chromadb`
 - `dev-python/nltk` — 3.10.4 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/rouge-score`
 - `dev-python/nvidia-ml-py` — 13.615.71 → consumed by: `dev-python/ultralytics`, `sys-process/gputaskman`
 - `dev-python/omegaconf` — 2.3.1 → consumed by: `dev-python/hydra-core`
@@ -157,19 +124,13 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/openai-whisper` — 20250625 → consumed by: `app-misc/hermes-agent`
 - `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pacmap` — 0.9.1 → consumed by: `sci-ml/heretic-llm`
-- `dev-python/pipcl` — 7 → consumed by: `dev-python/pymupdf`
-- `dev-python/pybase64` — 1.4.3 → consumed by: `dev-python/chromadb`
 - `dev-python/pyghidra` — 3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
-- `dev-python/pymupdf-fonts` — 1.0.5 → consumed by: `dev-python/pymupdf`
-- `dev-python/pypika` — 0.51.1 → consumed by: `dev-python/chromadb`
 - `dev-python/pytablewriter` — 1.2.1 → consumed by: `dev-python/lm-eval`
-- `dev-python/python-pptx` — 1.0.2 → consumed by: `dev-python/markitdown`
 - `dev-python/rouge-score` — 0.1.2 → consumed by: `dev-python/lm-eval`
 - `dev-python/sacrebleu` — 2.6.0 → consumed by: `dev-python/lm-eval`
 - `dev-python/sounddevice` — 0.5.6 → consumed by: `app-misc/hermes-agent`
 - `dev-python/steam` — 2.0.0-r1 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/tabledata` — 1.3.5 → consumed by: `dev-python/pytablewriter`
-- `dev-python/tree-sitter-language-pack` — 1.8.1 → consumed by: `dev-python/grep-ast`
 - `dev-python/typepy` — 2.0.0 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/tabledata`
 - `dev-python/ultralytics-thop` — 2.2.5 → consumed by: `dev-python/ultralytics`
 - `dev-python/whitenoise` — 6.12.0 → consumed by: `net-misc/searxng`
@@ -193,7 +154,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/hf-transfer` — 0.1.9 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/kernels` — 0.14.1 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/kernels-data` — 0.15.2 → consumed by: `sci-ml/kernels`
-- `sci-ml/onnxruntime` — 1.32.0 → consumed by: `dev-python/chromadb`, `dev-python/faster-whisper`, `dev-python/magika`
+- `sci-ml/onnxruntime` — 1.32.0 → consumed by: `dev-python/faster-whisper`
 - `sci-ml/peft` — 0.22.0 → consumed by: `sci-ml/heretic-llm`
 - `sys-libs/libsystemd` — 260.1 → consumed by: `app-misc/tmog-bin`
 
@@ -244,20 +205,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 
 - `sys-libs/libsystemd`
 
-### `dev-python/banks`
-
-- `dev-python/griffe`
-
-### `dev-python/chromadb`
-
-- `dev-python/importlib-resources`
-- `dev-python/kubernetes`
-  - `dev-python/durationpy`
-- `dev-python/mmh3`
-- `dev-python/pybase64`
-- `dev-python/pypika`
-- `sci-ml/onnxruntime`
-
 ### `dev-python/ghidra-mcp-bridge`
 
 - `dev-python/mcp`
@@ -284,10 +231,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
     - `dev-java/jython`
     - `dev-python/jpype`
 
-### `dev-python/grep-ast`
-
-- `dev-python/tree-sitter-language-pack`
-
 ### `dev-python/il2cpp-ghidrah`
 
 - `dev-util/ghidra`
@@ -295,28 +238,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
   - `dev-java/h2`
   - `dev-java/jython`
   - `dev-python/jpype`
-
-### `dev-python/libvalkey`
-
-- `dev-libs/libvalkey`
-
-### `dev-python/llama-index-workflows`
-
-- `dev-python/llama-index-instrumentation`
-
-### `dev-python/markitdown`
-
-- `dev-python/magika`
-  - `sci-ml/onnxruntime`
-- `dev-python/mammoth`
-  - `dev-python/cobble`
-- `dev-python/markdownify`
-- `dev-python/python-pptx`
-
-### `dev-python/pymupdf`
-
-- `dev-python/pipcl`
-- `dev-python/pymupdf-fonts`
 
 ### `dev-python/sam2`
 
@@ -477,12 +398,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
   - `media-libs/opentimelineio`
   - `media-libs/openusd`
     - `media-gfx/openvdb`
-
-### `net-misc/ntfy`
-
-- `acct-group/ntfy`
-- `acct-user/ntfy`
-  - `acct-group/ntfy`
 
 ### `net-misc/searxng`
 
