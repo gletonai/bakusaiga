@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-11-23  
-**Total ebuilds:** 189  
-**Distinct packages:** 186  
+**Total ebuilds:** 186  
+**Distinct packages:** 183  
 **Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -13,7 +13,7 @@
 
 | Category | Ebuilds | Description |
 |----------|---------|-------------|
-| acct-group | 4 | System group definitions |
+| acct-group | 3 | System group definitions |
 | acct-user | 3 | System user definitions |
 | app-accessibility | 3 | Accessibility tools |
 | app-emulation | 1 | Emulators |
@@ -31,7 +31,7 @@
 | games-util | 1 | Game utilities |
 | media-gfx | 4 | Graphics tools |
 | media-libs | 10 | Media/graphics libraries |
-| media-video | 4 | Video tools |
+| media-video | 2 | Video tools |
 | net-libs | 1 | Network libraries |
 | net-misc | 4 | Network utilities |
 | net-wireless | 1 | Wireless tools |
@@ -45,14 +45,13 @@
 
 ## Detailed Package List by Category
 
-### acct-group (4 ebuilds)
+### acct-group (3 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | calibre | 0 | — |
 | ntfy | 0 | — |
 | openlinkhub | 0 | — |
-| resolve | 0 | — |
 
 ### acct-user (3 ebuilds)
 
@@ -296,12 +295,10 @@
 | vkdevicechooser | 1.0 | `media-libs/vulkan-loader` |
 | vulkan-loader | 1.4.357.0, 1.4.363.0 | — |
 
-### media-video (4 ebuilds)
+### media-video (2 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| davinci-resolve | 21.1.1 | `acct-group/resolve` |
-| davinci-resolve-firejail | 1 | `media-video/davinci-resolve` |
 | djv | 3.7.5-r1 | `media-libs/feather-tk`, `media-libs/tlrender` |
 | mp4analyser | 1.1 | — |
 
@@ -370,11 +367,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 189
-- **Distinct packages**: 186
+- **Total ebuilds**: 186
+- **Distinct packages**: 183
 - **Categories**: 27
-- **Largest category**: dev-python (82 ebuilds, 43%)
-- **Masters**: 92; **internal dependencies**: 94
+- **Largest category**: dev-python (82 ebuilds, 44%)
+- **Masters**: 91; **internal dependencies**: 92
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `dev-python/mcp` — 4 consumer(s)
@@ -398,4 +395,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-23; 189 ebuilds, 186 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-23; 186 ebuilds, 183 packages.*

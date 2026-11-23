@@ -1,9 +1,0 @@
-DEFINED_PHASES=compile install postinst
-DESCRIPTION=Firejail sandbox profiles for DaVinci Resolve and its auxiliary applications
-EAPI=8
-HOMEPAGE=https://www.blackmagicdesign.com/products/davinciresolve
-KEYWORDS=-* ~amd64
-LICENSE=GPL-2
-RDEPEND=sys-apps/firejail ~media-video/davinci-resolve-21.1.1
-SLOT=0
-_md5_=3fdf97185ea97438e38f5845f3f8dde7

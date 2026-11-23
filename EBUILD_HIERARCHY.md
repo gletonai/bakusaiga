@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **186**
-- Masters: **92**
-- Dependencies: **94**
+- Total distinct packages: **183**
+- Masters: **91**
+- Dependencies: **92**
 
 ## Masters (no other overlay package depends on them)
 
@@ -88,7 +88,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-gfx/weasis-bin` — 4.8.1
 - `media-libs/oidn` — 2.5.1
 - `media-libs/vkdevicechooser` — 1.0
-- `media-video/davinci-resolve-firejail` — 1
 - `media-video/djv` — 3.7.5-r1
 - `media-video/mp4analyser` — 1.1
 - `net-misc/ntfy` — 2.24.0
@@ -108,7 +107,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-group/calibre` — 0 → consumed by: `acct-user/calibre`, `app-misc/calibre-full-mcp`
 - `acct-group/ntfy` — 0 → consumed by: `acct-user/ntfy`, `net-misc/ntfy`
 - `acct-group/openlinkhub` — 0 → consumed by: `acct-user/openlinkhub`, `app-misc/OpenLinkHub`
-- `acct-group/resolve` — 0 → consumed by: `media-video/davinci-resolve`
 - `acct-user/calibre` — 0 → consumed by: `app-misc/calibre-full-mcp`
 - `acct-user/ntfy` — 0 → consumed by: `net-misc/ntfy`
 - `acct-user/openlinkhub` — 0 → consumed by: `app-misc/OpenLinkHub`
@@ -188,7 +186,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
 - `media-libs/tlrender` — 0.25.0-r1 → consumed by: `media-video/djv`
 - `media-libs/vulkan-loader` — 1.4.357.0, 1.4.363.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`
-- `media-video/davinci-resolve` — 21.1.1 → consumed by: `media-video/davinci-resolve-firejail`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
@@ -464,11 +461,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 ### `media-libs/vkdevicechooser`
 
 - `media-libs/vulkan-loader`
-
-### `media-video/davinci-resolve-firejail`
-
-- `media-video/davinci-resolve`
-  - `acct-group/resolve`
 
 ### `media-video/djv`
 
