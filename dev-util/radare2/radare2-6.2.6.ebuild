@@ -53,6 +53,7 @@ BDEPEND="virtual/pkgconfig"
 
 PATCHES=(
 	"${FILESDIR}/${PN}-5.8.4-test.patch"
+	"${FILESDIR}/${P}-capstone-intel-order-guard.patch"
 )
 
 src_prepare() {

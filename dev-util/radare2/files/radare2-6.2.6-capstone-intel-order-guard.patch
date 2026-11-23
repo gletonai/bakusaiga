@@ -1,0 +1,11 @@
+--- a/libr/arch/p/capstone.inc.c	2026-11-23 19:27:10.399710439 +0100
++++ b/libr/arch/p/capstone.inc.c	2026-11-23 19:27:10.400282306 +0100
+@@ -89,7 +89,7 @@
+ 		switch (as->config->syntax) {
+ 		case R_ARCH_SYNTAX_ATT:
+ 			cs_option (*cs_handle, CS_OPT_SYNTAX, CS_OPT_SYNTAX_ATT);
+-#if CS_API_MAJOR >= 6
++#if CS_API_MAJOR >= 6 && defined(CS_OPT_DETAIL_INTEL_ORDER)
+ 			if (CSINC_ARCH == CS_ARCH_X86) {
+ 				cs_option (*cs_handle, CS_OPT_DETAIL, CS_OPT_DETAIL_INTEL_ORDER);
+ 			}
