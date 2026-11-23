@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		Crush is a terminal-based AI coding assistant built on the Charm
+		stack. It talks to OpenAI- and Anthropic-compatible endpoints as well
+		as local model servers, uses language servers for symbol-aware
+		context, and loads MCP servers over stdio, HTTP and SSE.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">charmbracelet/crush</remote-id>
+	</upstream>
+</pkgmetadata>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		goose is an extensible AI agent that runs locally and drives tools over
+		MCP. The CLI can use OpenAI- and Anthropic-compatible endpoints, local
+		model servers, and reusable "recipes" for scripted automation.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">aaif-goose/goose</remote-id>
+	</upstream>
+	<use>
+		<flag name="aws">Enable Amazon Bedrock and SageMaker providers.</flag>
+		<flag name="otel">Export OpenTelemetry traces and metrics (implies telemetry).</flag>
+	</use>
+</pkgmetadata>

@@ -18,7 +18,7 @@
 | acct-group | 6 | System group definitions |
 | acct-user | 6 | System user definitions |
 | media-libs | 8 | Media/graphics libraries |
-| dev-util | 21 | Development tools, incl. Ghidra and its extensions |
+| dev-util | 26 | Development tools, incl. Ghidra and its extensions |
 | dev-vcs | 3 | Version control |
 | games-emulation | 2 | Emulation tools |
 | games-fps | 2 | FPS games |
@@ -245,14 +245,17 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 
 ---
 
-### dev-util (20)
+### dev-util (26)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
+| breakpad | 2024.02.16 | `net-misc/curl`; `dev-libs/linux-syscall-support`, `dev-embedded/libdisasm`, `dev-cpp/gtest` (`test`) |
+| c64-assembler-studio | 0.4.0 | `>=virtual/jre-1.8:*` |
 | claude-code-firejail | 1 | `sys-apps/firejail`, `dev-util/claude-code` |
 | codex-firejail | 1 | `sys-apps/firejail`, `dev-util/codex` |
 | **ghidra** | 12.1.4 | `dev-java/flatlaf`, `dev-java/jython` (`jython`), `dev-java/h2` (`bsim`), `sci-mathematics/z3[java]` (`z3`); Gradle offline via `eclass/gradle.eclass` |
 | ghidra-emotionengine-reloaded | 2.1.38 | `~dev-util/ghidra-12.1.4` |
+| ghidra-firejail | 1 | `sys-apps/firejail`, `~dev-util/ghidra-12.1.4` |
 | ghidra-frida-hook-gen | 2026.09.03 | `~dev-util/ghidra-12.1.4` |
 | ghidra-gamecube-loader | 1.3.1 | `~dev-util/ghidra-12.1.4`; `files/drop-git-rev-parse.patch`; `org.lz4:lz4-java` via `GRADLE_DEPS` |
 | ghidra-golang-analyzer | 1.4.0 | `~dev-util/ghidra-12.1.4[bsim]` (needs a Ghidra built with `bsim`) |
@@ -260,14 +263,18 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 | ghidra-nativeaot | 1.1.0 | `~dev-util/ghidra-12.1.4` |
 | ghidra-superfx | 0.3.2 | `~dev-util/ghidra-12.1.4`; SLEIGH-only module, no Gradle build |
 | ghidra-switch-loader | 1.6.1_p20260921 | `~dev-util/ghidra-12.1.4`; `files/drop-git-rev-parse.patch`; lz4-java, zstd-jni, commons-primitives via `GRADLE_DEPS` |
+| iaito | 6.2.2 | `dev-qt/qtbase:6[gui,network,widgets]`, `dev-qt/qtsvg:6`, `>=dev-util/radare2-6.2` |
 | kernelshark | 2.4.0-r1 | — |
 | kickassembler | 5.25 | — |
 | **kimi-code** | 0.43.1 | `net-libs/nodejs` (24.15+, `[npm]`, `[corepack]`), `RESTRICT="network-sandbox"` for `pnpm install` |
+| radare2 | 6.2.4 | `app-arch/lz4`, `>=dev-libs/capstone-5.0_rc4:=`, `dev-libs/libzip:=`, `dev-libs/xxhash`, `sys-apps/file`, `virtual/zlib:=`, `ssl? ( dev-libs/openssl:0= )`; `dev-util/gperf`, `virtual/pkgconfig` |
 | relaunch64 | 3.3.7 | — |
 | **rz-ghidra** | 0.9.0 | `=dev-util/rizin-0.9*:=`, `dev-libs/pugixml`, `virtual/zlib:=`, `>=dev-util/cutter-2.5` (`cutter`) |
 | **ghidra-mcp** | 6.0.0 | `~dev-util/ghidra-12.1.4`; source build with its own `buildExtension` task, writing to `build/distributions` |
 | **ghidra-retro-machines** | 0_p20261010 | `~dev-util/ghidra-12.1.4`; commit pin, `snakeyaml` via `GRADLE_DEPS` |
 | **recoverjumptable** | 0_p20260716 | `~dev-util/ghidra-12.1.4`; upstream script wrapped in a minimal extension |
+| crush | 0.102.0 | Pure-Go build (`CGO_ENABLED=0`), `>=dev-lang/go-1.27.4`; module sources via `EGO_SUM`; `licenses/FSL-1.1-MIT` (source-available) |
+| goose | 1.60.2 | Rust, `cargo.eclass`; `aws`/`keyring`/`otel` flags, `local-inference` and `update` compiled out; `cudaforge` git patch rewritten in `src_prepare`; 301 MiB source tarball |
 
 The extensions build with `eclass/ghidra-extension.eclass` against an installed `dev-util/ghidra`
 and install into its `Ghidra/Extensions`; the dependency is pinned exactly because Ghidra does not
