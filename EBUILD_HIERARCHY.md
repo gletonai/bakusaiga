@@ -82,7 +82,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/ghidra-retro-machines` — ghidra-retro-machines-0_p20261010
 - `dev-util/kernelshark` — kernelshark-2.4.0-r1
 - `dev-util/kickassembler` — kickassembler-5.25
-- `dev-util/kimi-code` — kimi-code-0.43.1
 - `dev-util/relaunch64` — relaunch64-3.3.7
 - `dev-util/rz-ghidra` — rz-ghidra-0.9.0
 - `dev-vcs/gitte` — gitte-0.10.0, gitte-0.10.1

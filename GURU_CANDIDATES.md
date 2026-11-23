@@ -55,7 +55,6 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | `dev-python/il2cpp-ghidrah` | `dev-python` | Symbol recovery for Unity IL2CPP binaries | Needs TurboHeader, Il2CppDumper and Cpp2IL at runtime, none of them packaged |
 | `dev-util/ghidra-*` (8 extensions) | `dev-util` | Ghidra loaders and analyzers, built with `eclass/ghidra-extension.eclass` | Blocked on `dev-util/ghidra` landing first; `ghidra-golang-analyzer` also needs a Ghidra built with `bsim`. Five further extensions were left unpackaged entirely because upstream grants no licence |
 | `dev-java/flatlaf`, `dev-java/h2`, `dev-java/jython` | `dev-java` | Runtimes pinned to the versions Ghidra declares | Only meaningful alongside `dev-util/ghidra`, and each pins an older version than other overlays carry (jython 2.7.4 vs pentoo's 2.7.5), so GURU would likely prefer the dedup dropped rather than a second version |
-| `dev-util/kimi-code` | `dev-util` | Moonshot AI command-line coding agent (source build) | 1. `pnpm install` at build time requires `RESTRICT="network-sandbox"`; needs vendored `node_modules` or offline dependency resolution before GURU<br>2. Build uses Corepack-provided pnpm via `net-libs/nodejs[corepack]`<br>3. Native optional dependencies (`node-pty`, `@mariozechner/clipboard`) need verification |
 
 ## Borrowed from other overlays (update/verify before submitting)
 

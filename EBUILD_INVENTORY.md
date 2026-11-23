@@ -18,7 +18,7 @@
 | acct-group | 6 | System group definitions |
 | acct-user | 6 | System user definitions |
 | media-libs | 8 | Media/graphics libraries |
-| dev-util | 26 | Development tools, incl. Ghidra and its extensions |
+| dev-util | 25 | Development tools, incl. Ghidra and its extensions |
 | dev-vcs | 3 | Version control |
 | games-emulation | 2 | Emulation tools |
 | games-fps | 2 | FPS games |
@@ -245,7 +245,7 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 
 ---
 
-### dev-util (26)
+### dev-util (25)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
@@ -266,7 +266,6 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 | iaito | 6.2.2 | `dev-qt/qtbase:6[gui,network,widgets]`, `dev-qt/qtsvg:6`, `>=dev-util/radare2-6.2` |
 | kernelshark | 2.4.0-r1 | — |
 | kickassembler | 5.25 | — |
-| **kimi-code** | 0.43.1 | `net-libs/nodejs` (24.15+, `[npm]`, `[corepack]`), `RESTRICT="network-sandbox"` for `pnpm install` |
 | radare2 | 6.2.4 | `app-arch/lz4`, `>=dev-libs/capstone-5.0_rc4:=`, `dev-libs/libzip:=`, `dev-libs/xxhash`, `sys-apps/file`, `virtual/zlib:=`, `ssl? ( dev-libs/openssl:0= )`; `dev-util/gperf`, `virtual/pkgconfig` |
 | relaunch64 | 3.3.7 | — |
 | **rz-ghidra** | 0.9.0 | `=dev-util/rizin-0.9*:=`, `dev-libs/pugixml`, `virtual/zlib:=`, `>=dev-util/cutter-2.5` (`cutter`) |
