@@ -9,9 +9,9 @@ DESCRIPTION="unix-like reverse engineering framework and commandline tools"
 HOMEPAGE="https://www.radare.org"
 
 BINS_COMMIT=f10455fa91e92997994d181624ba6cc58eeb2c64
-CAPSTONE_COMMIT=51360daf925e50d4da383cff2278107e6ffd8074
+CAPSTONE_COMMIT=6239535e10983d883eab76e2f85ff0c0a35e28c9
 QJS_COMMIT=b51e5278439b2fa0510fbb1f3b3dff9f0064d5d7
-SDB_COMMIT=2.5.8
+SDB_COMMIT=2.6.2
 
 if [[ ${PV} == *9999 ]]; then
 	inherit git-r3
