@@ -30,14 +30,14 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/ghidrecomp` — 0.5.9
 - `dev-python/ghidriff` — 1.0.0
 - `dev-python/grep-ast` — 0.9.0
-- `dev-python/icalendar-searcher` — 1.0.6
+- `dev-python/icalendar-searcher` — 1.3.0
 - `dev-python/il2cpp-ghidrah` — 0.2.0
 - `dev-python/json-logic` — 0.7.0_alpha0
 - `dev-python/libvalkey` — 4.2.1
 - `dev-python/llama-index-workflows` — 2.26.1
 - `dev-python/markitdown` — 0.1.9
 - `dev-python/mslex` — 1.3.0
-- `dev-python/ollama` — 0.6.2
+- `dev-python/ollama` — 0.6.3
 - `dev-python/py-rust-stemmers` — 0.1.8
 - `dev-python/pycryptodomex` — 3.23.0
 - `dev-python/pymupdf` — 1.27.2.3
@@ -46,7 +46,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/tinytag` — 2.3.2
 - `dev-python/torchcodec` — 0.16.0
 - `dev-python/ultralytics` — 8.4.155
-- `dev-python/wassima` — 2.1.4
+- `dev-python/wassima` — 2.1.5
 - `dev-python/word2vec` — 0.11.1
 - `dev-util/breakpad` — 2024.02.16
 - `dev-util/c64-assembler-studio` — 0.4.0
@@ -64,7 +64,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/ghidra-superfx` — 0.3.2
 - `dev-util/ghidra-switch-loader` — 1.6.1_p20260921
 - `dev-util/goose-firejail` — 1
-- `dev-util/iaito` — 6.2.2
+- `dev-util/iaito` — 6.2.6
 - `dev-util/kernelshark` — 2.4.0-r1
 - `dev-util/kickassembler` — 5.25
 - `dev-util/recoverjumptable` — 0_p20260716
@@ -83,10 +83,10 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `games-fps/chocolate-doom` — 3.1.1
 - `games-fps/vkQuake` — 1.37.0
 - `games-simulation/pioneer` — 20260907
-- `games-util/ProtonUp-Qt` — 2.15.1
+- `games-util/ProtonUp-Qt` — 2.16.0
 - `media-gfx/mandel` — 1.0.0
 - `media-gfx/rnote` — 0.14.2
-- `media-gfx/weasis-bin` — 4.7.3
+- `media-gfx/weasis-bin` — 4.8.1
 - `media-libs/oidn` — 2.5.1
 - `media-libs/vkdevicechooser` — 1.0
 - `media-video/davinci-resolve-firejail` — 1
@@ -94,12 +94,12 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-video/mp4analyser` — 1.1
 - `net-misc/ntfy` — 2.24.0
 - `net-misc/searxng` — 0_p20261102, 9999
-- `net-wireless/hcxtools` — 7.1.2
+- `net-wireless/hcxtools` — 8.0.0
 - `sci-astronomy/swarp` — 2.41.5
 - `sci-ml/heretic-llm` — 1.4.0
 - `sci-ml/ml-fastframes` — 20261118
-- `sci-ml/netron` — 9.2.8
-- `sys-process/gputaskman` — 0.4.0
+- `sci-ml/netron` — 9.3.7
+- `sys-process/gputaskman` — 0.4.5
 - `www-client/chromium-firejail` — 2
 - `www-client/firefox-firejail` — 2
 - `www-client/helium` — 0.21.1.1
@@ -121,7 +121,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-java/h2` — 2.2.220 → consumed by: `dev-util/ghidra`
 - `dev-java/jython` — 2.7.4 → consumed by: `dev-util/ghidra`
 - `dev-java/swing-worker` — 1.1 → consumed by: `dev-java/appframework`
-- `dev-libs/libvalkey` — 0.4.0 → consumed by: `dev-python/libvalkey`
+- `dev-libs/libvalkey` — 0.5.0 → consumed by: `dev-python/libvalkey`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
 - `dev-python/anthropic` — 1.6.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
@@ -135,30 +135,30 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/fire` — 0.7.1 → consumed by: `app-misc/hermes-agent`
 - `dev-python/flask-limiter` — 4.1.1 → consumed by: `net-misc/searxng`
 - `dev-python/geom-median` — 0.1.0 → consumed by: `sci-ml/heretic-llm`
-- `dev-python/griffe` — 2.3.0 → consumed by: `dev-python/banks`
-- `dev-python/hydra-core` — 1.3.2 → consumed by: `dev-python/sam2`
+- `dev-python/griffe` — 2.4.1 → consumed by: `dev-python/banks`
+- `dev-python/hydra-core` — 1.3.8 → consumed by: `dev-python/sam2`
 - `dev-python/importlib-resources` — 7.1.0 → consumed by: `dev-python/chromadb`
 - `dev-python/inputs` — 0.5 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/iopath` — 0.1.10 → consumed by: `dev-python/sam2`
 - `dev-python/jpype` — 1.5.2 → consumed by: `dev-python/pyghidra`, `dev-util/ghidra`
 - `dev-python/kubernetes` — 33.1.0 → consumed by: `dev-python/chromadb`
 - `dev-python/limits` — 5.8.0 → consumed by: `dev-python/flask-limiter`
-- `dev-python/llama-index-instrumentation` — 0.5.0 → consumed by: `dev-python/llama-index-workflows`
+- `dev-python/llama-index-instrumentation` — 0.6.0 → consumed by: `dev-python/llama-index-workflows`
 - `dev-python/lm-eval` — 0.4.13 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/magika` — 0.6.1 → consumed by: `dev-python/markitdown`
-- `dev-python/mammoth` — 1.12.2 → consumed by: `dev-python/markitdown`
-- `dev-python/markdownify` — 1.2.3 → consumed by: `dev-python/markitdown`
+- `dev-python/mammoth` — 1.13.0 → consumed by: `dev-python/markitdown`
+- `dev-python/markdownify` — 1.2.4 → consumed by: `dev-python/markitdown`
 - `dev-python/mbstrdecoder` — 1.1.5 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/typepy`
 - `dev-python/mcp` — 1.30.0, 2.2.0 → consumed by: `app-misc/calibre-full-mcp`, `app-misc/hermes-agent`, `dev-python/anthropic`, `dev-python/ghidra-mcp-bridge`
 - `dev-python/mcp-types` — 2.2.0 → consumed by: `dev-python/mcp`
 - `dev-python/mdutils` — 1.6.0 → consumed by: `dev-python/ghidriff`
 - `dev-python/mmh3` — 5.3.0 → consumed by: `dev-python/chromadb`
-- `dev-python/nltk` — 3.9.4 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/rouge-score`
+- `dev-python/nltk` — 3.10.4 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/rouge-score`
 - `dev-python/nvidia-ml-py` — 13.615.71 → consumed by: `dev-python/ultralytics`, `sys-process/gputaskman`
 - `dev-python/omegaconf` — 2.3.1 → consumed by: `dev-python/hydra-core`
 - `dev-python/openai` — 3.15.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/openai-whisper` — 20250625 → consumed by: `app-misc/hermes-agent`
-- `dev-python/optuna` — 5.0.0 → consumed by: `sci-ml/heretic-llm`
+- `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pacmap` — 0.9.1 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pipcl` — 7 → consumed by: `dev-python/pymupdf`
 - `dev-python/pybase64` — 1.4.3 → consumed by: `dev-python/chromadb`
@@ -179,7 +179,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/word2number` — 1.1 → consumed by: `dev-python/lm-eval`
 - `dev-util/ghidra` — 12.1.4 → consumed by: `dev-python/il2cpp-ghidrah`, `dev-python/pyghidra`, `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-firejail`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-retro-machines`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/recoverjumptable`
 - `dev-util/goose` — 1.60.2 → consumed by: `dev-util/goose-firejail`
-- `dev-util/radare2` — 6.2.4 → consumed by: `dev-util/iaito`
+- `dev-util/radare2` — 6.2.6 → consumed by: `dev-util/iaito`
 - `games-action/vegastrike-data-vsutcs` — 0.9.1 → consumed by: `games-action/vegastrike`
 - `media-gfx/openvdb` — 12.1.1 → consumed by: `media-libs/openusd`
 - `media-libs/feather-tk` — 0.17.0 → consumed by: `media-libs/tlrender`, `media-video/djv`

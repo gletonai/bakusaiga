@@ -7,5 +7,5 @@ KEYWORDS=~amd64 ~arm64 ~x86
 LICENSE=MIT
 RDEPEND=>=dev-libs/openssl-3.0.8:= virtual/zlib net-misc/curl virtual/pkgconfig
 SLOT=0
-SRC_URI=https://github.com/ZerBea/hcxtools/archive/7.1.2.tar.gz -> hcxtools-7.1.2.tar.gz
+SRC_URI=https://github.com/ZerBea/hcxtools/archive/8.0.0.tar.gz -> hcxtools-8.0.0.tar.gz
 _md5_=84200ebb424be38491e4e3caa694e8c7

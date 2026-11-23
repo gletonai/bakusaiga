@@ -111,7 +111,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| libvalkey | 0.4.0 | — |
+| libvalkey | 0.5.0 | — |
 
 ### dev-python (82 ebuilds)
 
@@ -138,9 +138,9 @@
 | ghidrecomp | 0.5.9 | `dev-python/pyghidra` |
 | ghidriff | 1.0.0 | `dev-python/mdutils`, `dev-python/pyghidra` |
 | grep-ast | 0.9.0 | `dev-python/tree-sitter-language-pack` |
-| griffe | 2.3.0 | — |
-| hydra-core | 1.3.2 | `dev-python/antlr4-python3-runtime`, `dev-python/omegaconf` |
-| icalendar-searcher | 1.0.6 | — |
+| griffe | 2.4.1 | — |
+| hydra-core | 1.3.8 | `dev-python/antlr4-python3-runtime`, `dev-python/omegaconf` |
+| icalendar-searcher | 1.3.0 | — |
 | il2cpp-ghidrah | 0.2.0 | `dev-util/ghidra` |
 | importlib-resources | 7.1.0 | — |
 | inputs | 0.5 | — |
@@ -150,12 +150,12 @@
 | kubernetes | 33.1.0 | `dev-python/durationpy` |
 | libvalkey | 4.2.1 | `dev-libs/libvalkey` |
 | limits | 5.8.0 | — |
-| llama-index-instrumentation | 0.5.0 | — |
+| llama-index-instrumentation | 0.6.0 | — |
 | llama-index-workflows | 2.26.1 | `dev-python/llama-index-instrumentation` |
 | lm-eval | 0.4.13 | `dev-python/pytablewriter`, `dev-python/rouge-score`, `dev-python/sacrebleu`, `dev-python/word2number`, `sci-ml/evaluate` |
 | magika | 0.6.1 | `sci-ml/onnxruntime` |
-| mammoth | 1.12.2 | `dev-python/cobble` |
-| markdownify | 1.2.3 | — |
+| mammoth | 1.13.0 | `dev-python/cobble` |
+| markdownify | 1.2.4 | — |
 | markitdown | 0.1.9 | `dev-python/magika`, `dev-python/mammoth`, `dev-python/markdownify`, `dev-python/python-pptx` |
 | mbstrdecoder | 1.1.5 | — |
 | mcp | 1.30.0, 2.2.0 | `dev-python/mcp-types` |
@@ -163,13 +163,13 @@
 | mdutils | 1.6.0 | — |
 | mmh3 | 5.3.0 | — |
 | mslex | 1.3.0 | — |
-| nltk | 3.9.4 | — |
+| nltk | 3.10.4 | — |
 | nvidia-ml-py | 13.615.71 | — |
-| ollama | 0.6.2 | — |
+| ollama | 0.6.3 | — |
 | omegaconf | 2.3.1 | `dev-python/antlr4-python3-runtime` |
 | openai | 3.15.0 | — |
 | openai-whisper | 20250625 | — |
-| optuna | 5.0.0 | — |
+| optuna | 5.1.0 | — |
 | pacmap | 0.9.1 | `dev-python/annoy` |
 | pipcl | 7 | — |
 | py-rust-stemmers | 0.1.8 | — |
@@ -194,7 +194,7 @@
 | typepy | 2.0.0 | `dev-python/mbstrdecoder` |
 | ultralytics | 8.4.155 | `dev-python/nvidia-ml-py`, `dev-python/ultralytics-thop` |
 | ultralytics-thop | 2.1.6 | — |
-| wassima | 2.1.4 | — |
+| wassima | 2.1.5 | — |
 | whitenoise | 6.12.0 | — |
 | word2number | 1.1 | — |
 | word2vec | 0.11.1 | — |
@@ -221,10 +221,10 @@
 | ghidra-switch-loader | 1.6.1_p20260921 | `dev-util/ghidra` |
 | goose | 1.60.2 | — |
 | goose-firejail | 1 | `dev-util/goose` |
-| iaito | 6.2.2 | `dev-util/radare2` |
+| iaito | 6.2.6 | `dev-util/radare2` |
 | kernelshark | 2.4.0-r1 | — |
 | kickassembler | 5.25 | — |
-| radare2 | 6.2.4 | — |
+| radare2 | 6.2.6 | — |
 | recoverjumptable | 0_p20260716 | `dev-util/ghidra` |
 | relaunch64 | 3.3.7 | `dev-java/appframework` |
 | rz-ghidra | 0.9.0 | — |
@@ -272,7 +272,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| ProtonUp-Qt | 2.15.1 | `dev-python/inputs`, `dev-python/steam` |
+| ProtonUp-Qt | 2.16.0 | `dev-python/inputs`, `dev-python/steam` |
 
 ### media-gfx (4 ebuilds)
 
@@ -281,7 +281,7 @@
 | mandel | 1.0.0 | — |
 | openvdb | 12.1.1 | — |
 | rnote | 0.14.2 | — |
-| weasis-bin | 4.7.3 | — |
+| weasis-bin | 4.8.1 | — |
 
 ### media-libs (10 ebuilds)
 
@@ -324,7 +324,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| hcxtools | 7.1.2 | — |
+| hcxtools | 8.0.0 | — |
 
 ### sci-astronomy (1 ebuilds)
 
@@ -343,7 +343,7 @@
 | kernels | 0.14.1 | `sci-ml/kernels-data` |
 | kernels-data | 0.15.2 | — |
 | ml-fastframes | 20261118 | `dev-python/einops` |
-| netron | 9.2.8 | — |
+| netron | 9.3.7 | — |
 | onnxruntime | 1.30.0 | — |
 | peft | 0.19.1 | `sci-ml/bitsandbytes` |
 
@@ -357,7 +357,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| gputaskman | 0.4.0 | `dev-python/nvidia-ml-py` |
+| gputaskman | 0.4.5 | `dev-python/nvidia-ml-py` |
 
 ### www-client (3 ebuilds)
 
