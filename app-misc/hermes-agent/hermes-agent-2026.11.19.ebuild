@@ -93,6 +93,10 @@ distutils_enable_tests pytest
 
 DOCS=( README.md )
 
+PATCHES=(
+	"${FILESDIR}/${P}-openrc-no-systemd.patch"
+)
+
 src_compile() {
 	# Upstream's setup.py refuses wheel/sdist builds unless HERMES_NIX_BUILD
 	# is set (they distribute via shell installer, Docker or Nix).
