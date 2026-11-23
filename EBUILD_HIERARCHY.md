@@ -78,7 +78,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `games-action/vegastrike` — 0.9.1
 - `games-action/wing-commander-saga` — 0.9.65
 - `games-emulation/c64-ultimate-toolbox` — 0.0.1_p20260414
-- `games-emulation/c64uv` — 0.3.5
+- `games-emulation/c64uv` — 0.4.0
 - `games-emulation/retrodebugger` — 0.64.76
 - `games-fps/chocolate-doom` — 3.1.1
 - `games-fps/vkQuake` — 1.37.0

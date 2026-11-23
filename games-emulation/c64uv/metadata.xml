@@ -14,10 +14,7 @@
 		into the C64, the Ultimate's own menu mirrored over telnet, and
 		drag-and-drop running of .prg, .crt and .sid files plus mounting of
 		disk images over the REST API. Uses the Ultimate's multicast mode so
-		several viewers can watch one machine.
+		several viewers can watch one machine. Mouse and gamepad input are
+		built in.
 	</longdescription>
-	<use>
-		<flag name="mouse">Add the mouse-as-C64-joystick feature, which
-			drives the GEOS JOYSTICK driver through the REST input API</flag>
-	</use>
 </pkgmetadata>

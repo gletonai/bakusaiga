@@ -13,7 +13,6 @@ S="${WORKDIR}/C64UV-${PV}"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="mouse"
 
 RDEPEND="
 	media-libs/libsdl3
@@ -21,15 +20,6 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 BDEPEND="virtual/pkgconfig"
-
-# Optional upstream-unreleased feature: the mouse drives the C64 joystick
-# through the REST input API (GEOS's JOYSTICK driver).
-src_prepare() {
-	if use mouse; then
-		eapply "${FILESDIR}/${P}-mouse-joystick.patch"
-	fi
-	eapply_user
-}
 
 src_compile() {
 	emake CC="$(tc-getCC)"

@@ -252,7 +252,7 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | c64-ultimate-toolbox | 0.0.1_p20260414 | — |
-| c64uv | 0.3.5 | — |
+| c64uv | 0.4.0 | — |
 | retrodebugger | 0.64.76 | `net-libs/usockets` |
 
 ### games-fps (2 ebuilds)
