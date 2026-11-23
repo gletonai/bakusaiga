@@ -9,11 +9,8 @@ PYTHON_COMPAT=( python3_{12..13} )
 
 inherit distutils-r1 pypi
 
-# See https://github.com/anthropics/anthropic-sdk-python/blob/main/.stats.yml
-API_SPEC_BASE="https://storage.googleapis.com/stainless-sdk-openapi-specs"
-API_SPEC="anthropic-openapi-spec-v2026.03.18.yml"
 MY_PN="anthropic-sdk-python"
-STDY_PV=0.19.7
+STDY_PV=0.22.2
 
 DESCRIPTION="The official Python library for the anthropic API"
 HOMEPAGE="
@@ -25,9 +22,6 @@ SRC_URI="
 		-> ${MY_PN}-${PV}.gh.tar.gz
 
 	test? (
-		${API_SPEC_BASE}/anthropic%2Fanthropic-dd2dcd00a757075370a7e4a7f469a1e2d067c2118684c3b70d7906a8f5cf518b.yml
-			-> ${API_SPEC}
-
 		https://registry.npmjs.org/@stdy/cli/-/cli-${STDY_PV}.tgz
 			-> npm-@stdy-cli-cli-${STDY_PV}.tgz
 
@@ -58,8 +52,10 @@ RDEPEND="
 	<dev-python/httpx2-3[${PYTHON_USEDEP}]
 	>=dev-python/jiter-0.4.0[${PYTHON_USEDEP}]
 	<dev-python/jiter-1[${PYTHON_USEDEP}]
-	>=dev-python/pydantic-1.9.0[${PYTHON_USEDEP}]
+	>=dev-python/pydantic-1.10.0[${PYTHON_USEDEP}]
 	<dev-python/pydantic-3[${PYTHON_USEDEP}]
+	>=dev-python/opentelemetry-api-1.1.0[${PYTHON_USEDEP}]
+	<dev-python/opentelemetry-api-2[${PYTHON_USEDEP}]
 	dev-python/sniffio[${PYTHON_USEDEP}]
 	>=dev-python/typing-extensions-4.14[${PYTHON_USEDEP}]
 	<dev-python/typing-extensions-5[${PYTHON_USEDEP}]
@@ -84,6 +80,7 @@ BDEPEND="
 		>=dev-python/boto3-1.28.57[${PYTHON_USEDEP}]
 		>=dev-python/botocore-1.31.57[${PYTHON_USEDEP}]
 		dev-python/httpx-aiohttp[${PYTHON_USEDEP}]
+		dev-python/opentelemetry-sdk[${PYTHON_USEDEP}]
 		>=dev-python/rich-13.7.1[${PYTHON_USEDEP}]
 		net-libs/nodejs[npm]
 		net-misc/curl
@@ -122,10 +119,11 @@ src_test() {
 	local mock_dir="${WORKDIR}/mock-server"
 	mkdir -p "${mock_dir}" || die
 
-	cp "${FILESDIR}/${PN}-0.86.0-mock-server-package.json" \
-		"${mock_dir}/package.json" || die
-	cp "${FILESDIR}/${PN}-0.86.0-mock-server-package-lock.json" \
-		"${mock_dir}/package-lock.json" || die
+	cp "${S}/scripts/mock-lock.json" "${mock_dir}/package-lock.json" || die
+	echo "{\"dependencies\":{\"@stdy/cli\":\"${STDY_PV}\"}}" \
+		> "${mock_dir}/package.json" || die
+
+	gunzip -c "${S}/scripts/mock-spec.json.gz" > "${WORKDIR}/mock-spec.yml" || die
 
 	local mock="${mock_dir}/node_modules/.bin/steady"
 
@@ -140,7 +138,7 @@ src_test() {
 		--validator-query-array-format=brackets \
 		--validator-form-object-format=brackets \
 		--validator-query-object-format=brackets \
-		"${DISTDIR}/${API_SPEC}" &> .stdy.log &
+		"${WORKDIR}/mock-spec.yml" &> .stdy.log &
 	local mock_pid=$!
 
 	is_mock_running() {
