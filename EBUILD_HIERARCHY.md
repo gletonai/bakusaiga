@@ -4,8 +4,8 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **187**
-- Masters: **93**
+- Total distinct packages: **186**
+- Masters: **92**
 - Dependencies: **94**
 
 ## Masters (no other overlay package depends on them)
@@ -19,7 +19,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/calibre-full-mcp` — 9999
 - `app-misc/crush-firejail` — 1
 - `app-misc/hermes-agent-firejail` — 1-r1
-- `app-misc/openclaw` — 2026.9.4
 - `app-misc/tealdeer` — 1.8.1
 - `app-misc/tmog-bin` — 1.1.1
 - `dev-python/banks` — 2.5.1

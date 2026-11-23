@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-11-23  
-**Total ebuilds:** 190  
-**Distinct packages:** 187  
+**Total ebuilds:** 189  
+**Distinct packages:** 186  
 **Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -17,7 +17,7 @@
 | acct-user | 3 | System user definitions |
 | app-accessibility | 3 | Accessibility tools |
 | app-emulation | 1 | Emulators |
-| app-misc | 10 | Miscellaneous applications |
+| app-misc | 9 | Miscellaneous applications |
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 5 | Java libraries |
 | dev-libs | 1 | Development libraries |
@@ -76,7 +76,7 @@
 |---------|---------|-------------------------------|
 | fs-uae | 3.2.35 | — |
 
-### app-misc (10 ebuilds)
+### app-misc (9 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -87,7 +87,6 @@
 | crush-firejail | 1 | `app-misc/crush` |
 | hermes-agent | 2026.9.24 | `dev-python/anthropic`, `dev-python/faster-whisper`, `dev-python/fire`, `dev-python/mcp`, `dev-python/openai`, `dev-python/openai-whisper`, `dev-python/sounddevice` |
 | hermes-agent-firejail | 1-r1 | `app-misc/hermes-agent` |
-| openclaw | 2026.9.4 | — |
 | tealdeer | 1.8.1 | — |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
 
@@ -371,11 +370,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 190
-- **Distinct packages**: 187
+- **Total ebuilds**: 189
+- **Distinct packages**: 186
 - **Categories**: 27
 - **Largest category**: dev-python (82 ebuilds, 43%)
-- **Masters**: 93; **internal dependencies**: 94
+- **Masters**: 92; **internal dependencies**: 94
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `dev-python/mcp` — 4 consumer(s)
@@ -399,4 +398,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-23; 190 ebuilds, 187 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-23; 189 ebuilds, 186 packages.*
