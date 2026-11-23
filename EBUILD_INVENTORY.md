@@ -14,11 +14,11 @@
 |----------|-------|-------------|
 | dev-python | 86 | Python packages (ML/AI, web, utilities, Ghidra tooling) |
 | sci-ml | 10 | Core ML/AI stack |
-| app-misc | 8 | Miscellaneous applications |
+| app-misc | 9 | Miscellaneous applications |
 | acct-group | 6 | System group definitions |
 | acct-user | 6 | System user definitions |
 | media-libs | 8 | Media/graphics libraries |
-| dev-util | 25 | Development tools, incl. Ghidra and its extensions |
+| dev-util | 24 | Development tools, incl. Ghidra and its extensions |
 | dev-vcs | 3 | Version control |
 | games-emulation | 2 | Emulation tools |
 | games-fps | 2 | FPS games |
@@ -78,10 +78,12 @@
 | **OpenLinkHub** | 0.9.4 | `acct-group/openlinkhub`, `acct-user/openlinkhub`, `virtual/libudev`, `virtual/udev`, `sys-apps/usbutils`, `media-video/pipewire` |
 | ani-cli | 4.14 | `app-shells/fzf`, `media-video/mpv`, `net-misc/aria2[adns]`, `net-misc/curl`, `net-misc/yt-dlp` |
 | **calibre-full-mcp** | 9999 | `acct-group/calibre`, `acct-user/calibre`, `app-text/calibre`, `dev-python/mcp`, `dev-python/python-dateutil`, `dev-python/nltk[nltk_data_tokenizers]`, `sse? ( net-libs/nodejs )` |
+| crush | 0.102.0 | Pure-Go build (`CGO_ENABLED=0`), `>=dev-lang/go-1.27.4`; module sources via `EGO_SUM`; `licenses/FSL-1.1-MIT` (source-available); category matches GURU |
 | hermes-agent | 2026.9.24 | **Heavy deps**: `dev-python/anthropic`, `dev-python/click`, `dev-python/croniter`, `dev-python/fastapi`, `dev-python/fire`, `dev-python/httpx`, `dev-python/jinja2`, `dev-python/markdown`, `dev-python/openai`, `dev-python/pathspec`, `dev-python/pillow`, `dev-python/prompt-toolkit`, `dev-python/psutil`, `dev-python/ptyprocess`, `dev-python/pydantic`, `dev-python/pyjwt`, `dev-python/python-dotenv`, `dev-python/pyyaml`, `dev-python/requests`, `dev-python/rich`, `dev-python/ruamel-yaml`, `dev-python/tenacity`, `dev-python/typer`, `dev-python/uvicorn`, `dev-python/websockets`; `mcp? ( dev-python/mcp )`; `torch? ( sci-ml/pytorch )`; `whisper? ( dev-python/openai-whisper )`; `voice? ( dev-python/faster-whisper )`; `whatsapp? ( dev-python/cryptography )`; `PDEPEND: sys-apps/ripgrep, media-video/ffmpeg` |
 | hermes-agent-firejail | 1-r1 | `sys-apps/firejail`, `app-misc/hermes-agent` |
 | **openclaw** | 2026.9.4 | `net-libs/nodejs` (24.16+ or 26.1+, `[npm]`, `[corepack]`), `RESTRICT="network-sandbox"` for `npm install` |
 | tealdeer | 1.8.1 | `!app-text/tldr` |
+| tmog-bin | 1.1.1 | Proprietary precompiled binary; `dev-qt/qtbase:6`, `dev-qt/qtsvg:6`, `sys-libs/libsystemd`; `screensaver` pulls `virtual/python` and an X11/MATE/XFCE screensaver |
 
 ---
 
@@ -245,7 +247,7 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 
 ---
 
-### dev-util (25)
+### dev-util (24)
 
 | Package | Version | Dependencies |
 |---------|---------|--------------|
@@ -272,7 +274,6 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 | **ghidra-mcp** | 6.0.0 | `~dev-util/ghidra-12.1.4`; source build with its own `buildExtension` task, writing to `build/distributions` |
 | **ghidra-retro-machines** | 0_p20261010 | `~dev-util/ghidra-12.1.4`; commit pin, `snakeyaml` via `GRADLE_DEPS` |
 | **recoverjumptable** | 0_p20260716 | `~dev-util/ghidra-12.1.4`; upstream script wrapped in a minimal extension |
-| crush | 0.102.0 | Pure-Go build (`CGO_ENABLED=0`), `>=dev-lang/go-1.27.4`; module sources via `EGO_SUM`; `licenses/FSL-1.1-MIT` (source-available) |
 | goose | 1.60.2 | Rust, `cargo.eclass`; `aws`/`keyring`/`otel` flags, `local-inference` and `update` compiled out; `cudaforge` git patch rewritten in `src_prepare`; 301 MiB source tarball |
 
 The extensions build with `eclass/ghidra-extension.eclass` against an installed `dev-util/ghidra`
