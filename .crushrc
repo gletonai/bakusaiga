@@ -1,0 +1,8 @@
+# Crush project config for the bakusaiga overlay.
+# CLAUDE.md is picked up automatically; load the operational docs as well.
+option initialize-as CLAUDE.md
+
+option context-path TASK.md
+option context-path EBUILD_INVENTORY.md
+option context-path EBUILD_HIERARCHY.md
+option context-path GURU_CANDIDATES.md
