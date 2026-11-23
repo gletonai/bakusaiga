@@ -1123,7 +1123,7 @@ KEYWORDS="~amd64"
 # and bindgen for a feature most users replace with an API endpoint.  update
 # is absent because it is a self-updater that would write over a
 # Portage-managed binary.
-IUSE="aws +keyring otel"
+IUSE="aws +keyring opentelemetry telemetry"
 
 DEPEND="
 	keyring? ( sys-apps/dbus )
@@ -1169,8 +1169,8 @@ src_configure() {
 		online-model-meta
 		$(usev aws aws-providers)
 		$(usev keyring system-keyring)
-		$(usev otel telemetry)
-		$(usev otel otel)
+		$(usev opentelemetry otel)
+		$(usev telemetry telemetry)
 	)
 	cargo_src_configure --no-default-features
 }

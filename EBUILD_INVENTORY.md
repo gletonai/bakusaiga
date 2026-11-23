@@ -274,7 +274,7 @@ requires — also the version Ghidra itself ships jpype1 wheels for, where ::gur
 | **ghidra-mcp** | 6.0.0 | `~dev-util/ghidra-12.1.4`; source build with its own `buildExtension` task, writing to `build/distributions` |
 | **ghidra-retro-machines** | 0_p20261010 | `~dev-util/ghidra-12.1.4`; commit pin, `snakeyaml` via `GRADLE_DEPS` |
 | **recoverjumptable** | 0_p20260716 | `~dev-util/ghidra-12.1.4`; upstream script wrapped in a minimal extension |
-| goose | 1.60.2 | Rust, `cargo.eclass`; `aws`/`keyring`/`otel` flags, `local-inference` and `update` compiled out; `cudaforge` git patch rewritten in `src_prepare`; 301 MiB source tarball |
+| goose | 1.60.2 | Rust, `cargo.eclass`; `aws`/`keyring`/`opentelemetry`/`telemetry` flags, `local-inference` and `update` compiled out; `cudaforge` git patch rewritten in `src_prepare`; 301 MiB source tarball |
 
 The extensions build with `eclass/ghidra-extension.eclass` against an installed `dev-util/ghidra`
 and install into its `Ghidra/Extensions`; the dependency is pinned exactly because Ghidra does not

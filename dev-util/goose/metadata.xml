@@ -15,6 +15,6 @@
 	</upstream>
 	<use>
 		<flag name="aws">Enable Amazon Bedrock and SageMaker providers.</flag>
-		<flag name="otel">Export OpenTelemetry traces and metrics (implies telemetry).</flag>
+		<flag name="opentelemetry">Build the OpenTelemetry (OTLP over HTTP) exporter for traces, metrics and logs.</flag>
 	</use>
 </pkgmetadata>
