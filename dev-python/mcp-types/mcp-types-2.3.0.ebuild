@@ -14,7 +14,7 @@ HOMEPAGE="
 	https://github.com/modelcontextprotocol/python-sdk
 	https://pypi.org/project/mcp-types/
 "
-SRC_URI="https://files.pythonhosted.org/packages/ae/91/762d7755d971aff8a28d75f7961656148edf27875c8026e6385aaab08ae7/mcp_types-${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://files.pythonhosted.org/packages/9e/2d/7c251e34207f6c51000312fc8839111ac45cfe02023f90b44e7f1051dd8e/mcp_types-${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/mcp_types-${PV}"
 
 LICENSE="MIT"

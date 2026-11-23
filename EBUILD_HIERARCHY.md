@@ -45,7 +45,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/sam2` — 1.1.0
 - `dev-python/tinytag` — 2.3.2
 - `dev-python/torchcodec` — 0.16.0
-- `dev-python/ultralytics` — 8.4.155
+- `dev-python/ultralytics` — 8.4.216
 - `dev-python/wassima` — 2.1.5
 - `dev-python/word2vec` — 0.11.1
 - `dev-util/breakpad` — 2024.02.16
@@ -126,7 +126,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/anthropic` — 1.6.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
 - `dev-python/cobble` — 0.1.4 → consumed by: `dev-python/mammoth`
-- `dev-python/ctranslate2` — 4.7.2 → consumed by: `dev-python/faster-whisper`
+- `dev-python/ctranslate2` — 4.9.1 → consumed by: `dev-python/faster-whisper`
 - `dev-python/curl-cffi` — 0.17.0 → consumed by: `net-misc/searxng`
 - `dev-python/dataproperty` — 1.1.1 → consumed by: `dev-python/pytablewriter`, `dev-python/tabledata`
 - `dev-python/durationpy` — 0.11 → consumed by: `dev-python/kubernetes`
@@ -141,16 +141,16 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/inputs` — 0.5 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/iopath` — 0.1.10 → consumed by: `dev-python/sam2`
 - `dev-python/jpype` — 1.5.2 → consumed by: `dev-python/pyghidra`, `dev-util/ghidra`
-- `dev-python/kubernetes` — 33.1.0 → consumed by: `dev-python/chromadb`
+- `dev-python/kubernetes` — 37.0.3 → consumed by: `dev-python/chromadb`
 - `dev-python/limits` — 5.8.0 → consumed by: `dev-python/flask-limiter`
 - `dev-python/llama-index-instrumentation` — 0.6.0 → consumed by: `dev-python/llama-index-workflows`
 - `dev-python/lm-eval` — 0.4.13 → consumed by: `sci-ml/heretic-llm`
-- `dev-python/magika` — 0.6.1 → consumed by: `dev-python/markitdown`
+- `dev-python/magika` — 1.0.3 → consumed by: `dev-python/markitdown`
 - `dev-python/mammoth` — 1.13.0 → consumed by: `dev-python/markitdown`
 - `dev-python/markdownify` — 1.2.4 → consumed by: `dev-python/markitdown`
 - `dev-python/mbstrdecoder` — 1.1.5 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/typepy`
-- `dev-python/mcp` — 1.30.0, 2.2.0 → consumed by: `app-misc/calibre-full-mcp`, `app-misc/hermes-agent`, `dev-python/anthropic`, `dev-python/ghidra-mcp-bridge`
-- `dev-python/mcp-types` — 2.2.0 → consumed by: `dev-python/mcp`
+- `dev-python/mcp` — 1.30.0, 2.3.0 → consumed by: `app-misc/calibre-full-mcp`, `app-misc/hermes-agent`, `dev-python/anthropic`, `dev-python/ghidra-mcp-bridge`
+- `dev-python/mcp-types` — 2.3.0 → consumed by: `dev-python/mcp`
 - `dev-python/mdutils` — 1.6.0 → consumed by: `dev-python/ghidriff`
 - `dev-python/mmh3` — 5.3.0 → consumed by: `dev-python/chromadb`
 - `dev-python/nltk` — 3.10.4 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/rouge-score`
@@ -174,7 +174,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/tabledata` — 1.3.5 → consumed by: `dev-python/pytablewriter`
 - `dev-python/tree-sitter-language-pack` — 1.8.1 → consumed by: `dev-python/grep-ast`
 - `dev-python/typepy` — 2.0.0 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/tabledata`
-- `dev-python/ultralytics-thop` — 2.1.6 → consumed by: `dev-python/ultralytics`
+- `dev-python/ultralytics-thop` — 2.2.5 → consumed by: `dev-python/ultralytics`
 - `dev-python/whitenoise` — 6.12.0 → consumed by: `net-misc/searxng`
 - `dev-python/word2number` — 1.1 → consumed by: `dev-python/lm-eval`
 - `dev-util/ghidra` — 12.1.4 → consumed by: `dev-python/il2cpp-ghidrah`, `dev-python/pyghidra`, `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-firejail`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-retro-machines`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/recoverjumptable`
@@ -192,13 +192,13 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-video/davinci-resolve` — 21.1.1 → consumed by: `media-video/davinci-resolve-firejail`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.3.1 → consumed by: `dev-python/curl-cffi`
-- `sci-ml/bitsandbytes` — 0.49.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
+- `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`
 - `sci-ml/hf-transfer` — 0.1.9 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/kernels` — 0.14.1 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/kernels-data` — 0.15.2 → consumed by: `sci-ml/kernels`
-- `sci-ml/onnxruntime` — 1.30.0 → consumed by: `dev-python/chromadb`, `dev-python/faster-whisper`, `dev-python/magika`
-- `sci-ml/peft` — 0.19.1 → consumed by: `sci-ml/heretic-llm`
+- `sci-ml/onnxruntime` — 1.32.0 → consumed by: `dev-python/chromadb`, `dev-python/faster-whisper`, `dev-python/magika`
+- `sci-ml/peft` — 0.22.0 → consumed by: `sci-ml/heretic-llm`
 - `sys-libs/libsystemd` — 260.1 → consumed by: `app-misc/tmog-bin`
 
 ## Local dependency chains by master

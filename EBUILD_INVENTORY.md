@@ -123,7 +123,7 @@
 | banks | 2.5.1 | `dev-python/griffe` |
 | chromadb | 1.5.9 | `dev-python/importlib-resources`, `dev-python/kubernetes`, `dev-python/mmh3`, `dev-python/pybase64`, `dev-python/pypika`, `sci-ml/onnxruntime` |
 | cobble | 0.1.4 | — |
-| ctranslate2 | 4.7.2 | — |
+| ctranslate2 | 4.9.1 | — |
 | curl-cffi | 0.17.0 | `net-misc/curl-impersonate` |
 | dataclasses-json | 0.6.7 | — |
 | dataproperty | 1.1.1 | `dev-python/mbstrdecoder`, `dev-python/typepy` |
@@ -147,19 +147,19 @@
 | iopath | 0.1.10 | — |
 | jpype | 1.5.2 | — |
 | json-logic | 0.7.0_alpha0 | — |
-| kubernetes | 33.1.0 | `dev-python/durationpy` |
+| kubernetes | 37.0.3 | `dev-python/durationpy` |
 | libvalkey | 4.2.1 | `dev-libs/libvalkey` |
 | limits | 5.8.0 | — |
 | llama-index-instrumentation | 0.6.0 | — |
 | llama-index-workflows | 2.26.1 | `dev-python/llama-index-instrumentation` |
 | lm-eval | 0.4.13 | `dev-python/pytablewriter`, `dev-python/rouge-score`, `dev-python/sacrebleu`, `dev-python/word2number`, `sci-ml/evaluate` |
-| magika | 0.6.1 | `sci-ml/onnxruntime` |
+| magika | 1.0.3 | `sci-ml/onnxruntime` |
 | mammoth | 1.13.0 | `dev-python/cobble` |
 | markdownify | 1.2.4 | — |
 | markitdown | 0.1.9 | `dev-python/magika`, `dev-python/mammoth`, `dev-python/markdownify`, `dev-python/python-pptx` |
 | mbstrdecoder | 1.1.5 | — |
-| mcp | 1.30.0, 2.2.0 | `dev-python/mcp-types` |
-| mcp-types | 2.2.0 | — |
+| mcp | 1.30.0, 2.3.0 | `dev-python/mcp-types` |
+| mcp-types | 2.3.0 | — |
 | mdutils | 1.6.0 | — |
 | mmh3 | 5.3.0 | — |
 | mslex | 1.3.0 | — |
@@ -192,8 +192,8 @@
 | torchcodec | 0.16.0 | — |
 | tree-sitter-language-pack | 1.8.1 | — |
 | typepy | 2.0.0 | `dev-python/mbstrdecoder` |
-| ultralytics | 8.4.155 | `dev-python/nvidia-ml-py`, `dev-python/ultralytics-thop` |
-| ultralytics-thop | 2.1.6 | — |
+| ultralytics | 8.4.216 | `dev-python/nvidia-ml-py`, `dev-python/ultralytics-thop` |
+| ultralytics-thop | 2.2.5 | — |
 | wassima | 2.1.5 | — |
 | whitenoise | 6.12.0 | — |
 | word2number | 1.1 | — |
@@ -336,7 +336,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| bitsandbytes | 0.49.2 | — |
+| bitsandbytes | 0.50.2 | — |
 | evaluate | 0.4.6-r1 | — |
 | heretic-llm | 1.4.0 | `dev-python/geom-median`, `dev-python/lm-eval`, `dev-python/optuna`, `dev-python/pacmap`, `sci-ml/bitsandbytes`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `sci-ml/peft` |
 | hf-transfer | 0.1.9 | — |
@@ -344,8 +344,8 @@
 | kernels-data | 0.15.2 | — |
 | ml-fastframes | 20261118 | `dev-python/einops` |
 | netron | 9.3.7 | — |
-| onnxruntime | 1.30.0 | — |
-| peft | 0.19.1 | `sci-ml/bitsandbytes` |
+| onnxruntime | 1.32.0 | — |
+| peft | 0.22.0 | `sci-ml/bitsandbytes` |
 
 ### sys-libs (1 ebuilds)
 
