@@ -9,11 +9,8 @@ PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1 pypi
 
-# See https://github.com/openai/openai-python/blob/main/.stats.yml
-API_SPEC_BASE="https://storage.googleapis.com/stainless-sdk-openapi-specs"
-API_SPEC="openai-openapi-spec-v2.3.0.yml"
 MY_PN="openai-python"
-STDY_PV=0.19.7
+STDY_PV=0.22.2
 DESCRIPTION="The official Python library for the openai API"
 HOMEPAGE="
 	https://github.com/openai/openai-python
@@ -24,9 +21,6 @@ SRC_URI="
 		-> ${MY_PN}-${PV}.gh.tar.gz
 
 	test? (
-		${API_SPEC_BASE}/openai%2Fopenai-00994178cc8e20d71754b00c54b0e4f5b4128e1c1cce765e9b7d696bd8c80d33.yml
-			-> ${API_SPEC}
-
 		https://registry.npmjs.org/@stdy/cli/-/cli-${STDY_PV}.tgz
 			-> npm-@stdy-cli-cli-${STDY_PV}.tgz
 
@@ -50,7 +44,7 @@ IUSE="datalib"
 
 RDEPEND="
 	>=dev-python/anyio-4.10.0[${PYTHON_USEDEP}]
-	>=dev-python/httpx2-2.7.0[${PYTHON_USEDEP}]
+	>=dev-python/httpx2-2.12.0[${PYTHON_USEDEP}]
 	>=dev-python/jiter-0.16.0[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-1.10.13[${PYTHON_USEDEP}]
 	dev-python/sniffio[${PYTHON_USEDEP}]
@@ -98,9 +92,9 @@ src_test() {
 	local mock_dir="${WORKDIR}/mock-server"
 	mkdir -p "${mock_dir}" || die
 
-	cp "${FILESDIR}/${PN}-2.38.0-mock-server-package.json" \
+	cp "${FILESDIR}/${PN}-3.57.0-mock-server-package.json" \
 		"${mock_dir}/package.json" || die
-	cp "${FILESDIR}/${PN}-2.38.0-mock-server-package-lock.json" \
+	cp "${FILESDIR}/${PN}-3.57.0-mock-server-package-lock.json" \
 		"${mock_dir}/package-lock.json" || die
 
 	local mock_dir="${WORKDIR}/mock-server"
@@ -118,7 +112,7 @@ src_test() {
 		--validator-query-array-format=brackets \
 		--validator-form-object-format=brackets \
 		--validator-query-object-format=brackets \
-		"${DISTDIR}/${API_SPEC}" &> .stdy.log &
+		"${S}/api_reference/openapi.transformed.yml" &> .stdy.log &
 	local mock_pid=$!
 
 	is_mock_running() {
