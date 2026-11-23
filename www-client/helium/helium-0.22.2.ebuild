@@ -5,9 +5,9 @@ EAPI=8
 
 # Helium pins one Chromium milestone per release; the version pair below is
 # fixed by upstream's helium-chromium submodule pointer and must not drift.
-CHROMIUM_PV="157.0.8103.38"
-HELIUM_COMMIT="42da6c50c04f3b411879d5bdb1304f4d78ea9c81"
-HELIUM_LINUX_COMMIT="4da5fdc8f90175592f62b6a3f62e90a65e171789"
+CHROMIUM_PV="158.0.8127.36"
+HELIUM_COMMIT="f32f2c066787492b9ba112dc1be1ad230b53658a"
+HELIUM_LINUX_COMMIT="d77f716db31b6009e88c75ce94d5a2bf21794286"
 
 PYTHON_COMPAT=( python3_{12..15} )
 
@@ -29,7 +29,7 @@ SRC_URI="
 		-> helium-linux-${HELIUM_LINUX_COMMIT}.tar.gz
 	https://github.com/imputnet/helium-nonfree-assets/releases/download/202609082320/nonfree-search-engines-data-202609082320.tar.gz
 	https://github.com/imputnet/helium-onboarding/releases/download/202610161403/helium-onboarding-202610161403.tar.gz
-	https://github.com/imputnet/uBlock/releases/download/1.75.4/uBlock0_1.75.4.chromium.zip
+	https://github.com/imputnet/uBlock/releases/download/1.76.4/uBlock0_1.76.4.chromium.zip
 "
 S="${WORKDIR}/chromium-${CHROMIUM_PV}"
 
@@ -157,7 +157,7 @@ src_unpack() {
 		-C "${search_engines_dir}" || die
 	tar -xzf "${DISTDIR}/helium-onboarding-202610161403.tar.gz" \
 		-C "${S}/components/helium_onboarding" || die
-	unzip -q "${DISTDIR}/uBlock0_1.75.4.chromium.zip" -d "${WORKDIR}/ublock" || die
+	unzip -q "${DISTDIR}/uBlock0_1.76.4.chromium.zip" -d "${WORKDIR}/ublock" || die
 	cp -a "${WORKDIR}/ublock/uBlock0.chromium/." "${S}/third_party/ublock/" || die
 }
 
