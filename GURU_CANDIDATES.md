@@ -7,14 +7,12 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | Package | Category | Description | Why it fits |
 |---|---|---|---|
 | `media-video/mp4analyser` | `media-video` | TkInter MP4/MOV box structure viewer | Unique tool, no equivalent in main tree |
-| `dev-embedded/cc65` | `dev-embedded` | 6502 C cross-compiler | Mature, widely used in retro dev |
 | `dev-util/kickassembler` | `dev-util` | C64/6502 assembler | Mature retro dev tool |
 | `dev-util/relaunch64` | `dev-util` | C64 IDE with debugger | Mature retro dev tool |
 | `games-emulation/retrodebugger` | `games-emulation` | 8-bit debugger (C64/VIC20) | Unique, no equivalent in tree |
 | `dev-python/nltk` | `dev-python` | Natural Language Toolkit | Major NLP library, surprisingly absent from main tree |
 | `media-gfx/mandel` | `media-gfx` | Fractal image generator | Unique visual tool |
 | `media-libs/lunasvg` | `media-libs` | SVG rendering library | Mature, actively maintained |
-| `net-libs/usockets` | `net-libs` | Networking library (C) | Mature, dependency for several projects |
 
 ## Ready after minor polish
 
@@ -43,8 +41,6 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 |---|---|---|---|
 | `app-misc/hermes-agent` | `app-misc` | Self-improving AI agent | 1. `daytona-sdk`, `matrix-nio`, `modal`, `edge-tts` need ebuilds or USE flags removed<br>2. Remove `pip install` fallbacks from `pkg_postinst`<br>3. Simplify IUSE to tree-available deps only |
 | `dev-python/valkey` | `dev-python` | Valkey Python client | Needs `dev-libs/libvalkey` submitted first |
-| `acct-group/searxng` | `acct-group` | Group for SearXNG | Pair with `acct-user/searxng`; only useful if SearXNG itself is submitted |
-| `acct-user/searxng` | `acct-user` | User for SearXNG | Pair with `acct-group/searxng`; only useful if SearXNG itself is submitted |
 | `dev-libs/libvalkey` | `dev-libs` | Valkey C client library | No blockers, but should be submitted as a pair with `dev-python/valkey` |
 | `dev-python/sentence-transformers` | `dev-python` | Sentence embeddings library | Heavy ML dep stack; verify all are in tree |
 | `media-libs/openusd` | `media-libs` | Pixar Universal Scene Description | Complex build system; verify all deps in tree |
@@ -129,4 +125,4 @@ Before filing a bug at https://bugs.gentoo.org/:
 
 ---
 
-*Last updated: 2026-10-10*
+*Last updated: 2026-11-23*
