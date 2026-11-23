@@ -50,13 +50,13 @@ EPYTEST_DESELECT=(
 distutils_enable_tests pytest
 
 src_prepare() {
-	# Use the lowercase entry point name provided by upstream setup.cfg,
+	# Use the lowercase gui-scripts entry point name from pyproject.toml,
 	# but make the .desktop launcher match it.
 	sed -i "/^Exec=/s/net.davidotek.pupgui2/${PN,,}/" \
 		share/applications/net.davidotek.pupgui2.desktop || die
 
 	# PySide6-Essentials is provided by dev-python/pyside.
-	sed -e '/PySide6-Essentials/d' -i setup.cfg || die
+	sed -i -e '/^[[:space:]]*"PySide6-Essentials/d' pyproject.toml || die
 
 	# pytest-responses is not packaged.
 	sed -i -e "/^import pytest_responses/d" tests/test_util.py || die
