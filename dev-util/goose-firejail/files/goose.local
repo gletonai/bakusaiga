@@ -1,0 +1,32 @@
+# Persistent local customizations for goose.profile
+
+# Nothing under $HOME can be executed inside the jail: disable-exec.inc sets
+# "noexec ${HOME}". MCP extension servers and helper tools therefore have to
+# be installed system-wide - a system npm/pip package, or a binary in /usr -
+# rather than "npm install" / "uv tool install" into the home.
+
+# dbus-user and dbus-system are set to none in goose.profile, so the secret
+# service is unreachable and the keyring USE flag cannot store credentials.
+# Keep provider keys in ~/.config/goose/secrets.yaml instead of listing them
+# here; this file is world-readable.
+# env OPENAI_API_KEY=...
+# env ANTHROPIC_API_KEY=...
+
+# OpenTelemetry (opentelemetry USE flag) exports over loopback, which the
+# netfilter allows: OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
+
+# Portage read-only access so the agent can read ebuilds and metadata
+noblacklist /var/db/repos
+noblacklist /etc/portage
+noblacklist /var/cache/distfiles
+noblacklist /var/cache/binpkgs
+
+read-only /var/db/repos
+read-only /etc/portage
+read-only /var/cache/distfiles
+read-only /var/cache/binpkgs
+
+# .ssh is blacklisted by default in goose.profile. Uncomment when using SSH
+# git remotes from inside the sandbox.
+# noblacklist ${HOME}/.ssh
+# read-only ${HOME}/.ssh

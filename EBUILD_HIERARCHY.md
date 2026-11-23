@@ -20,6 +20,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/ani-cli` — ani-cli-4.15, ani-cli-5.1
 - `app-misc/calibre-full-mcp` — calibre-full-mcp-9999
 - `app-misc/crush` — crush-0.102.0
+- `app-misc/crush-firejail` — crush-firejail-1
 - `app-misc/hermes-agent-firejail` — hermes-agent-firejail-1-r1
 - `app-misc/openclaw` — openclaw-2026.9.4
 - `app-misc/tealdeer` — tealdeer-1.8.1
@@ -82,6 +83,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/recoverjumptable` — recoverjumptable-0_p20260716
 - `dev-util/ghidra-retro-machines` — ghidra-retro-machines-0_p20261010
 - `dev-util/goose` — goose-1.60.2
+- `dev-util/goose-firejail` — goose-firejail-1
 - `dev-util/kernelshark` — kernelshark-2.4.0-r1
 - `dev-util/kickassembler` — kickassembler-5.25
 - `dev-util/relaunch64` — relaunch64-3.3.7

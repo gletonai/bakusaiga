@@ -1,0 +1,27 @@
+# Persistent local customizations for crush.profile
+
+# Nothing under $HOME can be executed inside the jail: disable-exec.inc sets
+# "noexec ${HOME}". Language servers and MCP servers therefore have to be
+# installed system-wide - dev-go/gopls, an npm global install under
+# /usr/lib/node_modules, or a Python install owned by the system - rather
+# than "go install" / "npm install" / "uv tool install" into the home.
+
+# Portage read-only access so the agent can read ebuilds and metadata
+noblacklist /var/db/repos
+noblacklist /etc/portage
+noblacklist /var/cache/distfiles
+noblacklist /var/cache/binpkgs
+
+read-only /var/db/repos
+read-only /etc/portage
+read-only /var/cache/distfiles
+read-only /var/cache/binpkgs
+
+# .ssh is blacklisted by default in crush.profile. Uncomment when using SSH
+# git remotes from inside the sandbox.
+# noblacklist ${HOME}/.ssh
+# read-only ${HOME}/.ssh
+
+# Clipboard: disable-x11.inc blocks the X server, so copy/paste needs
+# wl-copy/wl-paste (Wayland) or the terminal's own selection. Do not enable
+# X11 here just for the clipboard.
