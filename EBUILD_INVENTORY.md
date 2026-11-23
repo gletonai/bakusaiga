@@ -316,9 +316,9 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| curl-impersonate | 2.3.1 | — |
+| curl-impersonate | 2.3.2 | — |
 | ntfy | 2.24.0 | `acct-group/ntfy`, `acct-user/ntfy` |
-| searxng | 0_p20261102, 9999 | `dev-python/curl-cffi`, `dev-python/flask-limiter`, `dev-python/whitenoise` |
+| searxng | 0_p20261123, 9999 | `dev-python/curl-cffi`, `dev-python/flask-limiter`, `dev-python/whitenoise` |
 
 ### net-wireless (1 ebuilds)
 

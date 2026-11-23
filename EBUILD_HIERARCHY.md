@@ -93,7 +93,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-video/djv` — 3.7.5-r1
 - `media-video/mp4analyser` — 1.1
 - `net-misc/ntfy` — 2.24.0
-- `net-misc/searxng` — 0_p20261102, 9999
+- `net-misc/searxng` — 0_p20261123, 9999
 - `net-wireless/hcxtools` — 8.0.0
 - `sci-astronomy/swarp` — 2.41.5
 - `sci-ml/heretic-llm` — 1.4.0
@@ -191,7 +191,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/vulkan-loader` — 1.4.357.0, 1.4.363.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`
 - `media-video/davinci-resolve` — 21.1.1 → consumed by: `media-video/davinci-resolve-firejail`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
-- `net-misc/curl-impersonate` — 2.3.1 → consumed by: `dev-python/curl-cffi`
+- `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`
 - `sci-ml/hf-transfer` — 0.1.9 → consumed by: `sci-ml/heretic-llm`

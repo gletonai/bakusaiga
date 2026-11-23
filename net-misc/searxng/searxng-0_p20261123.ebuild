@@ -13,7 +13,7 @@ DESCRIPTION="Privacy-respecting metasearch engine"
 HOMEPAGE="https://docs.searxng.org/ https://github.com/searxng/searxng"
 
 MY_PN="searxng"
-MY_PV="cccbc9e158b0ac3bb2158e9841a647a5bec57b57"
+MY_PV="a7163d091037cae586c444b05f22ecca162bb492"
 SRC_URI="https://github.com/searxng/searxng/archive/${MY_PV}.tar.gz -> ${MY_PN}-${MY_PV}.gh.tar.gz"
 S="${WORKDIR}/searxng-${MY_PV}"
 
