@@ -1,9 +1,0 @@
-DEFINED_PHASES=compile install postinst
-DESCRIPTION=Firejail sandbox profile for Hermes Agent
-EAPI=8
-HOMEPAGE=https://hermes-agent.nousresearch.com/ https://github.com/NousResearch/hermes-agent
-KEYWORDS=~amd64 ~arm64
-LICENSE=GPL-2
-RDEPEND=sys-apps/firejail app-misc/hermes-agent
-SLOT=0
-_md5_=1e3f7fdfe72656645fc15d9fd9bc8e9e

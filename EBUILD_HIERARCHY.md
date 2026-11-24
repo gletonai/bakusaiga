@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **145**
-- Masters: **74**
-- Dependencies: **71**
+- Total distinct packages: **137**
+- Masters: **75**
+- Dependencies: **62**
 
 ## Masters (no other overlay package depends on them)
 
@@ -18,8 +18,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/ani-cli` — 5.1
 - `app-misc/calibre-full-mcp` — 9999
 - `app-misc/crush-firejail` — 1
-- `app-misc/hermes-agent-firejail` — 1-r1
 - `app-misc/tmog-bin` — 1.1.1
+- `dev-python/ctranslate2` — 4.9.1
 - `dev-python/geom-median` — 0.1.0
 - `dev-python/ghidra-mcp-bridge` — 6.0.0
 - `dev-python/ghidrecomp` — 0.5.9
@@ -80,6 +80,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/hf-transfer` — 0.1.9
 - `sci-ml/ml-fastframes` — 20261118
 - `sci-ml/netron` — 9.3.7
+- `sci-ml/onnxruntime` — 1.32.0
 - `sys-process/gputaskman` — 0.4.5
 - `www-client/chromium-firejail` — 2
 - `www-client/firefox-firejail` — 2
@@ -92,7 +93,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-user/calibre` — 0 → consumed by: `app-misc/calibre-full-mcp`
 - `acct-user/openlinkhub` — 0 → consumed by: `app-misc/OpenLinkHub`
 - `app-misc/crush` — 0.102.0 → consumed by: `app-misc/crush-firejail`
-- `app-misc/hermes-agent` — 2026.11.19-r1 → consumed by: `app-misc/hermes-agent-firejail`
 - `dev-cpp/subprocess-h` — 0.0_p20260814 → consumed by: `media-libs/tlrender`
 - `dev-java/appframework` — 1.0.3 → consumed by: `dev-util/relaunch64`
 - `dev-java/flatlaf` — 3.5.4 → consumed by: `dev-util/ghidra`
@@ -100,14 +100,10 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-java/jython` — 2.7.4 → consumed by: `dev-util/ghidra`
 - `dev-java/swing-worker` — 1.1 → consumed by: `dev-java/appframework`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
-- `dev-python/anthropic` — 2.12.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
-- `dev-python/ctranslate2` — 4.9.1 → consumed by: `dev-python/faster-whisper`
 - `dev-python/curl-cffi` — 0.17.0 → consumed by: `net-misc/searxng`
 - `dev-python/dataproperty` — 1.1.1 → consumed by: `dev-python/pytablewriter`, `dev-python/tabledata`
 - `dev-python/einops` — 0.8.2 → consumed by: `sci-ml/ml-fastframes`
-- `dev-python/faster-whisper` — 1.2.1 → consumed by: `app-misc/hermes-agent`
-- `dev-python/fire` — 0.7.1 → consumed by: `app-misc/hermes-agent`
 - `dev-python/flask-limiter` — 4.1.1 → consumed by: `net-misc/searxng`
 - `dev-python/hydra-core` — 1.3.8 → consumed by: `dev-python/sam2`
 - `dev-python/inputs` — 0.5 → consumed by: `games-util/ProtonUp-Qt`
@@ -116,20 +112,17 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/limits` — 5.8.0 → consumed by: `dev-python/flask-limiter`
 - `dev-python/lm-eval` — 0.4.13 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/mbstrdecoder` — 1.1.5 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/typepy`
-- `dev-python/mcp` — 1.30.0, 2.3.0 → consumed by: `app-misc/calibre-full-mcp`, `app-misc/hermes-agent`, `dev-python/anthropic`, `dev-python/ghidra-mcp-bridge`
+- `dev-python/mcp` — 1.30.0, 2.3.0 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/ghidra-mcp-bridge`
 - `dev-python/mcp-types` — 2.3.0 → consumed by: `dev-python/mcp`
 - `dev-python/mdutils` — 1.6.0 → consumed by: `dev-python/ghidriff`
 - `dev-python/nltk` — 3.10.4 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/rouge-score`
 - `dev-python/nvidia-ml-py` — 13.615.71 → consumed by: `dev-python/ultralytics`, `sys-process/gputaskman`
 - `dev-python/omegaconf` — 2.3.1 → consumed by: `dev-python/hydra-core`
-- `dev-python/openai` — 3.57.0 → consumed by: `app-misc/hermes-agent`
-- `dev-python/openai-whisper` — 20250625 → consumed by: `app-misc/hermes-agent`
 - `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pyghidra` — 3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
 - `dev-python/pytablewriter` — 1.2.1 → consumed by: `dev-python/lm-eval`
 - `dev-python/rouge-score` — 0.1.2 → consumed by: `dev-python/lm-eval`
 - `dev-python/sacrebleu` — 2.6.0 → consumed by: `dev-python/lm-eval`
-- `dev-python/sounddevice` — 0.5.6 → consumed by: `app-misc/hermes-agent`
 - `dev-python/steam` — 2.0.0-r1 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/tabledata` — 1.3.5 → consumed by: `dev-python/pytablewriter`
 - `dev-python/typepy` — 2.0.0 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/tabledata`
@@ -153,9 +146,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/accelerate`
-- `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/faster-whisper`, `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
+- `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
 - `sci-ml/kernels` — 0.19.0 → consumed by: `sci-ml/heretic-llm`
-- `sci-ml/onnxruntime` — 1.32.0 → consumed by: `dev-python/faster-whisper`
 - `sci-ml/peft` — 0.22.0 → consumed by: `sci-ml/heretic-llm`
 - `sys-libs/libsystemd` — 260.1 → consumed by: `app-misc/tmog-bin`
 
@@ -185,23 +177,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 ### `app-misc/crush-firejail`
 
 - `app-misc/crush`
-
-### `app-misc/hermes-agent-firejail`
-
-- `app-misc/hermes-agent`
-  - `dev-python/anthropic`
-    - `dev-python/mcp`
-      - `dev-python/mcp-types`
-  - `dev-python/faster-whisper`
-    - `dev-python/ctranslate2`
-    - `sci-ml/huggingface_hub`
-    - `sci-ml/onnxruntime`
-  - `dev-python/fire`
-  - `dev-python/mcp`
-    - `dev-python/mcp-types`
-  - `dev-python/openai`
-  - `dev-python/openai-whisper`
-  - `dev-python/sounddevice`
 
 ### `app-misc/tmog-bin`
 

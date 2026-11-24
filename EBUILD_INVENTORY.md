@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-11-24  
-**Total ebuilds:** 148  
-**Distinct packages:** 145  
+**Total ebuilds:** 140  
+**Distinct packages:** 137  
 **Categories:** 26  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -17,10 +17,10 @@
 | acct-user | 2 | System user definitions |
 | app-accessibility | 3 | Accessibility tools |
 | app-emulation | 1 | Emulators |
-| app-misc | 8 | Miscellaneous applications |
+| app-misc | 6 | Miscellaneous applications |
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 5 | Java libraries |
-| dev-python | 48 | Python packages |
+| dev-python | 42 | Python packages |
 | dev-util | 25 | Development tools |
 | dev-vcs | 2 | Version control |
 | games-action | 6 | Action games |
@@ -72,7 +72,7 @@
 |---------|---------|-------------------------------|
 | fs-uae | 3.2.35 | — |
 
-### app-misc (8 ebuilds)
+### app-misc (6 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -81,8 +81,6 @@
 | calibre-full-mcp | 9999 | `acct-group/calibre`, `acct-user/calibre`, `dev-python/mcp`, `dev-python/nltk` |
 | crush | 0.102.0 | — |
 | crush-firejail | 1 | `app-misc/crush` |
-| hermes-agent | 2026.11.19-r1 | `dev-python/anthropic`, `dev-python/faster-whisper`, `dev-python/fire`, `dev-python/mcp`, `dev-python/openai`, `dev-python/openai-whisper`, `dev-python/sounddevice` |
-| hermes-agent-firejail | 1-r1 | `app-misc/hermes-agent` |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
 
 ### dev-cpp (1 ebuilds)
@@ -101,19 +99,16 @@
 | jython | 2.7.4 | — |
 | swing-worker | 1.1 | — |
 
-### dev-python (48 ebuilds)
+### dev-python (42 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | annoy | 1.17.3 | — |
-| anthropic | 2.12.0 | `dev-python/mcp` |
 | antlr4-python3-runtime | 4.9.3 | — |
 | ctranslate2 | 4.9.1 | — |
 | curl-cffi | 0.17.0 | `net-misc/curl-impersonate` |
 | dataproperty | 1.1.1 | `dev-python/mbstrdecoder`, `dev-python/typepy` |
 | einops | 0.8.2 | — |
-| faster-whisper | 1.2.1 | `dev-python/ctranslate2`, `sci-ml/huggingface_hub`, `sci-ml/onnxruntime` |
-| fire | 0.7.1 | — |
 | flask-limiter | 4.1.1 | `dev-python/limits` |
 | geom-median | 0.1.0 | — |
 | ghidra-mcp-bridge | 6.0.0 | `dev-python/mcp` |
@@ -134,8 +129,6 @@
 | nvidia-ml-py | 13.615.71 | — |
 | ollama | 0.6.3 | — |
 | omegaconf | 2.3.1 | `dev-python/antlr4-python3-runtime` |
-| openai | 3.57.0 | — |
-| openai-whisper | 20250625 | — |
 | optuna | 5.1.0 | — |
 | pacmap | 0.9.1 | `dev-python/annoy` |
 | pyghidra | 3.1.0 | `dev-python/jpype`, `dev-util/ghidra` |
@@ -143,7 +136,6 @@
 | rouge-score | 0.1.2 | `dev-python/nltk` |
 | sacrebleu | 2.6.0 | — |
 | sam2 | 1.1.0 | `dev-python/antlr4-python3-runtime`, `dev-python/hydra-core`, `dev-python/iopath`, `sci-ml/huggingface_hub` |
-| sounddevice | 0.5.6 | — |
 | steam | 2.0.0-r1 | — |
 | tabledata | 1.3.5 | `dev-python/dataproperty`, `dev-python/typepy` |
 | torchcodec | 0.17.0 | — |
@@ -323,20 +315,20 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 148
-- **Distinct packages**: 145
+- **Total ebuilds**: 140
+- **Distinct packages**: 137
 - **Categories**: 26
-- **Largest category**: dev-python (48 ebuilds, 32%)
-- **Masters**: 74; **internal dependencies**: 71
+- **Largest category**: dev-python (42 ebuilds, 30%)
+- **Masters**: 75; **internal dependencies**: 62
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
-  - `sci-ml/huggingface_hub` — 9 consumer(s)
-  - `dev-python/mcp` — 4 consumer(s)
+  - `sci-ml/huggingface_hub` — 8 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/mbstrdecoder` — 3 consumer(s)
   - `dev-python/typepy` — 3 consumer(s)
   - `media-libs/vulkan-loader` — 3 consumer(s)
   - `acct-group/calibre` — 2 consumer(s)
+  - `acct-group/openlinkhub` — 2 consumer(s)
 
 ---
 
@@ -351,4 +343,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-24; 148 ebuilds, 145 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-24; 140 ebuilds, 137 packages.*
