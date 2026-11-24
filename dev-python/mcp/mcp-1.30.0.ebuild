@@ -16,8 +16,8 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 # mcp is not slotted, so only one version can be installed at a time. The 1.x line is kept
-# because app-misc/calibre-full-mcp and ghidra-mcp-bridge both need <2 while
-# dev-python/anthropic and app-misc/hermes-agent are unconstrained; 1.30.0 satisfies all.
+# because app-misc/calibre-full-mcp and ghidra-mcp-bridge both need <2, and 1.30.0
+# satisfies both.
 RDEPEND="
 	>=dev-python/anyio-4.5[${PYTHON_USEDEP}]
 	>=dev-python/cryptography-42[${PYTHON_USEDEP}]

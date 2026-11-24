@@ -22,7 +22,6 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 | `dev-python/hydra-core` | `dev-python` | Structured config framework (Meta) | No blockers; just needs submission |
 | `dev-python/limits` | `dev-python` | Rate limiting library | No blockers; just needs submission |
 | `dev-python/omegaconf` | `dev-python` | YAML-based structured configs | No blockers; just needs submission |
-| `dev-python/sounddevice` | `dev-python` | PortAudio Python bindings | No blockers; just needs submission |
 | `dev-python/ultralytics` | `dev-python` | YOLO object detection framework | No blockers; just needs submission |
 | `media-video/djv` | `media-video` | Professional video review/player | Verify all runtime deps are in main tree |
 | `dev-vcs/gitte` | `dev-vcs` | GTK4/libadwaita Git client for GNOME | Verify full build on amd64 |
@@ -33,7 +32,6 @@ This document tracks packages from the bakusaiga overlay that are mature and uni
 
 | Package | Category | Description | Blockers |
 |---|---|---|---|
-| `app-misc/hermes-agent` | `app-misc` | Self-improving AI agent | 1. `daytona-sdk`, `matrix-nio`, `modal`, `edge-tts` need ebuilds or USE flags removed<br>2. Remove `pip install` fallbacks from `pkg_postinst`<br>3. Simplify IUSE to tree-available deps only |
 | `media-libs/openusd` | `media-libs` | Pixar Universal Scene Description | Complex build system; verify all deps in tree |
 | `dev-python/ghidriff`, `dev-python/ghidrecomp` | `dev-python` | Ghidra binary diffing and bulk decompilation | Both are GPL-3 and would need `pyghidra` (and `mdutils` for ghidriff) submitted with them; `pyghidra` is a duplicate of what Ghidra already bundles |
 | `dev-util/ghidra-mcp`, `dev-python/ghidra-mcp-bridge` | `dev-util` / `dev-python` | Ghidra served to MCP clients, and its Python bridge | One repository producing two artifacts; blocked on `dev-util/ghidra` like the extensions, and the bridge needs `mcp` <2 - the 1.30.0 added here, against ::guru's 1.28.1 |
@@ -50,12 +48,10 @@ These packages already exist in other overlays but might benefit from being in G
 |---|---|---|
 | `app-accessibility/whisper-cpp` | GURU | Verify if our version is newer |
 | `app-misc/ani-cli` | GURU | Verify if our version is newer |
-| `dev-python/openai` | GURU | Verify if our version is newer |
 | `dev-python/steam` | GURU | Verify if our version is newer |
 | `dev-python/jpype` | GURU | GURU carries 1.6.0; ours is the 1.5.2 that `pyghidra` pins exactly and that Ghidra ships jpype1 wheels for |
-| `dev-python/mcp` | GURU | GURU carries 1.28.1; we now also carry 1.30.0, which satisfies every consumer in the overlay - calibre-full-mcp and ghidra-mcp-bridge need <2 while anthropic and hermes-agent are unconstrained |
+| `dev-python/mcp` | GURU | GURU carries 1.28.1; we now also carry 1.30.0, which satisfies every consumer in the overlay - calibre-full-mcp and ghidra-mcp-bridge need <2, and 1.30.0 satisfies both |
 | `dev-util/rz-ghidra` | GURU | GURU carries 0.8.0, ours is 0.9.0; prefer GURU's unless the newer version is wanted |
-| `dev-python/anthropic` | ha-bleeding-edge | Consider migrating to GURU |
 | `media-gfx/rnote` | stuff | GTK4/libadwaita Rust note-taking app; verify build + deps in main tree |
 | `dev-python/whitenoise` | inode64 | Consider migrating to GURU |
 | `net-wireless/hcxtools` | pentoo | Consider migrating to GURU |
