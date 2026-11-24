@@ -14,11 +14,12 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# layer.cpp includes vk_layer_dispatch_table.h, which only the loader's headers
-# flag installs; dev-util/vulkan-headers ships vulkan.h and vk_layer.h.
+# layer.cpp includes vk_layer_dispatch_table.h, which the loader installs
+# unconditionally now (its old 'headers' USE flag is gone); dev-util/vulkan-headers
+# ships vulkan.h and vk_layer.h.
 DEPEND="
 	dev-util/vulkan-headers
-	media-libs/vulkan-loader[headers]
+	media-libs/vulkan-loader
 "
 RDEPEND="media-libs/vulkan-loader"
 BDEPEND="virtual/pkgconfig"

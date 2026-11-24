@@ -166,39 +166,25 @@ Consequences and how to work around:
 Before considering a change done, run at least:
 
 ```bash
-# For a specific ebuild
-ebuild <category>/<package>/<package>-<version>.ebuild manifest
-ebuild <category>/<package>/<package>-<version>.ebuild clean prepare
-
-# Repository-wide check (from repo root)
-repoman full
-# or
-pkgcheck scan
+python3 scripts/check-manifests.py
+python3 scripts/gen-docs.py
+pkgcheck scan -r bakusaiga
 ```
 
-If `repoman` or `pkgcheck` reports errors, fix them. Warnings may be discussed with the maintainer.
+`pkgcheck` errors must be fixed. Warnings are either fixed or listed as accepted
+findings in `README.md`.
 
 ---
 
 ## 7. Current task scratchpad
 
-Use this section to track the active task. Reset it when the task finishes or the session ends.
-
-- **Active task**: finishing the DaVinci Resolve firejail work — netfilter wiring, panel udev modes,
-  Fairlight and Welcome launchers/profiles.
-- **Files touched**: `media-video/davinci-resolve/` (ebuild, new `files/*.desktop`, Manifest),
-  `media-video/davinci-resolve-firejail/` (ebuild, six new `files/`, five edited, Manifest), both
-  `metadata/md5-cache` entries.
-- **Blockers**: the sandbox cannot install or run any of it — no `emerge`/`ebuild` (exec-blocked), and
-  this session is itself inside a firejail sandbox, so nested firejail refuses to sandbox and no
-  profile can be exercised. Every runtime claim still needs the maintainer's desktop.
-- **Next step**: maintainer runs `emerge -av media-video/davinci-resolve media-video/davinci-resolve-firejail`
-  and then the three runtime checks: `davinci-resolve` after the application-support-directories fix,
-  `blackmagicraw-player` (GL context failure), and the two new launchers.
+Keep this section empty in the public tree. In-progress state belongs in local
+session notes or the maintainer's agent memory, not in a committed file; clear
+any scratch content before a session ends.
 
 ---
 
 ## 8. How to update this file
 
 - If a convention changes, update this file so future agents inherit the new rule.
-- If a new memory from the maintainer is relevant across sessions, also add it to `.claude/projects/-home-letonga-Projects-bakusaiga/memory/` with a one-line pointer in `MEMORY.md`.
+- If a new memory from the maintainer is relevant across sessions, also add it to the local agent memory directory (outside this repository) with a one-line pointer in `MEMORY.md`.

@@ -13,7 +13,4 @@
     <remote-id type="github">openai/whisper</remote-id>
     <remote-id type="pypi">openai-whisper</remote-id>
   </upstream>
-  <use>
-    <flag name="numba">Enable faster transcription with numba (requires dev-python/numba)</flag>
-  </use>
 </pkgmetadata>

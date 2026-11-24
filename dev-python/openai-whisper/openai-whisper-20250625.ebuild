@@ -16,8 +16,8 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-IUSE="numba"
-
+# whisper/timing.py imports numba unconditionally, so it is a hard dependency;
+# only ::science ships dev-python/numba and dev-python/llvmlite.
 RDEPEND="
 	>=sci-ml/pytorch-2.0.0[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
@@ -26,7 +26,7 @@ RDEPEND="
 		>=dev-python/more-itertools-9.0.0[${PYTHON_USEDEP}]
 		>=dev-python/tiktoken-0.3.1[${PYTHON_USEDEP}]
 		>=dev-python/ffmpeg-python-0.2.0[${PYTHON_USEDEP}]
-		numba? ( dev-python/numba[${PYTHON_USEDEP}] )
+		dev-python/numba[${PYTHON_USEDEP}]
 	')
 	>=media-video/ffmpeg-4.4
 "

@@ -1,24 +1,89 @@
-# README #
+# bakusaiga
 
-This is the bakusaiga gentoo overlay.
+A personal Gentoo overlay: bugfixes, newer versions of packages already in
+::gentoo/::guru, and ebuilds for software that is not packaged elsewhere.
+It is marked experimental and unofficial, its masters are `gentoo` and `guru`,
+and it was made public ahead of submitting selected packages to GURU.
 
-### How do I get set up? ###
+## Installation
 
-Paste the following into /etc/layman/overlays/bakusaiga.xml:
-
+```sh
+eselect repository add bakusaiga git https://github.com/gletonai/bakusaiga.git
+emerge --sync bakusaiga
 ```
-#!xml
 
-<?xml version="1.0" ?>
-<repositories version="1.0">
-        <repo priority="50" quality="experimental" status="unofficial">
-                <name>bakusaiga</name>
-                <description>Letonga"s bugfixes and unofficial ebuilds</description>
-                <homepage>https://github.com/gletonai/bakusaiga</homepage>
-                <owner>
-                        <email>gletonai@gmail.com</email>
-                </owner>
-                <source type="git">ssh://git@github.com/gletonai/bakusaiga.git</source>
-        </repo>
-</repositories>
+The SSH URL (`ssh://git@github.com/gletonai/bakusaiga.git`) works the same way
+in `repos.conf`. Packages are `~amd64`; accept keywords per package, or with
+`*/*::bakusaiga` if you want the whole overlay.
+
+Same-version copies of packages from ::gentoo or ::guru are deliberate: they
+carry local fixes or newer dependency sets and are configured to take precedence
+over the master repositories' copies.
+
+## Layout
+
+- `category/package/` — ebuilds, Manifests and per-package metadata
+- `eclass/` — `gradle.eclass` (offline Maven artefacts for Ghidra) and
+  `ghidra-extension.eclass`
+- `licenses/` — licences that ::gentoo does not carry
+- `metadata/md5-cache/` — committed, so pkgcheck and `emerge` see the same data
+- `scripts/` — `gen-docs.py`, `check-manifests.py`, `gradle-deps.py`
+- `CLAUDE.md`, `TASK.md` — the maintainer's agent-assisted workflow notes
+
+## Policy
+
+- Ebuilds follow Gentoo devmanual conventions; changes are made as valid ebuilds
+  in one commit, never as knowingly broken intermediate states.
+- Packages are vendored from other overlays where possible; hand-written ebuilds
+  are used only when no other source exists.
+- Patches live in `files/`; patched upstream trees are not committed. Existing
+  patch files are rebased and reused rather than renamed per version.
+- Live (`9999`) ebuilds are unkeyworded; accept them explicitly if wanted.
+- Maturing packages are proposed to GURU on a case-by-case basis.
+- No host-specific configuration, paths or credentials are committed.
+
+## Checks
+
+```sh
+python3 scripts/check-manifests.py    # Manifests vs. the files in the tree
+python3 scripts/gen-docs.py           # regenerate EBUILD_INVENTORY.md / EBUILD_HIERARCHY.md
+pkgcheck scan -r bakusaiga            # full QA scan
 ```
+
+## Accepted pkgcheck findings
+
+These are known and intentional; everything else should be treated as a bug.
+
+- `NonsolvableDepsInDev` / `NonsolvableDepsInStable` — profile-specific
+  solvability on arm64, x32 and musl profiles. The overlay targets amd64, and
+  some dependencies are not keyworded for those profiles.
+- `PythonCompatUpdate` suggesting `python3_15` — `PYTHON_COMPAT` mirrors what
+  each packaged upstream release declares; targets are added when upstream
+  supports them, not in advance.
+- `DeprecatedDep dev-python/httpx` — ::gentoo deprecates httpx in favour of
+  httpx2, but `huggingface_hub-1.33.0` and `dev-python/mcp-1.30.0` are the
+  httpx-generation releases and pin its API.
+- `DeprecatedEclassVariable` `EGO_SUM` / `DeprecatedEclassFunction`
+  `go-module_set_globals` in the Go packages (`app-misc/crush`,
+  `app-misc/OpenLinkHub`) — the eclass has no replacement yet; migrating would
+  need a hosted module tarball the overlay has nowhere to put.
+- `RedundantVersion dev-python/mcp-1.30.0` — the check is keyword-only and does
+  not consider reverse dependencies; `app-misc/calibre-full-mcp` and
+  `dev-python/ghidra-mcp-bridge` require `<dev-python/mcp-2`, so both versions
+  are needed.
+- `NonexistentDeps dev-python/numba` for `dev-python/openai-whisper` — numba
+  and llvmlite are provided by ::science, which this host configures but which
+  is not a master of this overlay. Configure ::science, or the dependency will
+  not resolve.
+- `EPYTestPluginsSuggestion` and `PotentialStable` — suggestions, not defects.
+
+## Licence and attribution
+
+The ebuilds are distributed under the GNU GPL v2, like ::gentoo. Ebuilds copied
+from other overlays keep their original copyright headers (usually Gentoo
+Authors); packaged software keeps its own licence, and `licenses/` supplies the
+licences ::gentoo does not carry.
+
+## Maintainer
+
+Letonai Gáspár <gletonai@gmail.com> (@gletonai)

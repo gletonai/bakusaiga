@@ -40,7 +40,7 @@ BDEPEND="
 	)
 "
 
-EPYTEST_PLUGINS=( pyfakefs pytest-mock pytest-responses )
+EPYTEST_PLUGINS=( pyfakefs pytest-mock )
 EPYTEST_DESELECT=(
 	# pytest-responses is not packaged
 	tests/test_util.py::test_is_online
