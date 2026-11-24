@@ -471,7 +471,7 @@ CRATES="
 "
 
 declare -A GIT_CRATES=(
-	[hf-hub]='https://github.com/huggingface/hf-hub;fda205e21db9be05bc0de80c73f82eca75d620a2'
+	[hf-hub]='https://github.com/huggingface/hf-hub;fda205e21db9be05bc0de80c73f82eca75d620a2;hf-hub-%commit%/hf-hub'
 )
 
 inherit cargo distutils-r1 pypi
