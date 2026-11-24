@@ -80,7 +80,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sys-process/gputaskman` — 0.4.5
 - `www-client/chromium-firejail` — 2
 - `www-client/firefox-firejail` — 2
-- `www-client/helium` — 0.22.2
+- `www-client/helium` — 0.22.4
 
 ## Dependencies (consumed by other overlay packages)
 
