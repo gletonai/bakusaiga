@@ -177,6 +177,17 @@ src_prepare() {
 	"${EPYTHON}" "${HELIUM_SRC}/utils/patches.py" apply \
 		"${S}" "${HELIUM_SRC}/patches" "${HELIUM_LINUX_SRC}/patches" || die
 
+	# A top-level `utils` package in site-packages (app-misc/hermes-agent
+	# installs one) shadows spirv-tools' own `utils` namespace package:
+	# ggt.py appends its repo root to sys.path, which loses to site-packages.
+	# Search the repo root first so the codegen action finds its table modules.
+	sed -i \
+		-e 's|sys\.path\.append(os\.path\.dirname|sys.path.insert(0, os.path.dirname|' \
+		"${S}/third_party/spirv-tools/src/utils/ggt.py" || die
+	grep -q 'sys.path.insert(0, os.path.dirname' \
+		"${S}/third_party/spirv-tools/src/utils/ggt.py" \
+		|| die "Failed to fix the spirv-tools ggt.py import path"
+
 	einfo "Applying domain substitution"
 	"${EPYTHON}" "${HELIUM_SRC}/utils/domain_substitution.py" apply \
 		-r "${HELIUM_SRC}/domain_regex.list" \
