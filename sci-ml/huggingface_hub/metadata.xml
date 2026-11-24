@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gaspar</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">huggingface/huggingface_hub</remote-id>
+		<remote-id type="pypi">huggingface_hub</remote-id>
+	</upstream>
+	<use>
+		<flag name="torch">Install safetensors and pytorch for framework integration</flag>
+	</use>
+</pkgmetadata>
