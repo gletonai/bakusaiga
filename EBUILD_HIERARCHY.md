@@ -92,7 +92,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-user/calibre` — 0 → consumed by: `app-misc/calibre-full-mcp`
 - `acct-user/openlinkhub` — 0 → consumed by: `app-misc/OpenLinkHub`
 - `app-misc/crush` — 0.102.0 → consumed by: `app-misc/crush-firejail`
-- `app-misc/hermes-agent` — 2026.11.19 → consumed by: `app-misc/hermes-agent-firejail`
+- `app-misc/hermes-agent` — 2026.11.19-r1 → consumed by: `app-misc/hermes-agent-firejail`
 - `dev-cpp/subprocess-h` — 0.0_p20260814 → consumed by: `media-libs/tlrender`
 - `dev-java/appframework` — 1.0.3 → consumed by: `dev-util/relaunch64`
 - `dev-java/flatlaf` — 3.5.4 → consumed by: `dev-util/ghidra`

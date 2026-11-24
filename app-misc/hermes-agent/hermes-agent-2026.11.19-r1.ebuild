@@ -94,7 +94,8 @@ distutils_enable_tests pytest
 DOCS=( README.md )
 
 PATCHES=(
-	"${FILESDIR}/${P}-openrc-no-systemd.patch"
+	"${FILESDIR}/hermes-agent-2026.11.19-openrc-no-systemd.patch"
+	"${FILESDIR}/hermes-agent-2026.11.19-utils-namespace.patch"
 )
 
 src_compile() {

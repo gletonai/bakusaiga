@@ -81,7 +81,7 @@
 | calibre-full-mcp | 9999 | `acct-group/calibre`, `acct-user/calibre`, `dev-python/mcp`, `dev-python/nltk` |
 | crush | 0.102.0 | — |
 | crush-firejail | 1 | `app-misc/crush` |
-| hermes-agent | 2026.11.19 | `dev-python/anthropic`, `dev-python/faster-whisper`, `dev-python/fire`, `dev-python/mcp`, `dev-python/openai`, `dev-python/openai-whisper`, `dev-python/sounddevice` |
+| hermes-agent | 2026.11.19-r1 | `dev-python/anthropic`, `dev-python/faster-whisper`, `dev-python/fire`, `dev-python/mcp`, `dev-python/openai`, `dev-python/openai-whisper`, `dev-python/sounddevice` |
 | hermes-agent-firejail | 1-r1 | `app-misc/hermes-agent` |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
 

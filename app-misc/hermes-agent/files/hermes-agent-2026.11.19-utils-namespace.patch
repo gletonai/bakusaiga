@@ -1,0 +1,25 @@
+--- a/utils/__init__.py	2026-11-19 21:51:15.000000000 +0100
++++ b/utils/__init__.py	2026-11-24 20:37:35.312959350 +0100
+@@ -99,3 +99,22 @@
+     "unlink_files_older_than",
+     "warn_if_credential_file_broadly_readable",
+ ]
++
++
++# ``utils`` is a generic top-level name, and unrelated installed packages may
++# ship their own ``utils`` package (spirv-tools' build scripts do).  A regular
++# package hides every other ``utils`` directory on sys.path, so merge those
++# directories into this package's search path.  Names defined here keep
++# resolving from this package; other projects' ``utils.<module>`` imports keep
++# working instead of failing with ModuleNotFoundError.
++import os as _utils_os
++import sys as _utils_sys
++
++_utils_here = _utils_os.path.realpath(_utils_os.path.dirname(__file__))
++for _utils_entry in list(_utils_sys.path):
++    _utils_candidate = _utils_os.path.realpath(
++        _utils_os.path.join(_utils_entry or _utils_os.getcwd(), "utils")
++    )
++    if _utils_os.path.isdir(_utils_candidate) and _utils_candidate != _utils_here:
++        if _utils_candidate not in __path__:
++            __path__.append(_utils_candidate)
