@@ -67,6 +67,12 @@ These are known and intentional; everything else should be treated as a bug.
   `go-module_set_globals` in the Go packages (`app-misc/crush`,
   `app-misc/OpenLinkHub`) — the eclass has no replacement yet; migrating would
   need a hosted module tarball the overlay has nowhere to put.
+- `MissingUseDepDefault` for `media-libs/vulkan-loader[headers]` in
+  `media-libs/vkdevicechooser` — the `headers` flag exists only in this
+  overlay's `-r1` copies of vulkan-loader, which install the loader-internal
+  headers a Vulkan layer needs to build. pkgcheck also evaluates ::gentoo's
+  unrevised copies of the same package, which lack the flag; version resolution
+  picks the overlay's `-r1`.
 - `RedundantVersion dev-python/mcp-1.30.0` — the check is keyword-only and does
   not consider reverse dependencies; `app-misc/calibre-full-mcp` and
   `dev-python/ghidra-mcp-bridge` require `<dev-python/mcp-2`, so both versions

@@ -14,12 +14,12 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# layer.cpp includes vk_layer_dispatch_table.h, which the loader installs
-# unconditionally now (its old 'headers' USE flag is gone); dev-util/vulkan-headers
-# ships vulkan.h and vk_layer.h.
+# layer.cpp includes vk_layer_dispatch_table.h, which ::gentoo's vulkan-loader
+# does not install; the overlay's -r1 copies add the 'headers' flag for the
+# loader headers layers need (dev-util/vulkan-headers ships vulkan.h/vk_layer.h).
 DEPEND="
 	dev-util/vulkan-headers
-	media-libs/vulkan-loader
+	media-libs/vulkan-loader[headers]
 "
 RDEPEND="media-libs/vulkan-loader"
 BDEPEND="virtual/pkgconfig"
