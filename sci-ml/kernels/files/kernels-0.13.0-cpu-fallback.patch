@@ -1,14 +1,14 @@
---- a/src/kernels/variants.py
-+++ b/src/kernels/variants.py
-@@ -12,6 +12,7 @@
- from packaging.version import Version, parse
- 
- from kernels.backends import (
-+    CPU,
+--- a/src/kernels/_internals/variants.py	2026-11-24 08:20:58.535457365 +0100
++++ b/src/kernels/_internals/variants.py	2026-11-24 08:20:58.543892670 +0100
+@@ -15,6 +15,7 @@
+ from kernels._internals._versions import resolve_revision_or_version
+ from kernels._internals.backends import (
      CANN,
++    CPU,
      CUDA,
      XPU,
-@@ -371,7 +372,7 @@
+     Backend,
+@@ -584,7 +585,7 @@
          tvm_ffi_version = parse(tvm_ffi.__version__)
          tvm_ffi_version = Version(f"{tvm_ffi_version.major}.{tvm_ffi_version.minor}")
  
@@ -17,13 +17,13 @@
          variants=variants,
          selected_backend=selected_backend,
          cpu=cpu,
-@@ -381,6 +382,21 @@
-         tvm_ffi_version=tvm_ffi_version,
+@@ -598,6 +599,25 @@
+         has_mlx=has_mlx,
      )
  
-+# Fallback to CPU variants when the active backend (e.g. CUDA) has
-+# no matching builds in the repository.
-+    if not result and selected_backend.name != "cpu":
++    # Fallback to CPU variants when the active backend has no matching builds
++    # in the repository.
++    if not result[0] and selected_backend.name != "cpu":
 +        result = _resolve_variant_for_system(
 +            variants=variants,
 +            selected_backend=CPU(),
@@ -32,6 +32,10 @@
 +            torch_version=torch_version,
 +            torch_cxx11_abi=torch_cxx11_abi,
 +            tvm_ffi_version=tvm_ffi_version,
++            macos_version=macos_version,
++            python_version=Version(f"{sys.version_info.major}.{sys.version_info.minor}"),
++            free_threaded=_is_free_threaded_build(),
++            has_mlx=has_mlx,
 +        )
 +
 +    return result
