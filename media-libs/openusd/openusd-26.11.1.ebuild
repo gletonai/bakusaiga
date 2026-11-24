@@ -96,13 +96,6 @@ src_prepare() {
 		-e '/set(Python3_INCLUDE_DIR/d' \
 		"${S}/pxr/pxrConfig.cmake.in" || die
 
-	# pxrConfig.cmake.in pins the exact Python version used at build time.
-	# A patch-level update (e.g. 3.14.7 -> 3.14.10) is ABI compatible but
-	# then breaks every downstream cmake configure. Pin only major.minor.
-	sed -i \
-		-e 's|"@Python3_VERSION@" EXACT|"@Python3_VERSION_MAJOR@.@Python3_VERSION_MINOR@" EXACT|' \
-		"${S}/pxr/pxrConfig.cmake.in" || die
-
 	# OpenUSD hardcodes "lib" as the library install directory in its
 	# cmake macros, ignoring CMAKE_INSTALL_LIBDIR. Patch them so
 	# pxrTargets.cmake is generated with correct lib64/ paths from the

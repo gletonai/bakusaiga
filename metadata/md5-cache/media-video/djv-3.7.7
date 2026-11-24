@@ -1,16 +1,17 @@
 BDEPEND=dev-build/cmake app-alternatives/ninja >=dev-build/cmake-3.28.5
 DEFINED_PHASES=compile configure install prepare test
-DEPEND=virtual/zlib >=media-libs/feather-tk-0.17[sdl2?,sdl3?] >=media-libs/tlrender-0.25[ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,programs?]
+DEPEND=virtual/zlib >=media-libs/feather-tk-0.20[sdl2?,sdl3?] >=media-libs/tlrender-0.28[ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,programs?]
 DESCRIPTION=Open-source high bit-depth image sequence player for film, VFX and animation
 EAPI=8
 HOMEPAGE=https://github.com/grizzlypeak3d/DJV
 INHERIT=cmake desktop
+INHERITED=toolchain-funcs flag-o-matic multiprocessing ninja-utils xdg-utils cmake desktop
 IUSE=+sdl2 sdl3 ffmpeg +openexr openimageio +opencolorio openusd +programs
 KEYWORDS=~amd64
 LICENSE=BSD
-RDEPEND=virtual/zlib >=media-libs/feather-tk-0.17[sdl2?,sdl3?] >=media-libs/tlrender-0.25[ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,programs?]
+RDEPEND=virtual/zlib >=media-libs/feather-tk-0.20[sdl2?,sdl3?] >=media-libs/tlrender-0.28[ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,programs?]
 REQUIRED_USE=^^ ( sdl2 sdl3 )
 SLOT=0
-SRC_URI=https://github.com/grizzlypeak3d/DJV/archive/refs/tags/3.7.5.tar.gz -> djv-3.7.5.tar.gz
+SRC_URI=https://github.com/grizzlypeak3d/DJV/archive/refs/tags/3.7.7.tar.gz -> djv-3.7.7.tar.gz
 _eclasses_=cmake	3530055400d05e64deaba3042af30af6	desktop	e447b5f77146d69797e9f03ff177f3f1	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
-_md5_=b717fda37d408575cbc9f80bfb1a6226
+_md5_=b9e17e4057a278e57f6b03b4eef34230

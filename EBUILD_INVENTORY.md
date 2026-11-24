@@ -241,13 +241,13 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| feather-tk | 0.17.0 | `media-libs/lunasvg` |
+| feather-tk | 0.20.0 | `media-libs/lunasvg` |
 | lunasvg | 3.5.0 | `media-libs/plutovg` |
 | oidn | 2.5.1 | — |
 | opentimelineio | 0.18.1-r1 | — |
-| openusd | 26.05-r1 | `media-gfx/openvdb` |
+| openusd | 26.11.1 | `media-gfx/openvdb` |
 | plutovg | 1.3.3 | — |
-| tlrender | 0.25.0-r1 | `dev-cpp/subprocess-h`, `media-libs/feather-tk`, `media-libs/lunasvg`, `media-libs/opentimelineio`, `media-libs/openusd` |
+| tlrender | 0.28.0 | `dev-cpp/subprocess-h`, `media-libs/feather-tk`, `media-libs/lunasvg`, `media-libs/opentimelineio`, `media-libs/openusd` |
 | vkdevicechooser | 1.0 | `media-libs/vulkan-loader` |
 | vulkan-loader | 1.4.357.0, 1.4.363.0 | — |
 
@@ -255,7 +255,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| djv | 3.7.5-r1 | `media-libs/feather-tk`, `media-libs/tlrender` |
+| djv | 3.7.7 | `media-libs/feather-tk`, `media-libs/tlrender` |
 | mp4analyser | 1.1 | — |
 
 ### net-libs (1 ebuilds)

@@ -69,7 +69,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-gfx/weasis-bin` — 4.8.1
 - `media-libs/oidn` — 2.5.1
 - `media-libs/vkdevicechooser` — 1.0
-- `media-video/djv` — 3.7.5-r1
+- `media-video/djv` — 3.7.7
 - `media-video/mp4analyser` — 1.1
 - `net-misc/searxng` — 0_p20261123, 9999
 - `net-wireless/hcxtools` — 8.0.0
@@ -140,12 +140,12 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/radare2` — 6.2.6 → consumed by: `dev-util/iaito`
 - `games-action/vegastrike-data-vsutcs` — 0.9.1 → consumed by: `games-action/vegastrike`
 - `media-gfx/openvdb` — 12.1.1 → consumed by: `media-libs/openusd`
-- `media-libs/feather-tk` — 0.17.0 → consumed by: `media-libs/tlrender`, `media-video/djv`
+- `media-libs/feather-tk` — 0.20.0 → consumed by: `media-libs/tlrender`, `media-video/djv`
 - `media-libs/lunasvg` — 3.5.0 → consumed by: `media-libs/feather-tk`, `media-libs/tlrender`
 - `media-libs/opentimelineio` — 0.18.1-r1 → consumed by: `media-libs/tlrender`
-- `media-libs/openusd` — 26.05-r1 → consumed by: `media-libs/tlrender`
+- `media-libs/openusd` — 26.11.1 → consumed by: `media-libs/tlrender`
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
-- `media-libs/tlrender` — 0.25.0-r1 → consumed by: `media-video/djv`
+- `media-libs/tlrender` — 0.28.0 → consumed by: `media-video/djv`
 - `media-libs/vulkan-loader` — 1.4.357.0, 1.4.363.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
