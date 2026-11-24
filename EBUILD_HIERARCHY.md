@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **144**
+- Total distinct packages: **143**
 - Masters: **71**
-- Dependencies: **73**
+- Dependencies: **72**
 
 ## Masters (no other overlay package depends on them)
 
@@ -14,7 +14,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-accessibility/whisper-cpp` — 1.9.5
 - `app-accessibility/whisper-ggml-models` — 20250319
 - `app-emulation/fs-uae` — 3.2.35
-- `app-misc/OpenLinkHub` — 0.9.4
+- `app-misc/OpenLinkHub` — 0.9.5
 - `app-misc/ani-cli` — 5.1
 - `app-misc/calibre-full-mcp` — 9999
 - `app-misc/crush-firejail` — 1
@@ -26,7 +26,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/il2cpp-ghidrah` — 0.2.0
 - `dev-python/ollama` — 0.6.3
 - `dev-python/sam2` — 1.1.0
-- `dev-python/torchcodec` — 0.16.0
+- `dev-python/torchcodec` — 0.17.0
 - `dev-python/ultralytics` — 8.4.216
 - `dev-util/breakpad` — 2024.02.16
 - `dev-util/c64-assembler-studio` — 0.4.0
@@ -80,7 +80,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sys-process/gputaskman` — 0.4.5
 - `www-client/chromium-firejail` — 2
 - `www-client/firefox-firejail` — 2
-- `www-client/helium` — 0.21.1.1
+- `www-client/helium` — 0.22.2
 
 ## Dependencies (consumed by other overlay packages)
 
@@ -89,7 +89,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-user/calibre` — 0 → consumed by: `app-misc/calibre-full-mcp`
 - `acct-user/openlinkhub` — 0 → consumed by: `app-misc/OpenLinkHub`
 - `app-misc/crush` — 0.102.0 → consumed by: `app-misc/crush-firejail`
-- `app-misc/hermes-agent` — 2026.9.24 → consumed by: `app-misc/hermes-agent-firejail`
+- `app-misc/hermes-agent` — 2026.11.19 → consumed by: `app-misc/hermes-agent-firejail`
 - `dev-cpp/subprocess-h` — 0.0_p20260814 → consumed by: `media-libs/tlrender`
 - `dev-java/appframework` — 1.0.3 → consumed by: `dev-util/relaunch64`
 - `dev-java/flatlaf` — 3.5.4 → consumed by: `dev-util/ghidra`
@@ -97,7 +97,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-java/jython` — 2.7.4 → consumed by: `dev-util/ghidra`
 - `dev-java/swing-worker` — 1.1 → consumed by: `dev-java/appframework`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
-- `dev-python/anthropic` — 1.6.0 → consumed by: `app-misc/hermes-agent`
+- `dev-python/anthropic` — 2.12.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
 - `dev-python/ctranslate2` — 4.9.1 → consumed by: `dev-python/faster-whisper`
 - `dev-python/curl-cffi` — 0.17.0 → consumed by: `net-misc/searxng`
@@ -120,7 +120,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/nltk` — 3.10.4 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/rouge-score`
 - `dev-python/nvidia-ml-py` — 13.615.71 → consumed by: `dev-python/ultralytics`, `sys-process/gputaskman`
 - `dev-python/omegaconf` — 2.3.1 → consumed by: `dev-python/hydra-core`
-- `dev-python/openai` — 3.15.0 → consumed by: `app-misc/hermes-agent`
+- `dev-python/openai` — 3.57.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/openai-whisper` — 20250625 → consumed by: `app-misc/hermes-agent`
 - `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pacmap` — 0.9.1 → consumed by: `sci-ml/heretic-llm`
@@ -152,8 +152,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`
 - `sci-ml/hf-transfer` — 0.1.9 → consumed by: `sci-ml/heretic-llm`
-- `sci-ml/kernels` — 0.14.1 → consumed by: `sci-ml/heretic-llm`
-- `sci-ml/kernels-data` — 0.15.2 → consumed by: `sci-ml/kernels`
+- `sci-ml/kernels` — 0.19.0 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/onnxruntime` — 1.32.0 → consumed by: `dev-python/faster-whisper`
 - `sci-ml/peft` — 0.22.0 → consumed by: `sci-ml/heretic-llm`
 - `sys-libs/libsystemd` — 260.1 → consumed by: `app-misc/tmog-bin`
@@ -437,7 +436,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `sci-ml/bitsandbytes`
 - `sci-ml/hf-transfer`
 - `sci-ml/kernels`
-  - `sci-ml/kernels-data`
 - `sci-ml/peft`
   - `sci-ml/bitsandbytes`
 

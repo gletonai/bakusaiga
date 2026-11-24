@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-11-23  
-**Total ebuilds:** 147  
-**Distinct packages:** 144  
+**Generated:** 2026-11-24  
+**Total ebuilds:** 146  
+**Distinct packages:** 143  
 **Categories:** 26  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -35,7 +35,7 @@
 | net-misc | 3 | Network utilities |
 | net-wireless | 1 | Wireless tools |
 | sci-astronomy | 1 | Astronomy tools |
-| sci-ml | 10 | ML/AI stack |
+| sci-ml | 9 | ML/AI stack |
 | sys-libs | 1 | System libraries |
 | sys-process | 1 | Process utilities |
 | www-client | 3 | Web browser Firejail profiles |
@@ -76,12 +76,12 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| OpenLinkHub | 0.9.4 | `acct-group/openlinkhub`, `acct-user/openlinkhub` |
+| OpenLinkHub | 0.9.5 | `acct-group/openlinkhub`, `acct-user/openlinkhub` |
 | ani-cli | 5.1 | — |
 | calibre-full-mcp | 9999 | `acct-group/calibre`, `acct-user/calibre`, `dev-python/mcp`, `dev-python/nltk` |
 | crush | 0.102.0 | — |
 | crush-firejail | 1 | `app-misc/crush` |
-| hermes-agent | 2026.9.24 | `dev-python/anthropic`, `dev-python/faster-whisper`, `dev-python/fire`, `dev-python/mcp`, `dev-python/openai`, `dev-python/openai-whisper`, `dev-python/sounddevice` |
+| hermes-agent | 2026.11.19 | `dev-python/anthropic`, `dev-python/faster-whisper`, `dev-python/fire`, `dev-python/mcp`, `dev-python/openai`, `dev-python/openai-whisper`, `dev-python/sounddevice` |
 | hermes-agent-firejail | 1-r1 | `app-misc/hermes-agent` |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
 
@@ -106,7 +106,7 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | annoy | 1.17.3 | — |
-| anthropic | 1.6.0 | `dev-python/mcp` |
+| anthropic | 2.12.0 | `dev-python/mcp` |
 | antlr4-python3-runtime | 4.9.3 | — |
 | ctranslate2 | 4.9.1 | — |
 | curl-cffi | 0.17.0 | `net-misc/curl-impersonate` |
@@ -134,7 +134,7 @@
 | nvidia-ml-py | 13.615.71 | — |
 | ollama | 0.6.3 | — |
 | omegaconf | 2.3.1 | `dev-python/antlr4-python3-runtime` |
-| openai | 3.15.0 | — |
+| openai | 3.57.0 | — |
 | openai-whisper | 20250625 | — |
 | optuna | 5.1.0 | — |
 | pacmap | 0.9.1 | `dev-python/annoy` |
@@ -146,7 +146,7 @@
 | sounddevice | 0.5.6 | — |
 | steam | 2.0.0-r1 | — |
 | tabledata | 1.3.5 | `dev-python/dataproperty`, `dev-python/typepy` |
-| torchcodec | 0.16.0 | — |
+| torchcodec | 0.17.0 | — |
 | typepy | 2.0.0 | `dev-python/mbstrdecoder` |
 | ultralytics | 8.4.216 | `dev-python/nvidia-ml-py`, `dev-python/ultralytics-thop` |
 | ultralytics-thop | 2.2.5 | — |
@@ -283,7 +283,7 @@
 |---------|---------|-------------------------------|
 | swarp | 2.41.5 | — |
 
-### sci-ml (10 ebuilds)
+### sci-ml (9 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -291,8 +291,7 @@
 | evaluate | 0.4.6-r1 | — |
 | heretic-llm | 1.4.0 | `dev-python/geom-median`, `dev-python/lm-eval`, `dev-python/optuna`, `dev-python/pacmap`, `sci-ml/bitsandbytes`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `sci-ml/peft` |
 | hf-transfer | 0.1.9 | — |
-| kernels | 0.14.1 | `sci-ml/kernels-data` |
-| kernels-data | 0.15.2 | — |
+| kernels | 0.19.0 | — |
 | ml-fastframes | 20261118 | `dev-python/einops` |
 | netron | 9.3.7 | — |
 | onnxruntime | 1.32.0 | — |
@@ -316,17 +315,17 @@
 |---------|---------|-------------------------------|
 | chromium-firejail | 2 | — |
 | firefox-firejail | 2 | — |
-| helium | 0.21.1.1 | — |
+| helium | 0.22.2 | — |
 
 ---
 
 ## Summary Statistics
 
-- **Total ebuilds**: 147
-- **Distinct packages**: 144
+- **Total ebuilds**: 146
+- **Distinct packages**: 143
 - **Categories**: 26
 - **Largest category**: dev-python (48 ebuilds, 33%)
-- **Masters**: 71; **internal dependencies**: 73
+- **Masters**: 71; **internal dependencies**: 72
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `dev-python/mcp` — 4 consumer(s)
@@ -350,4 +349,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-23; 147 ebuilds, 144 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-24; 146 ebuilds, 143 packages.*
