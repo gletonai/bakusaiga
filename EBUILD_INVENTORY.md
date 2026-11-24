@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-11-24  
-**Total ebuilds:** 146  
-**Distinct packages:** 143  
+**Total ebuilds:** 148  
+**Distinct packages:** 145  
 **Categories:** 26  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -35,7 +35,7 @@
 | net-misc | 3 | Network utilities |
 | net-wireless | 1 | Wireless tools |
 | sci-astronomy | 1 | Astronomy tools |
-| sci-ml | 9 | ML/AI stack |
+| sci-ml | 11 | ML/AI stack |
 | sys-libs | 1 | System libraries |
 | sys-process | 1 | Process utilities |
 | www-client | 3 | Web browser Firejail profiles |
@@ -112,7 +112,7 @@
 | curl-cffi | 0.17.0 | `net-misc/curl-impersonate` |
 | dataproperty | 1.1.1 | `dev-python/mbstrdecoder`, `dev-python/typepy` |
 | einops | 0.8.2 | — |
-| faster-whisper | 1.2.1 | `dev-python/ctranslate2`, `sci-ml/onnxruntime` |
+| faster-whisper | 1.2.1 | `dev-python/ctranslate2`, `sci-ml/huggingface_hub`, `sci-ml/onnxruntime` |
 | fire | 0.7.1 | — |
 | flask-limiter | 4.1.1 | `dev-python/limits` |
 | geom-median | 0.1.0 | — |
@@ -125,7 +125,7 @@
 | iopath | 0.1.10 | — |
 | jpype | 1.5.2 | — |
 | limits | 5.8.0 | — |
-| lm-eval | 0.4.13 | `dev-python/pytablewriter`, `dev-python/rouge-score`, `dev-python/sacrebleu`, `dev-python/word2number`, `sci-ml/evaluate` |
+| lm-eval | 0.4.13 | `dev-python/pytablewriter`, `dev-python/rouge-score`, `dev-python/sacrebleu`, `dev-python/word2number`, `sci-ml/evaluate`, `sci-ml/huggingface_hub` |
 | mbstrdecoder | 1.1.5 | — |
 | mcp | 1.30.0, 2.3.0 | `dev-python/mcp-types` |
 | mcp-types | 2.3.0 | — |
@@ -142,7 +142,7 @@
 | pytablewriter | 1.2.1 | `dev-python/dataproperty`, `dev-python/mbstrdecoder`, `dev-python/tabledata`, `dev-python/typepy` |
 | rouge-score | 0.1.2 | `dev-python/nltk` |
 | sacrebleu | 2.6.0 | — |
-| sam2 | 1.1.0 | `dev-python/antlr4-python3-runtime`, `dev-python/hydra-core`, `dev-python/iopath` |
+| sam2 | 1.1.0 | `dev-python/antlr4-python3-runtime`, `dev-python/hydra-core`, `dev-python/iopath`, `sci-ml/huggingface_hub` |
 | sounddevice | 0.5.6 | — |
 | steam | 2.0.0-r1 | — |
 | tabledata | 1.3.5 | `dev-python/dataproperty`, `dev-python/typepy` |
@@ -283,19 +283,21 @@
 |---------|---------|-------------------------------|
 | swarp | 2.41.5 | — |
 
-### sci-ml (9 ebuilds)
+### sci-ml (11 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
+| accelerate | 1.16.0 | `sci-ml/evaluate`, `sci-ml/huggingface_hub` |
 | bitsandbytes | 0.50.2 | — |
-| evaluate | 0.4.6-r1 | — |
-| heretic-llm | 1.4.0 | `dev-python/geom-median`, `dev-python/lm-eval`, `dev-python/optuna`, `dev-python/pacmap`, `sci-ml/bitsandbytes`, `sci-ml/hf-transfer`, `sci-ml/kernels`, `sci-ml/peft` |
+| evaluate | 0.4.6-r1 | `sci-ml/huggingface_hub` |
+| heretic-llm | 2.1.0 | `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `sci-ml/peft` |
 | hf-transfer | 0.1.9 | — |
-| kernels | 0.19.0 | — |
-| ml-fastframes | 20261118 | `dev-python/einops` |
+| huggingface_hub | 1.33.0 | — |
+| kernels | 0.19.0 | `sci-ml/huggingface_hub` |
+| ml-fastframes | 20261118 | `dev-python/einops`, `sci-ml/huggingface_hub` |
 | netron | 9.3.7 | — |
 | onnxruntime | 1.32.0 | — |
-| peft | 0.22.0 | `sci-ml/bitsandbytes` |
+| peft | 0.22.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub` |
 
 ### sys-libs (1 ebuilds)
 
@@ -321,20 +323,20 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 146
-- **Distinct packages**: 143
+- **Total ebuilds**: 148
+- **Distinct packages**: 145
 - **Categories**: 26
-- **Largest category**: dev-python (48 ebuilds, 33%)
-- **Masters**: 71; **internal dependencies**: 72
+- **Largest category**: dev-python (48 ebuilds, 32%)
+- **Masters**: 74; **internal dependencies**: 71
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
+  - `sci-ml/huggingface_hub` — 9 consumer(s)
   - `dev-python/mcp` — 4 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/mbstrdecoder` — 3 consumer(s)
   - `dev-python/typepy` — 3 consumer(s)
   - `media-libs/vulkan-loader` — 3 consumer(s)
   - `acct-group/calibre` — 2 consumer(s)
-  - `acct-group/openlinkhub` — 2 consumer(s)
 
 ---
 
@@ -349,4 +351,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-24; 146 ebuilds, 143 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-24; 148 ebuilds, 145 packages.*

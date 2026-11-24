@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **143**
-- Masters: **71**
-- Dependencies: **72**
+- Total distinct packages: **145**
+- Masters: **74**
+- Dependencies: **71**
 
 ## Masters (no other overlay package depends on them)
 
@@ -20,11 +20,13 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/crush-firejail` — 1
 - `app-misc/hermes-agent-firejail` — 1-r1
 - `app-misc/tmog-bin` — 1.1.1
+- `dev-python/geom-median` — 0.1.0
 - `dev-python/ghidra-mcp-bridge` — 6.0.0
 - `dev-python/ghidrecomp` — 0.5.9
 - `dev-python/ghidriff` — 1.0.0
 - `dev-python/il2cpp-ghidrah` — 0.2.0
 - `dev-python/ollama` — 0.6.3
+- `dev-python/pacmap` — 0.9.1
 - `dev-python/sam2` — 1.1.0
 - `dev-python/torchcodec` — 0.17.0
 - `dev-python/ultralytics` — 8.4.216
@@ -74,7 +76,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `net-misc/searxng` — 0_p20261123, 9999
 - `net-wireless/hcxtools` — 8.0.0
 - `sci-astronomy/swarp` — 2.41.5
-- `sci-ml/heretic-llm` — 1.4.0
+- `sci-ml/heretic-llm` — 2.1.0
+- `sci-ml/hf-transfer` — 0.1.9
 - `sci-ml/ml-fastframes` — 20261118
 - `sci-ml/netron` — 9.3.7
 - `sys-process/gputaskman` — 0.4.5
@@ -106,7 +109,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/faster-whisper` — 1.2.1 → consumed by: `app-misc/hermes-agent`
 - `dev-python/fire` — 0.7.1 → consumed by: `app-misc/hermes-agent`
 - `dev-python/flask-limiter` — 4.1.1 → consumed by: `net-misc/searxng`
-- `dev-python/geom-median` — 0.1.0 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/hydra-core` — 1.3.8 → consumed by: `dev-python/sam2`
 - `dev-python/inputs` — 0.5 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/iopath` — 0.1.10 → consumed by: `dev-python/sam2`
@@ -123,7 +125,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/openai` — 3.57.0 → consumed by: `app-misc/hermes-agent`
 - `dev-python/openai-whisper` — 20250625 → consumed by: `app-misc/hermes-agent`
 - `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
-- `dev-python/pacmap` — 0.9.1 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pyghidra` — 3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
 - `dev-python/pytablewriter` — 1.2.1 → consumed by: `dev-python/lm-eval`
 - `dev-python/rouge-score` — 0.1.2 → consumed by: `dev-python/lm-eval`
@@ -149,9 +150,10 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/vulkan-loader` — 1.4.357.0, 1.4.363.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
+- `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
-- `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`
-- `sci-ml/hf-transfer` — 0.1.9 → consumed by: `sci-ml/heretic-llm`
+- `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/accelerate`
+- `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/faster-whisper`, `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
 - `sci-ml/kernels` — 0.19.0 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/onnxruntime` — 1.32.0 → consumed by: `dev-python/faster-whisper`
 - `sci-ml/peft` — 0.22.0 → consumed by: `sci-ml/heretic-llm`
@@ -192,6 +194,7 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
       - `dev-python/mcp-types`
   - `dev-python/faster-whisper`
     - `dev-python/ctranslate2`
+    - `sci-ml/huggingface_hub`
     - `sci-ml/onnxruntime`
   - `dev-python/fire`
   - `dev-python/mcp`
@@ -238,6 +241,10 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
   - `dev-java/jython`
   - `dev-python/jpype`
 
+### `dev-python/pacmap`
+
+- `dev-python/annoy`
+
 ### `dev-python/sam2`
 
 - `dev-python/antlr4-python3-runtime`
@@ -246,6 +253,7 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
   - `dev-python/omegaconf`
     - `dev-python/antlr4-python3-runtime`
 - `dev-python/iopath`
+- `sci-ml/huggingface_hub`
 
 ### `dev-python/ultralytics`
 
@@ -408,7 +416,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 
 ### `sci-ml/heretic-llm`
 
-- `dev-python/geom-median`
 - `dev-python/lm-eval`
   - `dev-python/pytablewriter`
     - `dev-python/dataproperty`
@@ -430,18 +437,29 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
   - `dev-python/sacrebleu`
   - `dev-python/word2number`
   - `sci-ml/evaluate`
+    - `sci-ml/huggingface_hub`
+  - `sci-ml/huggingface_hub`
 - `dev-python/optuna`
-- `dev-python/pacmap`
-  - `dev-python/annoy`
+- `sci-ml/accelerate`
+  - `sci-ml/evaluate`
+    - `sci-ml/huggingface_hub`
+  - `sci-ml/huggingface_hub`
 - `sci-ml/bitsandbytes`
-- `sci-ml/hf-transfer`
+- `sci-ml/huggingface_hub`
 - `sci-ml/kernels`
+  - `sci-ml/huggingface_hub`
 - `sci-ml/peft`
+  - `sci-ml/accelerate`
+    - `sci-ml/evaluate`
+      - `sci-ml/huggingface_hub`
+    - `sci-ml/huggingface_hub`
   - `sci-ml/bitsandbytes`
+  - `sci-ml/huggingface_hub`
 
 ### `sci-ml/ml-fastframes`
 
 - `dev-python/einops`
+- `sci-ml/huggingface_hub`
 
 ### `sys-process/gputaskman`
 
