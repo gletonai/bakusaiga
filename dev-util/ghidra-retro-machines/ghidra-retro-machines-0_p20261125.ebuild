@@ -26,3 +26,9 @@ S="${WORKDIR}/ghidra-retro-machines-1b69644854c6155aa86d4a494ea0830f3d8c7cc6"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
+
+# Upstream applies net.ltgt.errorprone from the Gradle plugin portal. It is a
+# build-time QA plugin and cannot resolve from the offline repository, so drop it.
+PATCHES=(
+	"${FILESDIR}/ghidra-retro-machines-0_p20261125-drop-errorprone.patch"
+)
