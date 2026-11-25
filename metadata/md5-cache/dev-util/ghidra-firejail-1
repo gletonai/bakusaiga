@@ -6,5 +6,4 @@ KEYWORDS=~amd64
 LICENSE=GPL-2
 RDEPEND=sys-apps/firejail ~dev-util/ghidra-12.2
 SLOT=0
-_eclasses_=
 _md5_=096bd2a04357886799049ee4d6d0dd6c
