@@ -155,15 +155,15 @@
 | claude-code-firejail | 1 | — |
 | codex-firejail | 1 | — |
 | ghidra | 12.2 | `dev-java/flatlaf`, `dev-java/h2`, `dev-java/jython`, `dev-python/jpype` |
-| ghidra-emotionengine-reloaded | 2.1.38 | `dev-util/ghidra` |
+| ghidra-emotionengine-reloaded | 2.1.39 | `dev-util/ghidra` |
 | ghidra-firejail | 1 | `dev-util/ghidra` |
-| ghidra-frida-hook-gen | 2026.09.03 | `dev-util/ghidra` |
+| ghidra-frida-hook-gen | 2026.10.11 | `dev-util/ghidra` |
 | ghidra-gamecube-loader | 1.3.1 | `dev-util/ghidra` |
 | ghidra-golang-analyzer | 1.4.0 | `dev-util/ghidra` |
 | ghidra-lx-loader | 12.0.1 | `dev-util/ghidra` |
 | ghidra-mcp | 7.1.0 | `dev-util/ghidra` |
 | ghidra-nativeaot | 1.1.0 | `dev-util/ghidra` |
-| ghidra-retro-machines | 0_p20261010 | `dev-util/ghidra` |
+| ghidra-retro-machines | 0_p20261125 | `dev-util/ghidra` |
 | ghidra-superfx | 0.3.2 | `dev-util/ghidra` |
 | ghidra-switch-loader | 1.6.1_p20260921 | `dev-util/ghidra` |
 | goose | 1.60.2 | — |

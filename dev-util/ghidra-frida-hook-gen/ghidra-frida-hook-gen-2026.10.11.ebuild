@@ -10,7 +10,7 @@ inherit ghidra-extension
 DESCRIPTION="Ghidra extension generating Frida hook code from the GUI"
 HOMEPAGE="https://github.com/CENSUS/ghidra-frida-hook-gen"
 SRC_URI="https://github.com/CENSUS/ghidra-frida-hook-gen/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
-S="${WORKDIR}/ghidra-frida-hook-gen-2026.09.03"
+S="${WORKDIR}/ghidra-frida-hook-gen-2026.10.11"
 
 LICENSE="BSD-2"
 SLOT="0"
