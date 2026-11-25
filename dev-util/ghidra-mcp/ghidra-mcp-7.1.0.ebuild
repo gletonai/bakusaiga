@@ -3,7 +3,7 @@
 
 EAPI=8
 
-GHIDRA_EXT_PV="12.1.4"
+GHIDRA_EXT_PV="12.2"
 # this extension ships its own buildExtension Zip task, which writes here rather than dist/
 GHIDRA_EXT_DISTDIR="build/distributions"
 

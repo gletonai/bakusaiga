@@ -3,7 +3,7 @@
 
 EAPI=8
 
-GHIDRA_EXT_PV="12.1.4"
+GHIDRA_EXT_PV="12.2"
 GHIDRA_EXT_USE="bsim"
 
 inherit ghidra-extension

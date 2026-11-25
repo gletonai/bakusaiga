@@ -20,5 +20,6 @@ KEYWORDS="~amd64"
 RDEPEND="
 	~dev-python/jpype-1.5.2
 	dev-python/packaging[${PYTHON_USEDEP}]
+	dev-python/typing-extensions[${PYTHON_USEDEP}]
 	>=dev-util/ghidra-12.0
 "

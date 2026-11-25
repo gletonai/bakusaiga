@@ -4,8 +4,8 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **137**
-- Masters: **75**
+- Total distinct packages: **138**
+- Masters: **76**
 - Dependencies: **62**
 
 ## Masters (no other overlay package depends on them)
@@ -21,11 +21,12 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/tmog-bin` — 1.1.1
 - `dev-python/ctranslate2` — 4.9.1
 - `dev-python/geom-median` — 0.1.0
-- `dev-python/ghidra-mcp-bridge` — 6.0.0
+- `dev-python/ghidra-mcp-bridge` — 7.1.0
 - `dev-python/ghidrecomp` — 0.5.9
 - `dev-python/ghidriff` — 1.0.0
 - `dev-python/il2cpp-ghidrah` — 0.2.0
 - `dev-python/ollama` — 0.6.3
+- `dev-python/openai-whisper` — 20250625
 - `dev-python/pacmap` — 0.9.1
 - `dev-python/sam2` — 1.1.0
 - `dev-python/torchcodec` — 0.17.0
@@ -40,7 +41,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/ghidra-gamecube-loader` — 1.3.1
 - `dev-util/ghidra-golang-analyzer` — 1.4.0
 - `dev-util/ghidra-lx-loader` — 12.0.1
-- `dev-util/ghidra-mcp` — 6.0.0
+- `dev-util/ghidra-mcp` — 7.1.0
 - `dev-util/ghidra-nativeaot` — 1.1.0
 - `dev-util/ghidra-retro-machines` — 0_p20261010
 - `dev-util/ghidra-superfx` — 0.3.2
@@ -119,7 +120,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/nvidia-ml-py` — 13.615.71 → consumed by: `dev-python/ultralytics`, `sys-process/gputaskman`
 - `dev-python/omegaconf` — 2.3.1 → consumed by: `dev-python/hydra-core`
 - `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
-- `dev-python/pyghidra` — 3.1.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
+- `dev-python/pyghidra` — 3.2.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
 - `dev-python/pytablewriter` — 1.2.1 → consumed by: `dev-python/lm-eval`
 - `dev-python/rouge-score` — 0.1.2 → consumed by: `dev-python/lm-eval`
 - `dev-python/sacrebleu` — 2.6.0 → consumed by: `dev-python/lm-eval`
@@ -129,7 +130,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/ultralytics-thop` — 2.2.5 → consumed by: `dev-python/ultralytics`
 - `dev-python/whitenoise` — 6.12.0 → consumed by: `net-misc/searxng`
 - `dev-python/word2number` — 1.1 → consumed by: `dev-python/lm-eval`
-- `dev-util/ghidra` — 12.1.4 → consumed by: `dev-python/il2cpp-ghidrah`, `dev-python/pyghidra`, `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-firejail`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-retro-machines`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/recoverjumptable`
+- `dev-util/ghidra` — 12.2 → consumed by: `dev-python/il2cpp-ghidrah`, `dev-python/pyghidra`, `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-firejail`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-retro-machines`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/recoverjumptable`
 - `dev-util/goose` — 1.60.2 → consumed by: `dev-util/goose-firejail`
 - `dev-util/radare2` — 6.2.6 → consumed by: `dev-util/iaito`
 - `games-action/vegastrike-data-vsutcs` — 0.9.1 → consumed by: `games-action/vegastrike`
@@ -140,7 +141,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/openusd` — 26.11.1 → consumed by: `media-libs/tlrender`
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
 - `media-libs/tlrender` — 0.28.0 → consumed by: `media-video/djv`
-- `media-libs/vulkan-loader` — 1.4.357.0, 1.4.363.0 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`
+- `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`

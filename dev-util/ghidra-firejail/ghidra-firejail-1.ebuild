@@ -14,7 +14,7 @@ KEYWORDS="~amd64"
 
 RDEPEND="
 	sys-apps/firejail
-	~dev-util/ghidra-12.1.4
+	~dev-util/ghidra-12.2
 "
 
 src_compile() { :; }

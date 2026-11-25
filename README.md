@@ -67,6 +67,11 @@ These are known and intentional; everything else should be treated as a bug.
   `go-module_set_globals` in the Go packages (`app-misc/crush`,
   `app-misc/OpenLinkHub`) — the eclass has no replacement yet; migrating would
   need a hosted module tarball the overlay has nowhere to put.
+- `MissingUseDepDefault` for `~dev-util/ghidra-12.2[bsim]` in
+  `dev-util/ghidra-golang-analyzer` — ::guru also ships a `dev-util/ghidra-12.2`
+  ebuild, with `IUSE="+python"` only, so the check sees a candidate without the
+  `bsim` flag. The overlay's copy is the one that has it, and portage's USE
+  filtering selects it.
 - `MissingUseDepDefault` for `media-libs/vulkan-loader[headers]` in
   `media-libs/vkdevicechooser` — the `headers` flag exists only in this
   overlay's `-r1` copies of vulkan-loader, which install the loader-internal

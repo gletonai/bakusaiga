@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-11-24  
-**Total ebuilds:** 140  
-**Distinct packages:** 137  
+**Generated:** 2026-11-25  
+**Total ebuilds:** 141  
+**Distinct packages:** 138  
 **Categories:** 26  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -20,7 +20,7 @@
 | app-misc | 6 | Miscellaneous applications |
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 5 | Java libraries |
-| dev-python | 42 | Python packages |
+| dev-python | 43 | Python packages |
 | dev-util | 25 | Development tools |
 | dev-vcs | 2 | Version control |
 | games-action | 6 | Action games |
@@ -99,7 +99,7 @@
 | jython | 2.7.4 | — |
 | swing-worker | 1.1 | — |
 
-### dev-python (42 ebuilds)
+### dev-python (43 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -111,7 +111,7 @@
 | einops | 0.8.2 | — |
 | flask-limiter | 4.1.1 | `dev-python/limits` |
 | geom-median | 0.1.0 | — |
-| ghidra-mcp-bridge | 6.0.0 | `dev-python/mcp` |
+| ghidra-mcp-bridge | 7.1.0 | `dev-python/mcp` |
 | ghidrecomp | 0.5.9 | `dev-python/pyghidra` |
 | ghidriff | 1.0.0 | `dev-python/mdutils`, `dev-python/pyghidra` |
 | hydra-core | 1.3.8 | `dev-python/antlr4-python3-runtime`, `dev-python/omegaconf` |
@@ -129,9 +129,10 @@
 | nvidia-ml-py | 13.615.71 | — |
 | ollama | 0.6.3 | — |
 | omegaconf | 2.3.1 | `dev-python/antlr4-python3-runtime` |
+| openai-whisper | 20250625 | — |
 | optuna | 5.1.0 | — |
 | pacmap | 0.9.1 | `dev-python/annoy` |
-| pyghidra | 3.1.0 | `dev-python/jpype`, `dev-util/ghidra` |
+| pyghidra | 3.2.0 | `dev-python/jpype`, `dev-util/ghidra` |
 | pytablewriter | 1.2.1 | `dev-python/dataproperty`, `dev-python/mbstrdecoder`, `dev-python/tabledata`, `dev-python/typepy` |
 | rouge-score | 0.1.2 | `dev-python/nltk` |
 | sacrebleu | 2.6.0 | — |
@@ -153,14 +154,14 @@
 | c64-assembler-studio | 0.4.0 | — |
 | claude-code-firejail | 1 | — |
 | codex-firejail | 1 | — |
-| ghidra | 12.1.4 | `dev-java/flatlaf`, `dev-java/h2`, `dev-java/jython`, `dev-python/jpype` |
+| ghidra | 12.2 | `dev-java/flatlaf`, `dev-java/h2`, `dev-java/jython`, `dev-python/jpype` |
 | ghidra-emotionengine-reloaded | 2.1.38 | `dev-util/ghidra` |
 | ghidra-firejail | 1 | `dev-util/ghidra` |
 | ghidra-frida-hook-gen | 2026.09.03 | `dev-util/ghidra` |
 | ghidra-gamecube-loader | 1.3.1 | `dev-util/ghidra` |
 | ghidra-golang-analyzer | 1.4.0 | `dev-util/ghidra` |
 | ghidra-lx-loader | 12.0.1 | `dev-util/ghidra` |
-| ghidra-mcp | 6.0.0 | `dev-util/ghidra` |
+| ghidra-mcp | 7.1.0 | `dev-util/ghidra` |
 | ghidra-nativeaot | 1.1.0 | `dev-util/ghidra` |
 | ghidra-retro-machines | 0_p20261010 | `dev-util/ghidra` |
 | ghidra-superfx | 0.3.2 | `dev-util/ghidra` |
@@ -241,7 +242,7 @@
 | plutovg | 1.3.3 | — |
 | tlrender | 0.28.0 | `dev-cpp/subprocess-h`, `media-libs/feather-tk`, `media-libs/lunasvg`, `media-libs/opentimelineio`, `media-libs/openusd` |
 | vkdevicechooser | 1.0 | `media-libs/vulkan-loader` |
-| vulkan-loader | 1.4.357.0, 1.4.363.0 | — |
+| vulkan-loader | 1.4.357.0-r1, 1.4.363.0-r1 | — |
 
 ### media-video (2 ebuilds)
 
@@ -315,11 +316,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 140
-- **Distinct packages**: 137
+- **Total ebuilds**: 141
+- **Distinct packages**: 138
 - **Categories**: 26
-- **Largest category**: dev-python (42 ebuilds, 30%)
-- **Masters**: 75; **internal dependencies**: 62
+- **Largest category**: dev-python (43 ebuilds, 30%)
+- **Masters**: 76; **internal dependencies**: 62
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 8 consumer(s)
@@ -343,4 +344,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-24; 140 ebuilds, 137 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-25; 141 ebuilds, 138 packages.*

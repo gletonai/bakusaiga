@@ -5,7 +5,7 @@ EAPI=8
 
 # Kept in step with the Ghidra this wraps: an extension only loads when its own version
 # matches the installation's.
-GHIDRA_PV="12.1.4"
+GHIDRA_PV="12.2"
 
 DESCRIPTION="Ghidra script recovering jump tables that its analysis missed"
 HOMEPAGE="https://github.com/Narmjep/RecoverJumpTable"

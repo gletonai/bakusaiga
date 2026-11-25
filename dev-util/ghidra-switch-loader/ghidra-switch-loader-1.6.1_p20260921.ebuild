@@ -3,7 +3,7 @@
 
 EAPI=8
 
-GHIDRA_EXT_PV="12.1.4"
+GHIDRA_EXT_PV="12.2"
 GRADLE_SLOT="9.7.0"
 
 # Harvested from one online build's Gradle cache; see scripts/bump-ghidra.md
