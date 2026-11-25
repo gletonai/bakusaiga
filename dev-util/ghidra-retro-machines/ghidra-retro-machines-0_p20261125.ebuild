@@ -16,12 +16,12 @@ inherit gradle ghidra-extension
 
 DESCRIPTION="Ghidra loaders for retro computers and consoles, driven by YAML descriptors"
 HOMEPAGE="https://github.com/CBongo/ghidra-retro-machines"
-# Upstream publishes no releases and no tags, so this pins main as of 2026-10-10.
+# Upstream publishes no releases and no tags, so this pins main as of 2026-11-25.
 SRC_URI="
-	https://github.com/CBongo/ghidra-retro-machines/archive/06f6e2c41c95cad5dc754f59b8693d5eeffe8a09.tar.gz -> ${P}.tar.gz
+	https://github.com/CBongo/ghidra-retro-machines/archive/1b69644854.tar.gz -> ${P}.tar.gz
 	${GRADLE_DEP_URIS}
 "
-S="${WORKDIR}/ghidra-retro-machines-06f6e2c41c95cad5dc754f59b8693d5eeffe8a09"
+S="${WORKDIR}/ghidra-retro-machines-1b69644854"
 
 LICENSE="Apache-2.0"
 SLOT="0"

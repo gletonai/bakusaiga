@@ -15,3 +15,9 @@ S="${WORKDIR}/ghidra-lx-loader-12.0.1"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
+
+# Ghidra 12.2 removed ghidra.app.util.bin.format.Writeable; the loader's
+# DOSHeader still implements it for writing a header back to disk.
+PATCHES=(
+	"${FILESDIR}/ghidra-lx-loader-12.0.1-ghidra-12.2-no-writeable.patch"
+)
