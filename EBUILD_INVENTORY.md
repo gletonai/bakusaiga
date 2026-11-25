@@ -1,7 +1,7 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-11-25  
-**Total ebuilds:** 141  
+**Total ebuilds:** 142  
 **Distinct packages:** 138  
 **Categories:** 26  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
@@ -17,7 +17,7 @@
 | acct-user | 2 | System user definitions |
 | app-accessibility | 3 | Accessibility tools |
 | app-emulation | 1 | Emulators |
-| app-misc | 6 | Miscellaneous applications |
+| app-misc | 7 | Miscellaneous applications |
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 5 | Java libraries |
 | dev-python | 43 | Python packages |
@@ -72,13 +72,13 @@
 |---------|---------|-------------------------------|
 | fs-uae | 3.2.35 | — |
 
-### app-misc (6 ebuilds)
+### app-misc (7 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | OpenLinkHub | 0.9.5 | `acct-group/openlinkhub`, `acct-user/openlinkhub` |
 | ani-cli | 5.1 | — |
-| calibre-full-mcp | 9999 | `acct-group/calibre`, `acct-user/calibre`, `dev-python/mcp`, `dev-python/nltk` |
+| calibre-full-mcp | 0_p20260305, 9999 | `acct-group/calibre`, `acct-user/calibre`, `dev-python/mcp`, `dev-python/nltk` |
 | crush | 0.102.0 | — |
 | crush-firejail | 1 | `app-misc/crush` |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
@@ -316,7 +316,7 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 141
+- **Total ebuilds**: 142
 - **Distinct packages**: 138
 - **Categories**: 26
 - **Largest category**: dev-python (43 ebuilds, 30%)
@@ -344,4 +344,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-25; 141 ebuilds, 138 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-25; 142 ebuilds, 138 packages.*

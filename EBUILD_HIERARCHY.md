@@ -16,7 +16,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-emulation/fs-uae` — 3.2.35
 - `app-misc/OpenLinkHub` — 0.9.5
 - `app-misc/ani-cli` — 5.1
-- `app-misc/calibre-full-mcp` — 9999
+- `app-misc/calibre-full-mcp` — 0_p20260305, 9999
 - `app-misc/crush-firejail` — 1
 - `app-misc/tmog-bin` — 1.1.1
 - `dev-python/ctranslate2` — 4.9.1
