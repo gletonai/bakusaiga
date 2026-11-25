@@ -4,8 +4,8 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **138**
-- Masters: **76**
+- Total distinct packages: **139**
+- Masters: **77**
 - Dependencies: **62**
 
 ## Masters (no other overlay package depends on them)
@@ -79,6 +79,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-astronomy/swarp` — 2.41.5
 - `sci-ml/heretic-llm` — 2.1.0
 - `sci-ml/hf-transfer` — 0.1.9
+- `sci-ml/llama-cpp-scripts` — 1.0.0
 - `sci-ml/ml-fastframes` — 20261118
 - `sci-ml/netron` — 9.3.7
 - `sci-ml/onnxruntime` — 1.32.0
