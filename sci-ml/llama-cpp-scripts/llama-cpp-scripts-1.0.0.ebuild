@@ -31,6 +31,12 @@ pkg_setup() {
 	python-single-r1_pkg_setup
 }
 
+# Scripts only; llama.cpp's stub Makefile intentionally aborts the default
+# src_compile, which would otherwise run it.
+src_compile() {
+	:
+}
+
 src_install() {
 	insinto /usr/share/llama-cpp-scripts
 	doins convert_hf_to_gguf.py
