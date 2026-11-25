@@ -171,6 +171,7 @@ gradle_setup_offline_repo() {
 
 	local repo="${T}/gradle-repo"
 	local entry group artifact version file dir parts oldifs=${IFS}
+	local -A artifact_versions=() artifact_has_jar=() artifact_group=() artifact_name=()
 	local distdir=${PORTAGE_ACTUAL_DISTDIR:-${DISTDIR}}
 
 	if [[ -z ${GRADLE_DEPS//[[:space:]]/} ]]; then
@@ -198,6 +199,46 @@ gradle_setup_offline_repo() {
 		# copied, not linked: Gradle makes what it serves writable
 		cp --reflink=auto "${distdir}/${group}-${file}" "${dir}/${file}" || die
 		chmod u+w "${dir}/${file}" || die
+		artifact_versions["${dir%/*}"]+="${version}"$'\n'
+		artifact_group["${dir%/*}"]=${group}
+		artifact_name["${dir%/*}"]=${artifact}
+		[[ ${file} == *.jar ]] && artifact_has_jar["${dir%/*}"]=1
+	done
+
+	# Gradle resolves version ranges (e.g. gson:[2.9.1,3.0)) through
+	# maven-metadata.xml. Write one per artifact from the versions actually
+	# served, preferring versions that ship a jar so a range cannot select a
+	# pom-only version with no binary behind it.
+	local adir v latest versions jar_versions
+	for adir in "${!artifact_versions[@]}"; do
+		versions=$(printf '%s\n' "${artifact_versions[${adir}]%$'\n'}" | sort -Vu)
+		if [[ -n ${artifact_has_jar[${adir}]:-} ]]; then
+			jar_versions=
+			while IFS= read -r v; do
+				[[ -f ${adir}/${v}/${artifact_name[${adir}]}-${v}.jar ]] &&
+					jar_versions+="${v}"$'\n'
+			done <<< "${versions}"
+			versions=${jar_versions%$'\n'}
+		fi
+		[[ -n ${versions} ]] || continue
+		latest=$(printf '%s\n' "${versions}" | sort -V | tail -n 1)
+		{
+			printf '<?xml version="1.0" encoding="UTF-8"?>\n'
+			printf '<metadata>\n'
+			printf '    <groupId>%s</groupId>\n' "${artifact_group[${adir}]}"
+			printf '    <artifactId>%s</artifactId>\n' "${artifact_name[${adir}]}"
+			printf '    <versioning>\n'
+			printf '        <latest>%s</latest>\n' "${latest}"
+			printf '        <release>%s</release>\n' "${latest}"
+			printf '        <versions>\n'
+			printf '%s\n' "${versions}" | sort -V | while IFS= read -r v; do
+				printf '            <version>%s</version>\n' "${v}"
+			done
+			printf '        </versions>\n'
+			printf '        <lastUpdated>%s</lastUpdated>\n' "$(date -u +%Y%m%d%H%M%S)"
+			printf '    </versioning>\n'
+			printf '</metadata>\n'
+		} > "${adir}/maven-metadata.xml" || die
 	done
 
 	local flatdirs=
