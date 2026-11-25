@@ -18,6 +18,7 @@ KEYWORDS="~amd64"
 
 RDEPEND="
 	${PYTHON_DEPS}
+	sci-ml/llama-cpp
 	sci-ml/pytorch[${PYTHON_SINGLE_USEDEP}]
 	sci-ml/transformers[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
@@ -45,7 +46,7 @@ src_install() {
 pkg_postinst() {
 	elog "Convert a merged Hugging Face checkpoint with:"
 	elog "  llama-convert-hf-to-gguf <model-dir> --outfile model.gguf --outtype bf16"
-	elog "Quantize the result with llama.cpp's llama-quantize (sci-ml/llama-cpp)."
+	elog "Quantize the result with llama-quantize (installed with sci-ml/llama-cpp)."
 	elog "Models with a SentencePiece tokenizer additionally need PyPI's"
 	elog "sentencepiece, which is not packaged in this overlay."
 }
