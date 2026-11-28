@@ -4,8 +4,8 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **139**
-- Masters: **77**
+- Total distinct packages: **140**
+- Masters: **78**
 - Dependencies: **62**
 
 ## Masters (no other overlay package depends on them)
@@ -17,6 +17,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/OpenLinkHub` — 0.9.5
 - `app-misc/ani-cli` — 5.1
 - `app-misc/calibre-full-mcp` — 0_p20260305, 9999
+- `app-misc/calibre-mcp` — 0_p20261128, 9999
 - `app-misc/crush-firejail` — 1
 - `app-misc/tmog-bin` — 1.1.1
 - `dev-python/ctranslate2` — 4.9.1
@@ -114,7 +115,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/limits` — 5.8.0 → consumed by: `dev-python/flask-limiter`
 - `dev-python/lm-eval` — 0.4.13 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/mbstrdecoder` — 1.1.5 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/typepy`
-- `dev-python/mcp` — 1.30.0, 2.3.0 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/ghidra-mcp-bridge`
+- `dev-python/mcp` — 1.30.0, 2.3.0 → consumed by: `app-misc/calibre-full-mcp`, `app-misc/calibre-mcp`, `dev-python/ghidra-mcp-bridge`
 - `dev-python/mcp-types` — 2.3.0 → consumed by: `dev-python/mcp`
 - `dev-python/mdutils` — 1.6.0 → consumed by: `dev-python/ghidriff`
 - `dev-python/nltk` — 3.10.4 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/rouge-score`
@@ -175,6 +176,11 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `dev-python/mcp`
   - `dev-python/mcp-types`
 - `dev-python/nltk`
+
+### `app-misc/calibre-mcp`
+
+- `dev-python/mcp`
+  - `dev-python/mcp-types`
 
 ### `app-misc/crush-firejail`
 

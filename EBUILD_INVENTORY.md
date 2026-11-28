@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-11-25  
-**Total ebuilds:** 143  
-**Distinct packages:** 139  
+**Generated:** 2026-11-28  
+**Total ebuilds:** 145  
+**Distinct packages:** 140  
 **Categories:** 26  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -17,7 +17,7 @@
 | acct-user | 2 | System user definitions |
 | app-accessibility | 3 | Accessibility tools |
 | app-emulation | 1 | Emulators |
-| app-misc | 7 | Miscellaneous applications |
+| app-misc | 9 | Miscellaneous applications |
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 5 | Java libraries |
 | dev-python | 43 | Python packages |
@@ -72,13 +72,14 @@
 |---------|---------|-------------------------------|
 | fs-uae | 3.2.35 | — |
 
-### app-misc (7 ebuilds)
+### app-misc (9 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | OpenLinkHub | 0.9.5 | `acct-group/openlinkhub`, `acct-user/openlinkhub` |
 | ani-cli | 5.1 | — |
 | calibre-full-mcp | 0_p20260305, 9999 | `acct-group/calibre`, `acct-user/calibre`, `dev-python/mcp`, `dev-python/nltk` |
+| calibre-mcp | 0_p20261128, 9999 | `dev-python/mcp` |
 | crush | 0.102.0 | — |
 | crush-firejail | 1 | `app-misc/crush` |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
@@ -317,20 +318,20 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 143
-- **Distinct packages**: 139
+- **Total ebuilds**: 145
+- **Distinct packages**: 140
 - **Categories**: 26
 - **Largest category**: dev-python (43 ebuilds, 30%)
-- **Masters**: 77; **internal dependencies**: 62
+- **Masters**: 78; **internal dependencies**: 62
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 8 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/mbstrdecoder` — 3 consumer(s)
+  - `dev-python/mcp` — 3 consumer(s)
   - `dev-python/typepy` — 3 consumer(s)
   - `media-libs/vulkan-loader` — 3 consumer(s)
   - `acct-group/calibre` — 2 consumer(s)
-  - `acct-group/openlinkhub` — 2 consumer(s)
 
 ---
 
@@ -345,4 +346,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-25; 143 ebuilds, 139 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-28; 145 ebuilds, 140 packages.*
