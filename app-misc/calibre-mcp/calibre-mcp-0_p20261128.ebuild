@@ -29,12 +29,14 @@ RDEPEND="
 		<dev-python/mcp-2[${PYTHON_USEDEP}]
 	')
 "
-DEPEND="${RDEPEND}"
 BDEPEND="
 	$(python_gen_cond_dep '
 		dev-python/hatchling[${PYTHON_USEDEP}]
 	')
 "
+
+# The test suite needs nothing beyond pytest: no Calibre, no calibredb.
+distutils_enable_tests pytest
 
 pkg_postinst() {
 	einfo ""
