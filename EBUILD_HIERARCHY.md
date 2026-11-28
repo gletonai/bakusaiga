@@ -4,20 +4,20 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **140**
+- Total distinct packages: **139**
 - Masters: **78**
-- Dependencies: **62**
+- Dependencies: **61**
 
 ## Masters (no other overlay package depends on them)
 
+- `acct-user/calibre` — 0
 - `app-accessibility/speech-dispatcher` — 0.12.1-r1
 - `app-accessibility/whisper-cpp` — 1.9.5
 - `app-accessibility/whisper-ggml-models` — 20250319
 - `app-emulation/fs-uae` — 3.2.35
 - `app-misc/OpenLinkHub` — 0.9.5
 - `app-misc/ani-cli` — 5.1
-- `app-misc/calibre-full-mcp` — 0_p20260305, 9999
-- `app-misc/calibre-mcp` — 0_p20261128, 9999
+- `app-misc/calibre-mcp` — 0.2.0_p20261128, 9999
 - `app-misc/crush-firejail` — 1
 - `app-misc/tmog-bin` — 1.1.1
 - `dev-python/ctranslate2` — 4.9.1
@@ -91,9 +91,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 
 ## Dependencies (consumed by other overlay packages)
 
-- `acct-group/calibre` — 0 → consumed by: `acct-user/calibre`, `app-misc/calibre-full-mcp`
+- `acct-group/calibre` — 0 → consumed by: `acct-user/calibre`
 - `acct-group/openlinkhub` — 0 → consumed by: `acct-user/openlinkhub`, `app-misc/OpenLinkHub`
-- `acct-user/calibre` — 0 → consumed by: `app-misc/calibre-full-mcp`
 - `acct-user/openlinkhub` — 0 → consumed by: `app-misc/OpenLinkHub`
 - `app-misc/crush` — 0.102.0 → consumed by: `app-misc/crush-firejail`
 - `dev-cpp/subprocess-h` — 0.0_p20260814 → consumed by: `media-libs/tlrender`
@@ -115,10 +114,10 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/limits` — 5.8.0 → consumed by: `dev-python/flask-limiter`
 - `dev-python/lm-eval` — 0.4.13 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/mbstrdecoder` — 1.1.5 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/typepy`
-- `dev-python/mcp` — 1.30.0, 2.3.0 → consumed by: `app-misc/calibre-full-mcp`, `app-misc/calibre-mcp`, `dev-python/ghidra-mcp-bridge`
+- `dev-python/mcp` — 1.30.0, 2.3.0 → consumed by: `app-misc/calibre-mcp`, `dev-python/ghidra-mcp-bridge`
 - `dev-python/mcp-types` — 2.3.0 → consumed by: `dev-python/mcp`
 - `dev-python/mdutils` — 1.6.0 → consumed by: `dev-python/ghidriff`
-- `dev-python/nltk` — 3.10.4 → consumed by: `app-misc/calibre-full-mcp`, `dev-python/rouge-score`
+- `dev-python/nltk` — 3.10.4 → consumed by: `dev-python/rouge-score`
 - `dev-python/nvidia-ml-py` — 13.615.71 → consumed by: `dev-python/ultralytics`, `sys-process/gputaskman`
 - `dev-python/omegaconf` — 2.3.1 → consumed by: `dev-python/hydra-core`
 - `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
@@ -158,6 +157,10 @@ Only **overlay-internal** dependency links are considered for this classificatio
 
 Overlay-internal dependency trees rooted at each master. Only dependencies that exist inside this overlay are shown.
 
+### `acct-user/calibre`
+
+- `acct-group/calibre`
+
 ### `app-accessibility/whisper-cpp`
 
 - `media-libs/vulkan-loader`
@@ -167,15 +170,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `acct-group/openlinkhub`
 - `acct-user/openlinkhub`
   - `acct-group/openlinkhub`
-
-### `app-misc/calibre-full-mcp`
-
-- `acct-group/calibre`
-- `acct-user/calibre`
-  - `acct-group/calibre`
-- `dev-python/mcp`
-  - `dev-python/mcp-types`
-- `dev-python/nltk`
 
 ### `app-misc/calibre-mcp`
 
