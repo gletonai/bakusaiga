@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">gletonai/calibre-mcp</remote-id>
+	</upstream>
+	<longdescription>
+		Read-only MCP server for a Calibre ebook library. Exposes search
+		(Calibre's own query syntax, delegated to calibredb), full book
+		metadata including file formats and paths, facet counts, and plain-text
+		extraction with in-book regex search for EPUB and PDF. The library is
+		re-read on every call, so books added by Calibre are visible
+		immediately; no daemon and no cached state. Deliberately read-only: no
+		tool can modify, convert or delete library content.
+	</longdescription>
+</pkgmetadata>
