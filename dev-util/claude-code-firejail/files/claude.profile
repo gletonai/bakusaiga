@@ -161,7 +161,10 @@ rlimit-cpu 3600
 rlimit-as 17179869184
 rlimit-nofile 32768
 rlimit-nproc 2048
-rlimit-fsize 536870912
+# 512M blocked legitimately large local artifacts (e.g. assembling a PDF from
+# page images). 16G keeps it in step with rlimit-as above, so neither limit is
+# the arbitrary one, and still stops a runaway well short of filling a volume.
+rlimit-fsize 17179869184
 
 # Network access
 netfilter /etc/firejail/claude.netfilter
