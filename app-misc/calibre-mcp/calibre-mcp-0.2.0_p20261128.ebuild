@@ -14,7 +14,7 @@ HOMEPAGE="https://github.com/gletonai/calibre-mcp"
 
 # Upstream has not tagged a release yet, so this is a pinned snapshot of the
 # default branch; the 9999 live ebuild tracks the branch itself.
-COMMIT="24c685be967c120d3294de51fcfd4de1a5cd6501"
+COMMIT="a6f9a009d6ff82e40c6e92b932f56c3c8bfc7391"
 SRC_URI="https://github.com/gletonai/calibre-mcp/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/calibre-mcp-${COMMIT}"
 
