@@ -1,6 +1,6 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-11-28  
+**Generated:** 2026-11-30  
 **Total ebuilds:** 143  
 **Distinct packages:** 139  
 **Categories:** 26  
@@ -225,7 +225,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| mandel | 1.0.0 | — |
+| mandel | 1.2.0 | `media-libs/vulkan-loader` |
 | openvdb | 12.1.1 | — |
 | rnote | 0.14.2 | — |
 | weasis-bin | 4.8.1 | — |
@@ -325,10 +325,10 @@
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 8 consumer(s)
+  - `media-libs/vulkan-loader` — 4 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/mbstrdecoder` — 3 consumer(s)
   - `dev-python/typepy` — 3 consumer(s)
-  - `media-libs/vulkan-loader` — 3 consumer(s)
   - `acct-group/openlinkhub` — 2 consumer(s)
   - `dev-python/dataproperty` — 2 consumer(s)
 
@@ -345,4 +345,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-28; 143 ebuilds, 139 packages.*
+*Generated from `metadata/md5-cache` on 2026-11-30; 143 ebuilds, 139 packages.*

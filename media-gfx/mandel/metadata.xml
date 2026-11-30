@@ -6,11 +6,16 @@
 		<name>Letonai Gáspár</name>
 	</maintainer>
 	<longdescription lang="en">
-		Mandel is a GPU-accelerated Mandelbrot set renderer that uses NVIDIA CUDA
-		for parallel computation, Vulkan for presentation, and Qt6 for the
-		graphical user interface. It provides real-time zooming and exploration
-		of the Mandelbrot set with high-performance rendering.
+		Mandel is a GPU-accelerated fractal explorer with a Qt6 interface. It
+		renders the Mandelbrot, Julia, Buddhabrot, Anti-Buddhabrot and logistic
+		map sets, computing with either NVIDIA CUDA or portable Vulkan compute
+		shaders and presenting the result through Vulkan.
 	</longdescription>
+	<use>
+		<flag name="cuda">
+			Build the NVIDIA CUDA compute backend in addition to Vulkan compute
+		</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">gletonai/mandel</remote-id>
 	</upstream>

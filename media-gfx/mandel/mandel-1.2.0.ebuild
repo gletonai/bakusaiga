@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake cuda desktop
+inherit cmake desktop
 
 DESCRIPTION="GPU-accelerated Mandelbrot set renderer using CUDA and Vulkan"
 HOMEPAGE="https://github.com/gletonai/mandel"
@@ -12,15 +12,17 @@ SRC_URI="https://github.com/gletonai/mandel/archive/refs/tags/v${PV}.tar.gz -> $
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="cuda"
 
 RDEPEND="
 	dev-qt/qtbase:6[gui,vulkan,widgets]
-	dev-util/nvidia-cuda-toolkit
 	media-libs/vulkan-loader
+	cuda? ( dev-util/nvidia-cuda-toolkit )
 "
 
 DEPEND="
 	${RDEPEND}
+	dev-util/vulkan-headers
 "
 
 BDEPEND="
@@ -29,29 +31,27 @@ BDEPEND="
 "
 
 pkg_pretend() {
-	if [[ ! -d /dev/nvidiactl ]]; then
+	if use cuda && [[ ! -d /dev/nvidiactl ]]; then
 		ewarn "NVIDIA device nodes not found at /dev/nvidiactl"
 		ewarn "Make sure the NVIDIA drivers are loaded"
 	fi
 }
 
-src_prepare() {
-	cuda_src_prepare
-	cmake_src_prepare
+src_configure() {
+	local backends=VULKAN
+	use cuda && backends+=";CUDA"
+
+	local mycmakeargs=(
+		-DMANDEL_BACKENDS="${backends}"
+	)
+
+	cmake_src_configure
 }
 
 src_install() {
-	# CMakeLists.txt doesn't have an install target, install manually
+	# Upstream ships no install target
 	dobin "${BUILD_DIR}/mandel"
 
 	newicon "${FILESDIR}/mandel.png" "mandel.png"
 	make_desktop_entry mandel "Mandel" mandel "Graphics;Education;Science;"
-}
-
-pkg_postinst() {
-	elog "Mandel has been installed successfully!"
-	elog "This package requires NVIDIA GPU with CUDA support to run."
-	elog ""
-	elog "To run:"
-	elog "  mandel"
 }
