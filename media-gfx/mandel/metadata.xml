@@ -7,9 +7,9 @@
 	</maintainer>
 	<longdescription lang="en">
 		Mandel is a GPU-accelerated Mandelbrot set renderer that uses NVIDIA CUDA
-		for parallel computation and Qt6 for the graphical user interface.
-		It provides real-time zooming and exploration of the Mandelbrot set
-		with high-performance rendering.
+		for parallel computation, Vulkan for presentation, and Qt6 for the
+		graphical user interface. It provides real-time zooming and exploration
+		of the Mandelbrot set with high-performance rendering.
 	</longdescription>
 	<upstream>
 		<remote-id type="github">gletonai/mandel</remote-id>

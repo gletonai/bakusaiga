@@ -1,16 +1,11 @@
-# Copyright 2025 Gentoo Authors
+# Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 
-inherit cmake cuda
+inherit cmake cuda desktop
 
-PATCHES=(
-	"${FILESDIR}/${P}-cuda-architectures.patch"
-	"${FILESDIR}/${P}-cuda-include-dirs.patch"
-)
-
-DESCRIPTION="GPU-accelerated Mandelbrot set renderer using CUDA and Qt6"
+DESCRIPTION="GPU-accelerated Mandelbrot set renderer using CUDA and Vulkan"
 HOMEPAGE="https://github.com/gletonai/mandel"
 SRC_URI="https://github.com/gletonai/mandel/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
@@ -19,18 +14,18 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="
-	dev-qt/qtbase:6[gui,opengl,widgets]
-	dev-qt/qtbase:6=[network]
+	dev-qt/qtbase:6[gui,vulkan,widgets]
 	dev-util/nvidia-cuda-toolkit
+	media-libs/vulkan-loader
 "
 
 DEPEND="
 	${RDEPEND}
 "
 
-# ImageMagick needed for icon scaling
 BDEPEND="
-	media-gfx/imagemagick
+	dev-util/xxd
+	media-libs/shaderc
 "
 
 pkg_pretend() {
@@ -45,29 +40,11 @@ src_prepare() {
 	cmake_src_prepare
 }
 
-src_configure() {
-	# Use user-provided CUDA_ARCH or default to a CUDA 13-safe set.
-	# (Pascal/Volta are no longer supported for offline compilation by nvcc.)
-	local cuda_arch="${CUDA_ARCH:-75;80;86;89;90}"
-
-	local mycmakeargs=(
-		-DCMAKE_CUDA_ARCHITECTURES="${cuda_arch}"
-	)
-
-	cmake_src_configure
-}
-
 src_install() {
 	# CMakeLists.txt doesn't have an install target, install manually
 	dobin "${BUILD_DIR}/mandel"
 
-	# Install icon at standard sizes
-	local size
-	for size in 16 32 48 64 128 256; do
-		newicon -s ${size} "${S}/Mandel.png" "mandel.png"
-	done
-
-	# Create and install .desktop file
+	newicon "${FILESDIR}/mandel.png" "mandel.png"
 	make_desktop_entry mandel "Mandel" mandel "Graphics;Education;Science;"
 }
 
