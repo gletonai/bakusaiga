@@ -10,8 +10,8 @@ PATCHES=(
 )
 
 DESCRIPTION="GPU-accelerated Mandelbrot set renderer using CUDA and Qt6"
-HOMEPAGE="https://bitbucket.org/letonga/mandel"
-SRC_URI="https://bitbucket.org/letonga/mandel/get/v${PV}.tar.gz -> ${P}.tar.gz"
+HOMEPAGE="https://github.com/gletonai/mandel"
+SRC_URI="https://github.com/gletonai/mandel/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"
@@ -31,12 +31,6 @@ DEPEND="
 BDEPEND="
 	media-gfx/imagemagick
 "
-
-src_unpack() {
-	default
-	# Bitbucket extracts to letonga-mandel-<hash>, rename to standard ${P}
-	mv "${WORKDIR}"/letonga-${PN}-* "${WORKDIR}/${P}" || die "Failed to rename source directory"
-}
 
 pkg_pretend() {
 	if [[ ! -d /dev/nvidiactl ]]; then

@@ -12,6 +12,6 @@
 		with high-performance rendering.
 	</longdescription>
 	<upstream>
-		<remote-id type="bitbucket">letonga/mandel</remote-id>
+		<remote-id type="github">gletonai/mandel</remote-id>
 	</upstream>
 </pkgmetadata>
