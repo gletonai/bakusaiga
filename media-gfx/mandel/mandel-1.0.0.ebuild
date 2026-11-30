@@ -7,6 +7,7 @@ inherit cmake cuda
 
 PATCHES=(
 	"${FILESDIR}/${P}-cuda-architectures.patch"
+	"${FILESDIR}/${P}-cuda-include-dirs.patch"
 )
 
 DESCRIPTION="GPU-accelerated Mandelbrot set renderer using CUDA and Qt6"
