@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mandel-rs
+GenericName=Fractal explorer
+Comment=Explore Mandelbrot, Julia, Buddhabrot and logistic map fractals
+Exec=mandel-rs
+Icon=org.letonga.mandel-rs
+Terminal=false
+Categories=Graphics;Education;Science;
+Keywords=fractal;mandelbrot;julia;buddhabrot;logistic;
+StartupWMClass=org.letonga.mandel-rs

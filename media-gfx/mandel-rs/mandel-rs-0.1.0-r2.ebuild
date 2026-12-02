@@ -82,7 +82,7 @@ CRATES="
 	winnow@1.0.5
 "
 
-inherit cargo
+inherit cargo desktop
 
 DESCRIPTION="GPU-accelerated fractal explorer (Rust/GTK4 port of mandel)"
 HOMEPAGE="https://github.com/gletonai/mandel-rs"
@@ -127,4 +127,11 @@ src_configure() {
 src_install() {
 	cargo_src_install
 	einstalldocs
+
+	# Upstream ships no icon or desktop entry yet; install the overlay icon
+	# (shared with media-gfx/mandel) and a launcher matching the GTK
+	# application id.
+	newicon -s 128 "${FILESDIR}/org.letonga.mandel-rs.png" \
+		"org.letonga.mandel-rs.png"
+	domenu "${FILESDIR}/org.letonga.mandel-rs.desktop"
 }
