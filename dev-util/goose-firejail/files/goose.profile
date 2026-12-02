@@ -89,6 +89,11 @@ mkfile ${HOME}/.gitconfig
 noblacklist ${HOME}/.gitconfig
 whitelist ${HOME}/.gitconfig
 
+# Allow GitHub CLI config and credentials (gh). Create it on the host with
+# "gh auth login"; firejail skips the whitelist if the path does not exist.
+noblacklist ${HOME}/.config/gh
+whitelist ${HOME}/.config/gh
+
 # Allow API keys and provider config
 mkdir ${HOME}/.anthropic
 noblacklist ${HOME}/.anthropic
