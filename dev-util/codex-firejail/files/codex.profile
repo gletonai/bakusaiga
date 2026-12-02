@@ -30,6 +30,11 @@ include allow-bin-sh.inc
 include allow-common-devel.inc
 include allow-python3.inc
 
+# Paths that disable-programs.inc blacklists but this sandbox needs must be
+# re-allowed *before* the include: noblacklist only cancels blacklist
+# directives that follow it (firejail-profile(5)), never ones already read.
+noblacklist ${HOME}/.config/gh
+
 # =============================================================================
 # SECURITY RESTRICTIONS — broad blacklists after noblacklist/allow
 # =============================================================================
@@ -71,9 +76,9 @@ mkdir ${HOME}/.openai
 noblacklist ${HOME}/.openai
 whitelist ${HOME}/.openai
 
-# Allow npm config/cache (JS tooling)
+# Allow npm config/cache (JS tooling). The matching noblacklist is above,
+# before the includes.
 mkdir ${HOME}/.npm
-noblacklist ${HOME}/.npm
 whitelist ${HOME}/.npm
 
 # Allow git config for repo access
@@ -83,7 +88,7 @@ whitelist ${HOME}/.gitconfig
 
 # Allow GitHub CLI config and credentials (gh). Create it on the host with
 # "gh auth login"; firejail skips the whitelist if the path does not exist.
-noblacklist ${HOME}/.config/gh
+# The matching noblacklist is above, before the includes.
 whitelist ${HOME}/.config/gh
 
 # =============================================================================

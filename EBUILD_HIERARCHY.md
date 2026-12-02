@@ -18,7 +18,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/OpenLinkHub` — 0.9.5
 - `app-misc/ani-cli` — 5.1
 - `app-misc/calibre-mcp` — 0.2.0_p20261128, 9999
-- `app-misc/crush-firejail` — 1-r1
+- `app-misc/crush-firejail` — 1-r2
 - `app-misc/tmog-bin` — 1.1.1
 - `dev-python/ctranslate2` — 4.9.1
 - `dev-python/geom-median` — 0.1.0
@@ -34,8 +34,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/ultralytics` — 8.4.216
 - `dev-util/breakpad` — 2024.02.16
 - `dev-util/c64-assembler-studio` — 0.4.0
-- `dev-util/claude-code-firejail` — 1-r1
-- `dev-util/codex-firejail` — 1-r1
+- `dev-util/claude-code-firejail` — 1-r2
+- `dev-util/codex-firejail` — 1-r2
 - `dev-util/ghidra-emotionengine-reloaded` — 2.1.39
 - `dev-util/ghidra-firejail` — 1
 - `dev-util/ghidra-frida-hook-gen` — 2026.10.11
@@ -47,7 +47,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/ghidra-retro-machines` — 0_p20261125
 - `dev-util/ghidra-superfx` — 0.3.2
 - `dev-util/ghidra-switch-loader` — 1.6.1_p20260921
-- `dev-util/goose-firejail` — 1-r1
+- `dev-util/goose-firejail` — 1-r2
 - `dev-util/iaito` — 6.2.6
 - `dev-util/kernelshark` — 2.4.0-r1
 - `dev-util/kickassembler` — 5.25

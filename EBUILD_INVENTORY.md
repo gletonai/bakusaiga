@@ -1,6 +1,6 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-11-30  
+**Generated:** 2026-12-02  
 **Total ebuilds:** 143  
 **Distinct packages:** 139  
 **Categories:** 26  
@@ -80,7 +80,7 @@
 | ani-cli | 5.1 | — |
 | calibre-mcp | 0.2.0_p20261128, 9999 | `dev-python/mcp` |
 | crush | 0.102.0 | — |
-| crush-firejail | 1-r1 | `app-misc/crush` |
+| crush-firejail | 1-r2 | `app-misc/crush` |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
 
 ### dev-cpp (1 ebuilds)
@@ -152,8 +152,8 @@
 |---------|---------|-------------------------------|
 | breakpad | 2024.02.16 | — |
 | c64-assembler-studio | 0.4.0 | — |
-| claude-code-firejail | 1-r1 | — |
-| codex-firejail | 1-r1 | — |
+| claude-code-firejail | 1-r2 | — |
+| codex-firejail | 1-r2 | — |
 | ghidra | 12.2 | `dev-java/flatlaf`, `dev-java/h2`, `dev-java/jython`, `dev-python/jpype` |
 | ghidra-emotionengine-reloaded | 2.1.39 | `dev-util/ghidra` |
 | ghidra-firejail | 1 | `dev-util/ghidra` |
@@ -167,7 +167,7 @@
 | ghidra-superfx | 0.3.2 | `dev-util/ghidra` |
 | ghidra-switch-loader | 1.6.1_p20260921 | `dev-util/ghidra` |
 | goose | 1.60.2 | — |
-| goose-firejail | 1-r1 | `dev-util/goose` |
+| goose-firejail | 1-r2 | `dev-util/goose` |
 | iaito | 6.2.6 | `dev-util/radare2` |
 | kernelshark | 2.4.0-r1 | — |
 | kickassembler | 5.25 | — |
@@ -345,4 +345,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-11-30; 143 ebuilds, 139 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-02; 143 ebuilds, 139 packages.*
