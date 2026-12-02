@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription lang="en">
+		Mandel-rs is a Rust/GTK4 port of mandel. It renders the Mandelbrot,
+		Julia, Buddhabrot, Anti-Buddhabrot and logistic map sets with rayon
+		(CPU), CUDA or Vulkan compute backends, presenting them in a GTK4
+		window or as headless PPM frames.
+	</longdescription>
+	<use>
+		<flag name="cuda">Build the NVIDIA CUDA compute backend</flag>
+		<flag name="vulkan">Build the Vulkan compute backend (needs glslc)</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">gletonai/mandel-rs</remote-id>
+	</upstream>
+</pkgmetadata>

@@ -4,8 +4,8 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **139**
-- Masters: **78**
+- Total distinct packages: **140**
+- Masters: **79**
 - Dependencies: **61**
 
 ## Masters (no other overlay package depends on them)
@@ -68,7 +68,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `games-fps/vkQuake` — 1.37.0
 - `games-simulation/pioneer` — 20260907
 - `games-util/ProtonUp-Qt` — 2.16.0
-- `media-gfx/mandel` — 1.2.1
+- `media-gfx/mandel` — 1.3.0
+- `media-gfx/mandel-rs` — 0.1.0
 - `media-gfx/rnote` — 0.14.2
 - `media-gfx/weasis-bin` — 4.8.1
 - `media-libs/oidn` — 2.5.1
@@ -142,7 +143,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/openusd` — 26.11.1 → consumed by: `media-libs/tlrender`
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
 - `media-libs/tlrender` — 0.28.0 → consumed by: `media-video/djv`
-- `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-gfx/mandel`, `media-libs/vkdevicechooser`
+- `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
@@ -364,6 +365,10 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `dev-python/steam`
 
 ### `media-gfx/mandel`
+
+- `media-libs/vulkan-loader`
+
+### `media-gfx/mandel-rs`
 
 - `media-libs/vulkan-loader`
 

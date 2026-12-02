@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-02  
-**Total ebuilds:** 143  
-**Distinct packages:** 139  
+**Total ebuilds:** 144  
+**Distinct packages:** 140  
 **Categories:** 26  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -28,7 +28,7 @@
 | games-fps | 2 | FPS games |
 | games-simulation | 1 | Simulation games |
 | games-util | 1 | Game utilities |
-| media-gfx | 4 | Graphics tools |
+| media-gfx | 5 | Graphics tools |
 | media-libs | 10 | Media/graphics libraries |
 | media-video | 2 | Video tools |
 | net-libs | 1 | Network libraries |
@@ -221,11 +221,12 @@
 |---------|---------|-------------------------------|
 | ProtonUp-Qt | 2.16.0 | `dev-python/inputs`, `dev-python/steam` |
 
-### media-gfx (4 ebuilds)
+### media-gfx (5 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| mandel | 1.2.1 | `media-libs/vulkan-loader` |
+| mandel | 1.3.0 | `media-libs/vulkan-loader` |
+| mandel-rs | 0.1.0 | `media-libs/vulkan-loader` |
 | openvdb | 12.1.1 | — |
 | rnote | 0.14.2 | — |
 | weasis-bin | 4.8.1 | — |
@@ -317,15 +318,15 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 143
-- **Distinct packages**: 139
+- **Total ebuilds**: 144
+- **Distinct packages**: 140
 - **Categories**: 26
 - **Largest category**: dev-python (43 ebuilds, 30%)
-- **Masters**: 78; **internal dependencies**: 61
+- **Masters**: 79; **internal dependencies**: 61
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 8 consumer(s)
-  - `media-libs/vulkan-loader` — 4 consumer(s)
+  - `media-libs/vulkan-loader` — 5 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/mbstrdecoder` — 3 consumer(s)
   - `dev-python/typepy` — 3 consumer(s)
@@ -345,4 +346,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-02; 143 ebuilds, 139 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-02; 144 ebuilds, 140 packages.*

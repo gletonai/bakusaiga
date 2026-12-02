@@ -38,7 +38,9 @@ pkg_pretend() {
 }
 
 src_configure() {
-	local backends=VULKAN
+	# 1.3.0 adds a portable OpenMP CPU backend. Configure drops it with a
+	# warning when the compiler cannot provide OpenMP.
+	local backends="VULKAN;CPU"
 	use cuda && backends+=";CUDA"
 
 	local mycmakeargs=(
