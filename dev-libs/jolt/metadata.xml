@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		Jolt Physics is a multi-core friendly rigid body physics and collision
+		detection library. The double-precision build is required by the
+		gravbattle simulation.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">jrouwe/JoltPhysics</remote-id>
+	</upstream>
+	<use>
+		<flag name="double-precision">Use 64-bit floats for positions (required by gravbattle).</flag>
+	</use>
+</pkgmetadata>

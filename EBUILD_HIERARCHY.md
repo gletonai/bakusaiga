@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **140**
-- Masters: **79**
-- Dependencies: **61**
+- Total distinct packages: **142**
+- Masters: **80**
+- Dependencies: **62**
 
 ## Masters (no other overlay package depends on them)
 
@@ -66,6 +66,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `games-emulation/retrodebugger` — 0.64.76
 - `games-fps/chocolate-doom` — 3.1.1
 - `games-fps/vkQuake` — 1.37.0
+- `games-simulation/gravbattle` — 0.1.0
 - `games-simulation/pioneer` — 20260907
 - `games-util/ProtonUp-Qt` — 2.16.0
 - `media-gfx/mandel` — 1.3.1
@@ -102,6 +103,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-java/h2` — 2.2.220 → consumed by: `dev-util/ghidra`
 - `dev-java/jython` — 2.7.4 → consumed by: `dev-util/ghidra`
 - `dev-java/swing-worker` — 1.1 → consumed by: `dev-java/appframework`
+- `dev-libs/jolt` — 5.7.0 → consumed by: `games-simulation/gravbattle`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
 - `dev-python/curl-cffi` — 0.17.0 → consumed by: `net-misc/searxng`
@@ -143,7 +145,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/openusd` — 26.11.1 → consumed by: `media-libs/tlrender`
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
 - `media-libs/tlrender` — 0.28.0 → consumed by: `media-video/djv`
-- `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
+- `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
@@ -357,6 +359,11 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 
 ### `games-fps/vkQuake`
 
+- `media-libs/vulkan-loader`
+
+### `games-simulation/gravbattle`
+
+- `dev-libs/jolt`
 - `media-libs/vulkan-loader`
 
 ### `games-util/ProtonUp-Qt`

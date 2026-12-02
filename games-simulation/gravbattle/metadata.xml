@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		A hard-vacuum sandbox of orbital mechanics, brittle hulls and bad
+		intentions.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">gletonai/gravbattle</remote-id>
+	</upstream>
+</pkgmetadata>

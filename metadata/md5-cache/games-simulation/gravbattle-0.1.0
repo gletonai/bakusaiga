@@ -1,0 +1,10 @@
+DEFINED_PHASES=install
+DEPEND=>=dev-build/cmake-3.24 >=dev-build/ninja-1.10 >=dev-libs/jolt-5.7.0[double-precision] >=media-libs/libsdl3-3.2.0 media-libs/glm media-libs/shaderc media-libs/vulkan-loader dev-util/vulkan-headers
+DESCRIPTION=Meta package pulling the build and runtime dependencies for gravbattle
+EAPI=8
+HOMEPAGE=https://github.com/gletonai/gravbattle
+KEYWORDS=~amd64
+LICENSE=MIT
+RDEPEND=>=dev-build/cmake-3.24 >=dev-build/ninja-1.10 >=dev-libs/jolt-5.7.0[double-precision] >=media-libs/libsdl3-3.2.0 media-libs/glm media-libs/shaderc media-libs/vulkan-loader dev-util/vulkan-headers
+SLOT=0
+_md5_=00b11a2fbdc12924332b06a46f89bcd8

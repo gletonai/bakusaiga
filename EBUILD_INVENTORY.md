@@ -1,9 +1,9 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-02  
-**Total ebuilds:** 144  
-**Distinct packages:** 140  
-**Categories:** 26  
+**Total ebuilds:** 146  
+**Distinct packages:** 142  
+**Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
 
@@ -20,13 +20,14 @@
 | app-misc | 7 | Miscellaneous applications |
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 5 | Java libraries |
+| dev-libs | 1 | Development libraries |
 | dev-python | 43 | Python packages |
 | dev-util | 25 | Development tools |
 | dev-vcs | 2 | Version control |
 | games-action | 6 | Action games |
 | games-emulation | 3 | Emulator tools |
 | games-fps | 2 | FPS games |
-| games-simulation | 1 | Simulation games |
+| games-simulation | 2 | Simulation games |
 | games-util | 1 | Game utilities |
 | media-gfx | 5 | Graphics tools |
 | media-libs | 10 | Media/graphics libraries |
@@ -98,6 +99,12 @@
 | h2 | 2.2.220 | — |
 | jython | 2.7.4 | — |
 | swing-worker | 1.1 | — |
+
+### dev-libs (1 ebuilds)
+
+| Package | Version | Internal overlay dependencies |
+|---------|---------|-------------------------------|
+| jolt | 5.7.0 | — |
 
 ### dev-python (43 ebuilds)
 
@@ -209,10 +216,11 @@
 | chocolate-doom | 3.1.1 | — |
 | vkQuake | 1.37.0 | `media-libs/vulkan-loader` |
 
-### games-simulation (1 ebuilds)
+### games-simulation (2 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
+| gravbattle | 0.1.0 | `dev-libs/jolt`, `media-libs/vulkan-loader` |
 | pioneer | 20260907 | — |
 
 ### games-util (1 ebuilds)
@@ -318,15 +326,15 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 144
-- **Distinct packages**: 140
-- **Categories**: 26
-- **Largest category**: dev-python (43 ebuilds, 30%)
-- **Masters**: 79; **internal dependencies**: 61
+- **Total ebuilds**: 146
+- **Distinct packages**: 142
+- **Categories**: 27
+- **Largest category**: dev-python (43 ebuilds, 29%)
+- **Masters**: 80; **internal dependencies**: 62
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 8 consumer(s)
-  - `media-libs/vulkan-loader` — 5 consumer(s)
+  - `media-libs/vulkan-loader` — 6 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/mbstrdecoder` — 3 consumer(s)
   - `dev-python/typepy` — 3 consumer(s)
@@ -346,4 +354,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-02; 144 ebuilds, 140 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-02; 146 ebuilds, 142 packages.*
