@@ -69,7 +69,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `games-simulation/pioneer` — 20260907
 - `games-util/ProtonUp-Qt` — 2.16.0
 - `media-gfx/mandel` — 1.3.0
-- `media-gfx/mandel-rs` — 0.1.0
+- `media-gfx/mandel-rs` — 0.1.0-r1
 - `media-gfx/rnote` — 0.14.2
 - `media-gfx/weasis-bin` — 4.8.1
 - `media-libs/oidn` — 2.5.1

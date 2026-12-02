@@ -226,7 +226,7 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | mandel | 1.3.0 | `media-libs/vulkan-loader` |
-| mandel-rs | 0.1.0 | `media-libs/vulkan-loader` |
+| mandel-rs | 0.1.0-r1 | `media-libs/vulkan-loader` |
 | openvdb | 12.1.1 | — |
 | rnote | 0.14.2 | — |
 | weasis-bin | 4.8.1 | — |

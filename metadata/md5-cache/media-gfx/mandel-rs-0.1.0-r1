@@ -1,5 +1,5 @@
 _eclasses_=cargo	f37054abdadccfe8287ecf965ef5748f	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	rust	d2da4aa614adc34eea872ca9a6173d0a	rust-toolchain	76468983281b0a7fc167ca224f84ecfd	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
-_md5_=6f66e1c09d675dadbe0c40a4450a2f45
+_md5_=b90f7808e4896e359a2abdf49a10469b
 BDEPEND=virtual/pkgconfig cuda? ( dev-util/nvidia-cuda-toolkit ) vulkan? ( media-libs/shaderc )
 DEFINED_PHASES=compile configure install prepare setup test unpack
 DEPEND=>=dev-libs/glib-2.66:2 >=gui-libs/gtk-4.6:4 cuda? ( dev-util/nvidia-cuda-toolkit ) vulkan? ( media-libs/vulkan-loader )
@@ -7,7 +7,7 @@ DESCRIPTION=GPU-accelerated fractal explorer (Rust/GTK4 port of mandel)
 EAPI=8
 HOMEPAGE=https://github.com/gletonai/mandel-rs
 INHERIT=cargo
-IUSE=cuda +vulkan
+IUSE=cuda debug +vulkan
 KEYWORDS=~amd64
 LICENSE=MIT
 RDEPEND=>=dev-libs/glib-2.66:2 >=gui-libs/gtk-4.6:4 cuda? ( dev-util/nvidia-cuda-toolkit ) vulkan? ( media-libs/vulkan-loader )

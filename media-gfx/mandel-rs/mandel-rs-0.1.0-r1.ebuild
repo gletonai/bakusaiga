@@ -94,7 +94,7 @@ SRC_URI="
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="cuda +vulkan"
+IUSE="cuda debug +vulkan"
 
 RDEPEND="
 	>=dev-libs/glib-2.66:2
