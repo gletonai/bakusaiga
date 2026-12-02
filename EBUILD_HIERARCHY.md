@@ -35,7 +35,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/breakpad` — 2024.02.16
 - `dev-util/c64-assembler-studio` — 0.4.0
 - `dev-util/claude-code-firejail` — 1-r2
-- `dev-util/codex-firejail` — 1-r2
+- `dev-util/codex-firejail` — 1-r3
 - `dev-util/ghidra-emotionengine-reloaded` — 2.1.39
 - `dev-util/ghidra-firejail` — 1
 - `dev-util/ghidra-frida-hook-gen` — 2026.10.11

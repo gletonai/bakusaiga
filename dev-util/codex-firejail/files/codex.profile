@@ -33,6 +33,7 @@ include allow-python3.inc
 # Paths that disable-programs.inc blacklists but this sandbox needs must be
 # re-allowed *before* the include: noblacklist only cancels blacklist
 # directives that follow it (firejail-profile(5)), never ones already read.
+noblacklist ${HOME}/.npm
 noblacklist ${HOME}/.config/gh
 
 # =============================================================================

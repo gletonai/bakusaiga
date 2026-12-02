@@ -153,7 +153,7 @@
 | breakpad | 2024.02.16 | — |
 | c64-assembler-studio | 0.4.0 | — |
 | claude-code-firejail | 1-r2 | — |
-| codex-firejail | 1-r2 | — |
+| codex-firejail | 1-r3 | — |
 | ghidra | 12.2 | `dev-java/flatlaf`, `dev-java/h2`, `dev-java/jython`, `dev-python/jpype` |
 | ghidra-emotionengine-reloaded | 2.1.39 | `dev-util/ghidra` |
 | ghidra-firejail | 1 | `dev-util/ghidra` |
