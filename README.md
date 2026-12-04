@@ -1,28 +1,37 @@
 # bakusaiga
 
 A personal Gentoo overlay: bugfixes, newer versions of packages already in
-::gentoo/::guru, and ebuilds for software that is not packaged elsewhere.
-It is marked experimental and unofficial, its masters are `gentoo` and `guru`,
-and it was made public ahead of submitting selected packages to GURU.
+::gentoo/::guru/::science, and ebuilds for software that is not packaged
+elsewhere.
+It is marked experimental and unofficial, its masters are `gentoo`, `guru` and
+`science`, and it is being prepared for public use ahead of submitting selected
+packages to GURU.
 
 ## Installation
 
 ```sh
+eselect repository enable guru
+eselect repository enable science
 eselect repository add bakusaiga git https://github.com/gletonai/bakusaiga.git
-emerge --sync bakusaiga
+emaint sync -r bakusaiga
 ```
+
+`guru` and `science` are declared masters, so both must be enabled: Portage
+will not load the overlay if a master is missing. `::science` is required for
+`dev-python/openai-whisper` (`numba`).
 
 The SSH URL (`ssh://git@github.com/gletonai/bakusaiga.git`) works the same way
 in `repos.conf`. Packages are `~amd64`; accept keywords per package, or with
 `*/*::bakusaiga` if you want the whole overlay.
 
-Same-version copies of packages from ::gentoo or ::guru are deliberate: they
-carry local fixes or newer dependency sets and are configured to take precedence
-over the master repositories' copies.
+Same-version copies of packages from ::gentoo, ::guru or ::science are
+deliberate: they carry local fixes or newer dependency sets and are configured
+to take precedence over the master repositories' copies.
 
 ## Layout
 
 - `category/package/` — ebuilds, Manifests and per-package metadata
+- `LICENSE` — GPL-2.0 text for the overlay itself
 - `eclass/` — `gradle.eclass` (offline Maven artefacts for Ghidra) and
   `ghidra-extension.eclass`
 - `licenses/` — licences that ::gentoo does not carry
@@ -82,10 +91,6 @@ These are known and intentional; everything else should be treated as a bug.
   not consider reverse dependencies; `app-misc/calibre-full-mcp` and
   `dev-python/ghidra-mcp-bridge` require `<dev-python/mcp-2`, so both versions
   are needed.
-- `NonexistentDeps dev-python/numba` for `dev-python/openai-whisper` — numba
-  and llvmlite are provided by ::science, which this host configures but which
-  is not a master of this overlay. Configure ::science, or the dependency will
-  not resolve.
 - `EPYTestPluginsSuggestion` and `PotentialStable` — suggestions, not defects.
 
 ## Licence and attribution
