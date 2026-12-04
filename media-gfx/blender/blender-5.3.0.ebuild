@@ -219,6 +219,7 @@ RDEPEND="${PYTHON_DEPS}
 	>=media-libs/libpng-1.6.50:=
 	media-libs/libsamplerate
 	media-libs/meshoptimizer:=
+	>=media-gfx/KTX-Software-4.4.2
 	>=media-libs/openimageio-3.0.9.1:=
 	virtual/glu
 	virtual/libintl
@@ -650,12 +651,17 @@ src_configure() {
 		# 5.3 added three options that default ON and that
 		# WITH_STRICT_BUILD_OPTIONS turns into find_package(... REQUIRED), so
 		# configure died without them:
-		# - WITH_JOLT (Jolt Physics): no package exists; physics stays on Bullet.
-		# - WITH_KTX (KTX textures for the glTF add-on): no package exists.
+		# - WITH_JOLT (Jolt Physics): the 5.3.0 source has no Jolt consumers;
+		#   bf::dependencies::optional::jolt is created but never linked, and
+		#   no source file includes Jolt headers. Leave it off until upstream
+		#   actually wires it up, so the build does not require a library that
+		#   is not used.
+		# - WITH_KTX (KTX textures for the glTF add-on): media-gfx/KTX-Software
+		#   is in ::guru, a declared master, so this can be enabled.
 		# - WITH_OPENTIMELINEIO (sequencer OTIO): media-libs/opentimelineio
 		#   exists, but a USE flag for it is untested here; off until it is.
 		-DWITH_JOLT="no"
-		-DWITH_KTX="no"
+		-DWITH_KTX="yes"
 		-DWITH_OPENTIMELINEIO="no"
 
 		# Modifiers:
