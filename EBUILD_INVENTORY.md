@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-12-02  
-**Total ebuilds:** 146  
-**Distinct packages:** 142  
+**Generated:** 2026-12-04  
+**Total ebuilds:** 150  
+**Distinct packages:** 146  
 **Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -20,7 +20,7 @@
 | app-misc | 7 | Miscellaneous applications |
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 5 | Java libraries |
-| dev-libs | 1 | Development libraries |
+| dev-libs | 2 | Development libraries |
 | dev-python | 43 | Python packages |
 | dev-util | 25 | Development tools |
 | dev-vcs | 2 | Version control |
@@ -29,8 +29,8 @@
 | games-fps | 2 | FPS games |
 | games-simulation | 2 | Simulation games |
 | games-util | 1 | Game utilities |
-| media-gfx | 5 | Graphics tools |
-| media-libs | 10 | Media/graphics libraries |
+| media-gfx | 6 | Graphics tools |
+| media-libs | 12 | Media/graphics libraries |
 | media-video | 2 | Video tools |
 | net-libs | 1 | Network libraries |
 | net-misc | 3 | Network utilities |
@@ -100,10 +100,11 @@
 | jython | 2.7.4 | — |
 | swing-worker | 1.1 | — |
 
-### dev-libs (1 ebuilds)
+### dev-libs (2 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
+| imath | 3.2.3 | — |
 | jolt | 5.7.0 | — |
 
 ### dev-python (43 ebuilds)
@@ -229,27 +230,30 @@
 |---------|---------|-------------------------------|
 | ProtonUp-Qt | 2.16.0 | `dev-python/inputs`, `dev-python/steam` |
 
-### media-gfx (5 ebuilds)
+### media-gfx (6 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
+| blender | 5.3.0 | `dev-libs/imath`, `media-gfx/openvdb`, `media-libs/draco`, `media-libs/meshoptimizer`, `media-libs/oidn`, `media-libs/vulkan-loader` |
 | mandel | 1.3.1 | `media-libs/vulkan-loader` |
 | mandel-rs | 0.1.1 | `media-libs/vulkan-loader` |
-| openvdb | 12.1.1 | — |
+| openvdb | 12.1.1 | `dev-libs/imath` |
 | rnote | 0.14.2 | — |
 | weasis-bin | 4.8.1 | — |
 
-### media-libs (10 ebuilds)
+### media-libs (12 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
+| draco | 1.5.9 | — |
 | feather-tk | 0.20.0 | `media-libs/lunasvg` |
 | lunasvg | 3.5.0 | `media-libs/plutovg` |
+| meshoptimizer | 1.3 | — |
 | oidn | 2.5.1 | — |
-| opentimelineio | 0.18.1-r1 | — |
-| openusd | 26.11.1 | `media-gfx/openvdb` |
+| opentimelineio | 0.18.1-r1 | `dev-libs/imath` |
+| openusd | 26.11.1 | `dev-libs/imath`, `media-gfx/openvdb` |
 | plutovg | 1.3.3 | — |
-| tlrender | 0.28.0 | `dev-cpp/subprocess-h`, `media-libs/feather-tk`, `media-libs/lunasvg`, `media-libs/opentimelineio`, `media-libs/openusd` |
+| tlrender | 0.28.0 | `dev-cpp/subprocess-h`, `dev-libs/imath`, `media-libs/feather-tk`, `media-libs/lunasvg`, `media-libs/opentimelineio`, `media-libs/openusd` |
 | vkdevicechooser | 1.0 | `media-libs/vulkan-loader` |
 | vulkan-loader | 1.4.357.0-r1, 1.4.363.0-r1 | — |
 
@@ -326,20 +330,20 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 146
-- **Distinct packages**: 142
+- **Total ebuilds**: 150
+- **Distinct packages**: 146
 - **Categories**: 27
 - **Largest category**: dev-python (43 ebuilds, 29%)
-- **Masters**: 80; **internal dependencies**: 62
+- **Masters**: 80; **internal dependencies**: 66
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 8 consumer(s)
-  - `media-libs/vulkan-loader` — 6 consumer(s)
+  - `media-libs/vulkan-loader` — 7 consumer(s)
+  - `dev-libs/imath` — 5 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/mbstrdecoder` — 3 consumer(s)
   - `dev-python/typepy` — 3 consumer(s)
   - `acct-group/openlinkhub` — 2 consumer(s)
-  - `dev-python/dataproperty` — 2 consumer(s)
 
 ---
 
@@ -354,4 +358,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-02; 146 ebuilds, 142 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-04; 150 ebuilds, 146 packages.*

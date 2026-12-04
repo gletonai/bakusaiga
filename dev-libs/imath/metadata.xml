@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+	Basic, light-weight C++ library for efficient representation of 2D
+	and 3D vectors and matrices and data type common to computer graphics
+	applications.
+
+		bakusaiga carries the 3.2 series because
+		media-gfx/blender-5.3.0 requires Imath >= 3.2.0. This shadows
+		::gentoo's 3.1.x and changes the ABI subslot from 3/29 to 3/30.
+	</longdescription>
+	<use>
+		<flag name="large-stack">
+			Enables code to take advantage of large stack support
+		</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">AcademySoftwareFoundation/Imath</remote-id>
+	</upstream>
+</pkgmetadata>
