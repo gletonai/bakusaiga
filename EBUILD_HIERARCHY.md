@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **146**
+- Total distinct packages: **147**
 - Masters: **80**
-- Dependencies: **66**
+- Dependencies: **67**
 
 ## Masters (no other overlay package depends on them)
 
@@ -103,7 +103,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-java/h2` — 2.2.220 → consumed by: `dev-util/ghidra`
 - `dev-java/jython` — 2.7.4 → consumed by: `dev-util/ghidra`
 - `dev-java/swing-worker` — 1.1 → consumed by: `dev-java/appframework`
-- `dev-libs/imath` — 3.2.3 → consumed by: `media-gfx/blender`, `media-gfx/openvdb`, `media-libs/opentimelineio`, `media-libs/openusd`, `media-libs/tlrender`
+- `dev-libs/imath` — 3.2.3 → consumed by: `media-gfx/blender`, `media-gfx/openvdb`, `media-libs/opencolorio`, `media-libs/opentimelineio`, `media-libs/openusd`, `media-libs/tlrender`
 - `dev-libs/jolt` — 5.7.0 → consumed by: `games-simulation/gravbattle`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
@@ -145,6 +145,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/lunasvg` — 3.5.0 → consumed by: `media-libs/feather-tk`, `media-libs/tlrender`
 - `media-libs/meshoptimizer` — 1.3 → consumed by: `media-gfx/blender`
 - `media-libs/oidn` — 2.5.1 → consumed by: `media-gfx/blender`
+- `media-libs/opencolorio` — 2.5.2 → consumed by: `media-gfx/blender`, `media-libs/openusd`, `media-libs/tlrender`
 - `media-libs/opentimelineio` — 0.18.1-r1 → consumed by: `media-libs/tlrender`
 - `media-libs/openusd` — 26.11.1 → consumed by: `media-libs/tlrender`
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
@@ -383,6 +384,8 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `media-libs/draco`
 - `media-libs/meshoptimizer`
 - `media-libs/oidn`
+- `media-libs/opencolorio`
+  - `dev-libs/imath`
 - `media-libs/vulkan-loader`
 
 ### `media-gfx/mandel`
@@ -410,11 +413,15 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
       - `media-libs/plutovg`
   - `media-libs/lunasvg`
     - `media-libs/plutovg`
+  - `media-libs/opencolorio`
+    - `dev-libs/imath`
   - `media-libs/opentimelineio`
     - `dev-libs/imath`
   - `media-libs/openusd`
     - `dev-libs/imath`
     - `media-gfx/openvdb`
+      - `dev-libs/imath`
+    - `media-libs/opencolorio`
       - `dev-libs/imath`
 
 ### `net-misc/searxng`

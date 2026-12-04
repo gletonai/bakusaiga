@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-04  
-**Total ebuilds:** 150  
-**Distinct packages:** 146  
+**Total ebuilds:** 151  
+**Distinct packages:** 147  
 **Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -30,7 +30,7 @@
 | games-simulation | 2 | Simulation games |
 | games-util | 1 | Game utilities |
 | media-gfx | 6 | Graphics tools |
-| media-libs | 12 | Media/graphics libraries |
+| media-libs | 13 | Media/graphics libraries |
 | media-video | 2 | Video tools |
 | net-libs | 1 | Network libraries |
 | net-misc | 3 | Network utilities |
@@ -234,14 +234,14 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| blender | 5.3.0 | `dev-libs/imath`, `media-gfx/openvdb`, `media-libs/draco`, `media-libs/meshoptimizer`, `media-libs/oidn`, `media-libs/vulkan-loader` |
+| blender | 5.3.0 | `dev-libs/imath`, `media-gfx/openvdb`, `media-libs/draco`, `media-libs/meshoptimizer`, `media-libs/oidn`, `media-libs/opencolorio`, `media-libs/vulkan-loader` |
 | mandel | 1.3.1 | `media-libs/vulkan-loader` |
 | mandel-rs | 0.1.1 | `media-libs/vulkan-loader` |
 | openvdb | 12.1.1 | `dev-libs/imath` |
 | rnote | 0.14.2 | — |
 | weasis-bin | 4.8.1 | — |
 
-### media-libs (12 ebuilds)
+### media-libs (13 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -250,10 +250,11 @@
 | lunasvg | 3.5.0 | `media-libs/plutovg` |
 | meshoptimizer | 1.3 | — |
 | oidn | 2.5.1 | — |
+| opencolorio | 2.5.2 | `dev-libs/imath` |
 | opentimelineio | 0.18.1-r1 | `dev-libs/imath` |
-| openusd | 26.11.1 | `dev-libs/imath`, `media-gfx/openvdb` |
+| openusd | 26.11.1 | `dev-libs/imath`, `media-gfx/openvdb`, `media-libs/opencolorio` |
 | plutovg | 1.3.3 | — |
-| tlrender | 0.28.0 | `dev-cpp/subprocess-h`, `dev-libs/imath`, `media-libs/feather-tk`, `media-libs/lunasvg`, `media-libs/opentimelineio`, `media-libs/openusd` |
+| tlrender | 0.28.0 | `dev-cpp/subprocess-h`, `dev-libs/imath`, `media-libs/feather-tk`, `media-libs/lunasvg`, `media-libs/opencolorio`, `media-libs/opentimelineio`, `media-libs/openusd` |
 | vkdevicechooser | 1.0 | `media-libs/vulkan-loader` |
 | vulkan-loader | 1.4.357.0-r1, 1.4.363.0-r1 | — |
 
@@ -330,20 +331,20 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 150
-- **Distinct packages**: 146
+- **Total ebuilds**: 151
+- **Distinct packages**: 147
 - **Categories**: 27
-- **Largest category**: dev-python (43 ebuilds, 29%)
-- **Masters**: 80; **internal dependencies**: 66
+- **Largest category**: dev-python (43 ebuilds, 28%)
+- **Masters**: 80; **internal dependencies**: 67
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 8 consumer(s)
   - `media-libs/vulkan-loader` — 7 consumer(s)
-  - `dev-libs/imath` — 5 consumer(s)
+  - `dev-libs/imath` — 6 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/mbstrdecoder` — 3 consumer(s)
   - `dev-python/typepy` — 3 consumer(s)
-  - `acct-group/openlinkhub` — 2 consumer(s)
+  - `media-libs/opencolorio` — 3 consumer(s)
 
 ---
 
@@ -358,4 +359,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-04; 150 ebuilds, 146 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-04; 151 ebuilds, 147 packages.*

@@ -114,31 +114,27 @@ REQUIRED_USE="${PYTHON_REQUIRED_USE}
 # Library versions for official builds can be found in the blender source directory in:
 # build_files/build_environment/cmake/versions.cmake
 
-# DEPENDENCY FLOORS, corrected 2026-09-06. opencolorio and openvdb carried
-# >=2.5.0 and >=13.0.0, which made this ebuild unsolvable on EVERY arch: neither
-# version exists in ::gentoo (2.4.2 and 12.0.1 are the newest). Both numbers came
-# from build_files/build_environment/cmake/versions.cmake -- OPENCOLORIO_VERSION
-# 2.5.0 at line 263, OPENVDB_VERSION 13.0.0 at line 430 -- which is the list of
-# versions blender builds for its OWN precompiled library bundle, not a minimum
-# the source enforces. The same file pins PYTHON_VERSION 3.13.13 while ::gentoo
-# builds 5.0.0 against 3.14, so it is a known-bad source for ebuild floors.
+# DEPENDENCY FLOORS.
 #
-# What the source actually asks for, in build_files/cmake/platform/platform_unix.cmake:
-#   :455  find_package_wrapper(OpenColorIO 2.0.0 REQUIRED)   -> >=2.0.0
-#   :400  find_package(OpenVDB)                              -> no version at all
-#   :265  find_package_wrapper(OpenEXR REQUIRED)             -> no version at all
-# openvdb and openexr are set to >=11.0.0 and >=3.3.5, the floors ::gentoo proves
-# for blender-5.0.0, rather than dropping the bounds entirely. openexr had the
-# same defect for a second reason: >=3.4.0 could only be met by openexr-3.4.4,
-# which ::gentoo package.masks (needs media-libs/openjph, Gentoo bug #966735), so
-# the floor selected a version nobody can install.
+# OpenColorIO is a runtime requirement, not just a configure-time one. The
+# source's find_package_wrapper(OpenColorIO 2.0.0 REQUIRED) accepts 2.0.0, but
+# blender 5.3 ships datafiles/colormanagement/config.ocio at config version
+# 2.5, and libOpenColorIO 2.4.2 refuses it:
 #
-# VERIFIED TO THE RESOLUTION RUNG ONLY: `emerge -pv` now resolves the package,
-# which it could not do before. A real compile against opencolorio 2.4.x and
-# openvdb 12.x has NOT been run -- blender is a multi-hour build and this host
-# cannot merge its dependencies. If 5.2 turns out to use an API newer than these
-# floors, the failure moves from "no ebuilds to satisfy" to a compile error,
-# which is worse to hit but better to diagnose than a package nobody can select.
+#   This .ocio config is version 2.5. This version of the OpenColorIO library
+#   (2.4.2) is not able to load that config version. The minor version 5 is
+#   not supported for major version 2. Maximum minor version is 4.
+#
+# The floor is therefore >=2.5.0. ::gentoo's newest is 2.4.2, so bakusaiga
+# carries media-libs/opencolorio-2.5.2.
+#
+# openvdb: the source calls find_package(OpenVDB) with no version. The floor is
+# 12.1.0, not 13.0.0, because 12.1.0 is where the nanovdb const fix landed (see
+# the long note further down). bakusaiga carries 12.1.1.
+#
+# openexr: >=3.4.0 could only be met by openexr-3.4.4, which ::gentoo
+# package.masks (needs media-libs/openjph, Gentoo bug #966735), so the floor
+# stays at the 5.0.0-proven >=3.3.5.
 
 # bakusaiga-5.3 divergence: RDEPEND - sci-libs/ceres-solver, and it is REQUIRED here
 # even though ::gentoo declares no ceres at all. SETTLED 2026-09-06 against the
@@ -230,7 +226,7 @@ RDEPEND="${PYTHON_DEPS}
 	virtual/zlib:=
 	alembic? ( >=media-gfx/alembic-1.8.3-r2[boost(+),hdf(+)] )
 	bullet? ( sci-physics/bullet:=[double-precision] )
-	color-management? ( >=media-libs/opencolorio-2.0.0:= )
+	color-management? ( >=media-libs/opencolorio-2.5.0:= )
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	embree? ( media-libs/embree:=[raymask] )
 	ffmpeg? ( media-video/ffmpeg:=[encode(+),lame(-),jpeg2k?,opus,theora,vorbis,vpx,x264,xvid] )
