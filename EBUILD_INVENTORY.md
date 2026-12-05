@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-12-04  
-**Total ebuilds:** 151  
-**Distinct packages:** 147  
+**Generated:** 2026-12-05  
+**Total ebuilds:** 152  
+**Distinct packages:** 148  
 **Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -36,7 +36,7 @@
 | net-misc | 3 | Network utilities |
 | net-wireless | 1 | Wireless tools |
 | sci-astronomy | 1 | Astronomy tools |
-| sci-ml | 12 | ML/AI stack |
+| sci-ml | 13 | ML/AI stack |
 | sys-libs | 1 | System libraries |
 | sys-process | 1 | Process utilities |
 | www-client | 3 | Web browser Firejail profiles |
@@ -290,7 +290,7 @@
 |---------|---------|-------------------------------|
 | swarp | 2.41.5 | — |
 
-### sci-ml (12 ebuilds)
+### sci-ml (13 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -304,6 +304,7 @@
 | llama-cpp-scripts | 1.0.0 | — |
 | ml-fastframes | 20261118 | `dev-python/einops`, `sci-ml/huggingface_hub` |
 | netron | 9.3.7 | — |
+| ollama | 0.40.21 | — |
 | onnxruntime | 1.32.0 | — |
 | peft | 0.22.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub` |
 
@@ -331,11 +332,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 151
-- **Distinct packages**: 147
+- **Total ebuilds**: 152
+- **Distinct packages**: 148
 - **Categories**: 27
 - **Largest category**: dev-python (43 ebuilds, 28%)
-- **Masters**: 80; **internal dependencies**: 67
+- **Masters**: 81; **internal dependencies**: 67
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 8 consumer(s)
@@ -359,4 +360,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-04; 151 ebuilds, 147 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-05; 152 ebuilds, 148 packages.*
