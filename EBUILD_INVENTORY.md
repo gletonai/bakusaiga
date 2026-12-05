@@ -80,8 +80,8 @@
 | OpenLinkHub | 0.9.5 | `acct-group/openlinkhub`, `acct-user/openlinkhub` |
 | ani-cli | 5.1 | — |
 | calibre-mcp | 0.2.0_p20261128, 9999 | `dev-python/mcp` |
-| crush | 0.102.0 | — |
-| crush-firejail | 1-r2 | `app-misc/crush` |
+| crush | 0.105.0 | — |
+| crush-firejail | 1-r3 | `app-misc/crush` |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
 
 ### dev-cpp (1 ebuilds)

@@ -18,7 +18,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/OpenLinkHub` — 0.9.5
 - `app-misc/ani-cli` — 5.1
 - `app-misc/calibre-mcp` — 0.2.0_p20261128, 9999
-- `app-misc/crush-firejail` — 1-r2
+- `app-misc/crush-firejail` — 1-r3
 - `app-misc/tmog-bin` — 1.1.1
 - `dev-python/ctranslate2` — 4.9.1
 - `dev-python/geom-median` — 0.1.0
@@ -97,7 +97,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-group/calibre` — 0 → consumed by: `acct-user/calibre`
 - `acct-group/openlinkhub` — 0 → consumed by: `acct-user/openlinkhub`, `app-misc/OpenLinkHub`
 - `acct-user/openlinkhub` — 0 → consumed by: `app-misc/OpenLinkHub`
-- `app-misc/crush` — 0.102.0 → consumed by: `app-misc/crush-firejail`
+- `app-misc/crush` — 0.105.0 → consumed by: `app-misc/crush-firejail`
 - `dev-cpp/subprocess-h` — 0.0_p20260814 → consumed by: `media-libs/tlrender`
 - `dev-java/appframework` — 1.0.3 → consumed by: `dev-util/relaunch64`
 - `dev-java/flatlaf` — 3.5.4 → consumed by: `dev-util/ghidra`

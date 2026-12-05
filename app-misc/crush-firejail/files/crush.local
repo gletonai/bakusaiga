@@ -22,6 +22,14 @@ read-only /var/cache/binpkgs
 # noblacklist ${HOME}/.ssh
 # read-only ${HOME}/.ssh
 
+# Crush 0.105+ loads global skill folders, and ~/.claude/skills is one of the
+# defaults. Home is a tmpfs holding only whitelisted paths, so it is invisible
+# here. Skills are data rather than executables; uncomment to expose them
+# read-only.
+# noblacklist ${HOME}/.claude/skills
+# whitelist ${HOME}/.claude/skills
+# read-only ${HOME}/.claude/skills
+
 # Clipboard: disable-x11.inc blocks the X server, so copy/paste needs
 # wl-copy/wl-paste (Wayland) or the terminal's own selection. Do not enable
 # X11 here just for the clipboard.
