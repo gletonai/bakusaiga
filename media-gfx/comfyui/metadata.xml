@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription>
+		ComfyUI is a graph/node interface and backend for diffusion models, with an OpenAI-style API server. Models are downloaded at run time; the package ships the frontend assets, the pinned ComfyUI support packages, and the optional node dependencies selected by USE flags.
+	</longdescription>
+	<use>
+		<flag name="cuda">Install the CUDA build of the PyTorch and torchvision stack</flag>
+		<flag name="rocm">Install the ROCm build of the PyTorch and torchvision stack</flag>
+		<flag name="kornia">Install Kornia for the post-processing and morphology nodes</flag>
+		<flag name="spandrel">Install Spandrel for the upscale-model nodes</flag>
+		<flag name="glsl">Install ANGLE and PyOpenGL for the GLSL nodes</flag>
+		<flag name="docs">Install the embedded per-node documentation assets</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">Comfy-Org/ComfyUI</remote-id>
+	</upstream>
+</pkgmetadata>
