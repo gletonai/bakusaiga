@@ -1,0 +1,17 @@
+# Persistent local customizations for comfyui.profile.
+#
+# Add host-specific paths here, for example a model directory outside
+# ~/.local/share/comfyui:
+#
+#   noblacklist /srv/models
+#   whitelist /srv/models
+#   read-only /srv/models
+#
+# If CUDA/Triton trips seccomp or the NVIDIA driver rejects user namespaces,
+# relax the matching directive here:
+#
+#   ignore seccomp
+#   ignore noroot
+#
+# Do not enable memory-deny-write-execute: torch.compile and Triton JIT
+# generate and load code at runtime.

@@ -1,0 +1,34 @@
+# Firejail network filter for ComfyUI.
+#
+# The web UI is served on 127.0.0.1:8188, so loopback is open in both
+# directions. Outbound traffic is limited to model/custom-node downloads,
+# DNS, NTP, SSH and git. Bind ComfyUI to 127.0.0.1; there is deliberately no
+# non-loopback INPUT rule for port 8188.
+
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT DROP [0:0]
+
+-A INPUT -i lo -j ACCEPT
+-A OUTPUT -o lo -j ACCEPT
+
+-A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# Model downloads and web/API access
+-A OUTPUT -p tcp --dport 80 -j ACCEPT
+-A OUTPUT -p tcp --dport 443 -j ACCEPT
+
+# Git and custom-node sources
+-A OUTPUT -p tcp --dport 22 -j ACCEPT
+-A OUTPUT -p tcp --dport 9418 -j ACCEPT
+
+# DNS and NTP
+-A OUTPUT -p udp --dport 53 -j ACCEPT
+-A OUTPUT -p tcp --dport 53 -j ACCEPT
+-A OUTPUT -p udp --dport 123 -j ACCEPT
+
+-A OUTPUT -p icmp -j ACCEPT
+
+COMMIT

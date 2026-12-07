@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-07  
-**Total ebuilds:** 165  
-**Distinct packages:** 161  
+**Total ebuilds:** 166  
+**Distinct packages:** 162  
 **Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -29,7 +29,7 @@
 | games-fps | 2 | FPS games |
 | games-simulation | 2 | Simulation games |
 | games-util | 1 | Game utilities |
-| media-gfx | 7 | Graphics tools |
+| media-gfx | 8 | Graphics tools |
 | media-libs | 13 | Media/graphics libraries |
 | media-video | 2 | Video tools |
 | net-libs | 1 | Network libraries |
@@ -235,12 +235,13 @@
 |---------|---------|-------------------------------|
 | ProtonUp-Qt | 2.16.0 | `dev-python/inputs`, `dev-python/steam` |
 
-### media-gfx (7 ebuilds)
+### media-gfx (8 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | blender | 5.3.0 | `dev-libs/imath`, `media-gfx/openvdb`, `media-libs/draco`, `media-libs/meshoptimizer`, `media-libs/oidn`, `media-libs/opencolorio`, `media-libs/vulkan-loader` |
 | comfyui | 0.47.3 | `dev-python/comfy-aimdo`, `dev-python/comfy-kitchen`, `dev-python/comfyui-embedded-docs`, `dev-python/comfyui-frontend-package`, `dev-python/einops`, `sci-ml/comfy-angle`, `sci-ml/kornia`, `sci-ml/spandrel`, `sci-ml/torchsde` |
+| comfyui-firejail | 1 | `media-gfx/comfyui` |
 | mandel | 1.3.2 | `media-libs/vulkan-loader` |
 | mandel-rs | 0.1.2 | `media-libs/vulkan-loader` |
 | openvdb | 12.1.1 | `dev-libs/imath` |
@@ -345,11 +346,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 165
-- **Distinct packages**: 161
+- **Total ebuilds**: 166
+- **Distinct packages**: 162
 - **Categories**: 27
 - **Largest category**: dev-python (48 ebuilds, 29%)
-- **Masters**: 83; **internal dependencies**: 78
+- **Masters**: 83; **internal dependencies**: 79
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `media-libs/vulkan-loader` — 8 consumer(s)
@@ -373,4 +374,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-07; 165 ebuilds, 161 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-07; 166 ebuilds, 162 packages.*

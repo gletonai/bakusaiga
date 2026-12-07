@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **161**
+- Total distinct packages: **162**
 - Masters: **83**
-- Dependencies: **78**
+- Dependencies: **79**
 
 ## Masters (no other overlay package depends on them)
 
@@ -70,7 +70,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `games-simulation/pioneer` — 20260907
 - `games-util/ProtonUp-Qt` — 2.16.0
 - `media-gfx/blender` — 5.3.0
-- `media-gfx/comfyui` — 0.47.3
+- `media-gfx/comfyui-firejail` — 1
 - `media-gfx/mandel` — 1.3.2
 - `media-gfx/mandel-rs` — 0.1.2
 - `media-gfx/rnote` — 0.14.2
@@ -147,6 +147,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/goose` — 1.60.2 → consumed by: `dev-util/goose-firejail`
 - `dev-util/radare2` — 6.2.6 → consumed by: `dev-util/iaito`
 - `games-action/vegastrike-data-vsutcs` — 0.9.1 → consumed by: `games-action/vegastrike`
+- `media-gfx/comfyui` — 0.47.3 → consumed by: `media-gfx/comfyui-firejail`
 - `media-gfx/openvdb` — 12.1.1 → consumed by: `media-gfx/blender`, `media-libs/openusd`
 - `media-libs/draco` — 1.5.9 → consumed by: `media-gfx/blender`
 - `media-libs/feather-tk` — 0.20.0 → consumed by: `media-libs/tlrender`, `media-video/djv`
@@ -404,20 +405,21 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
   - `dev-libs/imath`
 - `media-libs/vulkan-loader`
 
-### `media-gfx/comfyui`
+### `media-gfx/comfyui-firejail`
 
-- `dev-python/comfy-aimdo`
-- `dev-python/comfy-kitchen`
-- `dev-python/comfyui-embedded-docs`
-- `dev-python/comfyui-frontend-package`
-- `dev-python/einops`
-- `sci-ml/comfy-angle`
-- `sci-ml/kornia`
-  - `sci-ml/kornia-rs`
-- `sci-ml/spandrel`
+- `media-gfx/comfyui`
+  - `dev-python/comfy-aimdo`
+  - `dev-python/comfy-kitchen`
+  - `dev-python/comfyui-embedded-docs`
+  - `dev-python/comfyui-frontend-package`
   - `dev-python/einops`
-- `sci-ml/torchsde`
-  - `dev-python/trampoline`
+  - `sci-ml/comfy-angle`
+  - `sci-ml/kornia`
+    - `sci-ml/kornia-rs`
+  - `sci-ml/spandrel`
+    - `dev-python/einops`
+  - `sci-ml/torchsde`
+    - `dev-python/trampoline`
 
 ### `media-gfx/mandel`
 
