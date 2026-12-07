@@ -1,0 +1,12 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+# This file contains descriptions of CUDA_SM USE_EXPAND flags.
+
+75 - Build for NVIDIA Turing GPUs (compute capability 7.5)
+80 - Build for NVIDIA Ampere A100 GPUs (compute capability 8.0)
+86 - Build for NVIDIA Ampere GPUs (compute capability 8.6)
+89 - Build for NVIDIA Ada GPUs (compute capability 8.9, RTX 40 series)
+90 - Build for NVIDIA Hopper GPUs (compute capability 9.0)
+100 - Build for NVIDIA Blackwell datacenter GPUs (compute capability 10.0)
+120 - Build for NVIDIA Blackwell consumer GPUs (compute capability 12.0, RTX 50 series)
