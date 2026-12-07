@@ -115,7 +115,13 @@ BDEPEND="
 	terminal? ( ${PYTHON_DEPS} )
 "
 
-PATCHES=( "${FILESDIR}/redact-portage-managed.patch" )
+PATCHES=(
+	"${FILESDIR}/redact-portage-managed.patch"
+	# The usage text is a fprintf() format string; "3% slower" is read as a
+	# %s conversion with no argument, which the compiler reports and which is
+	# undefined behaviour when the help is printed.
+	"${FILESDIR}/strata-0.2.28-usage-percent.patch"
+)
 
 src_prepare() {
 	# cmake_src_prepare applies PATCHES and then eapply_user, which Portage requires of every
