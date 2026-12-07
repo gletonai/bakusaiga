@@ -124,6 +124,16 @@ src_configure() {
 	cargo_src_configure --no-default-features
 }
 
+src_compile() {
+	# Upstream targets this machine's cards when CUDAARCHS is unset, which the
+	# Portage sandbox cannot query. Build every architecture the toolkit
+	# supports; override it in /etc/portage/env/media-gfx/mandel-rs if wanted.
+	if use cuda; then
+		export CUDAARCHS="${CUDAARCHS:-all}"
+	fi
+	cargo_src_compile
+}
+
 src_install() {
 	cargo_src_install
 	einstalldocs

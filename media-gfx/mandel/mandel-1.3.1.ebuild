@@ -43,6 +43,13 @@ src_configure() {
 	local backends="VULKAN;CPU"
 	use cuda && backends+=";CUDA"
 
+	# Build for every architecture the toolkit supports instead of the build
+	# host's cards (the upstream default when CUDAARCHS is unset). Override it
+	# in /etc/portage/env/media-gfx/mandel for a narrower build.
+	if use cuda; then
+		export CUDAARCHS="${CUDAARCHS:-all}"
+	fi
+
 	local mycmakeargs=(
 		-DMANDEL_BACKENDS="${backends}"
 	)
