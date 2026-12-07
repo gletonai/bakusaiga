@@ -7,4 +7,4 @@ KEYWORDS=~amd64
 LICENSE=MIT
 RDEPEND=>=dev-build/cmake-3.24 >=dev-build/ninja-1.10 >=dev-libs/jolt-5.7.0[double-precision] >=media-libs/libsdl3-3.2.0 media-libs/glm media-libs/shaderc media-libs/vulkan-loader dev-util/vulkan-headers
 SLOT=0
-_md5_=00b11a2fbdc12924332b06a46f89bcd8
+_md5_=a3ccc033329b9e2179789bf8c6eb14bf
