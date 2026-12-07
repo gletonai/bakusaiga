@@ -4,8 +4,8 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **149**
-- Masters: **81**
+- Total distinct packages: **150**
+- Masters: **82**
 - Dependencies: **68**
 
 ## Masters (no other overlay package depends on them)
@@ -87,6 +87,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/netron` — 9.3.7
 - `sci-ml/ollama` — 0.40.21
 - `sci-ml/onnxruntime` — 1.32.0
+- `sci-ml/strata` — 0.2.28
 - `sys-process/gputaskman` — 0.4.5
 - `www-client/chromium-firejail` — 2
 - `www-client/firefox-firejail` — 2

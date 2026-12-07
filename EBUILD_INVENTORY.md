@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-12-05  
-**Total ebuilds:** 153  
-**Distinct packages:** 149  
+**Generated:** 2026-12-07  
+**Total ebuilds:** 154  
+**Distinct packages:** 150  
 **Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -36,7 +36,7 @@
 | net-misc | 3 | Network utilities |
 | net-wireless | 1 | Wireless tools |
 | sci-astronomy | 1 | Astronomy tools |
-| sci-ml | 14 | ML/AI stack |
+| sci-ml | 15 | ML/AI stack |
 | sys-libs | 1 | System libraries |
 | sys-process | 1 | Process utilities |
 | www-client | 3 | Web browser Firejail profiles |
@@ -290,7 +290,7 @@
 |---------|---------|-------------------------------|
 | swarp | 2.41.5 | — |
 
-### sci-ml (14 ebuilds)
+### sci-ml (15 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -308,6 +308,7 @@
 | ollama | 0.40.21 | `sci-ml/ggml` |
 | onnxruntime | 1.32.0 | — |
 | peft | 0.22.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub` |
+| strata | 0.2.28 | — |
 
 ### sys-libs (1 ebuilds)
 
@@ -333,11 +334,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 153
-- **Distinct packages**: 149
+- **Total ebuilds**: 154
+- **Distinct packages**: 150
 - **Categories**: 27
 - **Largest category**: dev-python (43 ebuilds, 28%)
-- **Masters**: 81; **internal dependencies**: 68
+- **Masters**: 82; **internal dependencies**: 68
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `media-libs/vulkan-loader` — 8 consumer(s)
@@ -361,4 +362,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-05; 153 ebuilds, 149 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-07; 154 ebuilds, 150 packages.*
