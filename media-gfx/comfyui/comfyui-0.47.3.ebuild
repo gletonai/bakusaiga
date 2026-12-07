@@ -29,7 +29,6 @@ RDEPEND="
 	cuda? ( ~dev-python/comfy-kitchen-0.2.42[cuda,${PYTHON_SINGLE_USEDEP}] )
 	!cuda? ( ~dev-python/comfy-kitchen-0.2.42[${PYTHON_SINGLE_USEDEP}] )
 	sci-ml/torchsde[${PYTHON_SINGLE_USEDEP}]
-	>=sci-ml/tokenizers-0.13.3[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-4.50.3[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
 		dev-python/alembic[${PYTHON_USEDEP}]
@@ -51,6 +50,7 @@ RDEPEND="
 		dev-python/tqdm[${PYTHON_USEDEP}]
 		dev-python/typing-extensions[${PYTHON_USEDEP}]
 		>=dev-python/yarl-1.18.0[${PYTHON_USEDEP}]
+		>=sci-ml/tokenizers-0.13.3[${PYTHON_USEDEP}]
 		>=sci-ml/safetensors-0.4.2[${PYTHON_USEDEP}]
 		sci-ml/sentencepiece[${PYTHON_USEDEP}]
 	')
