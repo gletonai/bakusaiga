@@ -5,7 +5,6 @@ EAPI=8
 
 DESCRIPTION="Meta package pulling the build and runtime dependencies for gravbattle"
 HOMEPAGE="https://github.com/gletonai/gravbattle"
-SRC_URI=""
 S="${WORKDIR}"
 
 LICENSE="MIT"
