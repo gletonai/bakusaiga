@@ -235,8 +235,8 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | blender | 5.3.0 | `dev-libs/imath`, `media-gfx/openvdb`, `media-libs/draco`, `media-libs/meshoptimizer`, `media-libs/oidn`, `media-libs/opencolorio`, `media-libs/vulkan-loader` |
-| mandel | 1.3.1 | `media-libs/vulkan-loader` |
-| mandel-rs | 0.1.1 | `media-libs/vulkan-loader` |
+| mandel | 1.3.2 | `media-libs/vulkan-loader` |
+| mandel-rs | 0.1.2 | `media-libs/vulkan-loader` |
 | openvdb | 12.1.1 | `dev-libs/imath` |
 | rnote | 0.14.2 | — |
 | weasis-bin | 4.8.1 | — |
