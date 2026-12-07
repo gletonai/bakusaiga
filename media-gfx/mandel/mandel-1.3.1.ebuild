@@ -30,13 +30,6 @@ BDEPEND="
 	media-libs/shaderc
 "
 
-pkg_pretend() {
-	if use cuda && [[ ! -d /dev/nvidiactl ]]; then
-		ewarn "NVIDIA device nodes not found at /dev/nvidiactl"
-		ewarn "Make sure the NVIDIA drivers are loaded"
-	fi
-}
-
 src_configure() {
 	# 1.3.0 adds a portable OpenMP CPU backend. Configure drops it with a
 	# warning when the compiler cannot provide OpenMP.

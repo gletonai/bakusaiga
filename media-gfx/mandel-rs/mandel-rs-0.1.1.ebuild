@@ -109,13 +109,6 @@ BDEPEND="
 	vulkan? ( media-libs/shaderc )
 "
 
-pkg_pretend() {
-	if use cuda && [[ ! -d /dev/nvidiactl ]]; then
-		ewarn "NVIDIA device nodes not found at /dev/nvidiactl"
-		ewarn "Make sure the NVIDIA drivers are loaded"
-	fi
-}
-
 src_configure() {
 	local myfeatures=(
 		$(usev cuda)
