@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **150**
-- Masters: **82**
-- Dependencies: **68**
+- Total distinct packages: **161**
+- Masters: **83**
+- Dependencies: **78**
 
 ## Masters (no other overlay package depends on them)
 
@@ -70,6 +70,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `games-simulation/pioneer` — 20260907
 - `games-util/ProtonUp-Qt` — 2.16.0
 - `media-gfx/blender` — 5.3.0
+- `media-gfx/comfyui` — 0.47.3
 - `media-gfx/mandel` — 1.3.2
 - `media-gfx/mandel-rs` — 0.1.2
 - `media-gfx/rnote` — 0.14.2
@@ -109,9 +110,13 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-libs/jolt` — 5.7.0 → consumed by: `games-simulation/gravbattle`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
+- `dev-python/comfy-aimdo` — 0.6.0 → consumed by: `media-gfx/comfyui`
+- `dev-python/comfy-kitchen` — 0.2.42 → consumed by: `media-gfx/comfyui`
+- `dev-python/comfyui-embedded-docs` — 0.5.18 → consumed by: `media-gfx/comfyui`
+- `dev-python/comfyui-frontend-package` — 1.59.15 → consumed by: `media-gfx/comfyui`
 - `dev-python/curl-cffi` — 0.17.0 → consumed by: `net-misc/searxng`
 - `dev-python/dataproperty` — 1.1.1 → consumed by: `dev-python/pytablewriter`, `dev-python/tabledata`
-- `dev-python/einops` — 0.8.2 → consumed by: `sci-ml/ml-fastframes`
+- `dev-python/einops` — 0.8.2 → consumed by: `media-gfx/comfyui`, `sci-ml/ml-fastframes`, `sci-ml/spandrel`
 - `dev-python/flask-limiter` — 4.1.1 → consumed by: `net-misc/searxng`
 - `dev-python/hydra-core` — 1.3.8 → consumed by: `dev-python/sam2`
 - `dev-python/inputs` — 0.5 → consumed by: `games-util/ProtonUp-Qt`
@@ -133,6 +138,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/sacrebleu` — 2.6.0 → consumed by: `dev-python/lm-eval`
 - `dev-python/steam` — 2.0.0-r1 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/tabledata` — 1.3.5 → consumed by: `dev-python/pytablewriter`
+- `dev-python/trampoline` — 0.1.2 → consumed by: `sci-ml/torchsde`
 - `dev-python/typepy` — 2.0.0 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/tabledata`
 - `dev-python/ultralytics-thop` — 2.2.5 → consumed by: `dev-python/ultralytics`
 - `dev-python/whitenoise` — 6.12.0 → consumed by: `net-misc/searxng`
@@ -157,11 +163,16 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
+- `sci-ml/comfy-angle` — 0.1.1 → consumed by: `media-gfx/comfyui`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/accelerate`
 - `sci-ml/ggml` — 1.2.0 → consumed by: `app-accessibility/whisper-cpp`, `sci-ml/ollama`
 - `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
 - `sci-ml/kernels` — 0.19.0 → consumed by: `sci-ml/heretic-llm`
+- `sci-ml/kornia` — 0.9.2 → consumed by: `media-gfx/comfyui`
+- `sci-ml/kornia-rs` — 0.2.0 → consumed by: `sci-ml/kornia`
 - `sci-ml/peft` — 0.22.0 → consumed by: `sci-ml/heretic-llm`
+- `sci-ml/spandrel` — 0.4.2 → consumed by: `media-gfx/comfyui`
+- `sci-ml/torchsde` — 0.2.6 → consumed by: `media-gfx/comfyui`
 - `sys-libs/libsystemd` — 260.1 → consumed by: `app-misc/tmog-bin`
 
 ## Local dependency chains by master
@@ -392,6 +403,21 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `media-libs/opencolorio`
   - `dev-libs/imath`
 - `media-libs/vulkan-loader`
+
+### `media-gfx/comfyui`
+
+- `dev-python/comfy-aimdo`
+- `dev-python/comfy-kitchen`
+- `dev-python/comfyui-embedded-docs`
+- `dev-python/comfyui-frontend-package`
+- `dev-python/einops`
+- `sci-ml/comfy-angle`
+- `sci-ml/kornia`
+  - `sci-ml/kornia-rs`
+- `sci-ml/spandrel`
+  - `dev-python/einops`
+- `sci-ml/torchsde`
+  - `dev-python/trampoline`
 
 ### `media-gfx/mandel`
 
