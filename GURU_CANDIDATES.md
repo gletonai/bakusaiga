@@ -50,7 +50,7 @@ These packages already exist in other overlays but might benefit from being in G
 | `app-misc/ani-cli` | GURU | Verify if our version is newer |
 | `dev-python/steam` | GURU | Verify if our version is newer |
 | `dev-python/jpype` | GURU | GURU carries 1.6.0; ours is the 1.5.2 that `pyghidra` pins exactly and that Ghidra ships jpype1 wheels for |
-| `dev-python/mcp` | GURU | GURU carries 1.28.1; we now also carry 1.30.0, which satisfies every consumer in the overlay - calibre-full-mcp and ghidra-mcp-bridge need <2, and 1.30.0 satisfies both |
+| `dev-python/mcp` | GURU | GURU carries 1.28.1; we now also carry 1.30.0, which satisfies every consumer in the overlay - calibre-mcp and ghidra-mcp-bridge need <2, and 1.30.0 satisfies both |
 | `dev-util/rz-ghidra` | GURU | GURU carries 0.8.0, ours is 0.9.0; prefer GURU's unless the newer version is wanted |
 | `media-gfx/rnote` | stuff | GTK4/libadwaita Rust note-taking app; verify build + deps in main tree |
 | `dev-python/whitenoise` | inode64 | Consider migrating to GURU |
