@@ -1,10 +1,14 @@
-DEFINED_PHASES=install
-DEPEND=>=dev-build/cmake-3.24 >=dev-build/ninja-1.10 >=dev-libs/jolt-5.7.0[double-precision] >=media-libs/libsdl3-3.2.0 media-libs/glm media-libs/shaderc media-libs/vulkan-loader dev-util/vulkan-headers
-DESCRIPTION=Meta package pulling the build and runtime dependencies for gravbattle
+BDEPEND=media-libs/shaderc virtual/pkgconfig app-alternatives/ninja >=dev-build/cmake-3.28.5
+DEFINED_PHASES=compile configure install prepare test
+DEPEND=>=dev-libs/jolt-5.7.0[double-precision] >=media-libs/libsdl3-3.2.0 media-libs/vulkan-loader dev-util/vulkan-headers media-libs/glm
+DESCRIPTION=A hard-vacuum sandbox
 EAPI=8
 HOMEPAGE=https://github.com/gletonai/gravbattle
+INHERIT=cmake desktop
 KEYWORDS=~amd64
 LICENSE=MIT
-RDEPEND=>=dev-build/cmake-3.24 >=dev-build/ninja-1.10 >=dev-libs/jolt-5.7.0[double-precision] >=media-libs/libsdl3-3.2.0 media-libs/glm media-libs/shaderc media-libs/vulkan-loader dev-util/vulkan-headers
+RDEPEND=>=dev-libs/jolt-5.7.0[double-precision] >=media-libs/libsdl3-3.2.0 media-libs/vulkan-loader
 SLOT=0
-_md5_=a3ccc033329b9e2179789bf8c6eb14bf
+SRC_URI=https://github.com/gletonai/distfiles/releases/download/gravbattle-0.1.0/gravbattle-0.1.0.tar.gz
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	desktop	e447b5f77146d69797e9f03ff177f3f1
+_md5_=681974e9cac559a5467236cedb0fc138

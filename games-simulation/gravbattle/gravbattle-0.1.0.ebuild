@@ -3,40 +3,52 @@
 
 EAPI=8
 
-DESCRIPTION="Meta package pulling the build and runtime dependencies for gravbattle"
+inherit cmake desktop
+
+DESCRIPTION="A hard-vacuum sandbox"
 HOMEPAGE="https://github.com/gletonai/gravbattle"
-S="${WORKDIR}"
+# The upstream repository is private. Release archives are published in the
+# public gletonai/distfiles repository, one tag per version.
+SRC_URI="https://github.com/gletonai/distfiles/releases/download/${P}/${P}.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# The game itself is currently built from the local checkout while the
-# repository is private. This package exists so a single emerge installs the
-# toolchain and libraries needed to configure and run it.
 RDEPEND="
-	>=dev-build/cmake-3.24
-	>=dev-build/ninja-1.10
 	>=dev-libs/jolt-5.7.0[double-precision]
 	>=media-libs/libsdl3-3.2.0
-	media-libs/glm
-	media-libs/shaderc
 	media-libs/vulkan-loader
-	dev-util/vulkan-headers
 "
-DEPEND="${RDEPEND}"
+DEPEND="${RDEPEND}
+	dev-util/vulkan-headers
+	media-libs/glm
+"
+BDEPEND="
+	media-libs/shaderc
+	virtual/pkgconfig
+"
+
+src_configure() {
+	# Never let CMake fall back to FetchContent: Portage builds have no
+	# network access, and the dependency above guarantees a system Jolt.
+	local mycmakeargs=(
+		-DGRAVBATTLE_USE_SYSTEM_JOLT=ON
+	)
+
+	cmake_src_configure
+}
+
+src_test() {
+	cmake_src_test
+}
 
 src_install() {
-	# Intentionally just a note: this package only pulls dependencies while
-	# the game is built from the local checkout.
-	cat > "${T}/README" <<-EOF || die
-	gravbattle is currently built from the local source checkout:
+	# Upstream ships no install target: the SPIR-V shaders and generated
+	# tables are embedded into the executable at build time.
+	dobin "${BUILD_DIR}/gravbattle"
 
-	    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-	    cmake --build build
-	    ./build/gravbattle
+	dodoc README.md NOTICE
 
-	This package installs the toolchain and libraries needed for that.
-	EOF
-	dodoc "${T}/README"
+	make_desktop_entry gravbattle "gravbattle" applications-games "Game;Simulation;"
 }
