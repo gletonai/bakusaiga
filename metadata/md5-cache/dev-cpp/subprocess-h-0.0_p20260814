@@ -1,9 +1,0 @@
-DEFINED_PHASES=install
-DESCRIPTION=Single-header C++ library for creating subprocesses
-EAPI=8
-HOMEPAGE=https://github.com/sheredom/subprocess.h
-KEYWORDS=~amd64
-LICENSE=Unlicense
-SLOT=0
-SRC_URI=https://github.com/sheredom/subprocess.h/archive/0d76f78ff8b56d1240ffe6571d689c5e26299527.tar.gz -> subprocess-h-0.0_p20260814.tar.gz
-_md5_=eb0527f1ed3f8cb01a6acc9be4af6eab

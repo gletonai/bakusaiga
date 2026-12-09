@@ -1,9 +1,0 @@
-DEFINED_PHASES=compile install postinst
-DESCRIPTION=Firejail sandbox profile for OpenAI Codex CLI
-EAPI=8
-HOMEPAGE=https://github.com/openai/codex
-KEYWORDS=~amd64 ~arm64
-LICENSE=GPL-2
-RDEPEND=sys-apps/firejail dev-util/codex
-SLOT=0
-_md5_=75c38f34f7ae4b34e8ac039af450e57a

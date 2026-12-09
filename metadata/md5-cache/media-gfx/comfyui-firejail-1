@@ -1,9 +1,0 @@
-DEFINED_PHASES=compile install postinst
-DESCRIPTION=Firejail sandbox profile for ComfyUI
-EAPI=8
-HOMEPAGE=https://www.comfy.org/
-KEYWORDS=~amd64
-LICENSE=GPL-2
-RDEPEND=sys-apps/firejail media-gfx/comfyui
-SLOT=0
-_md5_=7faf6c403c2f6b585ca97fd659953cd3

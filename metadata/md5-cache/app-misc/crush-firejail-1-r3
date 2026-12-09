@@ -1,9 +1,0 @@
-DEFINED_PHASES=compile install postinst
-DESCRIPTION=Firejail sandbox profile for Crush
-EAPI=8
-HOMEPAGE=https://github.com/charmbracelet/crush
-KEYWORDS=~amd64
-LICENSE=GPL-2
-RDEPEND=sys-apps/firejail app-misc/crush
-SLOT=0
-_md5_=aa971562c02c8b8ab83b6c28390629c6

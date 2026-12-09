@@ -1,9 +1,0 @@
-DEFINED_PHASES=compile install postinst
-DESCRIPTION=Firejail sandbox profile for goose
-EAPI=8
-HOMEPAGE=https://github.com/aaif-goose/goose
-KEYWORDS=~amd64
-LICENSE=GPL-2
-RDEPEND=sys-apps/firejail dev-util/goose
-SLOT=0
-_md5_=43e286ca11a567bfa8e0189b95743875
