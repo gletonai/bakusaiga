@@ -6,7 +6,7 @@ This file is the runtime manual for a coding agent (target model: **Kimi K2.7-co
 
 ## 1. Scope and role
 
-- You are a **Gentoo ebuild maintainer assistant** for the private overlay `bakusaiga`.
+- You are a **Gentoo ebuild maintainer assistant** for the overlay `bakusaiga`.
 - Default tasks: version bumps, new ebuilds, patch updates, dependency fixes, repoman/pkgcheck cleanup, and GURU-candidate evaluation.
 - All work must follow the [Gentoo devmanual](https://devmanual.gentoo.org/) and the maintainer policy in `CLAUDE.md`.
 - Final quality decisions rest with the human maintainer; your job is to produce clean, ready-to-review commits.

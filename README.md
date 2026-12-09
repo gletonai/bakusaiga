@@ -4,8 +4,8 @@ A personal Gentoo overlay: bugfixes, newer versions of packages already in
 ::gentoo/::guru/::science, and ebuilds for software that is not packaged
 elsewhere.
 It is marked experimental and unofficial, its masters are `gentoo`, `guru` and
-`science`, and it is being prepared for public use ahead of submitting selected
-packages to GURU.
+`science`, and it is published for use and development. GURU submission remains
+a long-term option for selected packages, not a current goal.
 
 ## Installation
 
@@ -24,9 +24,9 @@ The SSH URL (`ssh://git@github.com/gletonai/bakusaiga.git`) works the same way
 in `repos.conf`. Packages are `~amd64`; accept keywords per package, or with
 `*/*::bakusaiga` if you want the whole overlay.
 
-Same-version copies of packages from ::gentoo, ::guru or ::science are
-deliberate: they carry local fixes or newer dependency sets and are configured
-to take precedence over the master repositories' copies.
+Packages that shadow their ::gentoo, ::guru or ::science counterparts are listed
+under [Overrides of master repositories](#overrides-of-master-repositories);
+they are kept for this maintainer's own stack.
 
 ## Layout
 
@@ -40,6 +40,52 @@ to take precedence over the master repositories' copies.
 - `scripts/` — `gen-docs.py`, `check-manifests.py`, `gradle-deps.py`
 - `CLAUDE.md`, `TASK.md` — the maintainer's agent-assisted workflow notes
 
+## Overrides of master repositories
+
+These copies take precedence over the master repositories' versions and are
+kept for local need rather than as general-purpose replacements. They are
+deliberately not proposed for GURU.
+
+- Blender 5.3 chain: `media-gfx/blender`, `dev-libs/imath`,
+  `media-gfx/openvdb`, `media-libs/oidn`, `media-libs/opencolorio`,
+  `media-libs/opentimelineio`, `media-libs/plutovg`
+- Ghidra and reverse engineering: `dev-python/antlr4-python3-runtime` (4.9.3
+  pin), `dev-util/radare2`
+- ML, Ollama and ComfyUI: `sci-ml/accelerate`, `sci-ml/evaluate`,
+  `sci-ml/ggml`, `sci-ml/huggingface_hub` (1.x pin), `sci-ml/ollama`,
+  `dev-python/nvidia-ml-py`
+- Local fixes and other host needs: `app-accessibility/speech-dispatcher`,
+  `app-emulation/fs-uae`, `dev-util/breakpad`, `dev-util/kernelshark`,
+  `dev-vcs/mercurial`, `games-fps/chocolate-doom`, `media-libs/vulkan-loader`
+  (the `headers` USE flag), `sci-astronomy/swarp`
+
+## Personal and host-oriented packages
+
+Some packages exist for this maintainer's machines and are not general
+distribution targets:
+
+- Firejail profiles: `app-misc/crush-firejail`, `dev-util/claude-code-firejail`,
+  `dev-util/codex-firejail`, `dev-util/goose-firejail`,
+  `dev-util/ghidra-firejail`, `media-gfx/comfyui-firejail`,
+  `www-client/chromium-firejail`, `www-client/firefox-firejail`
+- Service accounts and services: `acct-user/{calibre,openlinkhub}`,
+  `acct-group/{calibre,openlinkhub}`, and `app-misc/OpenLinkHub`
+- ML and ComfyUI stack: `media-gfx/comfyui` and the `sci-ml/`/`dev-python/`
+  packages it pulls in
+- Binary-only packaging: `media-gfx/weasis-bin`, `app-misc/tmog-bin`,
+  `www-client/helium`
+
+## Sources
+
+Everything is fetched from public upstreams except:
+
+- `games-simulation/gravbattle`, whose upstream repository is private.
+- The Go dependency tarballs for `app-misc/OpenLinkHub` and `app-misc/crush`.
+
+Those archives live in the public `gletonai/distfiles` repository as release
+assets, with `SHA512SUMS`/`BLAKE2BSUMS` and per-asset `.sha512` files. The same
+hashes are pinned in each package's Manifest.
+
 ## Policy
 
 - Ebuilds follow Gentoo devmanual conventions; changes are made as valid ebuilds
@@ -49,7 +95,8 @@ to take precedence over the master repositories' copies.
 - Patches live in `files/`; patched upstream trees are not committed. Existing
   patch files are rebased and reused rather than renamed per version.
 - Live (`9999`) ebuilds are unkeyworded; accept them explicitly if wanted.
-- Maturing packages are proposed to GURU on a case-by-case basis.
+- GURU submission remains a long-term option for selected packages; it is not
+  currently planned.
 - No host-specific configuration, paths or credentials are committed.
 - Go dependencies are shipped as pre-populated `GOMODCACHE` tarballs hosted in
   the public `gletonai/distfiles` repository instead of the deprecated

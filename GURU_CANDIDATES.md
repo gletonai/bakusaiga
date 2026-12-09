@@ -2,6 +2,9 @@
 
 This document tracks packages from the bakusaiga overlay that are mature and unique enough for submission to the [GURU overlay](https://wiki.gentoo.org/wiki/Project:GURU). Submissions should follow the [GURU contribution guide](https://wiki.gentoo.org/wiki/Project:GURU/Information_for_Contributors).
 
+> **Status:** GURU submission is a long-term option kept for development, not a
+> current goal. Nothing here is being submitted in the near term.
+
 ## Ready to submit (no blockers)
 
 | Package | Category | Description | Why it fits |
