@@ -51,6 +51,9 @@ to take precedence over the master repositories' copies.
 - Live (`9999`) ebuilds are unkeyworded; accept them explicitly if wanted.
 - Maturing packages are proposed to GURU on a case-by-case basis.
 - No host-specific configuration, paths or credentials are committed.
+- Go dependencies are shipped as pre-populated `GOMODCACHE` tarballs hosted in
+  the public `gletonai/distfiles` repository instead of the deprecated
+  `EGO_SUM` mechanism.
 
 ## Checks
 
@@ -74,10 +77,6 @@ These are known and intentional; everything else should be treated as a bug.
 - `DeprecatedDep dev-python/httpx` — ::gentoo deprecates httpx in favour of
   httpx2, but `huggingface_hub-1.33.0`, `dev-python/ollama-0.6.3` and
   `dev-python/mcp-1.30.0` are the httpx-generation releases and pin its API.
-- `DeprecatedEclassVariable` `EGO_SUM` / `DeprecatedEclassFunction`
-  `go-module_set_globals` in the Go packages (`app-misc/crush`,
-  `app-misc/OpenLinkHub`) — the eclass has no replacement yet; migrating would
-  need a hosted module tarball the overlay has nowhere to put.
 - `MissingUseDepDefault` for `~dev-util/ghidra-12.2[bsim]` in
   `dev-util/ghidra-golang-analyzer` — ::guru also ships a `dev-util/ghidra-12.2`
   ebuild, with `IUSE="+python"` only, so the check sees a candidate without the
