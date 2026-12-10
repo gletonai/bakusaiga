@@ -1,6 +1,6 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-12-09  
+**Generated:** 2026-12-10  
 **Total ebuilds:** 166  
 **Distinct packages:** 162  
 **Categories:** 27  
@@ -374,4 +374,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-09; 166 ebuilds, 162 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-10; 166 ebuilds, 162 packages.*

@@ -3,52 +3,41 @@
 
 EAPI=8
 
-inherit cmake desktop
-
-DESCRIPTION="A hard-vacuum sandbox"
+DESCRIPTION="Meta package pulling the build and runtime dependencies for gravbattle"
 HOMEPAGE="https://github.com/gletonai/gravbattle"
-# The upstream repository is private. Release archives are published in the
-# public gletonai/distfiles repository, one tag per version.
-SRC_URI="https://github.com/gletonai/distfiles/releases/download/${P}/${P}.tar.gz"
+SRC_URI=""
+S="${WORKDIR}"
 
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
+# The game itself is currently built from the local checkout while the
+# repository is private. This package exists so a single emerge installs the
+# toolchain and libraries needed to configure and run it.
 RDEPEND="
+	>=dev-build/cmake-3.24
+	>=dev-build/ninja-1.10
 	>=dev-libs/jolt-5.7.0[double-precision]
 	>=media-libs/libsdl3-3.2.0
-	media-libs/vulkan-loader
-"
-DEPEND="${RDEPEND}
-	dev-util/vulkan-headers
 	media-libs/glm
-"
-BDEPEND="
 	media-libs/shaderc
-	virtual/pkgconfig
+	media-libs/vulkan-loader
+	dev-util/vulkan-headers
 "
-
-src_configure() {
-	# Never let CMake fall back to FetchContent: Portage builds have no
-	# network access, and the dependency above guarantees a system Jolt.
-	local mycmakeargs=(
-		-DGRAVBATTLE_USE_SYSTEM_JOLT=ON
-	)
-
-	cmake_src_configure
-}
-
-src_test() {
-	cmake_src_test
-}
+DEPEND="${RDEPEND}"
 
 src_install() {
-	# Upstream ships no install target: the SPIR-V shaders and generated
-	# tables are embedded into the executable at build time.
-	dobin "${BUILD_DIR}/gravbattle"
+	# Intentionally just a note: this package only pulls dependencies while
+	# the game is built from the local checkout.
+	cat > "${T}/README" <<-EOF || die
+	gravbattle is currently built from the local source checkout:
 
-	dodoc README.md NOTICE
+	    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+	    cmake --build build
+	    ./build/gravbattle
 
-	make_desktop_entry gravbattle "gravbattle" applications-games "Game;Simulation;"
+	This package installs the toolchain and libraries needed for that.
+	EOF
+	dodoc "${T}/README"
 }
