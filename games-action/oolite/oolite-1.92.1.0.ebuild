@@ -26,6 +26,11 @@ SLOT="0"
 KEYWORDS="~amd64 ~x86"
 IUSE="${IUSE} debug"
 
+# The bundled 2011 SpiderMonkey configure tests omit <stdlib.h> and
+# <string.h>, so GCC 16 warns about implicit exit()/memcmp() even
+# though the probes still compile, link and return the right answers.
+QA_CONFIG_IMPL_DECL_SKIP=( exit memcmp )
+
 RDEPEND="virtual/opengl
 		gnustep-base/gnustep-gui
 		media-libs/sdl-mixer
