@@ -48,11 +48,16 @@ src_prepare() {
 	mv "${WORKDIR}/oolite-binary-resources-${BINRES_REV}"/* "${S}"/Resources/Binary/
 	mv "${WORKDIR}/oolite-sdl-dependencies-${SDLDEL_REV}"/* "${S}"/deps/Cross-platform-deps/
 	sed -i -e 's:.*STRIP.*:	true:' \
-		-e "/ADDITIONAL_OBJCFLAGS *=/aADDITIONAL_OBJCFLAGS += -fobjc-exceptions" \
-		-e '/ADDITIONAL_OBJC_LIBS *=/aADDITIONAL_OBJC_LIBS += -lminizip' \
+		-e '/ADDITIONAL_OBJCFLAGS.*-DXP_UNIX/aADDITIONAL_OBJCFLAGS += -fobjc-exceptions' \
+		-e '/ADDITIONAL_OBJC_LIBS.*-lGLU/aADDITIONAL_OBJC_LIBS += -lminizip' \
 		-e 's|:src/Core/MiniZip||g' \
 		-e 's|-Isrc/Core/MiniZip|-I/usr/include/minizip|' \
 		"${S}"/GNUmakefile || die
+	# 1.92.1.0 changed these assignments from '=' to '+=', which made
+	# the old '=' sed silently miss them. Assert the flags really landed
+	# so a future bump fails here instead of at compile/link.
+	grep -q -e '-fobjc-exceptions' "${S}"/GNUmakefile || die "failed to add -fobjc-exceptions"
+	grep -q -e '-lminizip' "${S}"/GNUmakefile || die "failed to add -lminizip"
 	sed "/void png_error/d" -i src/Core/Materials/OOPNGTextureLoader.m
 	rm -rf src/Core/MiniZip/
 	eapply -d $SPIDERMONKEY_SRC -- \
