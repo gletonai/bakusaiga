@@ -174,8 +174,10 @@ src_prepare() {
 		--keep-build-dependencies "${S}" "${HELIUM_SRC}/pruning.list" || die
 
 	einfo "Applying Helium and ungoogled-chromium patches"
+	# 0.23.1 moved the Linux patches into the main helium tree's series,
+	# so helium-linux no longer carries a patches/series of its own.
 	"${EPYTHON}" "${HELIUM_SRC}/utils/patches.py" apply \
-		"${S}" "${HELIUM_SRC}/patches" "${HELIUM_LINUX_SRC}/patches" || die
+		"${S}" "${HELIUM_SRC}/patches" || die
 
 	einfo "Applying domain substitution"
 	"${EPYTHON}" "${HELIUM_SRC}/utils/domain_substitution.py" apply \
