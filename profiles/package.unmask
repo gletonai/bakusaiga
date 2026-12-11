@@ -1,0 +1,3 @@
+# Adopted from ::gentoo, which masks it for removal (bug #988279).
+# We still use it.
+dev-vcs/git-filter-repo

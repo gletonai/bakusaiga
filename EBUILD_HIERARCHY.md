@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **164**
+- Total distinct packages: **165**
 - Masters: **83**
-- Dependencies: **81**
+- Dependencies: **82**
 
 ## Masters (no other overlay package depends on them)
 
@@ -54,6 +54,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/recoverjumptable` — 0_p20260716
 - `dev-util/relaunch64` — 3.3.7
 - `dev-util/rz-ghidra` — 0.9.0
+- `dev-vcs/git-filter-repo` — 2.47.0-r1
 - `dev-vcs/gitte` — 0.11.1
 - `dev-vcs/mercurial` — 7.2.6
 - `games-action/diaspora` — 1.1.4
@@ -81,7 +82,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `net-misc/searxng` — 0_p20261211, 9999
 - `net-wireless/hcxtools` — 8.1.0
 - `sci-astronomy/swarp` — 2.41.5
-- `sci-ml/datasets` — 5.1.0-r1
 - `sci-ml/heretic-llm` — 2.1.0
 - `sci-ml/hf-transfer` — 0.1.9
 - `sci-ml/llama-cpp-scripts` — 1.1.1
@@ -168,6 +168,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/comfy-angle` — 0.1.1 → consumed by: `media-gfx/comfyui`
+- `sci-ml/datasets` — 5.1.0-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/evaluate`, `sci-ml/heretic-llm`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/accelerate`
 - `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/datasets`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
 - `sci-ml/kernels` — 0.19.1 → consumed by: `sci-ml/heretic-llm`
@@ -468,10 +469,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
   - `dev-python/limits`
 - `dev-python/whitenoise`
 
-### `sci-ml/datasets`
-
-- `sci-ml/huggingface_hub`
-
 ### `sci-ml/heretic-llm`
 
 - `dev-python/lm-eval`
@@ -494,21 +491,31 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
     - `dev-python/nltk`
   - `dev-python/sacrebleu`
   - `dev-python/word2number`
+  - `sci-ml/datasets`
+    - `sci-ml/huggingface_hub`
   - `sci-ml/evaluate`
+    - `sci-ml/datasets`
+      - `sci-ml/huggingface_hub`
     - `sci-ml/huggingface_hub`
   - `sci-ml/huggingface_hub`
 - `dev-python/optuna`
 - `sci-ml/accelerate`
   - `sci-ml/evaluate`
+    - `sci-ml/datasets`
+      - `sci-ml/huggingface_hub`
     - `sci-ml/huggingface_hub`
   - `sci-ml/huggingface_hub`
 - `sci-ml/bitsandbytes`
+- `sci-ml/datasets`
+  - `sci-ml/huggingface_hub`
 - `sci-ml/huggingface_hub`
 - `sci-ml/kernels`
   - `sci-ml/huggingface_hub`
 - `sci-ml/peft`
   - `sci-ml/accelerate`
     - `sci-ml/evaluate`
+      - `sci-ml/datasets`
+        - `sci-ml/huggingface_hub`
       - `sci-ml/huggingface_hub`
     - `sci-ml/huggingface_hub`
   - `sci-ml/bitsandbytes`

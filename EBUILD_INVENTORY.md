@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-11  
-**Total ebuilds:** 172  
-**Distinct packages:** 164  
+**Total ebuilds:** 173  
+**Distinct packages:** 165  
 **Categories:** 28  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -23,7 +23,7 @@
 | dev-libs | 2 | Development libraries |
 | dev-python | 49 | Python packages |
 | dev-util | 25 | Development tools |
-| dev-vcs | 2 | Version control |
+| dev-vcs | 3 | Version control |
 | games-action | 6 | Action games |
 | games-emulation | 3 | Emulator tools |
 | games-fps | 2 | FPS games |
@@ -133,7 +133,7 @@
 | iopath | 0.1.10 | — |
 | jpype | 1.8.1 | — |
 | limits | 5.8.0 | — |
-| lm-eval | 0.4.13 | `dev-python/pytablewriter`, `dev-python/rouge-score`, `dev-python/sacrebleu`, `dev-python/word2number`, `sci-ml/evaluate`, `sci-ml/huggingface_hub` |
+| lm-eval | 0.4.13 | `dev-python/pytablewriter`, `dev-python/rouge-score`, `dev-python/sacrebleu`, `dev-python/word2number`, `sci-ml/datasets`, `sci-ml/evaluate`, `sci-ml/huggingface_hub` |
 | mbstrdecoder | 1.1.5 | — |
 | mcp | 1.30.0, 2.3.0 | `dev-python/mcp-types` |
 | mcp-types | 2.3.0 | — |
@@ -190,10 +190,11 @@
 | relaunch64 | 3.3.7 | `dev-java/appframework` |
 | rz-ghidra | 0.9.0 | — |
 
-### dev-vcs (2 ebuilds)
+### dev-vcs (3 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
+| git-filter-repo | 2.47.0-r1 | — |
 | gitte | 0.11.1 | — |
 | mercurial | 7.2.6 | — |
 
@@ -314,8 +315,8 @@
 | bitsandbytes | 0.50.2 | — |
 | comfy-angle | 0.1.1 | — |
 | datasets | 5.1.0-r1 | `sci-ml/huggingface_hub` |
-| evaluate | 0.4.6-r1 | `sci-ml/huggingface_hub` |
-| heretic-llm | 2.1.0 | `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `sci-ml/peft` |
+| evaluate | 0.4.6-r1 | `sci-ml/datasets`, `sci-ml/huggingface_hub` |
+| heretic-llm | 2.1.0 | `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `sci-ml/peft` |
 | hf-transfer | 0.1.9 | — |
 | huggingface_hub | 1.33.0 | — |
 | kernels | 0.19.1 | `sci-ml/huggingface_hub` |
@@ -354,11 +355,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 172
-- **Distinct packages**: 164
+- **Total ebuilds**: 173
+- **Distinct packages**: 165
 - **Categories**: 28
 - **Largest category**: dev-python (49 ebuilds, 28%)
-- **Masters**: 83; **internal dependencies**: 81
+- **Masters**: 83; **internal dependencies**: 82
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 9 consumer(s)
@@ -382,4 +383,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-11; 164 ebuilds, 160 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-11; 173 ebuilds, 165 packages.*

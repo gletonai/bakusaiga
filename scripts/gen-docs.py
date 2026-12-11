@@ -53,6 +53,7 @@ DESCRIPTIONS = {
     'net-misc': 'Network utilities',
     'net-wireless': 'Wireless tools',
     'sci-astronomy': 'Astronomy tools',
+    'sci-libs': 'Scientific libraries',
     'sci-ml': 'ML/AI stack',
     'sys-libs': 'System libraries',
     'sys-process': 'Process utilities',
