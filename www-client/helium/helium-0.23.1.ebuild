@@ -84,11 +84,11 @@ COMMON_DEPEND="
 DEPEND="${COMMON_DEPEND}
 	media-video/pipewire
 "
+# Chromium builds its Qt6 LinuxUI shim from the bundled sysroot;
+# ::gentoo no longer carries Qt5, so only the Qt6 shim is built.
 RDEPEND="${COMMON_DEPEND}
 	media-video/pipewire
 	x11-libs/gtk+:3[X]
-	# Chromium builds its Qt6 LinuxUI shim from the bundled sysroot;
-	# ::gentoo no longer carries Qt5, so only the Qt6 shim is built.
 	dev-qt/qtbase:6
 "
 
