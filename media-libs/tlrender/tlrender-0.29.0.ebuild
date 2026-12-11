@@ -39,10 +39,10 @@ RDEPEND="
 	sys-libs/minizip-ng:=
 	>=media-libs/opentimelineio-0.18.1-r1:=[python=]
 	>=media-libs/feather-tk-0.20
-	opencolorio? ( media-libs/opencolorio )
+	opencolorio? ( media-libs/opencolorio:= )
 	openexr? ( media-libs/openexr:0= )
 	ffmpeg? ( media-video/ffmpeg dev-cpp/subprocess-h )
-	openimageio? ( media-libs/openimageio )
+	openimageio? ( media-libs/openimageio:= )
 	svg? ( media-libs/lunasvg )
 	openusd? ( media-libs/openusd )
 	python? (

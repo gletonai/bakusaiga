@@ -54,8 +54,8 @@ RDEPEND="
 		media-libs/opensubdiv
 		x11-libs/libX11
 		ptex? ( media-libs/ptex )
-		opencolorio? ( media-libs/opencolorio )
-		openimageio? ( media-libs/openimageio )
+		opencolorio? ( media-libs/opencolorio:= )
+		openimageio? ( media-libs/openimageio:= )
 		embree? ( media-libs/embree )
 		openvdb? (
 			media-gfx/openvdb
