@@ -227,6 +227,8 @@ src_configure() {
 		target_cpu = "x64"
 		v8_target_cpu = "x64"
 		symbol_level = 0
+		# Chromium builds both shims from the sysroot; ::gentoo has no
+		# Qt5 packages, so only the Qt6 LinuxUI shim is built.
 		use_qt5 = false
 		use_qt6 = true
 	EOF
