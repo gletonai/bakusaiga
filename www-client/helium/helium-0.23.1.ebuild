@@ -87,6 +87,9 @@ DEPEND="${COMMON_DEPEND}
 RDEPEND="${COMMON_DEPEND}
 	media-video/pipewire
 	x11-libs/gtk+:3[X]
+	# Chromium builds its Qt6 LinuxUI shim from the bundled sysroot;
+	# ::gentoo no longer carries Qt5, so only the Qt6 shim is built.
+	dev-qt/qtbase:6
 "
 
 BDEPEND="
@@ -224,6 +227,8 @@ src_configure() {
 		target_cpu = "x64"
 		v8_target_cpu = "x64"
 		symbol_level = 0
+		use_qt5 = false
+		use_qt6 = true
 	EOF
 	if use ccache; then
 		echo 'cc_wrapper = "ccache"' >> "${S}/out/Default/args.gn" || die
@@ -317,6 +322,9 @@ src_install() {
 	doins out/Default/vk_swiftshader_icd.json
 	(
 		shopt -s nullglob
+		# use_qt5=false above; never ship a stale Qt5 shim from an
+		# earlier build in the same work directory.
+		rm -f out/Default/libqt5_shim.so
 		local files=(out/Default/*.so out/Default/*.so.[0-9])
 		if [[ ${#files[@]} -gt 0 ]]; then
 			doins "${files[@]}"
