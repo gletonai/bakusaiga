@@ -51,8 +51,11 @@ deliberately not proposed for GURU.
   `media-libs/opentimelineio`, `media-libs/plutovg`
 - Ghidra and reverse engineering: `dev-python/antlr4-python3-runtime` (4.9.3
   pin), `dev-util/radare2`
-- ML, Ollama and ComfyUI: `sci-ml/accelerate`, `sci-ml/evaluate`,
-  `sci-ml/huggingface_hub` (1.x pin), `dev-python/nvidia-ml-py`
+- ML, Ollama and ComfyUI: `sci-ml/accelerate`, `sci-ml/datasets` (5.1.0 with
+  upstream's `huggingface_hub<3` bound, relaxed from ::gentoo's `<2`),
+  `sci-ml/evaluate`, `sci-ml/huggingface_hub` (1.33.0 ebuild; the 2.x series
+  from ::gentoo is selected when `transformers-5.25.1` requires it),
+  `dev-python/nvidia-ml-py`
 - Local fixes and other host needs: `app-accessibility/speech-dispatcher`,
   `app-emulation/fs-uae`, `dev-util/breakpad`, `dev-util/kernelshark`,
   `dev-vcs/mercurial`, `games-fps/chocolate-doom`, `media-libs/vulkan-loader`

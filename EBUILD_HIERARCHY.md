@@ -4,8 +4,8 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **160**
-- Masters: **82**
+- Total distinct packages: **161**
+- Masters: **83**
 - Dependencies: **78**
 
 ## Masters (no other overlay package depends on them)
@@ -81,6 +81,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `net-misc/searxng` — 0_p20261211, 9999
 - `net-wireless/hcxtools` — 8.1.0
 - `sci-astronomy/swarp` — 2.41.5
+- `sci-ml/datasets` — 5.1.0-r1
 - `sci-ml/heretic-llm` — 2.1.0
 - `sci-ml/hf-transfer` — 0.1.9
 - `sci-ml/llama-cpp-scripts` — 1.1.1
@@ -165,7 +166,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/comfy-angle` — 0.1.1 → consumed by: `media-gfx/comfyui`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/accelerate`
-- `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
+- `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/datasets`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
 - `sci-ml/kernels` — 0.19.1 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/kornia` — 0.9.2 → consumed by: `media-gfx/comfyui`
 - `sci-ml/kornia-rs` — 0.2.0 → consumed by: `sci-ml/kornia`
@@ -460,6 +461,10 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `dev-python/flask-limiter`
   - `dev-python/limits`
 - `dev-python/whitenoise`
+
+### `sci-ml/datasets`
+
+- `sci-ml/huggingface_hub`
 
 ### `sci-ml/heretic-llm`
 

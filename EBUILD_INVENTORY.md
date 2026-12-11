@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-11  
-**Total ebuilds:** 164  
-**Distinct packages:** 160  
+**Total ebuilds:** 165  
+**Distinct packages:** 161  
 **Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -36,7 +36,7 @@
 | net-misc | 3 | Network utilities |
 | net-wireless | 1 | Wireless tools |
 | sci-astronomy | 1 | Astronomy tools |
-| sci-ml | 18 | ML/AI stack |
+| sci-ml | 19 | ML/AI stack |
 | sys-libs | 1 | System libraries |
 | sys-process | 1 | Process utilities |
 | www-client | 3 | Web browser Firejail profiles |
@@ -297,13 +297,14 @@
 |---------|---------|-------------------------------|
 | swarp | 2.41.5 | — |
 
-### sci-ml (18 ebuilds)
+### sci-ml (19 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | accelerate | 1.16.0 | `sci-ml/evaluate`, `sci-ml/huggingface_hub` |
 | bitsandbytes | 0.50.2 | — |
 | comfy-angle | 0.1.1 | — |
+| datasets | 5.1.0-r1 | `sci-ml/huggingface_hub` |
 | evaluate | 0.4.6-r1 | `sci-ml/huggingface_hub` |
 | heretic-llm | 2.1.0 | `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `sci-ml/peft` |
 | hf-transfer | 0.1.9 | — |
@@ -344,14 +345,14 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 164
-- **Distinct packages**: 160
+- **Total ebuilds**: 165
+- **Distinct packages**: 161
 - **Categories**: 27
 - **Largest category**: dev-python (48 ebuilds, 29%)
-- **Masters**: 82; **internal dependencies**: 78
+- **Masters**: 83; **internal dependencies**: 78
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
-  - `sci-ml/huggingface_hub` — 8 consumer(s)
+  - `sci-ml/huggingface_hub` — 9 consumer(s)
   - `media-libs/vulkan-loader` — 7 consumer(s)
   - `dev-libs/imath` — 6 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
