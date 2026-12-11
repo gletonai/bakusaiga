@@ -3,7 +3,7 @@
 
 EAPI=8
 
-DESCRIPTION="Meta package pulling the build and runtime dependencies for gravbattle"
+DESCRIPTION="The moving parts of a hard-vacuum sandbox"
 HOMEPAGE="https://github.com/gletonai/gravbattle"
 S="${WORKDIR}"
 
