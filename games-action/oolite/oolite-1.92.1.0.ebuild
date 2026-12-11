@@ -59,6 +59,10 @@ src_prepare() {
 	grep -q -e '-fobjc-exceptions' "${S}"/GNUmakefile || die "failed to add -fobjc-exceptions"
 	grep -q -e '-lminizip' "${S}"/GNUmakefile || die "failed to add -lminizip"
 	sed "/void png_error/d" -i src/Core/Materials/OOPNGTextureLoader.m
+	# 1.92.1.0 renamed the desktop file and its Exec points at the
+	# AppImage launcher; use the openapp wrapper installed by this ebuild.
+	sed -i 's|^Exec=run_oolite.sh$|Exec=oolite|' \
+		installers/FreeDesktop/space.oolite.Oolite.desktop || die
 	rm -rf src/Core/MiniZip/
 	eapply -d $SPIDERMONKEY_SRC -- \
 		"${FILESDIR}/${PN}-recent-compiler-compat.patch" \
@@ -95,6 +99,7 @@ src_install() {
 	echo "exec openapp oolite" >> "${T}/oolite"
 	dobin "${T}/oolite"
 	fperms a+rx "${install_root}/oolite.app/oolite"
-	doicon installers/FreeDesktop/oolite-icon.png
-	domenu installers/FreeDesktop/oolite.desktop
+	newicon -s 256 oolite.app/Resources/Textures/oolite-logo1.png \
+		space.oolite.Oolite.png
+	domenu installers/FreeDesktop/space.oolite.Oolite.desktop
 }
