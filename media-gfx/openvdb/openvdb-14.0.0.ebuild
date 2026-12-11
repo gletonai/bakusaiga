@@ -260,8 +260,10 @@ pkg_setup() {
 }
 
 src_prepare() {
-	# remove outdated
-	rm "cmake/Find"{OpenEXR,TBB}".cmake" || die
+	# NanoVDB 14.0.0 installs cmake/FindTBB.cmake next to its own package
+	# config for downstream consumers, so only drop the outdated OpenEXR
+	# module here.
+	rm "cmake/FindOpenEXR.cmake" || die
 
 	if use nanovdb; then
 		sed \
