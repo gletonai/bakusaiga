@@ -95,9 +95,9 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | appframework | 1.0.3 | `dev-java/swing-worker` |
-| flatlaf | 3.8 | — |
-| h2 | 2.5.252 | — |
-| jython | 2.7.5 | — |
+| flatlaf | 3.5.4, 3.8 | — |
+| h2 | 2.2.220, 2.5.252 | — |
+| jython | 2.7.4, 2.7.5 | — |
 | swing-worker | 1.1 | — |
 
 ### dev-libs (2 ebuilds)

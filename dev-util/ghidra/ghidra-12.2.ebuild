@@ -499,9 +499,11 @@ RDEPEND="
 			dev-python/psutil[${PYTHON_USEDEP}]
 		')
 	)
-	bsim? ( dev-java/h2 )
-	dev-java/flatlaf
-	jython? ( dev-java/jython )
+	# These exact versions are the jars Ghidra 12.2 bundles and replaces with
+	# system copies in src_install; they must not drift with the ebuilds.
+	bsim? ( ~dev-java/h2-2.2.220 )
+	~dev-java/flatlaf-3.5.4
+	jython? ( ~dev-java/jython-2.7.4 )
 	z3? ( sci-mathematics/z3[java] )
 "
 

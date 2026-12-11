@@ -101,9 +101,9 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/crush` — 1.0.0 → consumed by: `app-misc/crush-firejail`
 - `dev-cpp/subprocess-h` — 0.0_p20261105 → consumed by: `media-libs/tlrender`
 - `dev-java/appframework` — 1.0.3 → consumed by: `dev-util/relaunch64`
-- `dev-java/flatlaf` — 3.8 → consumed by: `dev-util/ghidra`
-- `dev-java/h2` — 2.5.252 → consumed by: `dev-util/ghidra`
-- `dev-java/jython` — 2.7.5 → consumed by: `dev-util/ghidra`
+- `dev-java/flatlaf` — 3.5.4, 3.8 → consumed by: `dev-util/ghidra`
+- `dev-java/h2` — 2.2.220, 2.5.252 → consumed by: `dev-util/ghidra`
+- `dev-java/jython` — 2.7.4, 2.7.5 → consumed by: `dev-util/ghidra`
 - `dev-java/swing-worker` — 1.1 → consumed by: `dev-java/appframework`
 - `dev-libs/imath` — 3.2.3 → consumed by: `media-gfx/blender`, `media-gfx/openvdb`, `media-libs/opencolorio`, `media-libs/opentimelineio`, `media-libs/openusd`, `media-libs/tlrender`
 - `dev-libs/jolt` — 5.7.0 → consumed by: `games-simulation/gravbattle`

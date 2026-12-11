@@ -142,6 +142,9 @@ These are known and intentional; everything else should be treated as a bug.
   are needed.
 - `RedundantVersion dev-python/mdutils-1.6.0` — `dev-python/ghidriff-1.1.0`
   upstream pins `mdutils==1.6.0`, so 1.6.0 is kept alongside 1.8.1 for it.
+- `RedundantVersion` for `dev-java/flatlaf-3.5.4`, `dev-java/h2-2.2.220` and
+  `dev-java/jython-2.7.4` — Ghidra 12.2 bundles and deduplicates those exact
+  jar versions, so the older ebuilds are kept alongside the newer ones.
 - `RequiredUseDefaults` for `sci-ml/strata` — `REQUIRED_USE` requires exactly
   one of `cuda` or `hip`, and pkgcheck evaluates the default profile with
   neither enabled. The backend is deliberately not defaulted.
