@@ -22,14 +22,13 @@
  
 --- a/src/processor/disassembler_x86.h
 +++ b/src/processor/disassembler_x86.h
-@@ -39,7 +39,9 @@
+@@ -39,7 +39,8 @@
  #include <sys/types.h>
  
  #include "google_breakpad/common/breakpad_types.h"
 -#include "third_party/libdisasm/libdis.h"
-+namespace libdis {
 +#include <libdis.h>
-+}
++using namespace libdis;
  
  namespace google_breakpad {
  
