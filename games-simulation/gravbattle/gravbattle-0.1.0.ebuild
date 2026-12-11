@@ -23,6 +23,9 @@ RDEPEND="
 	media-libs/shaderc
 	media-libs/vulkan-loader
 	dev-util/vulkan-headers
+	>=sci-libs/cspice-67
+	>=sci-astronomy/spice-kernels-20261211
+	>=sci-astronomy/spice-kernels-satellites-20261211
 "
 DEPEND="${RDEPEND}"
 
@@ -36,7 +39,9 @@ src_install() {
 	    cmake --build build
 	    ./build/gravbattle
 
-	This package installs the toolchain and libraries needed for that.
+	This package installs the toolchain, libraries and SPICE kernels needed
+	to build and run it. The kernels are installed in
+	/usr/share/spice/kernels.
 	EOF
 	dodoc "${T}/README"
 }

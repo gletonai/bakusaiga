@@ -5,8 +5,8 @@ A package is a *dependency* if another package in this same overlay declares it 
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
 - Total distinct packages: **164**
-- Masters: **86**
-- Dependencies: **78**
+- Masters: **83**
+- Dependencies: **81**
 
 ## Masters (no other overlay package depends on them)
 
@@ -80,11 +80,8 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-video/mp4analyser` — 1.1
 - `net-misc/searxng` — 0_p20261211, 9999
 - `net-wireless/hcxtools` — 8.1.0
-- `sci-astronomy/spice-kernels` — 20261211
-- `sci-astronomy/spice-kernels-satellites` — 20261211
 - `sci-astronomy/swarp` — 2.41.5
 - `sci-ml/datasets` — 5.1.0-r1
-- `sci-libs/cspice` — 67_p20250927
 - `sci-ml/heretic-llm` — 2.1.0
 - `sci-ml/hf-transfer` — 0.1.9
 - `sci-ml/llama-cpp-scripts` — 1.1.1
@@ -165,6 +162,9 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/blender`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.4.2 → consumed by: `dev-python/curl-cffi`
+- `sci-astronomy/spice-kernels` — 20261211 → consumed by: `games-simulation/gravbattle`
+- `sci-astronomy/spice-kernels-satellites` — 20261211 → consumed by: `games-simulation/gravbattle`
+- `sci-libs/cspice` — 67_p20250927 → consumed by: `games-simulation/gravbattle`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/comfy-angle` — 0.1.1 → consumed by: `media-gfx/comfyui`
@@ -387,6 +387,9 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 
 - `dev-libs/jolt`
 - `media-libs/vulkan-loader`
+- `sci-astronomy/spice-kernels`
+- `sci-astronomy/spice-kernels-satellites`
+- `sci-libs/cspice`
 
 ### `games-util/ProtonUp-Qt`
 

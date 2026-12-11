@@ -227,7 +227,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| gravbattle | 0.1.0 | `dev-libs/jolt`, `media-libs/vulkan-loader` |
+| gravbattle | 0.1.0 | `dev-libs/jolt`, `media-libs/vulkan-loader`, `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites`, `sci-libs/cspice` |
 | pioneer | 20260907 | — |
 
 ### games-util (1 ebuilds)
@@ -358,7 +358,7 @@
 - **Distinct packages**: 164
 - **Categories**: 28
 - **Largest category**: dev-python (49 ebuilds, 28%)
-- **Masters**: 86; **internal dependencies**: 78
+- **Masters**: 83; **internal dependencies**: 81
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 9 consumer(s)

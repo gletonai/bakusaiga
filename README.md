@@ -100,8 +100,9 @@ ebuilds in two data packages:
   Neptune, Mars and Pluto satellite kernels (~2.8 GB)
 
 Both install under `/usr/share/spice/kernels`, so gravbattle and other
-SPICE-based tools can share one copy. Kernel files are fetched from NAIF and
-are not mirrored.
+SPICE-based tools can share one copy. The `games-simulation/gravbattle` meta
+package depends on all three. Kernel files are fetched from NAIF and are not
+mirrored.
 
 ## Policy
 
