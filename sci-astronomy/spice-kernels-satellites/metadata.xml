@@ -7,8 +7,8 @@
 	</maintainer>
 	<longdescription>
 		JPL NAIF SPICE satellite ephemeris kernels: Jupiter (jup365),
-		Saturn (sat441), Uranus (ura116xl), Neptune (nep097), Mars
-		(mar099s) and Pluto (plu060). This is a large data set (~2.8 GB)
+		Saturn (sat441), Uranus (ura184 parts 2 and 3), Neptune (nep097), Mars
+		(mar099s) and Pluto (plu060). This is a large data set (~4.6 GB)
 		installed under /usr/share/spice/kernels.
 	</longdescription>
 </pkgmetadata>

@@ -163,7 +163,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.4.2 → consumed by: `dev-python/curl-cffi`
 - `sci-astronomy/spice-kernels` — 20261211 → consumed by: `games-simulation/gravbattle`
-- `sci-astronomy/spice-kernels-satellites` — 20261211 → consumed by: `games-simulation/gravbattle`
+- `sci-astronomy/spice-kernels-satellites` — 20261211-r1 → consumed by: `games-simulation/gravbattle`
 - `sci-libs/cspice` — 67_p20250927 → consumed by: `games-simulation/gravbattle`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`

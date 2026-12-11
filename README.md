@@ -97,7 +97,7 @@ ebuilds in two data packages:
 - `sci-astronomy/spice-kernels` — leap seconds, DE440s (1849–2150) and the
   planetary constants/GM tables (~33 MB)
 - `sci-astronomy/spice-kernels-satellites` — Jupiter, Saturn, Uranus,
-  Neptune, Mars and Pluto satellite kernels (~2.8 GB)
+  Neptune, Mars and Pluto satellite kernels (~4.6 GB)
 
 Both install under `/usr/share/spice/kernels`, so gravbattle and other
 SPICE-based tools can share one copy. The `games-simulation/gravbattle` meta
