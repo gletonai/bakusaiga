@@ -32,7 +32,7 @@ REQUIRED_USE="
 RDEPEND="
 	virtual/zlib
 	>=media-libs/feather-tk-0.20[sdl2?,sdl3?]
-	>=media-libs/tlrender-0.28[ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,programs?]
+	>=media-libs/tlrender-0.29.0[ffmpeg?,openexr?,openimageio?,opencolorio?,openusd?,programs?]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
