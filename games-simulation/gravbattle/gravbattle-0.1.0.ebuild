@@ -25,7 +25,7 @@ RDEPEND="
 	dev-util/vulkan-headers
 	>=sci-libs/cspice-67
 	>=sci-astronomy/spice-kernels-20261211
-	>=sci-astronomy/spice-kernels-satellites-20261211
+	>=sci-astronomy/spice-kernels-satellites-20261211-r2
 "
 DEPEND="${RDEPEND}"
 

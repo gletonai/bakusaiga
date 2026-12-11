@@ -298,7 +298,7 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | spice-kernels | 20261211 | — |
-| spice-kernels-satellites | 20261211-r1 | — |
+| spice-kernels-satellites | 20261211-r2 | — |
 | swarp | 2.41.5 | — |
 
 ### sci-libs (1 ebuilds)
