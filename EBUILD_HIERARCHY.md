@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **162**
-- Masters: **83**
-- Dependencies: **79**
+- Total distinct packages: **160**
+- Masters: **82**
+- Dependencies: **78**
 
 ## Masters (no other overlay package depends on them)
 
@@ -86,7 +86,6 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/llama-cpp-scripts` — 1.0.0
 - `sci-ml/ml-fastframes` — 20261118
 - `sci-ml/netron` — 9.3.7
-- `sci-ml/ollama` — 0.40.21
 - `sci-ml/onnxruntime` — 1.32.0
 - `sci-ml/strata` — 0.2.28
 - `sys-process/gputaskman` — 0.4.5
@@ -159,14 +158,13 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/openusd` — 26.11.1 → consumed by: `media-libs/tlrender`
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
 - `media-libs/tlrender` — 0.28.0 → consumed by: `media-video/djv`
-- `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/blender`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`, `sci-ml/ggml`
+- `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/blender`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/comfy-angle` — 0.1.1 → consumed by: `media-gfx/comfyui`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/accelerate`
-- `sci-ml/ggml` — 1.2.0 → consumed by: `app-accessibility/whisper-cpp`, `sci-ml/ollama`
 - `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
 - `sci-ml/kernels` — 0.19.0 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/kornia` — 0.9.2 → consumed by: `media-gfx/comfyui`
@@ -187,8 +185,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 ### `app-accessibility/whisper-cpp`
 
 - `media-libs/vulkan-loader`
-- `sci-ml/ggml`
-  - `media-libs/vulkan-loader`
 
 ### `app-misc/OpenLinkHub`
 
@@ -511,11 +507,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 
 - `dev-python/einops`
 - `sci-ml/huggingface_hub`
-
-### `sci-ml/ollama`
-
-- `sci-ml/ggml`
-  - `media-libs/vulkan-loader`
 
 ### `sys-process/gputaskman`
 

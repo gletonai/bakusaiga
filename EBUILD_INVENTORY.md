@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-12-10  
-**Total ebuilds:** 166  
-**Distinct packages:** 162  
+**Generated:** 2026-12-11  
+**Total ebuilds:** 164  
+**Distinct packages:** 160  
 **Categories:** 27  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -36,7 +36,7 @@
 | net-misc | 3 | Network utilities |
 | net-wireless | 1 | Wireless tools |
 | sci-astronomy | 1 | Astronomy tools |
-| sci-ml | 20 | ML/AI stack |
+| sci-ml | 18 | ML/AI stack |
 | sys-libs | 1 | System libraries |
 | sys-process | 1 | Process utilities |
 | www-client | 3 | Web browser Firejail profiles |
@@ -64,7 +64,7 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | speech-dispatcher | 0.12.1-r1 | — |
-| whisper-cpp | 1.9.5 | `media-libs/vulkan-loader`, `sci-ml/ggml` |
+| whisper-cpp | 1.9.5 | `media-libs/vulkan-loader` |
 | whisper-ggml-models | 20250319 | — |
 
 ### app-emulation (1 ebuilds)
@@ -297,7 +297,7 @@
 |---------|---------|-------------------------------|
 | swarp | 2.41.5 | — |
 
-### sci-ml (20 ebuilds)
+### sci-ml (18 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -305,7 +305,6 @@
 | bitsandbytes | 0.50.2 | — |
 | comfy-angle | 0.1.1 | — |
 | evaluate | 0.4.6-r1 | `sci-ml/huggingface_hub` |
-| ggml | 1.2.0 | `media-libs/vulkan-loader` |
 | heretic-llm | 2.1.0 | `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `sci-ml/peft` |
 | hf-transfer | 0.1.9 | — |
 | huggingface_hub | 1.33.0 | — |
@@ -315,7 +314,6 @@
 | llama-cpp-scripts | 1.0.0 | — |
 | ml-fastframes | 20261118 | `dev-python/einops`, `sci-ml/huggingface_hub` |
 | netron | 9.3.7 | — |
-| ollama | 0.40.21 | `sci-ml/ggml` |
 | onnxruntime | 1.32.0 | — |
 | peft | 0.22.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub` |
 | spandrel | 0.4.2 | `dev-python/einops` |
@@ -346,15 +344,15 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 166
-- **Distinct packages**: 162
+- **Total ebuilds**: 164
+- **Distinct packages**: 160
 - **Categories**: 27
 - **Largest category**: dev-python (48 ebuilds, 29%)
-- **Masters**: 83; **internal dependencies**: 79
+- **Masters**: 82; **internal dependencies**: 78
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
-  - `media-libs/vulkan-loader` — 8 consumer(s)
   - `sci-ml/huggingface_hub` — 8 consumer(s)
+  - `media-libs/vulkan-loader` — 7 consumer(s)
   - `dev-libs/imath` — 6 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/einops` — 3 consumer(s)
@@ -374,4 +372,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-10; 166 ebuilds, 162 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-11; 164 ebuilds, 160 packages.*

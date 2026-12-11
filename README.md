@@ -52,8 +52,7 @@ deliberately not proposed for GURU.
 - Ghidra and reverse engineering: `dev-python/antlr4-python3-runtime` (4.9.3
   pin), `dev-util/radare2`
 - ML, Ollama and ComfyUI: `sci-ml/accelerate`, `sci-ml/evaluate`,
-  `sci-ml/ggml`, `sci-ml/huggingface_hub` (1.x pin), `sci-ml/ollama`,
-  `dev-python/nvidia-ml-py`
+  `sci-ml/huggingface_hub` (1.x pin), `dev-python/nvidia-ml-py`
 - Local fixes and other host needs: `app-accessibility/speech-dispatcher`,
   `app-emulation/fs-uae`, `dev-util/breakpad`, `dev-util/kernelshark`,
   `dev-vcs/mercurial`, `games-fps/chocolate-doom`, `media-libs/vulkan-loader`
