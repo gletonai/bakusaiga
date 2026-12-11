@@ -6,8 +6,8 @@
 		<email>gletonai@gmail.com</email>
 	</maintainer>
 	<longdescription lang="en">
-		A hard-vacuum sandbox of orbital mechanics, brittle hulls and bad
-		intentions.
+		A hard-vacuum sandbox of orbital mechanics, brittle hulls, bad
+		intentions and very little air.
 	</longdescription>
 	<upstream>
 		<remote-id type="github">gletonai/gravbattle</remote-id>
