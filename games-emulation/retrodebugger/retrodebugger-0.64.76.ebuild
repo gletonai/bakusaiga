@@ -5,23 +5,18 @@ EAPI=8
 
 inherit cmake desktop
 
-# MTEngineSDL 3.18 commit used by the RetroDebugger v1.0.0 build (2026-06-04)
-MTE_COMMIT="e7b27eeac5840e05eb0bb0a3b8a0323b8b54bae5"
-# Engine submodules pinned by MTEngineSDL at the commits above
-LLAMA_COMMIT="3bd9aa1f9250cd15f5371f3622d73d954b68a747"
-FTXUI_COMMIT="b1527cb6966679da256409e577a0d44ae322b2e3"
+# MTEngineSDL commit matching RetroDebugger v0.64.76 (2026-02-22)
+MTE_COMMIT="ec7210506abc23556baf7f244c817ebdeff5e164"
 
 DESCRIPTION="Multiplatform debugger APIs host for retro computers"
 HOMEPAGE="https://github.com/slajerek/RetroDebugger"
 SRC_URI="
-	https://github.com/slajerek/RetroDebugger/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/slajerek/RetroDebugger/archive/${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/slajerek/MTEngineSDL/archive/${MTE_COMMIT}.tar.gz -> MTEngineSDL-${MTE_COMMIT:0:7}.tar.gz
-	https://github.com/ggml-org/llama.cpp/archive/${LLAMA_COMMIT}.tar.gz -> llama.cpp-${LLAMA_COMMIT:0:7}.tar.gz
-	https://github.com/ArthurSonzogni/FTXUI/archive/${FTXUI_COMMIT}.tar.gz -> ftxui-${FTXUI_COMMIT:0:7}.tar.gz
 "
 S="${WORKDIR}/RetroDebugger-${PV}"
 
-LICENSE="all-rights-reserved MIT"
+LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="~amd64"
 
@@ -43,8 +38,8 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}/retrodebugger-0.64.76-fix-build.patch"
-	"${FILESDIR}/retrodebugger-0.64.76-cstdint.patch"
+	"${FILESDIR}/${P}-fix-build.patch"
+	"${FILESDIR}/${P}-cstdint.patch"
 )
 
 src_unpack() {
@@ -54,13 +49,6 @@ src_unpack() {
 	# finds it at ../MTEngineSDL (hardcoded by upstream).
 	mv "${WORKDIR}/MTEngineSDL-${MTE_COMMIT}" \
 		"${WORKDIR}/MTEngineSDL" || die
-
-	# Place the engine's pinned submodules where its CMake expects them.
-	mkdir -p "${WORKDIR}/MTEngineSDL/other/lib" || die
-	mv "${WORKDIR}/llama.cpp-${LLAMA_COMMIT}" \
-		"${WORKDIR}/MTEngineSDL/other/lib/llama.cpp" || die
-	mv "${WORKDIR}/FTXUI-${FTXUI_COMMIT}" \
-		"${WORKDIR}/MTEngineSDL/other/lib/ftxui" || die
 }
 
 src_prepare() {
@@ -81,9 +69,7 @@ src_compile() {
 	local mte_build="${WORKDIR}/MTEngineSDL/build"
 	mkdir -p "${mte_build}" || die
 	cd "${mte_build}" || die
-	# RetroDebugger builds with mbedTLS disabled (it sets MT_ENABLE_MBEDTLS 0 in
-	# C64URestClient.cpp); disabling it also avoids the mbedtls submodule.
-	cmake -DMT_ENABLE_MBEDTLS=OFF "${WORKDIR}/MTEngineSDL" || die
+	cmake "${WORKDIR}/MTEngineSDL" || die
 	emake MTEngineSDL
 
 	# --- RetroDebugger ---
