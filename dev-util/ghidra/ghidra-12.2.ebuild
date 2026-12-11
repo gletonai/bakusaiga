@@ -489,6 +489,9 @@ BDEPEND="
 	)
 "
 
+# Ghidra 12.2 replaces the bundled flatlaf 3.5.4, h2 2.2.220 and jython
+# 2.7.4 jars with symlinks to the system copies in src_install, so pin
+# those exact versions.
 RDEPEND="
 	>=virtual/jre-25:*
 	python? (
@@ -499,8 +502,6 @@ RDEPEND="
 			dev-python/psutil[${PYTHON_USEDEP}]
 		')
 	)
-	# These exact versions are the jars Ghidra 12.2 bundles and replaces with
-	# system copies in src_install; they must not drift with the ebuilds.
 	bsim? ( ~dev-java/h2-2.2.220 )
 	~dev-java/flatlaf-3.5.4
 	jython? ( ~dev-java/jython-2.7.4 )
