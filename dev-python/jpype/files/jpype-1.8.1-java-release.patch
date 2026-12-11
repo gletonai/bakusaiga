@@ -9,24 +9,22 @@
  
  	<!-- src can't be "java" as it breaks nose tests -->
  	<property name="src" location="jpype_module/src/main/java"/>
-@@ -21,8 +21,8 @@
+@@ -21,8 +21,7 @@
  		<mkdir dir="${build}/classes/META-INF/versions/0"/>
  		<mkdir dir="${build}/lib"/>
  		<javac destdir="${build}/classes"
 -			source="${JAVA_VERSION}"
 -			target="${JAVA_VERSION}"
 +			release="${JAVA_VERSION}"
-+			release="${JAVA_VERSION}"
  			excludes="**/Reflector0.java"
              includeantruntime="false"
  			debug="${javac.debug}"
-@@ -31,8 +31,8 @@
+@@ -31,8 +30,7 @@
  			<src path="${src}"/>
  		</javac>
  		<javac destdir="${build}/classes/META-INF/versions/0"
 -			source="${JAVA_VERSION}"
 -			target="${JAVA_VERSION}"
-+			release="${JAVA_VERSION}"
 +			release="${JAVA_VERSION}"
  			includes="**/Reflector0.java"
              includeantruntime="false"
