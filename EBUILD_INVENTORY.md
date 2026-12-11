@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-11  
-**Total ebuilds:** 174  
-**Distinct packages:** 166  
+**Total ebuilds:** 176  
+**Distinct packages:** 168  
 **Categories:** 28  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -35,7 +35,7 @@
 | net-libs | 1 | Network libraries |
 | net-misc | 3 | Network utilities |
 | net-wireless | 1 | Wireless tools |
-| sci-astronomy | 4 | Astronomy tools |
+| sci-astronomy | 6 | Astronomy tools |
 | sci-libs | 1 | Scientific libraries |
 | sci-ml | 19 | ML/AI stack |
 | sys-libs | 1 | System libraries |
@@ -228,7 +228,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| gravbattle | 0.1.0 | `dev-libs/jolt`, `media-libs/vulkan-loader`, `sci-astronomy/spice-meta` |
+| gravbattle | 0.1.0 | `dev-libs/jolt`, `media-libs/vulkan-loader`, `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites` |
 | pioneer | 20260907 | — |
 
 ### games-util (1 ebuilds)
@@ -293,13 +293,15 @@
 |---------|---------|-------------------------------|
 | hcxtools | 8.1.0 | — |
 
-### sci-astronomy (4 ebuilds)
+### sci-astronomy (6 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | spice-kernels | 20261211 | — |
 | spice-kernels-satellites | 20261211-r2 | — |
-| spice-meta | 1 | `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites`, `sci-libs/cspice` |
+| spice-kernels-satellites-all | 20261211 | `sci-astronomy/spice-kernels-satellites`, `sci-astronomy/spice-kernels-satellites-extra` |
+| spice-kernels-satellites-extra | 20261211 | — |
+| spice-meta | 1 | `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites-all`, `sci-libs/cspice` |
 | swarp | 2.41.5 | — |
 
 ### sci-libs (1 ebuilds)
@@ -356,11 +358,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 174
-- **Distinct packages**: 166
+- **Total ebuilds**: 176
+- **Distinct packages**: 168
 - **Categories**: 28
 - **Largest category**: dev-python (49 ebuilds, 28%)
-- **Masters**: 83; **internal dependencies**: 83
+- **Masters**: 84; **internal dependencies**: 84
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 9 consumer(s)
@@ -384,4 +386,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-11; 174 ebuilds, 166 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-11; 176 ebuilds, 168 packages.*

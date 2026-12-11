@@ -12,7 +12,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 # The game is built from the source checkout; this package installs what is
-# needed to configure and run it, plus the SPICE stack used to regenerate
+# needed to configure and run it, plus the SPICE kernels used to regenerate
 # the ephemeris pack.
 RDEPEND="
 	>=dev-libs/jolt-5.7.0-r1[double-precision]
@@ -27,7 +27,8 @@ BDEPEND="
 	>=dev-build/cmake-3.24
 	>=dev-build/ninja-1.10
 	media-libs/shaderc
-	sci-astronomy/spice-meta
+	sci-astronomy/spice-kernels
+	sci-astronomy/spice-kernels-satellites
 "
 
 src_install() {
@@ -42,8 +43,8 @@ src_install() {
 
 	Runtime dependencies (Jolt, SDL3, Vulkan loader) are installed for the
 	binary, the build dependencies provide CMake, Ninja, glslc and the
-	Vulkan headers, and spice-meta supplies CSPICE plus the NAIF kernels
-	for the offline ephemeris generator.
+	Vulkan headers, and the two kernel packages supply the NAIF data the
+	offline ephemeris generator needs.
 	EOF
 	dodoc "${T}/README"
 }

@@ -13,16 +13,17 @@ KEYWORDS="~amd64"
 RDEPEND="
 	sci-libs/cspice
 	sci-astronomy/spice-kernels
-	sci-astronomy/spice-kernels-satellites
+	sci-astronomy/spice-kernels-satellites-all
 "
 
 S="${WORKDIR}"
 
 src_install() {
 	cat > "${T}/README" <<-EOF || die
-	This meta package installs the CSPICE toolkit and the NAIF generic
-	ephemeris kernels. The kernels are installed under
-	/usr/share/spice/kernels and are available to any SPICE-based tool.
+	This meta package installs the CSPICE toolkit, the NAIF core kernels
+	and the complete current set of satellite kernels. Everything is
+	installed under /usr/share/spice/kernels and is available to any
+	SPICE-based tool.
 	EOF
 	dodoc "${T}/README"
 }

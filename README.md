@@ -92,18 +92,25 @@ hashes are pinned in each package's Manifest.
 
 `sci-libs/cspice` packages the NASA/NAIF CSPICE library from the
 `tudat-team/cspice-cmake` wrapper. Ephemeris data is kept out of application
-ebuilds in two data packages:
+ebuilds in three data packages:
 
 - `sci-astronomy/spice-kernels` — leap seconds, DE440s (1849–2150) and the
   planetary constants/GM tables (~33 MB)
-- `sci-astronomy/spice-kernels-satellites` — Jupiter, Saturn, Uranus,
-  Neptune, Mars and Pluto satellite kernels (~6.6 GB)
+- `sci-astronomy/spice-kernels-satellites` — the commonly used Jupiter,
+  Saturn, Uranus, Neptune, Mars and Pluto satellite kernels (~6.6 GB)
+- `sci-astronomy/spice-kernels-satellites-extra` — the remaining current
+  NAIF satellite kernels (~25 GB); its files do not overlap the curated set
 
-Both install under `/usr/share/spice/kernels`, so any SPICE-based tool can
-share one copy. `sci-astronomy/spice-meta` pulls in the library and both
-kernel packages; the `games-simulation/gravbattle` meta package uses it at
-build time. Kernel files are fetched from NAIF and are not
-mirrored.
+`sci-astronomy/spice-kernels-satellites-all` is a meta package that pulls
+both satellite packages, i.e. every current satellite kernel, without any
+file collisions.
+
+All install under `/usr/share/spice/kernels`, so any SPICE-based tool can
+share one copy. `sci-astronomy/spice-meta` pulls in the library, the core
+kernels and `spice-kernels-satellites-all`; the
+`games-simulation/gravbattle` meta package depends on the two specific
+kernel packages at build time. Kernel files are fetched from NAIF and are
+not mirrored.
 
 ## Policy
 

@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **166**
-- Masters: **83**
-- Dependencies: **83**
+- Total distinct packages: **168**
+- Masters: **84**
+- Dependencies: **84**
 
 ## Masters (no other overlay package depends on them)
 
@@ -81,6 +81,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-video/mp4analyser` — 1.1
 - `net-misc/searxng` — 0_p20261211, 9999
 - `net-wireless/hcxtools` — 8.1.0
+- `sci-astronomy/spice-meta` — 1
 - `sci-astronomy/swarp` — 2.41.5
 - `sci-ml/heretic-llm` — 2.1.0
 - `sci-ml/hf-transfer` — 0.1.9
@@ -162,9 +163,10 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/blender`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.4.2 → consumed by: `dev-python/curl-cffi`
-- `sci-astronomy/spice-kernels` — 20261211 → consumed by: `sci-astronomy/spice-meta`
-- `sci-astronomy/spice-kernels-satellites` — 20261211-r2 → consumed by: `sci-astronomy/spice-meta`
-- `sci-astronomy/spice-meta` — 1 → consumed by: `games-simulation/gravbattle`
+- `sci-astronomy/spice-kernels` — 20261211 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-satellites` — 20261211-r2 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-kernels-satellites-all`
+- `sci-astronomy/spice-kernels-satellites-all` — 20261211 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-satellites-extra` — 20261211 → consumed by: `sci-astronomy/spice-kernels-satellites-all`
 - `sci-libs/cspice` — 67_p20250927 → consumed by: `sci-astronomy/spice-meta`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
@@ -389,10 +391,8 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 
 - `dev-libs/jolt`
 - `media-libs/vulkan-loader`
-- `sci-astronomy/spice-meta`
-  - `sci-astronomy/spice-kernels`
-  - `sci-astronomy/spice-kernels-satellites`
-  - `sci-libs/cspice`
+- `sci-astronomy/spice-kernels`
+- `sci-astronomy/spice-kernels-satellites`
 
 ### `games-util/ProtonUp-Qt`
 
@@ -470,6 +470,14 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `dev-python/flask-limiter`
   - `dev-python/limits`
 - `dev-python/whitenoise`
+
+### `sci-astronomy/spice-meta`
+
+- `sci-astronomy/spice-kernels`
+- `sci-astronomy/spice-kernels-satellites-all`
+  - `sci-astronomy/spice-kernels-satellites`
+  - `sci-astronomy/spice-kernels-satellites-extra`
+- `sci-libs/cspice`
 
 ### `sci-ml/heretic-llm`
 

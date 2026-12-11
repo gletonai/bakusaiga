@@ -6,8 +6,9 @@
     <name>Letonai Gáspár</name>
   </maintainer>
   <longdescription>
-    Meta package that pulls in the CSPICE toolkit and the NAIF generic
-    ephemeris kernels. The kernels are installed under
-    /usr/share/spice/kernels and are available to any SPICE-based tool.
+    Meta package that pulls in the CSPICE toolkit, the NAIF core kernels
+    and the complete current set of satellite kernels. Everything is
+    installed under /usr/share/spice/kernels and is available to any
+    SPICE-based tool.
   </longdescription>
 </pkgmetadata>

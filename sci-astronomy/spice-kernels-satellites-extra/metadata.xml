@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>gletonai@gmail.com</email>
+    <name>Letonai Gáspár</name>
+  </maintainer>
+  <longdescription>
+    Additional current JPL NAIF satellite ephemeris kernels: the files not
+    in the curated sci-astronomy/spice-kernels-satellites package. Install
+    sci-astronomy/spice-kernels-satellites-all to get the complete set.
+  </longdescription>
+</pkgmetadata>

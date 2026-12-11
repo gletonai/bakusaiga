@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>gletonai@gmail.com</email>
+    <name>Letonai Gáspár</name>
+  </maintainer>
+  <longdescription>
+    Meta package that pulls in the complete current set of JPL NAIF
+    satellite ephemeris kernels: the curated set plus the extra data
+    package. Install this to get every current satellite kernel.
+  </longdescription>
+</pkgmetadata>
