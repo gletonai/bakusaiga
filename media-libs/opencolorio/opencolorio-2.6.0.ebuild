@@ -69,15 +69,13 @@ BDEPEND="
 	virtual/pkgconfig
 	doc? (
 		app-text/doxygen
-		$(python_gen_cond_dep '
-			dev-python/breathe[${PYTHON_USEDEP}]
-			dev-python/recommonmark[${PYTHON_USEDEP}]
-			dev-python/six[${PYTHON_USEDEP}]
-			dev-python/sphinx[${PYTHON_USEDEP}]
-			dev-python/sphinx-press-theme[${PYTHON_USEDEP}]
-			dev-python/sphinx-tabs[${PYTHON_USEDEP}]
-			dev-python/testresources[${PYTHON_USEDEP}]
-		')
+		dev-python/breathe
+		dev-python/recommonmark
+		dev-python/six
+		dev-python/sphinx
+		dev-python/sphinx-press-theme
+		dev-python/sphinx-tabs
+		dev-python/testresources
 	)
 	opengl? (
 		media-libs/freeglut

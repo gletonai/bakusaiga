@@ -125,14 +125,7 @@ RDEPEND+="
 			llvm-core/llvm:${LLVM_SLOT}=
 		')
 	)
-	!ax? (
-		dev-libs/log4cplus:=
-	)
 "
-else
-	RDEPEND+="
-		dev-libs/log4cplus:=
-	"
 fi
 
 DEPEND="${RDEPEND}
@@ -160,11 +153,10 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}/${PN}-8.1.0-glfw-libdir.patch"
-	"${FILESDIR}/${PN}-10.0.1-log4cplus-version.patch"
-	"${FILESDIR}/${PN}-12.0.0-fix-linking-of-vdb_tool-with-OpenEXR.patch"
+	"${FILESDIR}/${PN}-11.0.0-cmake_fixes.patch"
 	"${FILESDIR}/${PN}-12.0.0-loosen-float-equality-tolerances.patch"
-	"${FILESDIR}/${P}-install-cmake-modules.patch"
-	"${FILESDIR}/${P}-toolkit-cccl.patch"
+	"${FILESDIR}/${PN}-12.1.1-install-cmake-modules.patch"
+	"${FILESDIR}/${PN}-12.1.1-toolkit-cccl.patch"
 )
 
 cuda_get_host_compiler() {
@@ -354,7 +346,6 @@ src_configure() {
 	if [[ "${PV}" == *9999* ]] ; then
 	mycmakeargs+=(
 		-DOPENVDB_BUILD_AX="$(usex ax)"
-		-DUSE_LOG4CPLUS="$(usex !ax)"
 	)
 	if use ax; then
 	# NOTE Certain tests expect bit equality and don't set tolerance violating the C standard
@@ -383,7 +374,6 @@ src_configure() {
 	# https://github.com/AcademySoftwareFoundation/openvdb/issues/1804
 	mycmakeargs+=(
 		-DOPENVDB_BUILD_AX="no"
-		-DUSE_LOG4CPLUS="yes"
 	)
 	fi
 

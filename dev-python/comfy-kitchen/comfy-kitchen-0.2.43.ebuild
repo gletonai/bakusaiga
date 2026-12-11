@@ -11,7 +11,7 @@ inherit distutils-r1
 
 DESCRIPTION="Fast kernel library for ComfyUI"
 HOMEPAGE="https://github.com/Comfy-Org/comfy-kitchen https://pypi.org/project/comfy-kitchen/"
-SRC_URI="https://files.pythonhosted.org/packages/b7/ad/cab58069ca595e350f786072e0f6e0d0ab980857a9c6faeb9ede3dfafa03/comfy_kitchen-0.2.42-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+SRC_URI="https://files.pythonhosted.org/packages/d6/04/7c4827bad63531b7194cdb4372146850fd27e9dfdc3d389198c619869c23/comfy_kitchen-0.2.43-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
 S="${WORKDIR}"
 
 LICENSE="Apache-2.0 BSD"

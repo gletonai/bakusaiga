@@ -5,9 +5,9 @@ EAPI=8
 
 DESCRIPTION="Single-header C++ library for creating subprocesses"
 HOMEPAGE="https://github.com/sheredom/subprocess.h"
-SRC_URI="https://github.com/sheredom/subprocess.h/archive/0d76f78ff8b56d1240ffe6571d689c5e26299527.tar.gz
+SRC_URI="https://github.com/sheredom/subprocess.h/archive/dd21826d00b680e4ca0565f447ae4ef313fc4560.tar.gz
 	-> ${P}.tar.gz"
-S="${WORKDIR}/subprocess.h-0d76f78ff8b56d1240ffe6571d689c5e26299527"
+S="${WORKDIR}/subprocess.h-dd21826d00b680e4ca0565f447ae4ef313fc4560"
 
 LICENSE="Unlicense"
 SLOT="0"

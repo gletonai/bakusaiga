@@ -25,7 +25,7 @@ CRATES="
 	autocfg@1.4.0
 	bit-set@0.8.0
 	bit-vec@0.8.0
-	bitflags@2.9.0
+	bitflags@2.13.2
 	bitmaps@2.1.0
 	bitvec@1.0.1
 	block-buffer@0.10.4
@@ -44,13 +44,13 @@ CRATES="
 	clap_derive@4.5.32
 	clap_lex@0.7.4
 	colorchoice@1.0.3
-	console@0.15.11
+	console@0.16.0
 	core-foundation-sys@0.8.7
 	cpufeatures@0.2.17
 	crc32fast@1.4.2
 	crossbeam-channel@0.5.15
 	crossbeam-deque@0.8.6
-	crossbeam-epoch@0.9.18
+	crossbeam-epoch@0.9.20
 	crossbeam-utils@0.8.21
 	crypto-common@0.1.6
 	ctrlc@3.4.6
@@ -81,15 +81,16 @@ CRATES="
 	getrandom@0.3.2
 	hashbrown@0.13.2
 	hashbrown@0.14.5
-	hashbrown@0.15.3
+	hashbrown@0.15.4
 	heck@0.5.0
 	hex@0.4.3
 	home@0.5.11
 	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.63
 	im-rc@15.1.0
-	indexmap@2.9.0
-	indicatif@0.17.11
+	imara-diff@0.2.0
+	indexmap@2.10.0
+	indicatif@0.18.0
 	indoc@2.0.6
 	is_terminal_polyfill@1.70.1
 	itertools@0.14.0
@@ -97,27 +98,25 @@ CRATES="
 	jobserver@0.1.33
 	js-sys@0.3.77
 	lazy_static@1.5.0
-	libc@0.2.172
+	libc@0.2.191
 	libm@0.2.14
 	libredox@0.1.3
-	libz-sys@1.1.22
-	linux-raw-sys@0.9.4
+	libz-sys@1.1.31
+	linux-raw-sys@0.12.1
 	lock_api@0.4.12
 	log@0.4.27
-	matchers@0.1.0
+	matchers@0.2.0
 	memchr@2.7.4
-	memmap2@0.9.5
+	memmap2@0.9.11
 	memoffset@0.9.1
 	miniz_oxide@0.8.8
 	nix@0.29.0
-	nu-ansi-term@0.46.0
+	nu-ansi-term@0.50.3
 	num-traits@0.2.19
-	number_prefix@0.4.0
 	once_cell@1.21.3
 	opaque-debug@0.3.1
 	option-ext@0.2.0
 	os_str_bytes@6.6.1
-	overload@0.1.1
 	parking_lot_core@0.9.10
 	pin-project-lite@0.2.16
 	pkg-config@0.3.32
@@ -125,17 +124,17 @@ CRATES="
 	ppv-lite86@0.2.21
 	pretty_assertions@1.4.1
 	proc-macro2@1.0.95
-	pyo3-build-config@0.24.2
-	pyo3-ffi@0.24.2
-	pyo3-macros-backend@0.24.2
-	pyo3-macros@0.24.2
-	pyo3@0.24.2
+	pyo3-build-config@0.27.1
+	pyo3-ffi@0.27.1
+	pyo3-macros-backend@0.27.1
+	pyo3-macros@0.27.1
+	pyo3@0.27.1
 	quote@1.0.40
 	r-efi@5.2.0
 	radium@0.7.0
 	rand@0.7.3
-	rand@0.8.5
-	rand@0.9.1
+	rand@0.8.6
+	rand@0.9.3
 	rand_chacha@0.2.2
 	rand_chacha@0.3.1
 	rand_chacha@0.9.0
@@ -150,12 +149,10 @@ CRATES="
 	rayon@1.10.0
 	redox_syscall@0.5.12
 	redox_users@0.5.0
-	regex-automata@0.1.10
 	regex-automata@0.4.9
-	regex-syntax@0.6.29
 	regex-syntax@0.8.5
 	regex@1.11.1
-	rustix@1.0.7
+	rustix@1.1.6
 	rustversion@1.0.20
 	ryu@1.0.20
 	same-file@1.0.6
@@ -165,9 +162,10 @@ CRATES="
 	serde@1.0.219
 	serde_derive@1.0.219
 	serde_json@1.0.140
-	serde_spanned@0.6.8
+	serde_spanned@1.0.0
 	sha-1@0.10.1
 	sha-1@0.9.8
+	sha2@0.10.9
 	sharded-slab@0.1.7
 	shellexpand@3.1.1
 	shlex@1.3.0
@@ -177,22 +175,22 @@ CRATES="
 	static_assertions_next@1.1.2
 	strsim@0.11.1
 	syn@1.0.109
-	syn@2.0.101
+	syn@2.0.104
 	tap@1.0.1
 	target-lexicon@0.13.2
 	tempfile@3.19.1
 	thiserror-impl@2.0.12
 	thiserror@2.0.12
 	thread_local@1.1.8
-	toml@0.8.22
-	toml_datetime@0.6.9
-	toml_edit@0.22.26
-	toml_write@0.1.1
+	toml@0.9.5
+	toml_datetime@0.7.0
+	toml_parser@1.0.2
+	toml_writer@1.0.2
 	tracing-attributes@0.1.28
 	tracing-chrome@0.7.2
 	tracing-core@0.1.33
 	tracing-log@0.2.0
-	tracing-subscriber@0.3.19
+	tracing-subscriber@0.3.20
 	tracing@0.1.41
 	twox-hash@2.1.0
 	typenum@1.18.0
@@ -200,6 +198,7 @@ CRATES="
 	unicode-width@0.2.0
 	unicode-xid@0.2.6
 	unindent@0.2.4
+	unit-prefix@0.5.1
 	utf8parse@0.2.2
 	uuid@1.16.0
 	valuable@0.1.1
@@ -219,27 +218,34 @@ CRATES="
 	web-time@1.1.0
 	which@8.0.0
 	whoami@1.6.0
-	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-util@0.1.9
-	winapi-x86_64-pc-windows-gnu@0.4.0
-	winapi@0.3.9
 	windows-core@0.61.0
 	windows-implement@0.60.0
 	windows-interface@0.59.1
-	windows-link@0.1.1
+	windows-link@0.1.3
 	windows-result@0.3.2
 	windows-strings@0.4.0
 	windows-sys@0.59.0
+	windows-sys@0.60.2
 	windows-targets@0.52.6
+	windows-targets@0.53.3
 	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_gnullvm@0.53.0
 	windows_aarch64_msvc@0.52.6
+	windows_aarch64_msvc@0.53.0
 	windows_i686_gnu@0.52.6
+	windows_i686_gnu@0.53.0
 	windows_i686_gnullvm@0.52.6
+	windows_i686_gnullvm@0.53.0
 	windows_i686_msvc@0.52.6
+	windows_i686_msvc@0.53.0
 	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnu@0.53.0
 	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_gnullvm@0.53.0
 	windows_x86_64_msvc@0.52.6
-	winnow@0.7.9
+	windows_x86_64_msvc@0.53.0
+	winnow@0.7.12
 	winsafe@0.0.19
 	wit-bindgen-rt@0.39.0
 	wyz@0.5.1
@@ -248,9 +254,9 @@ CRATES="
 	zerocopy-derive@0.8.25
 	zerocopy@0.7.35
 	zerocopy@0.8.25
-	zstd-safe@7.2.4
-	zstd-sys@2.0.15+zstd.1.5.7
-	zstd@0.13.3
+	zstd-safe@7.4.2
+	zstd-sys@2.2.0+zstd.1.6.0
+	zstd@0.13.6
 "
 
 inherit shell-completion cargo elisp-common distutils-r1 flag-o-matic multiprocessing

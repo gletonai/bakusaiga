@@ -24,10 +24,10 @@ REQUIRED_USE="
 
 RDEPEND="
 	${PYTHON_DEPS}
-	~dev-python/comfyui-frontend-package-1.59.15[${PYTHON_SINGLE_USEDEP}]
-	~dev-python/comfy-aimdo-0.6.0[${PYTHON_SINGLE_USEDEP}]
-	cuda? ( ~dev-python/comfy-kitchen-0.2.42[cuda,${PYTHON_SINGLE_USEDEP}] )
-	!cuda? ( ~dev-python/comfy-kitchen-0.2.42[${PYTHON_SINGLE_USEDEP}] )
+	~dev-python/comfyui-frontend-package-1.61.13[${PYTHON_SINGLE_USEDEP}]
+	~dev-python/comfy-aimdo-0.6.2[${PYTHON_SINGLE_USEDEP}]
+	cuda? ( ~dev-python/comfy-kitchen-0.2.43[cuda,${PYTHON_SINGLE_USEDEP}] )
+	!cuda? ( ~dev-python/comfy-kitchen-0.2.43[${PYTHON_SINGLE_USEDEP}] )
 	sci-ml/torchsde[${PYTHON_SINGLE_USEDEP}]
 	>=sci-ml/transformers-4.50.3[${PYTHON_SINGLE_USEDEP}]
 	$(python_gen_cond_dep '
@@ -62,7 +62,7 @@ RDEPEND="
 			dev-python/pyopengl[${PYTHON_USEDEP}]
 		')
 	)
-	docs? ( ~dev-python/comfyui-embedded-docs-0.5.18[${PYTHON_SINGLE_USEDEP}] )
+	docs? ( ~dev-python/comfyui-embedded-docs-0.5.19[${PYTHON_SINGLE_USEDEP}] )
 	!cuda? ( !rocm? (
 		>=sci-ml/pytorch-2.12.0[${PYTHON_SINGLE_USEDEP}]
 		sci-ml/torchvision[${PYTHON_SINGLE_USEDEP}]

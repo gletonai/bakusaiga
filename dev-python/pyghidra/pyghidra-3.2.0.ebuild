@@ -15,10 +15,10 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64"
 
-# Upstream pins Jpype1 exactly at 1.5.2, which is also the version Ghidra itself
-# ships jpype1 wheels for. Ghidra 12.0 or later is what upstream requires.
+# Upstream requires Jpype1 >=1.5.2 (excluding the broken 1.6.0 and 1.7.0
+# releases); this overlay carries 1.8.1.
 RDEPEND="
-	~dev-python/jpype-1.5.2
+	>=dev-python/jpype-1.5.2
 	dev-python/packaging[${PYTHON_USEDEP}]
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
 	>=dev-util/ghidra-12.0

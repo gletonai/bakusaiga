@@ -130,7 +130,7 @@ CRATES="
 	bytemuck_derive@1.12.1
 	byteorder@1.5.0
 	byteorder-lite@0.1.0
-	bytes@1.12.1
+	bytes@1.12.2
 	bytes-utils@0.1.4
 	bytesize@1.3.3
 	bzip2@0.6.1
@@ -157,13 +157,13 @@ CRATES="
 	cipher@0.4.4
 	cipher@0.5.2
 	clang-sys@1.9.1
-	clap@4.6.7
+	clap@4.6.9
 	clap_builder@4.6.7
-	clap_complete@4.6.11
-	clap_complete_nushell@4.6.2
-	clap_derive@4.6.7
+	clap_complete@4.6.12
+	clap_complete_nushell@4.6.3
+	clap_derive@4.6.9
 	clap_lex@1.1.1
-	clap_mangen@0.3.3
+	clap_mangen@0.3.4
 	cliclack@0.5.7
 	clipboard-win@5.4.3
 	clircle@0.6.1
@@ -181,19 +181,19 @@ CRATES="
 	compression-core@0.4.33
 	concurrent-queue@2.5.0
 	console@0.16.6
-	const-oid@0.9.6
 	const-oid@0.10.2
+	const-oid@0.9.6
 	const-str@1.1.0
 	const_panic@0.2.17
 	constant_time_eq@0.4.2
 	constant_time_eq@0.6.1
 	content_inspector@0.2.4
 	convert_case@0.10.0
-	cookie@0.18.2
+	cookie@0.18.3
 	cookie_store@0.22.1
 	cordyceps@0.3.5
-	core-foundation@0.9.4
 	core-foundation@0.10.1
+	core-foundation@0.9.4
 	core-foundation-sys@0.8.7
 	core_detect@1.0.0
 	countio@0.3.0
@@ -210,6 +210,8 @@ CRATES="
 	crossbeam-epoch@0.9.21
 	crossbeam-queue@0.3.14
 	crossbeam-utils@0.8.23
+	crossterm@0.29.0
+	crossterm_winapi@0.9.1
 	crunchy@0.2.4
 	crypto-common@0.1.7
 	crypto-common@0.2.2
@@ -217,7 +219,7 @@ CRATES="
 	ctr@0.9.2
 	ctutils@0.4.6
 	cudarc@0.19.10
-	curve25519-dalek@5.0.0
+	curve25519-dalek@5.1.0
 	curve25519-dalek-derive@0.1.1
 	daachorse@3.0.3
 	darling@0.20.11
@@ -309,6 +311,7 @@ CRATES="
 	fax@0.2.7
 	fdeflate@0.3.7
 	fiat-crypto@0.3.0
+	filedescriptor@0.8.3
 	filetime@0.2.29
 	find-msvc-tools@0.1.12
 	find_cuda_helper@0.2.0
@@ -322,7 +325,7 @@ CRATES="
 	foldhash@0.2.0
 	foreign-types@0.3.2
 	foreign-types-shared@0.1.1
-	form_urlencoded@1.2.2
+	form_urlencoded@1.2.3
 	fraction@0.17.0
 	fragile@2.1.0
 	fs-err@3.3.2
@@ -363,7 +366,7 @@ CRATES="
 	glob@0.3.4
 	globset@0.4.20
 	gloo-timers@0.3.0
-	gloo-timers@0.4.0
+	gloo-timers@0.4.1
 	goblin@0.8.2
 	h2@0.4.19
 	half@2.7.1
@@ -424,12 +427,12 @@ CRATES="
 	intrusive-collections@0.10.3
 	ipconfig@0.3.4
 	ipnet@2.12.2
-	iroh@1.4.1
-	iroh-base@1.4.1
-	iroh-dns@1.4.1
+	iroh@1.5.0
+	iroh-base@1.5.0
+	iroh-dns@1.5.0
 	iroh-metrics@1.0.2
 	iroh-metrics-derive@1.0.1
-	iroh-relay@1.4.1
+	iroh-relay@1.5.0
 	is-docker@0.2.0
 	is-wsl@0.4.0
 	is_terminal_polyfill@1.70.2
@@ -452,9 +455,9 @@ CRATES="
 	jobserver@0.1.35
 	jpeg-decoder@0.3.2
 	js-sys@0.3.105
-	jsonschema@0.61.2
-	jsonschema-regex@0.61.2
-	jsonschema-value@0.61.2
+	jsonschema@0.62.0
+	jsonschema-regex@0.62.0
+	jsonschema-value@0.62.0
 	keyring@3.6.3
 	konst@0.4.3
 	konst_proc_macros@0.4.1
@@ -467,7 +470,7 @@ CRATES="
 	libloading@0.9.0
 	libm@0.2.16
 	libredox@0.1.24
-	libsqlite3-sys@0.37.0
+	libsqlite3-sys@0.40.0
 	link-section@0.19.4
 	linktime-proc-macro@0.2.3
 	linux-raw-sys@0.12.1
@@ -480,7 +483,7 @@ CRATES="
 	loom@0.7.2
 	lopdf@0.47.0
 	lru@0.18.5
-	lru@0.19.0
+	lru@0.19.2
 	lru-slab@0.1.3
 	lz4_flex@0.13.1
 	mac-addr@0.3.0
@@ -518,23 +521,19 @@ CRATES="
 	nanoid@0.5.0
 	native-tls@0.2.18
 	ndk-context@0.1.1
-	netdev@0.45.1
-	netdev@0.46.3
-	netlink-packet-core@0.8.2
+	netdev@0.47.0
 	netlink-packet-core@0.9.0
-	netlink-packet-route@0.31.0
 	netlink-packet-route@0.33.0
-	netlink-proto@0.12.2
-	netlink-sys@0.8.8
+	netlink-proto@0.13.0
 	netlink-sys@0.9.0
-	netwatch@0.19.3
+	netwatch@0.20.2
 	nibble_vec@0.1.0
 	nix@0.31.3
 	nom@7.1.3
 	nom@8.0.0
-	noq@1.4.0
-	noq-proto@1.4.0
-	noq-udp@1.4.0
+	noq@1.5.0
+	noq-proto@1.5.0
+	noq-udp@1.5.0
 	ntapi@0.4.3
 	nu-ansi-term@0.50.3
 	num@0.4.3
@@ -557,14 +556,12 @@ CRATES="
 	objc2-app-kit@0.3.2
 	objc2-core-foundation@0.3.2
 	objc2-core-graphics@0.3.2
-	objc2-core-wlan@0.3.2
 	objc2-encode@4.1.0
 	objc2-foundation@0.3.2
 	objc2-io-kit@0.3.2
 	objc2-io-surface@0.3.2
 	objc2-metal@0.3.2
 	objc2-security@0.3.2
-	objc2-security-foundation@0.3.2
 	objc2-system-configuration@0.3.2
 	oid-registry@0.8.1
 	once_cell@1.21.4
@@ -599,7 +596,6 @@ CRATES="
 	pastey@0.2.3
 	path_abs@0.5.1
 	pathdiff@0.2.3
-	pem@3.0.6
 	pem@4.0.0
 	pem-rfc7468@0.7.0
 	pem-rfc7468@1.0.0
@@ -613,7 +609,7 @@ CRATES="
 	phf_shared@0.14.0
 	pin-project@1.1.13
 	pin-project-internal@1.1.13
-	pin-project-lite@0.2.17
+	pin-project-lite@0.2.19
 	pin-utils@0.1.0
 	piper@0.2.5
 	pkcs8@0.11.0
@@ -638,8 +634,8 @@ CRATES="
 	prettyplease@0.3.0
 	proc-macro-crate@3.5.0
 	proc-macro2@1.0.107
-	process-wrap@9.1.0
 	process-wrap@10.0.0
+	process-wrap@9.1.0
 	prost@0.14.4
 	prost-derive@0.14.4
 	psl-types@2.0.11
@@ -648,7 +644,7 @@ CRATES="
 	pulp@0.22.3
 	pulp-wasm-simd-flag@0.1.1
 	pxfm@0.1.30
-	qrcode@0.14.1
+	qrcode@0.15.0
 	quick-error@2.0.1
 	quick-xml@0.41.0
 	quick-xml@0.42.0
@@ -659,14 +655,14 @@ CRATES="
 	r-efi@5.3.0
 	r-efi@6.0.0
 	radix_trie@0.3.0
+	rand@0.10.4
 	rand@0.8.8
 	rand@0.9.5
-	rand@0.10.3
 	rand_chacha@0.3.1
 	rand_chacha@0.9.0
+	rand_core@0.10.1
 	rand_core@0.6.4
 	rand_core@0.9.5
-	rand_core@0.10.1
 	rand_distr@0.5.1
 	rand_pcg@0.10.2
 	rangemap@1.8.0
@@ -681,11 +677,11 @@ CRATES="
 	redox_users@0.5.2
 	ref-cast@1.0.27
 	ref-cast-impl@1.0.27
-	referencing@0.61.2
-	regex@1.13.1
-	regex-automata@0.4.18
+	referencing@0.62.0
+	regex@1.13.2
+	regex-automata@0.4.19
 	regex-lite@0.1.9
-	regex-syntax@0.8.11
+	regex-syntax@0.8.12
 	regress@0.12.0
 	reloadable-core@0.1.0
 	reloadable-state@0.1.0
@@ -694,15 +690,15 @@ CRATES="
 	reqwest-websocket@0.6.0
 	rgb@0.8.53
 	ring@0.17.14
-	rmcp@3.10.0
-	rmcp-macros@3.10.0
+	rmcp@3.11.0
+	rmcp-macros@3.11.0
 	roff@1.1.1
 	rubato@5.1.0
 	rustc-hash@2.1.3
 	rustc_version@0.4.1
 	rusticata-macros@4.1.0
 	rustix@1.1.4
-	rustls@0.23.46
+	rustls@0.23.48
 	rustls-cert-file-reader@0.4.2
 	rustls-cert-read@0.3.0
 	rustls-cert-reloadable-resolver@0.7.1
@@ -745,7 +741,7 @@ CRATES="
 	serde_core@1.0.229
 	serde_derive@1.0.229
 	serde_derive_internals@0.30.0
-	serde_json@1.0.154
+	serde_json@1.0.157
 	serde_json_canonicalizer@0.4.1
 	serde_path_to_error@0.1.20
 	serde_plain@1.0.2
@@ -768,6 +764,8 @@ CRATES="
 	shellexpand@3.1.2
 	shlex@1.3.0
 	shlex@2.0.1
+	signal-hook@0.3.18
+	signal-hook-mio@0.2.5
 	signal-hook-registry@1.4.8
 	signature@3.0.0
 	sigstore-bundle@0.16.0
@@ -784,6 +782,7 @@ CRATES="
 	simdutf8@0.1.5
 	similar@2.7.0
 	simple-dns@0.12.0
+	simple-dns@0.13.1
 	siphasher@1.0.3
 	slab@0.4.12
 	small_btree@0.1.0
@@ -794,18 +793,18 @@ CRATES="
 	socket2@0.6.5
 	sorted-index-buffer@0.2.1
 	spez@0.1.2
-	spin@0.9.9
 	spin@0.10.1
+	spin@0.9.9
 	spki@0.7.3
 	spki@0.8.0
 	spm_precompiled@0.1.4
-	sqlx@0.9.0
-	sqlx-core@0.9.0
-	sqlx-macros@0.9.0
-	sqlx-macros-core@0.9.0
-	sqlx-mysql@0.9.0
-	sqlx-postgres@0.9.0
-	sqlx-sqlite@0.9.0
+	sqlx@0.9.1
+	sqlx-core@0.9.1
+	sqlx-macros@0.9.1
+	sqlx-macros-core@0.9.1
+	sqlx-mysql@0.9.1
+	sqlx-postgres@0.9.1
+	sqlx-sqlite@0.9.1
 	sse-stream@0.2.6
 	stable_deref_trait@1.2.1
 	static_assertions@1.1.0
@@ -863,8 +862,8 @@ CRATES="
 	thiserror-impl@2.0.21
 	thousands@0.2.0
 	thread_local@1.1.10
-	tiff@0.9.1
 	tiff@0.11.3
+	tiff@0.9.1
 	tiktoken-rs@0.12.1
 	time@0.3.55
 	time-core@0.1.9
@@ -881,7 +880,7 @@ CRATES="
 	tokio-openssl@0.6.5
 	tokio-retry@0.3.2
 	tokio-rustls@0.26.6
-	tokio-rustls-acme@0.9.1
+	tokio-rustls-acme@0.10.0
 	tokio-stream@0.1.19
 	tokio-tungstenite@0.28.0
 	tokio-tungstenite@0.29.0
@@ -955,13 +954,13 @@ CRATES="
 	unsafe-libyaml@0.2.11
 	untrusted@0.7.1
 	untrusted@0.9.0
-	url@2.5.8
+	url@2.5.9
 	urlencoding@2.1.3
 	utf-8@0.7.6
 	utf16_iter@1.0.5
 	utf8_iter@1.0.4
 	utf8parse@0.2.2
-	uuid@1.29.2
+	uuid@1.29.3
 	uuid-simd@0.8.0
 	v_escape-base@1.0.0
 	v_htmlescape@1.0.0
@@ -1081,7 +1080,7 @@ CRATES="
 	zerovec@0.11.8
 	zerovec-derive@0.11.6
 	zip@8.6.0
-	zip@9.5.1
+	zip@9.8.1
 	zlib-rs@0.6.8
 	zmij@1.0.23
 	zopfli@0.8.3

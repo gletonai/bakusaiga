@@ -5,8 +5,8 @@ EAPI=8
 
 inherit cmake desktop
 
-# MTEngineSDL commit matching RetroDebugger v0.64.76 (2026-02-22)
-MTE_COMMIT="ec7210506abc23556baf7f244c817ebdeff5e164"
+# MTEngineSDL commit matching RetroDebugger v1.0.0 (2026-06-03)
+MTE_COMMIT="18d676940565ba0f180f49ae807440880768ced8"
 
 DESCRIPTION="Multiplatform debugger APIs host for retro computers"
 HOMEPAGE="https://github.com/slajerek/RetroDebugger"
@@ -38,8 +38,8 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}/${P}-fix-build.patch"
-	"${FILESDIR}/${P}-cstdint.patch"
+	"${FILESDIR}/retrodebugger-0.64.76-fix-build.patch"
+	"${FILESDIR}/retrodebugger-0.64.76-cstdint.patch"
 )
 
 src_unpack() {

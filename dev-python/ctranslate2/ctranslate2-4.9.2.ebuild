@@ -13,10 +13,10 @@ HOMEPAGE="https://github.com/OpenNMT/CTranslate2 https://pypi.org/project/ctrans
 
 # Pre-built manylinux wheels from PyPI (~37MB each)
 SRC_URI="
-	https://files.pythonhosted.org/packages/61/41/d3024b161357aeafb2e9dcd1f698ca61d30277733b3936151513909ee77c/${P}-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-	https://files.pythonhosted.org/packages/2d/5c/62a25fc213679137a4ae8471c823f1c1643a7c79221d0d8f51a579e9ed34/${P}-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-	https://files.pythonhosted.org/packages/da/e5/7297a7cbfa55cacb0499b916fd538bd62828fe2bda3b18d59874c4f1aca9/${P}-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
-	https://files.pythonhosted.org/packages/50/95/39dd1f7eb4af9dd73c4b708c053a5cf170e3ff957d8950eb51f00a54184d/${P}-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	https://files.pythonhosted.org/packages/e8/e1/69ce0f5f51402ee9f2bb01f90b8b1975b6131c936c25441de137f5eff87b/${P}-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	https://files.pythonhosted.org/packages/f3/8c/7ad85332a24fb5c8a37f0cc308d5e663e6d49667069666c14bbe2a0844c3/${P}-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	https://files.pythonhosted.org/packages/3f/a0/f91d508a020560c90d403e1ef0255612d0dd33b86c7e538c121957c49088/${P}-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+	https://files.pythonhosted.org/packages/ed/36/4f4b679dbf6fa8c14b805b77c097964b47399cafc017d5a2cc6ad2d26b29/${P}-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
 "
 
 S="${WORKDIR}"

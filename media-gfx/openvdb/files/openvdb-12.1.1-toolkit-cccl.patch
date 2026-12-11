@@ -1,21 +1,9 @@
-NanoVDB: prefer the CCCL shipped with the CUDA toolkit, pin the fallback
-
-12.1.1 links NanoVDB against CCCL, but unconditionally includes
-cmake/CPM.cmake, which downloads CPM and then clones the head of CCCL's main
-branch at configure time. That cannot work inside a network sandbox and is not
-reproducible in any case.
-
-Use a CCCL which a parent project or the CUDA toolkit already provides
-(CCCL has shipped in the toolkit with a CMake package for a while), as
-upstream master now does. Only fall back to cloning when no toolkit CCCL is
-available, and pin that fallback to the release upstream pins as well
-(NANOVDB_CCCL_TAG, v3.4.2).
 --- a/nanovdb/nanovdb/CMakeLists.txt
 +++ b/nanovdb/nanovdb/CMakeLists.txt
-@@ -117,14 +117,24 @@
+@@ -181,17 +181,24 @@
    find_package(CUDAToolkit)
-
-
+ 
+ 
 -  include(../../cmake/CPM.cmake)
 +  # Use the CCCL that comes with the CUDA toolkit rather than cloning it from
 +  # GitHub, which cannot work inside a network sandbox. Fall back to the pinned
@@ -27,12 +15,15 @@ available, and pin that fallback to the release upstream pins as well
 +  endif()
 +  if(NOT TARGET CCCL::CCCL)
 +    include(../../cmake/CPM.cmake)
-
--  # This will automatically clone CCCL from GitHub and make the exported cmake targets available
+ 
+-  # Clones CCCL from GitHub and makes the exported cmake targets available.
+-  # Pinned to a release so an upstream commit cannot change what CI builds;
+-  # bump it deliberately.
+-  set(NANOVDB_CCCL_TAG "v3.4.2" CACHE STRING "Git tag of the CCCL release to build against")
 -  CPMAddPackage(
 -      NAME CCCL
 -      GITHUB_REPOSITORY nvidia/cccl
--      GIT_TAG main # Fetches the latest commit on the main branch
+-      GIT_TAG ${NANOVDB_CCCL_TAG}
 -  )
 +    # This will automatically clone CCCL from GitHub and make the exported cmake targets available
 +    CPMAddPackage(
@@ -41,6 +32,6 @@ available, and pin that fallback to the release upstream pins as well
 +        GIT_TAG ${NANOVDB_CCCL_TAG}
 +    )
 +  endif()
-
-   find_package(NCCL)
- endif()
+ 
+   # Installed consumers need a CCCL with the same major version
+   string(REGEX MATCH "^v?([0-9]+)" _nanovdb_cccl_major "${NANOVDB_CCCL_TAG}")

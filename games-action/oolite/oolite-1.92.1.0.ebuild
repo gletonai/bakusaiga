@@ -7,8 +7,8 @@ inherit gnustep-2 desktop
 
 DESCRIPTION="Elite space trading & warfare remake"
 HOMEPAGE="http://oolite.space/"
-BINRES_REV=1fe395fe185611b2de54b027cda6c29f15a9f3a0
-OOLITE_REV=1.90
+BINRES_REV=4a48496806fad1dce29a92045909cf2d483d7505
+OOLITE_REV=1.92.1.0
 SDLDEL_REV=dd17796b2ee1257bea04aeffaec660f6c75eadf2
 SM_REV=c463e95ea5d1d780301e7f3792783771381125f0
 OOLITE_GH="https://github.com/OoliteProject"
@@ -19,7 +19,7 @@ SRC_URI="${OOLITE_GH}/oolite/archive/${OOLITE_REV}.tar.gz -> ${P}.tar.gz
 "
 S="${WORKDIR}/${PN}-${OOLITE_REV}"
 SPIDERMONKEY_SRC="${WORKDIR}/spidermonkey-ff4-${SM_REV}/js/src"
-OOLITE_VER_GITREV=6897 # git rev-list --count HEAD # depends on OOLITE_REV
+OOLITE_VER_GITREV=7805 # git rev-list --count HEAD # depends on OOLITE_REV
 
 LICENSE="GPL-2"
 SLOT="0"
@@ -40,9 +40,8 @@ RDEPEND="virtual/opengl
 DEPEND="${RDEPEND}
 		gnustep-base/gnustep-make[-libobjc2]"
 
-PATCHES=( "${FILESDIR}/${P}-gentoo.patch"
-	"${FILESDIR}/ignore-callback-incompat.patch"
-	"${FILESDIR}/${P}-objc-ivar-mul-ambiguity.patch" )
+PATCHES=( "${FILESDIR}/oolite-1.90-gentoo.patch"
+	"${FILESDIR}/oolite-1.90-objc-ivar-mul-ambiguity.patch" )
 
 src_prepare() {
 	gnustep-base_src_prepare
@@ -53,7 +52,6 @@ src_prepare() {
 		-e '/ADDITIONAL_OBJC_LIBS *=/aADDITIONAL_OBJC_LIBS += -lminizip' \
 		-e 's|:src/Core/MiniZip||g' \
 		-e 's|-Isrc/Core/MiniZip|-I/usr/include/minizip|' \
-		-e 's|lespeak|lespeak-ng|' \
 		"${S}"/GNUmakefile || die
 	sed "/void png_error/d" -i src/Core/Materials/OOPNGTextureLoader.m
 	rm -rf src/Core/MiniZip/

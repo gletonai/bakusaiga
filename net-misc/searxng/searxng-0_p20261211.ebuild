@@ -13,7 +13,7 @@ DESCRIPTION="Privacy-respecting metasearch engine"
 HOMEPAGE="https://docs.searxng.org/ https://github.com/searxng/searxng"
 
 MY_PN="searxng"
-MY_PV="a7163d091037cae586c444b05f22ecca162bb492"
+MY_PV="810901eb5506e1f62c0c57bf44c846e9361a78d0"
 SRC_URI="https://github.com/searxng/searxng/archive/${MY_PV}.tar.gz -> ${MY_PN}-${MY_PV}.gh.tar.gz"
 S="${WORKDIR}/searxng-${MY_PV}"
 
@@ -109,7 +109,7 @@ src_compile() {
 	git config user.email "searxng@localhost" || die
 	git config user.name "SearXNG" || die
 	git add -A || die
-	git commit -q -m "snapshot ${MY_PV}" --date="2026-11-02T17:38:48Z" || die
+	git commit -q -m "snapshot ${MY_PV}" --date="2026-12-11T09:51:52Z" || die
 
 	"${EPYTHON}" -m searx.version freeze || die "Failed to freeze version"
 

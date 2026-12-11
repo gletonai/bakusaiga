@@ -1,82 +1,97 @@
-From: Paul Zander <negril.nx+gentoo@gmail.com>
-
-remove redundant Find*.cmake files
-use CMake 3.20 GTest targets for nanovdb
-change vdb_ax_test WORKING_DIRECTORY so testfiles can be found
-fix syntax for OpenVDBCXX.cmake
-
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 9ecdaef..9dd416e 100644
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -287,9 +287,7 @@ if(OPENVDB_INSTALL_CMAKE_MODULES)
-     cmake/FindBlosc.cmake
-     cmake/FindJemalloc.cmake
-     cmake/FindLog4cplus.cmake
--    cmake/FindOpenEXR.cmake
-     cmake/FindOpenVDB.cmake
--    cmake/FindTBB.cmake
-     cmake/OpenVDBGLFW3Setup.cmake
-     cmake/OpenVDBHoudiniSetup.cmake
-     cmake/OpenVDBMayaSetup.cmake
-diff --git a/nanovdb/nanovdb/unittest/CMakeLists.txt b/nanovdb/nanovdb/unittest/CMakeLists.txt
-index b0a32be..4d294f4 100644
 --- a/nanovdb/nanovdb/unittest/CMakeLists.txt
 +++ b/nanovdb/nanovdb/unittest/CMakeLists.txt
-@@ -20,7 +20,7 @@ message(STATUS "----------------------------------------------------")
-
- ###############################################################################
+@@ -66,7 +66,7 @@
+ endif()
+ 
  # TODO: Benchmark should probably not require gtest.
 -if(NOT TARGET GTest::GTest)
 +if(NOT TARGET GTest::gtest_main)
    message(WARNING " - GTest required to build unittests. Skipping.")
    return()
  endif()
-@@ -36,14 +36,14 @@ file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/data")
+@@ -74,7 +74,7 @@
  # -----------------------------------------------------------------------------
-
+ 
  add_executable(nanovdb_test_nanovdb "TestNanoVDB.cc")
 -target_link_libraries(nanovdb_test_nanovdb PRIVATE nanovdb GTest::GTest GTest::Main)
 +target_link_libraries(nanovdb_test_nanovdb PRIVATE nanovdb GTest::gtest GTest::gtest_main)
- add_test(nanovdb_unit_test nanovdb_test_nanovdb)
-
- # -----------------------------------------------------------------------------
-
+ # Layout tests use offsetof on compressed leaf types that are not standard-layout.
+ target_compile_options(nanovdb_test_nanovdb PRIVATE
+   "$<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-Wno-invalid-offsetof>")
+@@ -82,7 +82,7 @@
+ 
+ if(NANOVDB_USE_BLOSC)
+   add_executable(nanovdb_test_blosc "TestBlosc.cc")
+-  target_link_libraries(nanovdb_test_blosc PRIVATE nanovdb GTest::GTest GTest::Main)
++  target_link_libraries(nanovdb_test_blosc PRIVATE nanovdb GTest::gtest GTest::gtest_main)
+   add_test(nanovdb_blosc_unit_test nanovdb_test_blosc)
+ endif()
+ 
+@@ -90,22 +90,22 @@
+ 
  if(NANOVDB_USE_CUDA)
    add_executable(nanovdb_test_cuda "TestNanoVDB.cu")
 -  target_link_libraries(nanovdb_test_cuda PRIVATE nanovdb GTest::GTest GTest::Main)
 +  target_link_libraries(nanovdb_test_cuda PRIVATE nanovdb GTest::gtest GTest::gtest_main)
+   set_target_properties(nanovdb_test_cuda PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
    add_test(nanovdb_cuda_unit_test nanovdb_test_cuda)
+ 
+   add_executable(nanovdb_test_mgpu "TestMultiGPU.cu")
+-  target_link_libraries(nanovdb_test_mgpu PRIVATE nanovdb GTest::GTest GTest::Main)
++  target_link_libraries(nanovdb_test_mgpu PRIVATE nanovdb GTest::gtest GTest::gtest_main)
+   set_target_properties(nanovdb_test_mgpu PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
+   add_test(nanovdb_mgpu_unit_test nanovdb_test_mgpu)
+ 
+   add_executable(nanovdb_test_cuda_memory_resource "TestMemoryResource.cu")
+-  target_link_libraries(nanovdb_test_cuda_memory_resource PRIVATE nanovdb GTest::GTest GTest::Main)
++  target_link_libraries(nanovdb_test_cuda_memory_resource PRIVATE nanovdb GTest::gtest GTest::gtest_main)
+   set_target_properties(nanovdb_test_cuda_memory_resource PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
+   add_test(nanovdb_cuda_memory_resource_unit_test nanovdb_test_cuda_memory_resource)
+ 
+   add_executable(nanovdb_test_cuda_util "TestUtilCuda.cu")
+-  target_link_libraries(nanovdb_test_cuda_util PRIVATE nanovdb GTest::GTest GTest::Main)
++  target_link_libraries(nanovdb_test_cuda_util PRIVATE nanovdb GTest::gtest GTest::gtest_main)
+   set_target_properties(nanovdb_test_cuda_util PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
+   add_test(nanovdb_cuda_util_unit_test nanovdb_test_cuda_util)
+ 
+@@ -113,11 +113,11 @@
+   # the configuration a pool-less vGPU relies on.
+   add_executable(nanovdb_test_cuda_util_sync "TestUtilCuda.cu")
+   target_compile_definitions(nanovdb_test_cuda_util_sync PRIVATE NANOVDB_USE_SYNC_CUDA_MALLOC)
+-  target_link_libraries(nanovdb_test_cuda_util_sync PRIVATE nanovdb GTest::GTest GTest::Main)
++  target_link_libraries(nanovdb_test_cuda_util_sync PRIVATE nanovdb GTest::gtest GTest::gtest_main)
+   set_target_properties(nanovdb_test_cuda_util_sync PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
+   add_test(nanovdb_cuda_util_sync_unit_test nanovdb_test_cuda_util_sync)
+   add_executable(nanovdb_test_cuda_buffer "TestBuffer.cu")
+-  target_link_libraries(nanovdb_test_cuda_buffer PRIVATE nanovdb GTest::GTest GTest::Main)
++  target_link_libraries(nanovdb_test_cuda_buffer PRIVATE nanovdb GTest::gtest GTest::gtest_main)
+   set_target_properties(nanovdb_test_cuda_buffer PROPERTIES CUDA_SEPARABLE_COMPILATION ON)
+   add_test(nanovdb_cuda_buffer_unit_test nanovdb_test_cuda_buffer)
  endif()
-
-@@ -55,5 +55,5 @@ if(NOT (NANOVDB_USE_TBB AND NANOVDB_USE_OPENVDB))
+@@ -130,5 +130,5 @@
  endif()
-
+ 
  add_executable(nanovdb_test_openvdb "TestOpenVDB.cc")
 -target_link_libraries(nanovdb_test_openvdb PRIVATE nanovdb GTest::GTest GTest::Main)
 +target_link_libraries(nanovdb_test_openvdb PRIVATE nanovdb GTest::gtest GTest::gtest_main)
  add_test(nanovdb_openvdb_unit_test nanovdb_test_openvdb)
-diff --git a/openvdb_ax/openvdb_ax/test/CMakeLists.txt b/openvdb_ax/openvdb_ax/test/CMakeLists.txt
-index e403f71..91774f8 100644
 --- a/openvdb_ax/openvdb_ax/test/CMakeLists.txt
 +++ b/openvdb_ax/openvdb_ax/test/CMakeLists.txt
-@@ -131,7 +131,7 @@ if(OPENVDB_AX_TEST_PROFILE)
-   target_compile_definitions(vdb_ax_test PRIVATE "-DPROFILE")
+@@ -171,7 +171,7 @@
+   endif()
  endif()
-
+ 
 -add_test(NAME vdb_ax_unit_test COMMAND vdb_ax_test -v WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/../)
 +add_test(NAME vdb_ax_unit_test COMMAND vdb_ax_test -v WORKING_DIRECTORY ${CMAKE_BINARY_DIR})
-
- # For the undefined behaviour sanitizer, add the suppression file and
- # additional options
-diff --git a/cmake/config/OpenVDBCXX.cmake b/cmake/config/OpenVDBCXX.cmake
-index 5ad5d18..a6c4ebe 100644
+ 
+ # For the sanitizers, add the suppression files and additional options
+ get_filename_component(PATH_TO_PROJECT_ROOT ${CMAKE_CURRENT_LIST_DIR} DIRECTORY)
 --- a/cmake/config/OpenVDBCXX.cmake
 +++ b/cmake/config/OpenVDBCXX.cmake
-@@ -252,7 +252,7 @@ set(EXTRA_BUILD_TYPES coverage tsan asan lsan msan ubsan)
+@@ -274,7 +274,7 @@
  # DebugNoInfo - An internal build type only used by the OpenVDB CI. no optimizations, no symbols, asserts enabled
  set(CMAKE_CXX_FLAGS_DebugNoInfo "" CACHE STRING "Flags used by the C++ compiler during DebugNoInfo builds.")
-
+ 
 -foreach(TYPE ${EXTRA_BUILD_TYPES})
 +foreach(TYPE IN LISTS EXTRA_BUILD_TYPES)
    set(CMAKE_CXX_FLAGS_${U_TYPE} "" CACHE STRING "Flags used by the C++ compiler during ${TYPE} builds.")

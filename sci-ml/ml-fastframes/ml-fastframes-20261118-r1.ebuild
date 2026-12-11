@@ -15,7 +15,7 @@ HOMEPAGE="
 	https://apple-aiml-research.github.io/ml-fastframes/
 "
 
-COMMIT="6044a56f44bffec500d04f2c21be3c5066891431"
+COMMIT="a65c59240e01cf1de86197fa771ca09b38cf592a"
 SRC_URI="https://github.com/apple-aiml-research/ml-fastframes/archive/${COMMIT}.tar.gz
 	-> ${P}.gh.tar.gz"
 S="${WORKDIR}/ml-fastframes-${COMMIT}"

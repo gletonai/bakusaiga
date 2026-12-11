@@ -103,15 +103,6 @@ diff -ruN oolite-pristine/src/Core/Entities/ShipEntity.m oolite-src/src/Core/Ent
 diff -ruN oolite-pristine/src/Core/HeadUpDisplay.m oolite-src/src/Core/HeadUpDisplay.m
 --- a/src/Core/HeadUpDisplay.m	2020-08-24 14:40:36.000000000 +0200
 +++ b/src/Core/HeadUpDisplay.m	2026-11-16 18:00:51.013014140 +0100
-@@ -839,7 +839,7 @@
- 	
- 	OOVerifyOpenGLState();
- 	
--	if (_crosshairWidth * lineWidth > 0)
-+	if ((_crosshairWidth) * lineWidth > 0)
- 	{
- 		OOGL(GLScaledLineWidth(_crosshairWidth * lineWidth));
- 		[self drawCrosshairs];
 @@ -4146,7 +4146,7 @@
  	OOGLVector *points = malloc(sizeof(OOGLVector)*25);
  	int i, j;
@@ -134,18 +125,6 @@ diff -ruN oolite-pristine/src/Core/OOMesh.m oolite-src/src/Core/OOMesh.m
  			face->tangent = vector_normal(vector_subtract(vector_multiply_scalar(vProjAC, dtAB), vector_multiply_scalar(vProjAB, dtAC)));
  		}
 diff -ruN oolite-pristine/src/Core/OOPriorityQueue.m oolite-src/src/Core/OOPriorityQueue.m
---- a/src/Core/OOPriorityQueue.m	2020-08-24 14:40:36.000000000 +0200
-+++ b/src/Core/OOPriorityQueue.m	2026-11-16 18:00:51.000225789 +0100
-@@ -535,7 +535,7 @@
- 	}
- 	
- 	[object autorelease];
--	if (_count * 2 <= _capacity)  [self shrinkBuffer];
-+	if ((_count) * 2 <= _capacity)  [self shrinkBuffer];
- }
- 
- 
-diff -ruN oolite-pristine/src/Core/OXPVerifier/OOFileScannerVerifierStage.m oolite-src/src/Core/OXPVerifier/OOFileScannerVerifierStage.m
 --- a/src/Core/OXPVerifier/OOFileScannerVerifierStage.m	2020-08-24 14:40:36.000000000 +0200
 +++ b/src/Core/OXPVerifier/OOFileScannerVerifierStage.m	2026-11-16 18:00:51.027529632 +0100
 @@ -670,7 +670,7 @@

@@ -1,16 +1,16 @@
---- a/src/common/linux/libcurl_wrapper.h	2022-06-07 21:55:00.387396660 +0200
-+++ b/src/common/linux/libcurl_wrapper.h	2022-06-07 21:55:18.450145751 +0200
-@@ -36,7 +36,7 @@
+--- a/src/common/linux/libcurl_wrapper.h
++++ b/src/common/linux/libcurl_wrapper.h
+@@ -35,7 +35,7 @@
+ #include <string>
  #include <map>
  
- #include "common/using_std_string.h"
 -#include "third_party/curl/curl.h"
 +#include <curl/curl.h>
  
  namespace google_breakpad {
  
---- a/src/common/linux/http_upload.cc	2022-06-07 21:53:55.505298529 +0200
-+++ b/src/common/linux/http_upload.cc	2022-06-07 21:54:17.944986506 +0200
+--- a/src/common/linux/http_upload.cc
++++ b/src/common/linux/http_upload.cc
 @@ -34,7 +34,7 @@
  
  #include <assert.h>
@@ -18,21 +18,23 @@
 -#include "third_party/curl/curl.h"
 +#include <curl/curl.h>
  
- namespace {
+ #include <string>
  
---- a/src/processor/disassembler_x86.h	2022-06-08 08:41:45.569686249 +0200
-+++ b/src/processor/disassembler_x86.h	2022-06-08 08:42:09.049377873 +0200
-@@ -42,7 +42,7 @@
+--- a/src/processor/disassembler_x86.h
++++ b/src/processor/disassembler_x86.h
+@@ -39,7 +39,9 @@
+ #include <sys/types.h>
+ 
  #include "google_breakpad/common/breakpad_types.h"
- 
- namespace libdis {
 -#include "third_party/libdisasm/libdis.h"
++namespace libdis {
 +#include <libdis.h>
- }
++}
  
  namespace google_breakpad {
---- a/Makefile.am	2022-06-08 08:51:35.221948155 +0200
-+++ b/Makefile.am	2022-06-08 08:53:21.679551745 +0200
+ 
+--- a/Makefile.am
++++ b/Makefile.am
 @@ -176,7 +176,6 @@
  
  lib_LIBRARIES += src/libbreakpad.a
@@ -41,7 +43,7 @@
  
  ## Programs
  bin_PROGRAMS += \
-@@ -957,7 +956,7 @@
+@@ -967,7 +966,7 @@
  	src/processor/stackwalker_x86.o \
  	src/processor/symbolic_constants_win.o \
  	src/processor/tokenize.o \
@@ -50,7 +52,7 @@
  	$(TEST_LIBS) \
  	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS)
  if LINUX_HOST
-@@ -1006,7 +1005,7 @@
+@@ -1016,7 +1015,7 @@
  	$(AM_CPPFLAGS) $(TEST_CFLAGS)
  src_processor_disassembler_x86_unittest_LDADD = \
  	src/processor/disassembler_x86.o \
@@ -59,7 +61,7 @@
  	$(TEST_LIBS) \
  	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS)
  
-@@ -1118,7 +1117,7 @@
+@@ -1128,7 +1127,7 @@
  	src/processor/stackwalker_x86.o \
  	src/processor/symbolic_constants_win.o \
  	src/processor/tokenize.o \
@@ -68,7 +70,7 @@
  	$(TEST_LIBS) \
  	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS)
  if LINUX_HOST
-@@ -1154,7 +1153,7 @@
+@@ -1164,7 +1163,7 @@
  src_processor_proc_maps_linux_unittest_LDADD = \
  	src/processor/logging.o \
  	src/processor/pathname_stripper.o \
@@ -77,7 +79,7 @@
  	$(TEST_LIBS) \
  	$(PTHREAD_CFLAGS) $(PTHREAD_LIBS)
  
-@@ -1459,7 +1459,7 @@
+@@ -1470,7 +1469,7 @@
  	src/processor/stackwalker_sparc.o \
  	src/processor/stackwalker_x86.o \
  	src/processor/tokenize.o \
@@ -86,7 +88,7 @@
  if LINUX_HOST
  src_processor_microdump_stackwalk_LDADD += \
  	src/common/linux/scoped_pipe.o \
-@@ -1507,7 +1507,7 @@
+@@ -1518,7 +1517,7 @@
  	src/processor/stackwalker_x86.o \
  	src/processor/symbolic_constants_win.o \
  	src/processor/tokenize.o \
@@ -95,9 +97,9 @@
  if LINUX_HOST
  src_processor_minidump_stackwalk_LDADD += \
  	src/common/linux/scoped_pipe.o \
---- a/src/processor/exploitability_win.cc	2022-06-08 08:59:44.437471336 +0200
-+++ b/src/processor/exploitability_win.cc	2022-06-08 09:00:04.061210421 +0200
-@@ -43,7 +43,7 @@
+--- a/src/processor/exploitability_win.cc
++++ b/src/processor/exploitability_win.cc
+@@ -46,7 +46,7 @@
  #include "processor/disassembler_x86.h"
  #include "processor/logging.h"
  
@@ -106,9 +108,9 @@
  
  namespace google_breakpad {
  
---- a/src/processor/disassembler_x86_unittest.cc	2022-06-08 10:30:23.370615114 +0200
-+++ b/src/processor/disassembler_x86_unittest.cc	2022-06-08 10:30:44.003341412 +0200
-@@ -30,7 +30,7 @@
+--- a/src/processor/disassembler_x86_unittest.cc
++++ b/src/processor/disassembler_x86_unittest.cc
+@@ -34,7 +34,7 @@
  
  #include "breakpad_googletest_includes.h"
  #include "processor/disassembler_x86.h"
@@ -117,9 +119,9 @@
  
  namespace {
  
---- a/src/common/module.cc	2023-11-09 06:57:57.891443802 +0100
-+++ b/src/common/module.cc	2023-11-09 06:58:16.688120866 +0100
-@@ -42,6 +42,7 @@
+--- a/src/common/module.cc
++++ b/src/common/module.cc
+@@ -47,6 +47,7 @@
  #include <iostream>
  #include <memory>
  #include <utility>

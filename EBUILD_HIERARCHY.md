@@ -12,27 +12,27 @@ Only **overlay-internal** dependency links are considered for this classificatio
 
 - `acct-user/calibre` — 0
 - `app-accessibility/speech-dispatcher` — 0.12.1-r1
-- `app-accessibility/whisper-cpp` — 1.9.5
+- `app-accessibility/whisper-cpp` — 1.9.6
 - `app-accessibility/whisper-ggml-models` — 20250319
 - `app-emulation/fs-uae` — 3.2.35
-- `app-misc/OpenLinkHub` — 0.9.5
-- `app-misc/ani-cli` — 5.1
+- `app-misc/OpenLinkHub` — 0.9.6
+- `app-misc/ani-cli` — 5.2
 - `app-misc/calibre-mcp` — 0.2.0_p20261128, 9999
 - `app-misc/crush-firejail` — 1-r3
 - `app-misc/tmog-bin` — 1.1.1
-- `dev-python/ctranslate2` — 4.9.1
+- `dev-python/ctranslate2` — 4.9.2
 - `dev-python/geom-median` — 0.1.0
 - `dev-python/ghidra-mcp-bridge` — 7.1.0
 - `dev-python/ghidrecomp` — 0.5.9
-- `dev-python/ghidriff` — 1.0.0
-- `dev-python/il2cpp-ghidrah` — 0.2.0
-- `dev-python/ollama` — 0.6.3
+- `dev-python/ghidriff` — 1.1.0
+- `dev-python/il2cpp-ghidrah` — 0.2.2
+- `dev-python/ollama` — 0.6.5
 - `dev-python/openai-whisper` — 20250625
 - `dev-python/pacmap` — 0.9.1
 - `dev-python/sam2` — 1.1.0
-- `dev-python/torchcodec` — 0.17.0
-- `dev-python/ultralytics` — 8.4.216
-- `dev-util/breakpad` — 2024.02.16
+- `dev-python/torchcodec` — 1.0.0
+- `dev-python/ultralytics` — 8.4.233
+- `dev-util/breakpad` — 2026.07.24
 - `dev-util/c64-assembler-studio` — 0.4.0
 - `dev-util/claude-code-firejail` — 1-r2
 - `dev-util/codex-firejail` — 1-r3
@@ -44,7 +44,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/ghidra-lx-loader` — 12.0.1
 - `dev-util/ghidra-mcp` — 7.1.0
 - `dev-util/ghidra-nativeaot` — 1.1.0
-- `dev-util/ghidra-retro-machines` — 0_p20261125
+- `dev-util/ghidra-retro-machines` — 0_p20261211
 - `dev-util/ghidra-superfx` — 0.3.2
 - `dev-util/ghidra-switch-loader` — 1.6.1_p20260921
 - `dev-util/goose-firejail` — 1-r2
@@ -54,16 +54,16 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-util/recoverjumptable` — 0_p20260716
 - `dev-util/relaunch64` — 3.3.7
 - `dev-util/rz-ghidra` — 0.9.0
-- `dev-vcs/gitte` — 0.10.1
-- `dev-vcs/mercurial` — 7.1.2-r1
+- `dev-vcs/gitte` — 0.11.1
+- `dev-vcs/mercurial` — 7.2.6
 - `games-action/diaspora` — 1.1.4
 - `games-action/fotg` — 2.0.2
-- `games-action/oolite` — 1.90
+- `games-action/oolite` — 1.92.1.0
 - `games-action/vegastrike` — 0.9.1
 - `games-action/wing-commander-saga` — 0.9.65
 - `games-emulation/c64-ultimate-toolbox` — 0.0.1_p20260414
 - `games-emulation/c64uv` — 0.4.0
-- `games-emulation/retrodebugger` — 0.64.76
+- `games-emulation/retrodebugger` — 1.0.0
 - `games-fps/chocolate-doom` — 3.1.1
 - `games-fps/vkQuake` — 1.37.0
 - `games-simulation/gravbattle` — 0.1.0
@@ -76,59 +76,59 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-gfx/rnote` — 0.14.2
 - `media-gfx/weasis-bin` — 4.8.1
 - `media-libs/vkdevicechooser` — 1.0
-- `media-video/djv` — 3.7.7
+- `media-video/djv` — 3.8.0
 - `media-video/mp4analyser` — 1.1
-- `net-misc/searxng` — 0_p20261123, 9999
-- `net-wireless/hcxtools` — 8.0.0
+- `net-misc/searxng` — 0_p20261211, 9999
+- `net-wireless/hcxtools` — 8.1.0
 - `sci-astronomy/swarp` — 2.41.5
 - `sci-ml/heretic-llm` — 2.1.0
 - `sci-ml/hf-transfer` — 0.1.9
-- `sci-ml/llama-cpp-scripts` — 1.0.0
-- `sci-ml/ml-fastframes` — 20261118
-- `sci-ml/netron` — 9.3.7
+- `sci-ml/llama-cpp-scripts` — 1.1.1
+- `sci-ml/ml-fastframes` — 20261118-r1
+- `sci-ml/netron` — 9.3.9
 - `sci-ml/onnxruntime` — 1.32.0
-- `sci-ml/strata` — 0.2.28
-- `sys-process/gputaskman` — 0.4.5
+- `sci-ml/strata` — 0.2.29
+- `sys-process/gputaskman` — 0.6.0
 - `www-client/chromium-firejail` — 2
 - `www-client/firefox-firejail` — 2
-- `www-client/helium` — 0.22.4
+- `www-client/helium` — 0.23.1
 
 ## Dependencies (consumed by other overlay packages)
 
 - `acct-group/calibre` — 0 → consumed by: `acct-user/calibre`
 - `acct-group/openlinkhub` — 0 → consumed by: `acct-user/openlinkhub`, `app-misc/OpenLinkHub`
 - `acct-user/openlinkhub` — 0 → consumed by: `app-misc/OpenLinkHub`
-- `app-misc/crush` — 0.105.0 → consumed by: `app-misc/crush-firejail`
-- `dev-cpp/subprocess-h` — 0.0_p20260814 → consumed by: `media-libs/tlrender`
+- `app-misc/crush` — 1.0.0 → consumed by: `app-misc/crush-firejail`
+- `dev-cpp/subprocess-h` — 0.0_p20261105 → consumed by: `media-libs/tlrender`
 - `dev-java/appframework` — 1.0.3 → consumed by: `dev-util/relaunch64`
-- `dev-java/flatlaf` — 3.5.4 → consumed by: `dev-util/ghidra`
-- `dev-java/h2` — 2.2.220 → consumed by: `dev-util/ghidra`
-- `dev-java/jython` — 2.7.4 → consumed by: `dev-util/ghidra`
+- `dev-java/flatlaf` — 3.8 → consumed by: `dev-util/ghidra`
+- `dev-java/h2` — 2.5.252 → consumed by: `dev-util/ghidra`
+- `dev-java/jython` — 2.7.5 → consumed by: `dev-util/ghidra`
 - `dev-java/swing-worker` — 1.1 → consumed by: `dev-java/appframework`
 - `dev-libs/imath` — 3.2.3 → consumed by: `media-gfx/blender`, `media-gfx/openvdb`, `media-libs/opencolorio`, `media-libs/opentimelineio`, `media-libs/openusd`, `media-libs/tlrender`
 - `dev-libs/jolt` — 5.7.0 → consumed by: `games-simulation/gravbattle`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
-- `dev-python/comfy-aimdo` — 0.6.0 → consumed by: `media-gfx/comfyui`
-- `dev-python/comfy-kitchen` — 0.2.42 → consumed by: `media-gfx/comfyui`
-- `dev-python/comfyui-embedded-docs` — 0.5.18 → consumed by: `media-gfx/comfyui`
-- `dev-python/comfyui-frontend-package` — 1.59.15 → consumed by: `media-gfx/comfyui`
-- `dev-python/curl-cffi` — 0.17.0 → consumed by: `net-misc/searxng`
+- `dev-python/comfy-aimdo` — 0.6.2 → consumed by: `media-gfx/comfyui`
+- `dev-python/comfy-kitchen` — 0.2.43 → consumed by: `media-gfx/comfyui`
+- `dev-python/comfyui-embedded-docs` — 0.5.19 → consumed by: `media-gfx/comfyui`
+- `dev-python/comfyui-frontend-package` — 1.61.13 → consumed by: `media-gfx/comfyui`
+- `dev-python/curl-cffi` — 0.17.1 → consumed by: `net-misc/searxng`
 - `dev-python/dataproperty` — 1.1.1 → consumed by: `dev-python/pytablewriter`, `dev-python/tabledata`
 - `dev-python/einops` — 0.8.2 → consumed by: `media-gfx/comfyui`, `sci-ml/ml-fastframes`, `sci-ml/spandrel`
 - `dev-python/flask-limiter` — 4.1.1 → consumed by: `net-misc/searxng`
 - `dev-python/hydra-core` — 1.3.8 → consumed by: `dev-python/sam2`
 - `dev-python/inputs` — 0.5 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/iopath` — 0.1.10 → consumed by: `dev-python/sam2`
-- `dev-python/jpype` — 1.5.2 → consumed by: `dev-python/pyghidra`, `dev-util/ghidra`
+- `dev-python/jpype` — 1.8.1 → consumed by: `dev-python/pyghidra`, `dev-util/ghidra`
 - `dev-python/limits` — 5.8.0 → consumed by: `dev-python/flask-limiter`
 - `dev-python/lm-eval` — 0.4.13 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/mbstrdecoder` — 1.1.5 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/typepy`
 - `dev-python/mcp` — 1.30.0, 2.3.0 → consumed by: `app-misc/calibre-mcp`, `dev-python/ghidra-mcp-bridge`
 - `dev-python/mcp-types` — 2.3.0 → consumed by: `dev-python/mcp`
-- `dev-python/mdutils` — 1.6.0 → consumed by: `dev-python/ghidriff`
+- `dev-python/mdutils` — 1.6.0, 1.8.1 → consumed by: `dev-python/ghidriff`
 - `dev-python/nltk` — 3.10.4 → consumed by: `dev-python/rouge-score`
-- `dev-python/nvidia-ml-py` — 13.615.71 → consumed by: `dev-python/ultralytics`, `sys-process/gputaskman`
+- `dev-python/nvidia-ml-py` — 13.620.70 → consumed by: `dev-python/ultralytics`, `sys-process/gputaskman`
 - `dev-python/omegaconf` — 2.3.1 → consumed by: `dev-python/hydra-core`
 - `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pyghidra` — 3.2.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
@@ -143,36 +143,36 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/whitenoise` — 6.12.0 → consumed by: `net-misc/searxng`
 - `dev-python/word2number` — 1.1 → consumed by: `dev-python/lm-eval`
 - `dev-util/ghidra` — 12.2 → consumed by: `dev-python/il2cpp-ghidrah`, `dev-python/pyghidra`, `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-firejail`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-retro-machines`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/recoverjumptable`
-- `dev-util/goose` — 1.60.2 → consumed by: `dev-util/goose-firejail`
+- `dev-util/goose` — 1.63.0 → consumed by: `dev-util/goose-firejail`
 - `dev-util/radare2` — 6.2.6 → consumed by: `dev-util/iaito`
 - `games-action/vegastrike-data-vsutcs` — 0.9.1 → consumed by: `games-action/vegastrike`
-- `media-gfx/comfyui` — 0.47.3 → consumed by: `media-gfx/comfyui-firejail`
-- `media-gfx/openvdb` — 12.1.1 → consumed by: `media-gfx/blender`, `media-libs/openusd`
+- `media-gfx/comfyui` — 0.48.2 → consumed by: `media-gfx/comfyui-firejail`
+- `media-gfx/openvdb` — 14.0.0 → consumed by: `media-gfx/blender`, `media-libs/openusd`
 - `media-libs/draco` — 1.5.9 → consumed by: `media-gfx/blender`
-- `media-libs/feather-tk` — 0.20.0 → consumed by: `media-libs/tlrender`, `media-video/djv`
+- `media-libs/feather-tk` — 0.21.0 → consumed by: `media-libs/tlrender`, `media-video/djv`
 - `media-libs/lunasvg` — 3.5.0 → consumed by: `media-libs/feather-tk`, `media-libs/tlrender`
 - `media-libs/meshoptimizer` — 1.3 → consumed by: `media-gfx/blender`
 - `media-libs/oidn` — 2.5.1 → consumed by: `media-gfx/blender`
-- `media-libs/opencolorio` — 2.5.2 → consumed by: `media-gfx/blender`, `media-libs/openusd`, `media-libs/tlrender`
+- `media-libs/opencolorio` — 2.6.0 → consumed by: `media-gfx/blender`, `media-libs/openusd`, `media-libs/tlrender`
 - `media-libs/opentimelineio` — 0.18.1-r1 → consumed by: `media-libs/tlrender`
 - `media-libs/openusd` — 26.11.1 → consumed by: `media-libs/tlrender`
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
-- `media-libs/tlrender` — 0.28.0 → consumed by: `media-video/djv`
+- `media-libs/tlrender` — 0.29.0 → consumed by: `media-video/djv`
 - `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/blender`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
-- `net-misc/curl-impersonate` — 2.3.2 → consumed by: `dev-python/curl-cffi`
+- `net-misc/curl-impersonate` — 2.4.2 → consumed by: `dev-python/curl-cffi`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/comfy-angle` — 0.1.1 → consumed by: `media-gfx/comfyui`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/accelerate`
 - `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
-- `sci-ml/kernels` — 0.19.0 → consumed by: `sci-ml/heretic-llm`
+- `sci-ml/kernels` — 0.19.1 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/kornia` — 0.9.2 → consumed by: `media-gfx/comfyui`
 - `sci-ml/kornia-rs` — 0.2.0 → consumed by: `sci-ml/kornia`
 - `sci-ml/peft` — 0.22.0 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/spandrel` — 0.4.2 → consumed by: `media-gfx/comfyui`
 - `sci-ml/torchsde` — 0.2.6 → consumed by: `media-gfx/comfyui`
-- `sys-libs/libsystemd` — 260.1 → consumed by: `app-misc/tmog-bin`
+- `sys-libs/libsystemd` — 262.2 → consumed by: `app-misc/tmog-bin`
 
 ## Local dependency chains by master
 

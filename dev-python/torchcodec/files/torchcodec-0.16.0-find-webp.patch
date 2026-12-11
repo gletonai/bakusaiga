@@ -23,14 +23,13 @@
 +endif()
 --- a/src/torchcodec/_core/CMakeLists.txt
 +++ b/src/torchcodec/_core/CMakeLists.txt
-@@ -20,6 +20,10 @@
- find_package(pybind11 REQUIRED)
- find_package(Torch REQUIRED)
- find_package(Python3 COMPONENTS Development Interpreter)
+@@ -1,4 +1,8 @@
+ cmake_minimum_required(VERSION 3.18)
+ project(TorchCodec)
 +
 +# Gentoo does not ship a native WebP CMake config; allow our bundled
 +# FindWebP.cmake module (from the package root) to be found.
 +list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../../cmake/Modules")
- 
- if(APPLE)
+ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
      # Some CI runners ship a Mono.framework which contains headers for libjpeg,

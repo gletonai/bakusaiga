@@ -1,10 +1,8 @@
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 7f99782..c4f120f 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -200,7 +200,8 @@ include_directories(
-     "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/Nes"
+@@ -230,7 +230,8 @@
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/JukeboxPlaylist"
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/JoystickLayouts"
  
 -    "${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux" 
 +    "${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux"
@@ -12,7 +10,7 @@ index 7f99782..c4f120f 100644
  
  )
  
-@@ -1337,6 +1338,7 @@ add_executable(retrodebugger
+@@ -1543,6 +1544,7 @@
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsBitmaps.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsBitmapsControl.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsCharsets.cpp"
@@ -20,7 +18,7 @@ index 7f99782..c4f120f 100644
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsCharsetsControl.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsScreens.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/AllGraphics/CViewC64AllGraphicsScreensControl.cpp"
-@@ -1365,6 +1367,10 @@ add_executable(retrodebugger
+@@ -1571,6 +1573,10 @@
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64Sprite.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CVicEditorBrush.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64VicEditor.cpp"
@@ -30,10 +28,10 @@ index 7f99782..c4f120f 100644
 +    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/Layers/CVicEditorLayerMemoryAccess.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64VicEditorPreview.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64VicEditorCreateNewPicture.cpp"
-     "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64VicEditorDisplayPreview.cpp"
-@@ -1396,7 +1402,9 @@ add_executable(retrodebugger
-     "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/CViewC64BreakpointsIrq.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/VicEditor/CViewC64IoAccess.cpp"
+@@ -1606,7 +1612,9 @@
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/CViewDrive1541BreakpointsIrq.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/CViewC64MemoryBank.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/CViewC64KeyMap.cpp"
 +    "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/C64/CViewC64MemoryBank.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/JukeboxPlaylist/CViewJukeboxPlaylist.cpp"
@@ -41,9 +39,9 @@ index 7f99782..c4f120f 100644
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Views/JukeboxPlaylist/CJukeboxPlaylist.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Screens/CViewKeyboardShortcuts.cpp"
      "${CMAKE_CURRENT_SOURCE_DIR}/src/Screens/VicEditor/C64DisplayListCodeGenerator.cpp"
-@@ -1464,6 +1472,15 @@ add_executable(retrodebugger
-     "${CMAKE_CURRENT_SOURCE_DIR}/src/Tools/Shaders/CRenderShaderCRTMonitorOpenGL4.cpp"
-     "${CMAKE_CURRENT_SOURCE_DIR}/src/Tools/CGuiLockableList.cpp"
+@@ -1818,6 +1826,15 @@
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestDefaultWorkspaceSpecs.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CImGuiTests.cpp"
  
 +    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTest.cpp"
 +    "${CMAKE_CURRENT_SOURCE_DIR}/src/Tests/CTestEmulatorStartup.cpp"
@@ -57,10 +55,10 @@ index 7f99782..c4f120f 100644
      "${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux/archdep.c"
      "${CMAKE_CURRENT_SOURCE_DIR}/platform/Linux/src.Linux/mididrv.c"
  )
-@@ -1476,13 +1493,12 @@ target_link_libraries(retrodebugger
-     EmulatorNestopiaUE
-     EmulatorAtari800
+@@ -1832,13 +1849,12 @@
      "${CMAKE_CURRENT_SOURCE_DIR}/../MTEngineSDL/build/libMTEngineSDL.a"
+     "${CMAKE_CURRENT_SOURCE_DIR}/../MTEngineSDL/build/libllama_cpp.a"
+     "${CMAKE_CURRENT_SOURCE_DIR}/../MTEngineSDL/build/libftxui.a"
 -    "${CMAKE_CURRENT_SOURCE_DIR}/../MTEngineSDL/platform/Linux/libs/uSockets.a"
 +    uSockets
      xcb
@@ -72,8 +70,6 @@ index 7f99782..c4f120f 100644
      dl
      m
      pthread
-diff --git a/src/Views/C64/AllGraphics/CViewC64AllGraphicsCommonControl.cpp b/src/Views/C64/AllGraphics/CViewC64AllGraphicsCommonControl.cpp
-index a8021fb..ed39ea5 100644
 --- a/src/Views/C64/AllGraphics/CViewC64AllGraphicsCommonControl.cpp
 +++ b/src/Views/C64/AllGraphics/CViewC64AllGraphicsCommonControl.cpp
 @@ -1,11 +1,10 @@

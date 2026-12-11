@@ -64,7 +64,7 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | speech-dispatcher | 0.12.1-r1 | — |
-| whisper-cpp | 1.9.5 | `media-libs/vulkan-loader` |
+| whisper-cpp | 1.9.6 | `media-libs/vulkan-loader` |
 | whisper-ggml-models | 20250319 | — |
 
 ### app-emulation (1 ebuilds)
@@ -77,10 +77,10 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| OpenLinkHub | 0.9.5 | `acct-group/openlinkhub`, `acct-user/openlinkhub` |
-| ani-cli | 5.1 | — |
+| OpenLinkHub | 0.9.6 | `acct-group/openlinkhub`, `acct-user/openlinkhub` |
+| ani-cli | 5.2 | — |
 | calibre-mcp | 0.2.0_p20261128, 9999 | `dev-python/mcp` |
-| crush | 0.105.0 | — |
+| crush | 1.0.0 | — |
 | crush-firejail | 1-r3 | `app-misc/crush` |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
 
@@ -88,16 +88,16 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| subprocess-h | 0.0_p20260814 | — |
+| subprocess-h | 0.0_p20261105 | — |
 
 ### dev-java (5 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | appframework | 1.0.3 | `dev-java/swing-worker` |
-| flatlaf | 3.5.4 | — |
-| h2 | 2.2.220 | — |
-| jython | 2.7.4 | — |
+| flatlaf | 3.8 | — |
+| h2 | 2.5.252 | — |
+| jython | 2.7.5 | — |
 | swing-worker | 1.1 | — |
 
 ### dev-libs (2 ebuilds)
@@ -113,33 +113,33 @@
 |---------|---------|-------------------------------|
 | annoy | 1.17.3 | — |
 | antlr4-python3-runtime | 4.9.3 | — |
-| comfy-aimdo | 0.6.0 | — |
-| comfy-kitchen | 0.2.42 | — |
-| comfyui-embedded-docs | 0.5.18 | — |
-| comfyui-frontend-package | 1.59.15 | — |
-| ctranslate2 | 4.9.1 | — |
-| curl-cffi | 0.17.0 | `net-misc/curl-impersonate` |
+| comfy-aimdo | 0.6.2 | — |
+| comfy-kitchen | 0.2.43 | — |
+| comfyui-embedded-docs | 0.5.19 | — |
+| comfyui-frontend-package | 1.61.13 | — |
+| ctranslate2 | 4.9.2 | — |
+| curl-cffi | 0.17.1 | `net-misc/curl-impersonate` |
 | dataproperty | 1.1.1 | `dev-python/mbstrdecoder`, `dev-python/typepy` |
 | einops | 0.8.2 | — |
 | flask-limiter | 4.1.1 | `dev-python/limits` |
 | geom-median | 0.1.0 | — |
 | ghidra-mcp-bridge | 7.1.0 | `dev-python/mcp` |
 | ghidrecomp | 0.5.9 | `dev-python/pyghidra` |
-| ghidriff | 1.0.0 | `dev-python/mdutils`, `dev-python/pyghidra` |
+| ghidriff | 1.1.0 | `dev-python/mdutils`, `dev-python/pyghidra` |
 | hydra-core | 1.3.8 | `dev-python/antlr4-python3-runtime`, `dev-python/omegaconf` |
-| il2cpp-ghidrah | 0.2.0 | `dev-util/ghidra` |
+| il2cpp-ghidrah | 0.2.2 | `dev-util/ghidra` |
 | inputs | 0.5 | — |
 | iopath | 0.1.10 | — |
-| jpype | 1.5.2 | — |
+| jpype | 1.8.1 | — |
 | limits | 5.8.0 | — |
 | lm-eval | 0.4.13 | `dev-python/pytablewriter`, `dev-python/rouge-score`, `dev-python/sacrebleu`, `dev-python/word2number`, `sci-ml/evaluate`, `sci-ml/huggingface_hub` |
 | mbstrdecoder | 1.1.5 | — |
 | mcp | 1.30.0, 2.3.0 | `dev-python/mcp-types` |
 | mcp-types | 2.3.0 | — |
-| mdutils | 1.6.0 | — |
+| mdutils | 1.6.0, 1.8.1 | — |
 | nltk | 3.10.4 | — |
-| nvidia-ml-py | 13.615.71 | — |
-| ollama | 0.6.3 | — |
+| nvidia-ml-py | 13.620.70 | — |
+| ollama | 0.6.5 | — |
 | omegaconf | 2.3.1 | `dev-python/antlr4-python3-runtime` |
 | openai-whisper | 20250625 | — |
 | optuna | 5.1.0 | — |
@@ -151,10 +151,10 @@
 | sam2 | 1.1.0 | `dev-python/antlr4-python3-runtime`, `dev-python/hydra-core`, `dev-python/iopath`, `sci-ml/huggingface_hub` |
 | steam | 2.0.0-r1 | — |
 | tabledata | 1.3.5 | `dev-python/dataproperty`, `dev-python/typepy` |
-| torchcodec | 0.17.0 | — |
+| torchcodec | 1.0.0 | — |
 | trampoline | 0.1.2 | — |
 | typepy | 2.0.0 | `dev-python/mbstrdecoder` |
-| ultralytics | 8.4.216 | `dev-python/nvidia-ml-py`, `dev-python/ultralytics-thop` |
+| ultralytics | 8.4.233 | `dev-python/nvidia-ml-py`, `dev-python/ultralytics-thop` |
 | ultralytics-thop | 2.2.5 | — |
 | whitenoise | 6.12.0 | — |
 | word2number | 1.1 | — |
@@ -163,7 +163,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| breakpad | 2024.02.16 | — |
+| breakpad | 2026.07.24 | — |
 | c64-assembler-studio | 0.4.0 | — |
 | claude-code-firejail | 1-r2 | — |
 | codex-firejail | 1-r3 | — |
@@ -176,10 +176,10 @@
 | ghidra-lx-loader | 12.0.1 | `dev-util/ghidra` |
 | ghidra-mcp | 7.1.0 | `dev-util/ghidra` |
 | ghidra-nativeaot | 1.1.0 | `dev-util/ghidra` |
-| ghidra-retro-machines | 0_p20261125 | `dev-util/ghidra` |
+| ghidra-retro-machines | 0_p20261211 | `dev-util/ghidra` |
 | ghidra-superfx | 0.3.2 | `dev-util/ghidra` |
 | ghidra-switch-loader | 1.6.1_p20260921 | `dev-util/ghidra` |
-| goose | 1.60.2 | — |
+| goose | 1.63.0 | — |
 | goose-firejail | 1-r2 | `dev-util/goose` |
 | iaito | 6.2.6 | `dev-util/radare2` |
 | kernelshark | 2.4.0-r1 | — |
@@ -193,8 +193,8 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| gitte | 0.10.1 | — |
-| mercurial | 7.1.2-r1 | — |
+| gitte | 0.11.1 | — |
+| mercurial | 7.2.6 | — |
 
 ### games-action (6 ebuilds)
 
@@ -202,7 +202,7 @@
 |---------|---------|-------------------------------|
 | diaspora | 1.1.4 | — |
 | fotg | 2.0.2 | — |
-| oolite | 1.90 | — |
+| oolite | 1.92.1.0 | — |
 | vegastrike | 0.9.1 | `games-action/vegastrike-data-vsutcs` |
 | vegastrike-data-vsutcs | 0.9.1 | — |
 | wing-commander-saga | 0.9.65 | — |
@@ -213,7 +213,7 @@
 |---------|---------|-------------------------------|
 | c64-ultimate-toolbox | 0.0.1_p20260414 | — |
 | c64uv | 0.4.0 | — |
-| retrodebugger | 0.64.76 | `net-libs/usockets` |
+| retrodebugger | 1.0.0 | `net-libs/usockets` |
 
 ### games-fps (2 ebuilds)
 
@@ -240,11 +240,11 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | blender | 5.3.0 | `dev-libs/imath`, `media-gfx/openvdb`, `media-libs/draco`, `media-libs/meshoptimizer`, `media-libs/oidn`, `media-libs/opencolorio`, `media-libs/vulkan-loader` |
-| comfyui | 0.47.3 | `dev-python/comfy-aimdo`, `dev-python/comfy-kitchen`, `dev-python/comfyui-embedded-docs`, `dev-python/comfyui-frontend-package`, `dev-python/einops`, `sci-ml/comfy-angle`, `sci-ml/kornia`, `sci-ml/spandrel`, `sci-ml/torchsde` |
+| comfyui | 0.48.2 | `dev-python/comfy-aimdo`, `dev-python/comfy-kitchen`, `dev-python/comfyui-embedded-docs`, `dev-python/comfyui-frontend-package`, `dev-python/einops`, `sci-ml/comfy-angle`, `sci-ml/kornia`, `sci-ml/spandrel`, `sci-ml/torchsde` |
 | comfyui-firejail | 1 | `media-gfx/comfyui` |
 | mandel | 1.3.2 | `media-libs/vulkan-loader` |
 | mandel-rs | 0.1.2 | `media-libs/vulkan-loader` |
-| openvdb | 12.1.1 | `dev-libs/imath` |
+| openvdb | 14.0.0 | `dev-libs/imath` |
 | rnote | 0.14.2 | — |
 | weasis-bin | 4.8.1 | — |
 
@@ -253,15 +253,15 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | draco | 1.5.9 | — |
-| feather-tk | 0.20.0 | `media-libs/lunasvg` |
+| feather-tk | 0.21.0 | `media-libs/lunasvg` |
 | lunasvg | 3.5.0 | `media-libs/plutovg` |
 | meshoptimizer | 1.3 | — |
 | oidn | 2.5.1 | — |
-| opencolorio | 2.5.2 | `dev-libs/imath` |
+| opencolorio | 2.6.0 | `dev-libs/imath` |
 | opentimelineio | 0.18.1-r1 | `dev-libs/imath` |
 | openusd | 26.11.1 | `dev-libs/imath`, `media-gfx/openvdb`, `media-libs/opencolorio` |
 | plutovg | 1.3.3 | — |
-| tlrender | 0.28.0 | `dev-cpp/subprocess-h`, `dev-libs/imath`, `media-libs/feather-tk`, `media-libs/lunasvg`, `media-libs/opencolorio`, `media-libs/opentimelineio`, `media-libs/openusd` |
+| tlrender | 0.29.0 | `dev-cpp/subprocess-h`, `dev-libs/imath`, `media-libs/feather-tk`, `media-libs/lunasvg`, `media-libs/opencolorio`, `media-libs/opentimelineio`, `media-libs/openusd` |
 | vkdevicechooser | 1.0 | `media-libs/vulkan-loader` |
 | vulkan-loader | 1.4.357.0-r1, 1.4.363.0-r1 | — |
 
@@ -269,7 +269,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| djv | 3.7.7 | `media-libs/feather-tk`, `media-libs/tlrender` |
+| djv | 3.8.0 | `media-libs/feather-tk`, `media-libs/tlrender` |
 | mp4analyser | 1.1 | — |
 
 ### net-libs (1 ebuilds)
@@ -282,14 +282,14 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| curl-impersonate | 2.3.2 | — |
-| searxng | 0_p20261123, 9999 | `dev-python/curl-cffi`, `dev-python/flask-limiter`, `dev-python/whitenoise` |
+| curl-impersonate | 2.4.2 | — |
+| searxng | 0_p20261211, 9999 | `dev-python/curl-cffi`, `dev-python/flask-limiter`, `dev-python/whitenoise` |
 
 ### net-wireless (1 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| hcxtools | 8.0.0 | — |
+| hcxtools | 8.1.0 | — |
 
 ### sci-astronomy (1 ebuilds)
 
@@ -308,29 +308,29 @@
 | heretic-llm | 2.1.0 | `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `sci-ml/peft` |
 | hf-transfer | 0.1.9 | — |
 | huggingface_hub | 1.33.0 | — |
-| kernels | 0.19.0 | `sci-ml/huggingface_hub` |
+| kernels | 0.19.1 | `sci-ml/huggingface_hub` |
 | kornia | 0.9.2 | `sci-ml/kornia-rs` |
 | kornia-rs | 0.2.0 | — |
-| llama-cpp-scripts | 1.0.0 | — |
-| ml-fastframes | 20261118 | `dev-python/einops`, `sci-ml/huggingface_hub` |
-| netron | 9.3.7 | — |
+| llama-cpp-scripts | 1.1.1 | — |
+| ml-fastframes | 20261118-r1 | `dev-python/einops`, `sci-ml/huggingface_hub` |
+| netron | 9.3.9 | — |
 | onnxruntime | 1.32.0 | — |
 | peft | 0.22.0 | `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/huggingface_hub` |
 | spandrel | 0.4.2 | `dev-python/einops` |
-| strata | 0.2.28 | — |
+| strata | 0.2.29 | — |
 | torchsde | 0.2.6 | `dev-python/trampoline` |
 
 ### sys-libs (1 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| libsystemd | 260.1 | — |
+| libsystemd | 262.2 | — |
 
 ### sys-process (1 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| gputaskman | 0.4.5 | `dev-python/nvidia-ml-py` |
+| gputaskman | 0.6.0 | `dev-python/nvidia-ml-py` |
 
 ### www-client (3 ebuilds)
 
@@ -338,7 +338,7 @@
 |---------|---------|-------------------------------|
 | chromium-firejail | 2 | — |
 | firefox-firejail | 2 | — |
-| helium | 0.22.4 | — |
+| helium | 0.23.1 | — |
 
 ---
 

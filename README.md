@@ -115,13 +115,15 @@ pkgcheck scan -r bakusaiga            # full QA scan
 These are known and intentional; everything else should be treated as a bug.
 
 - `NonsolvableDepsInDev` / `NonsolvableDepsInStable` — profile-specific
-  solvability on arm64, x32 and musl profiles. The overlay targets amd64, and
-  some dependencies are not keyworded for those profiles.
+  solvability on arm, arm64, x32 and musl profiles, and on amd64 profiles whose
+  `PYTHON_TARGETS` include a target that a dependency does not provide. The
+  overlay targets amd64, and some dependencies are not keyworded or built for
+  those combinations.
 - `PythonCompatUpdate` suggesting `python3_15` — `PYTHON_COMPAT` mirrors what
   each packaged upstream release declares; targets are added when upstream
   supports them, not in advance.
 - `DeprecatedDep dev-python/httpx` — ::gentoo deprecates httpx in favour of
-  httpx2, but `huggingface_hub-1.33.0`, `dev-python/ollama-0.6.3` and
+  httpx2, but `huggingface_hub-1.33.0`, `dev-python/ollama-0.6.5` and
   `dev-python/mcp-1.30.0` are the httpx-generation releases and pin its API.
 - `MissingUseDepDefault` for `~dev-util/ghidra-12.2[bsim]` in
   `dev-util/ghidra-golang-analyzer` — ::guru also ships a `dev-util/ghidra-12.2`
@@ -138,6 +140,8 @@ These are known and intentional; everything else should be treated as a bug.
   not consider reverse dependencies; `app-misc/calibre-mcp` and
   `dev-python/ghidra-mcp-bridge` require `<dev-python/mcp-2`, so both versions
   are needed.
+- `RedundantVersion dev-python/mdutils-1.6.0` — `dev-python/ghidriff-1.1.0`
+  upstream pins `mdutils==1.6.0`, so 1.6.0 is kept alongside 1.8.1 for it.
 - `RequiredUseDefaults` for `sci-ml/strata` — `REQUIRED_USE` requires exactly
   one of `cuda` or `hip`, and pkgcheck evaluates the default profile with
   neither enabled. The backend is deliberately not defaulted.

@@ -28,7 +28,6 @@ REQUIRED_USE="elibc_musl? ( !tools )"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-2023.06.01-gentoo.patch
-	"${FILESDIR}"/${PN}-2023.06.01-reinterpret.patch
 	"${FILESDIR}"/${PN}-2024.02.16-stackwalk-vtable.patch
 )
 
@@ -47,10 +46,6 @@ src_prepare() {
 		-e "/AC_INIT/s:0.1:${PVR}:" \
 		-e "/AS_VAR_APPEND/d" \
 		configure.ac \
-		|| die
-	sed -i \
-		-e 's|reinterpret_cast|static_cast|g' \
-		src/processor/minidump_processor_unittest.cc \
 		|| die
 	eautoreconf
 }

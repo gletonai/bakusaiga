@@ -15,17 +15,17 @@
 		Chance of Meatballs2' and 'How to Train Your Dragon 2'. 
 	</longdescription>
 	<use>
+		<flag name="abi15-compat">
+			Build against the future ABI15 namespace
+		</flag>
+		<flag name="abi14-compat">
+			Build against the ABI14 namespace (default)
+		</flag>
 		<flag name="abi13-compat">
-			Disables newer features to maintain compatibility with ABI13
+			Build against the ABI13 namespace
 		</flag>
 		<flag name="abi12-compat">
-			Disables newer features to maintain compatibility with ABI12
-		</flag>
-		<flag name="abi11-compat">
-			Disables newer features to maintain compatibility with ABI11
-		</flag>
-		<flag name="abi10-compat">
-			Disables newer features to maintain compatibility with ABI10
+			Build against the ABI12 namespace
 		</flag>
 		<flag name="alembic">
 			Add support for Alembic through
