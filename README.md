@@ -99,9 +99,10 @@ ebuilds in two data packages:
 - `sci-astronomy/spice-kernels-satellites` — Jupiter, Saturn, Uranus,
   Neptune, Mars and Pluto satellite kernels (~6.6 GB)
 
-Both install under `/usr/share/spice/kernels`, so gravbattle and other
-SPICE-based tools can share one copy. The `games-simulation/gravbattle` meta
-package depends on all three. Kernel files are fetched from NAIF and are not
+Both install under `/usr/share/spice/kernels`, so any SPICE-based tool can
+share one copy. `sci-astronomy/spice-meta` pulls in the library and both
+kernel packages; the `games-simulation/gravbattle` meta package uses it at
+build time. Kernel files are fetched from NAIF and are not
 mirrored.
 
 ## Policy

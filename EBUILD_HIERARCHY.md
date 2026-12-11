@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **165**
+- Total distinct packages: **166**
 - Masters: **83**
-- Dependencies: **82**
+- Dependencies: **83**
 
 ## Masters (no other overlay package depends on them)
 
@@ -107,7 +107,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-java/jython` — 2.7.4, 2.7.5 → consumed by: `dev-util/ghidra`
 - `dev-java/swing-worker` — 1.1 → consumed by: `dev-java/appframework`
 - `dev-libs/imath` — 3.2.3 → consumed by: `media-gfx/blender`, `media-gfx/openvdb`, `media-libs/opencolorio`, `media-libs/opentimelineio`, `media-libs/openusd`, `media-libs/tlrender`
-- `dev-libs/jolt` — 5.7.0 → consumed by: `games-simulation/gravbattle`
+- `dev-libs/jolt` — 5.7.0-r1 → consumed by: `games-simulation/gravbattle`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
 - `dev-python/comfy-aimdo` — 0.6.2 → consumed by: `media-gfx/comfyui`
@@ -162,9 +162,10 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/blender`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.4.2 → consumed by: `dev-python/curl-cffi`
-- `sci-astronomy/spice-kernels` — 20261211 → consumed by: `games-simulation/gravbattle`
-- `sci-astronomy/spice-kernels-satellites` — 20261211-r2 → consumed by: `games-simulation/gravbattle`
-- `sci-libs/cspice` — 67_p20250927 → consumed by: `games-simulation/gravbattle`
+- `sci-astronomy/spice-kernels` — 20261211 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-satellites` — 20261211-r2 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-meta` — 1 → consumed by: `games-simulation/gravbattle`
+- `sci-libs/cspice` — 67_p20250927 → consumed by: `sci-astronomy/spice-meta`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/comfy-angle` — 0.1.1 → consumed by: `media-gfx/comfyui`
@@ -388,9 +389,10 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 
 - `dev-libs/jolt`
 - `media-libs/vulkan-loader`
-- `sci-astronomy/spice-kernels`
-- `sci-astronomy/spice-kernels-satellites`
-- `sci-libs/cspice`
+- `sci-astronomy/spice-meta`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-satellites`
+  - `sci-libs/cspice`
 
 ### `games-util/ProtonUp-Qt`
 

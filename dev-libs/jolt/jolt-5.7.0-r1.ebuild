@@ -34,6 +34,15 @@ src_configure() {
 		-DJPH_USE_DX12=OFF
 		-DJPH_USE_VK=OFF
 		-DJPH_USE_MTL=OFF
+		# The cmake eclass builds RelWithDebInfo, which does not get the
+		# profiler or debug renderer. Disable them in every configuration so
+		# the exported target never defines JPH_PROFILE_ENABLED or
+		# JPH_DEBUG_RENDERER for Release/Debug consumers, which would then
+		# fail to link against a library built without those symbols.
+		-DPROFILER_IN_DEBUG_AND_RELEASE=OFF
+		-DDEBUG_RENDERER_IN_DEBUG_AND_RELEASE=OFF
+		-DPROFILER_IN_DISTRIBUTION=OFF
+		-DDEBUG_RENDERER_IN_DISTRIBUTION=OFF
 		-DUSE_SSE4_1=$(usex cpu_flags_x86_sse4_1)
 		-DUSE_SSE4_2=$(usex cpu_flags_x86_sse4_2)
 		-DUSE_F16C=$(usex cpu_flags_x86_f16c)

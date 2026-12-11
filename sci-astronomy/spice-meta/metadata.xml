@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>gletonai@gmail.com</email>
+    <name>Letonai Gáspár</name>
+  </maintainer>
+  <longdescription>
+    Meta package that pulls in the CSPICE toolkit and the NAIF generic
+    ephemeris kernels. The kernels are installed under
+    /usr/share/spice/kernels and are available to any SPICE-based tool.
+  </longdescription>
+</pkgmetadata>
