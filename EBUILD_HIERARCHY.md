@@ -4,8 +4,8 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **161**
-- Masters: **83**
+- Total distinct packages: **164**
+- Masters: **86**
 - Dependencies: **78**
 
 ## Masters (no other overlay package depends on them)
@@ -80,8 +80,11 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-video/mp4analyser` — 1.1
 - `net-misc/searxng` — 0_p20261211, 9999
 - `net-wireless/hcxtools` — 8.1.0
+- `sci-astronomy/spice-kernels` — 20261211
+- `sci-astronomy/spice-kernels-satellites` — 20261211
 - `sci-astronomy/swarp` — 2.41.5
 - `sci-ml/datasets` — 5.1.0-r1
+- `sci-libs/cspice` — 67_p20250927
 - `sci-ml/heretic-llm` — 2.1.0
 - `sci-ml/hf-transfer` — 0.1.9
 - `sci-ml/llama-cpp-scripts` — 1.1.1

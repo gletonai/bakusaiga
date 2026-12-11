@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		JPL NAIF SPICE satellite ephemeris kernels: Jupiter (jup365),
+		Saturn (sat441), Uranus (ura116xl), Neptune (nep097), Mars
+		(mar099s) and Pluto (plu060). This is a large data set (~2.8 GB)
+		installed under /usr/share/spice/kernels.
+	</longdescription>
+</pkgmetadata>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		The NASA/NAIF SPICE Toolkit: observation geometry for space science
+		missions. This package builds the CSPICE C library and installs the
+		C headers and CMake package files.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">tudat-team/cspice-cmake</remote-id>
+	</upstream>
+</pkgmetadata>

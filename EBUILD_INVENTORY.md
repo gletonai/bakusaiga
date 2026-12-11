@@ -1,9 +1,9 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-11  
-**Total ebuilds:** 165  
-**Distinct packages:** 161  
-**Categories:** 27  
+**Total ebuilds:** 172  
+**Distinct packages:** 164  
+**Categories:** 28  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
 
@@ -19,9 +19,9 @@
 | app-emulation | 1 | Emulators |
 | app-misc | 7 | Miscellaneous applications |
 | dev-cpp | 1 | C++ libraries |
-| dev-java | 5 | Java libraries |
+| dev-java | 8 | Java libraries |
 | dev-libs | 2 | Development libraries |
-| dev-python | 48 | Python packages |
+| dev-python | 49 | Python packages |
 | dev-util | 25 | Development tools |
 | dev-vcs | 2 | Version control |
 | games-action | 6 | Action games |
@@ -35,7 +35,8 @@
 | net-libs | 1 | Network libraries |
 | net-misc | 3 | Network utilities |
 | net-wireless | 1 | Wireless tools |
-| sci-astronomy | 1 | Astronomy tools |
+| sci-astronomy | 3 | Astronomy tools |
+| sci-libs | 1 | Scientific libraries |
 | sci-ml | 19 | ML/AI stack |
 | sys-libs | 1 | System libraries |
 | sys-process | 1 | Process utilities |
@@ -90,7 +91,7 @@
 |---------|---------|-------------------------------|
 | subprocess-h | 0.0_p20261105 | — |
 
-### dev-java (5 ebuilds)
+### dev-java (8 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -107,7 +108,7 @@
 | imath | 3.2.3 | — |
 | jolt | 5.7.0 | — |
 
-### dev-python (48 ebuilds)
+### dev-python (49 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -291,11 +292,19 @@
 |---------|---------|-------------------------------|
 | hcxtools | 8.1.0 | — |
 
-### sci-astronomy (1 ebuilds)
+### sci-astronomy (3 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
+| spice-kernels | 20261211 | — |
+| spice-kernels-satellites | 20261211 | — |
 | swarp | 2.41.5 | — |
+
+### sci-libs (1 ebuilds)
+
+| Package | Version | Internal overlay dependencies |
+|---------|---------|-------------------------------|
+| cspice | 67_p20250927 | — |
 
 ### sci-ml (19 ebuilds)
 
@@ -345,11 +354,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 165
-- **Distinct packages**: 161
-- **Categories**: 27
-- **Largest category**: dev-python (48 ebuilds, 29%)
-- **Masters**: 83; **internal dependencies**: 78
+- **Total ebuilds**: 172
+- **Distinct packages**: 164
+- **Categories**: 28
+- **Largest category**: dev-python (49 ebuilds, 28%)
+- **Masters**: 86; **internal dependencies**: 78
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 9 consumer(s)

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		Core JPL NAIF SPICE kernels: the leap-second kernel, the DE440s
+		planetary ephemeris (1849-2150), and the planetary constants and
+		GM tables. Install under /usr/share/spice/kernels.
+	</longdescription>
+</pkgmetadata>

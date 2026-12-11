@@ -88,6 +88,21 @@ Those archives live in the public `gletonai/distfiles` repository as release
 assets, with `SHA512SUMS`/`BLAKE2BSUMS` and per-asset `.sha512` files. The same
 hashes are pinned in each package's Manifest.
 
+## SPICE
+
+`sci-libs/cspice` packages the NASA/NAIF CSPICE library from the
+`tudat-team/cspice-cmake` wrapper. Ephemeris data is kept out of application
+ebuilds in two data packages:
+
+- `sci-astronomy/spice-kernels` — leap seconds, DE440s (1849–2150) and the
+  planetary constants/GM tables (~33 MB)
+- `sci-astronomy/spice-kernels-satellites` — Jupiter, Saturn, Uranus,
+  Neptune, Mars and Pluto satellite kernels (~2.8 GB)
+
+Both install under `/usr/share/spice/kernels`, so gravbattle and other
+SPICE-based tools can share one copy. Kernel files are fetched from NAIF and
+are not mirrored.
+
 ## Policy
 
 - Ebuilds follow Gentoo devmanual conventions; changes are made as valid ebuilds
