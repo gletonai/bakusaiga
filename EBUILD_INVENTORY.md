@@ -201,7 +201,7 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | diaspora | 1.1.4 | — |
-| fotg | 2.0.2 | — |
+| fotg | 2.0.4 | — |
 | oolite | 1.92.1.0 | — |
 | vegastrike | 0.9.1 | `games-action/vegastrike-data-vsutcs` |
 | vegastrike-data-vsutcs | 0.9.1 | — |

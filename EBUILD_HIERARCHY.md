@@ -57,7 +57,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-vcs/gitte` — 0.11.1
 - `dev-vcs/mercurial` — 7.2.6
 - `games-action/diaspora` — 1.1.4
-- `games-action/fotg` — 2.0.2
+- `games-action/fotg` — 2.0.4
 - `games-action/oolite` — 1.92.1.0
 - `games-action/vegastrike` — 0.9.1
 - `games-action/wing-commander-saga` — 0.9.65
