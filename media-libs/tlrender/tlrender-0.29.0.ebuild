@@ -168,36 +168,11 @@ src_install() {
 		include("/usr/$(get_libdir)/cmake/zlib-ng/zlib-ng-config.cmake")
 	EOF
 
-	# minizip-ng also calls find_dependency(zstd) but ::gentoo zstd
-	# doesn't provide cmake config files. Install a compat stub.
-	cmakedir="${ED}/usr/$(get_libdir)/cmake/zstd"
-	mkdir -p "${cmakedir}" || die
-	cat <<-EOF > "${cmakedir}/zstdConfig.cmake" || die
-		if(NOT TARGET zstd::libzstd)
-			add_library(zstd::libzstd SHARED IMPORTED)
-			set_target_properties(zstd::libzstd PROPERTIES
-				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.so"
-				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
-			)
-		endif()
-		# minizip-ng >=4.2 links these names from its own CMakeLists,
-		# so a stub with only zstd::libzstd breaks its configure.
-		if(NOT TARGET zstd::libzstd_shared)
-			add_library(zstd::libzstd_shared SHARED IMPORTED)
-			set_target_properties(zstd::libzstd_shared PROPERTIES
-				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.so"
-				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
-			)
-		endif()
-		if(NOT TARGET zstd::libzstd_static AND EXISTS "/usr/$(get_libdir)/libzstd.a")
-			add_library(zstd::libzstd_static STATIC IMPORTED)
-			set_target_properties(zstd::libzstd_static PROPERTIES
-				IMPORTED_LOCATION "/usr/$(get_libdir)/libzstd.a"
-				INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
-			)
-		endif()
-		set(zstd_FOUND TRUE)
-	EOF
+	# minizip-ng's installed config does not actually call
+	# find_dependency(zstd), and ::gentoo has no zstd CMake config; a
+	# global zstdConfig.cmake would collide with any package that later
+	# provides one (and shadows OpenVDB's own FindZstd).  The build-time
+	# stub in BUILD_DIR is enough for tlRender's own configure.
 
 	# Safety net: if any CMakeLists.txt was missed and still hardcodes
 	# lib/, move only stray libraries to the multilib path; leave Python
