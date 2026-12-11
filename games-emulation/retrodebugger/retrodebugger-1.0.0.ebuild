@@ -5,8 +5,8 @@ EAPI=8
 
 inherit cmake desktop
 
-# MTEngineSDL commit matching RetroDebugger v1.0.0 (2026-06-03)
-MTE_COMMIT="18d676940565ba0f180f49ae807440880768ced8"
+# MTEngineSDL 3.18 commit used by the RetroDebugger v1.0.0 build (2026-06-04)
+MTE_COMMIT="e7b27eeac5840e05eb0bb0a3b8a0323b8b54bae5"
 
 DESCRIPTION="Multiplatform debugger APIs host for retro computers"
 HOMEPAGE="https://github.com/slajerek/RetroDebugger"
