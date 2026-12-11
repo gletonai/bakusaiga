@@ -12,6 +12,8 @@ SRC_URI="
 	https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/gm_de440.tpc
 "
 
+S="${WORKDIR}"
+
 LICENSE="public-domain"
 SLOT="0"
 KEYWORDS="~amd64"

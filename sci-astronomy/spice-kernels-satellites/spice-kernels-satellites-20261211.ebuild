@@ -14,6 +14,8 @@ SRC_URI="
 	https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/plu060.bsp
 "
 
+S="${WORKDIR}"
+
 LICENSE="public-domain"
 SLOT="0"
 KEYWORDS="~amd64"
