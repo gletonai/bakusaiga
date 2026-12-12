@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-12  
-**Total ebuilds:** 176  
-**Distinct packages:** 168  
+**Total ebuilds:** 177  
+**Distinct packages:** 169  
 **Categories:** 28  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -21,7 +21,7 @@
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 8 | Java libraries |
 | dev-libs | 2 | Development libraries |
-| dev-python | 49 | Python packages |
+| dev-python | 50 | Python packages |
 | dev-util | 25 | Development tools |
 | dev-vcs | 3 | Version control |
 | games-action | 6 | Action games |
@@ -108,7 +108,7 @@
 | imath | 3.2.3 | — |
 | jolt | 5.7.0-r1 | — |
 
-### dev-python (49 ebuilds)
+### dev-python (50 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -150,6 +150,7 @@
 | rouge-score | 0.1.2 | `dev-python/nltk` |
 | sacrebleu | 2.6.0 | — |
 | sam2 | 1.1.0 | `dev-python/antlr4-python3-runtime`, `dev-python/hydra-core`, `dev-python/iopath`, `sci-ml/huggingface_hub` |
+| spiceypy | 8.4.0 | `sci-libs/cspice` |
 | steam | 2.0.0-r1 | — |
 | tabledata | 1.3.5 | `dev-python/dataproperty`, `dev-python/typepy` |
 | torchcodec | 1.0.0 | — |
@@ -228,7 +229,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| gravbattle | 0.1.0 | `dev-libs/jolt`, `media-libs/vulkan-loader`, `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites` |
+| gravbattle | 0.1.0 | `dev-libs/jolt`, `dev-python/spiceypy`, `media-libs/vulkan-loader`, `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites` |
 | pioneer | 20260907 | — |
 
 ### games-util (1 ebuilds)
@@ -301,7 +302,7 @@
 | spice-kernels-satellites | 20261211-r2 | — |
 | spice-kernels-satellites-all | 20261211 | `sci-astronomy/spice-kernels-satellites`, `sci-astronomy/spice-kernels-satellites-extra` |
 | spice-kernels-satellites-extra | 20261211 | — |
-| spice-meta | 1 | `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites-all`, `sci-libs/cspice` |
+| spice-meta | 1 | `dev-python/spiceypy`, `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites-all`, `sci-libs/cspice` |
 | swarp | 2.41.5 | — |
 
 ### sci-libs (1 ebuilds)
@@ -358,11 +359,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 176
-- **Distinct packages**: 168
+- **Total ebuilds**: 177
+- **Distinct packages**: 169
 - **Categories**: 28
-- **Largest category**: dev-python (49 ebuilds, 28%)
-- **Masters**: 84; **internal dependencies**: 84
+- **Largest category**: dev-python (50 ebuilds, 28%)
+- **Masters**: 84; **internal dependencies**: 85
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 9 consumer(s)
@@ -386,4 +387,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-12; 176 ebuilds, 168 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-12; 177 ebuilds, 169 packages.*

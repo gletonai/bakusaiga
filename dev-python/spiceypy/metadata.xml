@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Letonai Gáspár</name>
+		<email>gletonai@gmail.com</email>
+	</maintainer>
+	<longdescription lang="en">
+		SpiceyPy wraps the NAIF CSPICE toolkit: observation geometry for
+		space science missions, including body positions, reference frames
+		and time conversions. This build uses the system libcspice from
+		sci-libs/cspice rather than the copy upstream vendors into its
+		wheels.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">AndrewAnnex/SpiceyPy</remote-id>
+	</upstream>
+</pkgmetadata>

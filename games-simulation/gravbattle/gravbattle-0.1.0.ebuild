@@ -13,13 +13,12 @@ KEYWORDS="~amd64"
 
 # The game is built from the source checkout; this package installs what is
 # needed to configure, build and run it.  The game links libzstd for its
-# precompressed ephemeris pack but nothing from CSPICE: the optional
-# regeneration route uses SpiceyPy, which vendors its own CSPICE and is not
-# packaged for Gentoo (install it in a venv per the upstream README).
+# precompressed ephemeris pack but nothing from CSPICE.
 #
-# The "spice" flag pulls the NAIF kernel data and the Python modules that the
-# offline ephemeris generator needs.  None of it is required to build or run
-# the game; the committed asset already has the ephemeris baked in.
+# The "spice" flag pulls the NAIF kernel data, the SpiceyPy wrapper (built
+# against sci-libs/cspice) and the Python modules that the offline ephemeris
+# generator needs.  None of it is required to build or run the game; the
+# committed asset already has the ephemeris baked in.
 IUSE="+spice"
 
 RDEPEND="
@@ -28,6 +27,7 @@ RDEPEND="
 	media-libs/vulkan-loader
 	app-arch/zstd
 	spice? (
+		dev-python/spiceypy
 		sci-astronomy/spice-kernels
 		sci-astronomy/spice-kernels-satellites
 		dev-python/numpy
@@ -58,10 +58,9 @@ src_install() {
 	for the binary.  The build dependencies provide CMake, Ninja, glslc and
 	the Vulkan headers.
 
-	With USE=spice the NAIF kernel packages and the Python modules needed by
-	the offline ephemeris generator are installed.  The generator itself
-	also needs SpiceyPy, which is not packaged for Gentoo: install it in a
-	virtualenv, then run
+	With USE=spice the NAIF kernel packages, SpiceyPy and the Python modules
+	needed by the offline ephemeris generator are installed.  The generator
+	is then run against the installed kernels:
 
 	    python3 -I tools/gen_moons_spice.py /usr/share/spice/kernels assets/moon_ephemeris.bin.zst
 

@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **168**
+- Total distinct packages: **169**
 - Masters: **84**
-- Dependencies: **84**
+- Dependencies: **85**
 
 ## Masters (no other overlay package depends on them)
 
@@ -137,6 +137,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/pytablewriter` — 1.2.1 → consumed by: `dev-python/lm-eval`
 - `dev-python/rouge-score` — 0.1.2 → consumed by: `dev-python/lm-eval`
 - `dev-python/sacrebleu` — 2.6.0 → consumed by: `dev-python/lm-eval`
+- `dev-python/spiceypy` — 8.4.0 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-meta`
 - `dev-python/steam` — 2.0.0-r1 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/tabledata` — 1.3.5 → consumed by: `dev-python/pytablewriter`
 - `dev-python/trampoline` — 0.1.2 → consumed by: `sci-ml/torchsde`
@@ -167,7 +168,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-astronomy/spice-kernels-satellites` — 20261211-r2 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-kernels-satellites-all`
 - `sci-astronomy/spice-kernels-satellites-all` — 20261211 → consumed by: `sci-astronomy/spice-meta`
 - `sci-astronomy/spice-kernels-satellites-extra` — 20261211 → consumed by: `sci-astronomy/spice-kernels-satellites-all`
-- `sci-libs/cspice` — 67_p20250927 → consumed by: `sci-astronomy/spice-meta`
+- `sci-libs/cspice` — 67_p20250927 → consumed by: `dev-python/spiceypy`, `sci-astronomy/spice-meta`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/comfy-angle` — 0.1.1 → consumed by: `media-gfx/comfyui`
@@ -390,6 +391,8 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 ### `games-simulation/gravbattle`
 
 - `dev-libs/jolt`
+- `dev-python/spiceypy`
+  - `sci-libs/cspice`
 - `media-libs/vulkan-loader`
 - `sci-astronomy/spice-kernels`
 - `sci-astronomy/spice-kernels-satellites`
@@ -473,6 +476,8 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 
 ### `sci-astronomy/spice-meta`
 
+- `dev-python/spiceypy`
+  - `sci-libs/cspice`
 - `sci-astronomy/spice-kernels`
 - `sci-astronomy/spice-kernels-satellites-all`
   - `sci-astronomy/spice-kernels-satellites`
