@@ -12,4 +12,7 @@
 	<upstream>
 		<remote-id type="github">gletonai/gravbattle</remote-id>
 	</upstream>
+	<use>
+		<flag name="spice">Install the NAIF kernel data and Python modules used by the offline ephemeris generator. Not needed to build or run the game.</flag>
+	</use>
 </pkgmetadata>
