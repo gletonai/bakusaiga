@@ -38,12 +38,14 @@ except Exception:
 raise SystemExit(0 if isinstance(snapshot, dict) and "backend" in snapshot else 1)
 PY
 	then
+		echo "RavenScope is already running; opening the dashboard."
 		open_dashboard
 		exit 0
 	fi
 fi
 
 if pgrep -u "$(id -u)" -f '(^|[/ ])raven-?scope( |$)' >/dev/null 2>&1; then
+	echo "RavenScope is already running; opening the dashboard."
 	open_dashboard
 	exit 0
 fi
