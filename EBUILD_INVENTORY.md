@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2026-12-13  
-**Total ebuilds:** 178  
-**Distinct packages:** 170  
+**Total ebuilds:** 180  
+**Distinct packages:** 171  
 **Categories:** 28  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -21,7 +21,7 @@
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 8 | Java libraries |
 | dev-libs | 2 | Development libraries |
-| dev-python | 50 | Python packages |
+| dev-python | 51 | Python packages |
 | dev-util | 25 | Development tools |
 | dev-vcs | 3 | Version control |
 | games-action | 6 | Action games |
@@ -34,7 +34,7 @@
 | media-video | 2 | Video tools |
 | net-libs | 1 | Network libraries |
 | net-misc | 3 | Network utilities |
-| net-wireless | 2 | Wireless tools |
+| net-wireless | 3 | Wireless tools |
 | sci-astronomy | 6 | Astronomy tools |
 | sci-libs | 1 | Scientific libraries |
 | sci-ml | 19 | ML/AI stack |
@@ -108,7 +108,7 @@
 | imath | 3.2.3 | — |
 | jolt | 5.7.0-r1 | — |
 
-### dev-python (50 ebuilds)
+### dev-python (51 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -159,6 +159,7 @@
 | ultralytics | 8.4.233 | `dev-python/nvidia-ml-py`, `dev-python/ultralytics-thop` |
 | ultralytics-thop | 2.2.5 | — |
 | whitenoise | 6.12.0 | — |
+| wifi-densepose | 2.0.0 | — |
 | word2number | 1.1 | — |
 
 ### dev-util (25 ebuilds)
@@ -288,12 +289,12 @@
 | curl-impersonate | 2.4.2 | — |
 | searxng | 0_p20261211, 9999 | `dev-python/curl-cffi`, `dev-python/flask-limiter`, `dev-python/whitenoise` |
 
-### net-wireless (2 ebuilds)
+### net-wireless (3 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | hcxtools | 8.1.0 | — |
-| raven-scope | 0.1.0_p20260618-r3, 9999 | — |
+| raven-scope | 0.1.0_p20260618-r4, 9999 | `dev-python/wifi-densepose` |
 
 ### sci-astronomy (6 ebuilds)
 
@@ -360,11 +361,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 177
-- **Distinct packages**: 169
+- **Total ebuilds**: 180
+- **Distinct packages**: 171
 - **Categories**: 28
-- **Largest category**: dev-python (50 ebuilds, 28%)
-- **Masters**: 84; **internal dependencies**: 85
+- **Largest category**: dev-python (51 ebuilds, 28%)
+- **Masters**: 85; **internal dependencies**: 86
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 9 consumer(s)
@@ -388,4 +389,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-12; 177 ebuilds, 169 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-13; 180 ebuilds, 171 packages.*

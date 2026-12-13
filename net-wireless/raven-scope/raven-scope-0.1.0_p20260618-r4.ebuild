@@ -22,6 +22,12 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
+IUSE="csi"
+
+RDEPEND="
+	csi? ( dev-python/wifi-densepose[${PYTHON_SINGLE_USEDEP}] )
+"
+
 src_prepare() {
 	distutils-r1_src_prepare
 

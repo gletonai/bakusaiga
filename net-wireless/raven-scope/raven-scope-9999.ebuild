@@ -19,6 +19,12 @@ SLOT="0"
 # Live ebuild: unkeyworded on purpose; accept with "net-wireless/raven-scope **".
 KEYWORDS=""
 
+IUSE="csi"
+
+RDEPEND="
+	csi? ( dev-python/wifi-densepose[${PYTHON_SINGLE_USEDEP}] )
+"
+
 src_prepare() {
 	distutils-r1_src_prepare
 

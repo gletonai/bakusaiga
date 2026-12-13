@@ -12,6 +12,12 @@
 		standard library. Native capture requires nmcli or iw; a ping-jitter
 		proxy and a hardware-free simulator are available as fallbacks.
 	</longdescription>
+	<use>
+		<flag name="csi">
+			Install the optional WiFi CSI core (dev-python/wifi-densepose) so
+			the dashboard can detect and report the CSI sensing tier
+		</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">tmanish/raven-scope</remote-id>
 	</upstream>

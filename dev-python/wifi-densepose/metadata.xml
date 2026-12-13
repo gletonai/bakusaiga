@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription lang="en">
+		The wifi-densepose package binds RuView's Rust Channel State
+		Information (CSI) processing core to Python: breathing and heart-rate
+		extraction, pose and keypoint types, and beamforming-feedback data
+		types. This is the CSI tier RavenScope probes for; an ESP32-S3 or a
+		research NIC is still required to produce CSI.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">ruvnet/RuView</remote-id>
+		<remote-id type="pypi">wifi-densepose</remote-id>
+	</upstream>
+</pkgmetadata>

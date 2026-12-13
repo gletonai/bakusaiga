@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **170**
+- Total distinct packages: **171**
 - Masters: **85**
-- Dependencies: **85**
+- Dependencies: **86**
 
 ## Masters (no other overlay package depends on them)
 
@@ -81,7 +81,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-video/mp4analyser` — 1.1
 - `net-misc/searxng` — 0_p20261211, 9999
 - `net-wireless/hcxtools` — 8.1.0
-- `net-wireless/raven-scope` — 0.1.0_p20260618-r3, 9999
+- `net-wireless/raven-scope` — 0.1.0_p20260618-r4, 9999
 - `sci-astronomy/spice-meta` — 1
 - `sci-astronomy/swarp` — 2.41.5
 - `sci-ml/heretic-llm` — 2.1.0
@@ -145,6 +145,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/typepy` — 2.0.0 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/tabledata`
 - `dev-python/ultralytics-thop` — 2.2.5 → consumed by: `dev-python/ultralytics`
 - `dev-python/whitenoise` — 6.12.0 → consumed by: `net-misc/searxng`
+- `dev-python/wifi-densepose` — 2.0.0 → consumed by: `net-wireless/raven-scope`
 - `dev-python/word2number` — 1.1 → consumed by: `dev-python/lm-eval`
 - `dev-util/ghidra` — 12.2 → consumed by: `dev-python/il2cpp-ghidrah`, `dev-python/pyghidra`, `dev-util/ghidra-emotionengine-reloaded`, `dev-util/ghidra-firejail`, `dev-util/ghidra-frida-hook-gen`, `dev-util/ghidra-gamecube-loader`, `dev-util/ghidra-golang-analyzer`, `dev-util/ghidra-lx-loader`, `dev-util/ghidra-mcp`, `dev-util/ghidra-nativeaot`, `dev-util/ghidra-retro-machines`, `dev-util/ghidra-superfx`, `dev-util/ghidra-switch-loader`, `dev-util/recoverjumptable`
 - `dev-util/goose` — 1.63.0 → consumed by: `dev-util/goose-firejail`
@@ -474,6 +475,10 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `dev-python/flask-limiter`
   - `dev-python/limits`
 - `dev-python/whitenoise`
+
+### `net-wireless/raven-scope`
+
+- `dev-python/wifi-densepose`
 
 ### `sci-astronomy/spice-meta`
 
