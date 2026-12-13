@@ -14,6 +14,8 @@ HOMEPAGE="https://github.com/tmanish/raven-scope"
 
 EGIT_REPO_URI="https://github.com/tmanish/raven-scope.git"
 
+PATCHES=( "${FILESDIR}/fix-setuptools-deprecations.patch" )
+
 LICENSE="MIT"
 SLOT="0"
 # Live ebuild: unkeyworded on purpose; accept with "net-wireless/raven-scope **".

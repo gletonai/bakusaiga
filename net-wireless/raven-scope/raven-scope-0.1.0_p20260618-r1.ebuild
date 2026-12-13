@@ -18,6 +18,8 @@ COMMIT="9919537350ea86f921b7e0e9dd398a54c5590d51"
 SRC_URI="https://github.com/tmanish/raven-scope/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/raven-scope-${COMMIT}"
 
+PATCHES=( "${FILESDIR}/fix-setuptools-deprecations.patch" )
+
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
