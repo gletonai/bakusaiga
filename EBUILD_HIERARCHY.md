@@ -158,7 +158,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/lunasvg` — 3.5.0 → consumed by: `media-libs/feather-tk`, `media-libs/tlrender`
 - `media-libs/meshoptimizer` — 1.3 → consumed by: `media-gfx/blender`
 - `media-libs/oidn` — 2.5.1 → consumed by: `media-gfx/blender`
-- `media-libs/opencolorio` — 2.6.0 → consumed by: `media-gfx/blender`, `media-libs/openusd`, `media-libs/tlrender`
+- `media-libs/opencolorio` — 2.6.0 → consumed by: `games-simulation/gravbattle`, `media-gfx/blender`, `media-libs/openusd`, `media-libs/tlrender`
 - `media-libs/opentimelineio` — 0.18.1-r1 → consumed by: `media-libs/tlrender`
 - `media-libs/openusd` — 26.11.1 → consumed by: `media-libs/tlrender`
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
@@ -395,6 +395,8 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `dev-libs/jolt`
 - `dev-python/spiceypy`
   - `sci-libs/cspice`
+- `media-libs/opencolorio`
+  - `dev-libs/imath`
 - `media-libs/vulkan-loader`
 - `sci-astronomy/spice-kernels`
 - `sci-astronomy/spice-kernels-satellites`

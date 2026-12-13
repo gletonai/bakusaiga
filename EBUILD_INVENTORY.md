@@ -230,7 +230,7 @@
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
-| gravbattle | 0.1.0 | `dev-libs/jolt`, `dev-python/spiceypy`, `media-libs/vulkan-loader`, `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites` |
+| gravbattle | 0.1.0 | `dev-libs/jolt`, `dev-python/spiceypy`, `media-libs/opencolorio`, `media-libs/vulkan-loader`, `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites` |
 | pioneer | 20260907 | — |
 
 ### games-util (1 ebuilds)
@@ -371,10 +371,10 @@
   - `sci-ml/huggingface_hub` — 9 consumer(s)
   - `media-libs/vulkan-loader` — 7 consumer(s)
   - `dev-libs/imath` — 6 consumer(s)
+  - `media-libs/opencolorio` — 4 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
   - `dev-python/einops` — 3 consumer(s)
   - `dev-python/mbstrdecoder` — 3 consumer(s)
-  - `dev-python/typepy` — 3 consumer(s)
 
 ---
 

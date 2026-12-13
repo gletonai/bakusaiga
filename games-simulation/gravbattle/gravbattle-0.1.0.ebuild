@@ -13,7 +13,8 @@ KEYWORDS="~amd64"
 
 # The game is built from the source checkout; this package installs what is
 # needed to configure, build and run it.  The game links libzstd for its
-# precompressed ephemeris pack but nothing from CSPICE.
+# precompressed ephemeris pack and libOpenColorIO for the ACES display
+# transforms, but nothing from CSPICE.
 #
 # The "spice" flag pulls the NAIF kernel data, the SpiceyPy wrapper (built
 # against sci-libs/cspice) and the Python modules that the offline ephemeris
@@ -24,6 +25,7 @@ IUSE="+spice"
 RDEPEND="
 	>=dev-libs/jolt-5.7.0-r1[double-precision]
 	>=media-libs/libsdl3-3.2.0
+	>=media-libs/opencolorio-2.6.0
 	media-libs/vulkan-loader
 	app-arch/zstd
 	spice? (
@@ -54,9 +56,10 @@ src_install() {
 	    cmake --build build
 	    ./build/gravbattle
 
-	Runtime dependencies (Jolt, SDL3, Vulkan loader, libzstd) are installed
-	for the binary.  The build dependencies provide CMake, Ninja, glslc and
-	the Vulkan headers.
+	Runtime dependencies (Jolt, SDL3, OpenColorIO, Vulkan loader, libzstd)
+	are installed for the binary.  The build dependencies provide CMake,
+	Ninja, glslc and the Vulkan headers; OpenColorIO's CMake package comes
+	from the runtime dependency.
 
 	With USE=spice the NAIF kernel packages, SpiceyPy and the Python modules
 	needed by the offline ephemeris generator are installed.  The generator
