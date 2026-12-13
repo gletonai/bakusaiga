@@ -18,6 +18,10 @@ COMMIT="9919537350ea86f921b7e0e9dd398a54c5590d51"
 SRC_URI="https://github.com/tmanish/raven-scope/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/raven-scope-${COMMIT}"
 
+# Harden nmcli parsing (leading-space fields) and let the user exclude
+# neighbour or virtual APs from the sensing link set.
+PATCHES=( "${FILESDIR}/raven-scope-nmcli-filter.patch" )
+
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
@@ -86,6 +90,8 @@ pkg_postinst() {
 	einfo "  raven-scope                 # auto-detect a capture backend"
 	einfo "  raven-scope --simulate      # preview the UI without any hardware"
 	einfo "  raven-scope --backend ping  # ping-jitter fallback"
+	einfo "  raven-scope --only-connected    # ignore neighbour/virtual APs"
+	einfo "  raven-scope --ignore-bssid BSSID  # skip one AP (repeatable)"
 	einfo ""
 	einfo "Native RSSI capture uses nmcli (net-misc/networkmanager) or iw"
 	einfo "(net-wireless/iw). The Wi-Fi radio must be unblocked and the"

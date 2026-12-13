@@ -294,7 +294,7 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | hcxtools | 8.1.0 | — |
-| raven-scope | 0.1.0_p20260618-r4, 9999 | `dev-python/wifi-densepose` |
+| raven-scope | 0.1.0_p20260618-r5, 9999 | `dev-python/wifi-densepose` |
 
 ### sci-astronomy (6 ebuilds)
 

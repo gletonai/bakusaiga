@@ -1,0 +1,135 @@
+diff --git a/ravenscope/capture/__init__.py b/ravenscope/capture/__init__.py
+index b47ed9e..860f351 100644
+--- a/ravenscope/capture/__init__.py
++++ b/ravenscope/capture/__init__.py
+@@ -19,10 +19,13 @@ __all__ = [
+ ]
+ 
+ 
+-def _native_backend(iface: Optional[str], allow_sudo: bool) -> Optional[CaptureBackend]:
++def _native_backend(iface: Optional[str], allow_sudo: bool,
++                    ignore_bssids=None, only_connected: bool = False
++                    ) -> Optional[CaptureBackend]:
+     plat = sys.platform
+     if plat.startswith("linux"):
+-        b = LinuxBackend(iface=iface)
++        b = LinuxBackend(iface=iface, ignore_bssids=ignore_bssids,
++                         only_connected=only_connected)
+     elif plat == "darwin":
+         b = MacOSBackend(iface=iface, allow_sudo=allow_sudo)
+     elif plat == "win32":
+@@ -33,7 +36,8 @@ def _native_backend(iface: Optional[str], allow_sudo: bool) -> Optional[CaptureB
+ 
+ 
+ def select_backend(kind: str = "auto", iface: Optional[str] = None,
+-                   allow_sudo: bool = False, ping_host: Optional[str] = None
++                   allow_sudo: bool = False, ping_host: Optional[str] = None,
++                   ignore_bssids=None, only_connected: bool = False
+                    ) -> CaptureBackend:
+     """Pick a capture backend.
+ 
+@@ -50,15 +54,20 @@ def select_backend(kind: str = "auto", iface: Optional[str] = None,
+             raise RuntimeError("ping backend unavailable: no default gateway")
+         return b
+     if kind in ("linux", "macos", "windows"):
+-        cls = {"linux": LinuxBackend, "macos": MacOSBackend,
+-               "windows": WindowsBackend}[kind]
+-        b = cls(iface=iface) if kind != "windows" else cls()
++        if kind == "linux":
++            b = LinuxBackend(iface=iface, ignore_bssids=ignore_bssids,
++                             only_connected=only_connected)
++        elif kind == "macos":
++            b = MacOSBackend(iface=iface, allow_sudo=allow_sudo)
++        else:
++            b = WindowsBackend()
+         if not b.available():
+             raise RuntimeError(f"{kind} backend unavailable on this machine")
+         return b
+ 
+     # auto
+-    native = _native_backend(iface, allow_sudo)
++    native = _native_backend(iface, allow_sudo, ignore_bssids,
++                             only_connected)
+     if native is not None:
+         return native
+     ping = PingBackend(host=ping_host)
+diff --git a/ravenscope/capture/linux.py b/ravenscope/capture/linux.py
+index 12c5ee7..8c86b5a 100644
+--- a/ravenscope/capture/linux.py
++++ b/ravenscope/capture/linux.py
+@@ -27,9 +27,13 @@ class LinuxBackend(CaptureBackend):
+     description = "Linux nmcli/iw RSSI"
+     quantity = "rssi"
+ 
+-    def __init__(self, iface: Optional[str] = None):
++    def __init__(self, iface: Optional[str] = None,
++                 ignore_bssids: Optional[list] = None,
++                 only_connected: bool = False):
+         self.iface = iface
+         self._mode = None  # "nmcli" | "iw"
++        self.ignore_bssids = {b.upper() for b in (ignore_bssids or ())}
++        self.only_connected = only_connected
+ 
+     def available(self) -> bool:
+         if shutil.which("nmcli"):
+@@ -70,10 +74,15 @@ class LinuxBackend(CaptureBackend):
+         for line in txt.splitlines():
+             # BSSID contains escaped colons; nmcli -e no leaves them raw, so
+             # split carefully: first 3 fields are IN-USE, SIGNAL, SSID.
+-            m = re.match(r"^(\*?):(\d+):(.*):([0-9A-Fa-f:]{17})$", line)
++            m = re.match(r"^\s*(\*?):(\d+):(.*):([0-9A-Fa-f:]{17})\s*$", line)
+             if not m:
+                 continue
+             in_use, sig, ssid, bssid = m.groups()
++            bssid = bssid.upper()
++            if bssid in self.ignore_bssids:
++                continue
++            if self.only_connected and in_use != "*":
++                continue
+             try:
+                 pct = float(sig)
+             except ValueError:
+@@ -96,6 +105,8 @@ class LinuxBackend(CaptureBackend):
+         if not m:
+             return None
+         bssid = b.group(1) if b else "connected"
++        if bssid.upper() in self.ignore_bssids:
++            return None
+         s = Sample(ts=time.time(), primary=bssid, unit="dBm")
+         s.links[bssid] = float(m.group(1))
+         if sm:
+diff --git a/ravenscope/cli.py b/ravenscope/cli.py
+index d759cc7..fc34aa6 100644
+--- a/ravenscope/cli.py
++++ b/ravenscope/cli.py
+@@ -6,6 +6,7 @@ Examples
+     raven-scope --simulate          # preview with the physics simulator
+     raven-scope --backend ping      # universal gateway-jitter fallback
+     raven-scope --calibrate 45      # longer baseline learning
++    raven-scope --only-connected    # ignore neighbour/virtual APs
+     raven-scope --port 9000 --no-browser
+ """
+ 
+@@ -43,6 +44,11 @@ def main(argv=None) -> int:
+     p.add_argument("--simulate", action="store_true",
+                    help="run the built-in physics simulator (no radio needed)")
+     p.add_argument("--iface", default=None, help="WiFi interface name override")
++    p.add_argument("--ignore-bssid", action="append", default=[],
++                   metavar="BSSID",
++                   help="skip this AP/BSSID (repeatable)")
++    p.add_argument("--only-connected", action="store_true",
++                   help="track only the AP the interface is associated with")
+     p.add_argument("--ping-host", default=None,
+                    help="host for the ping fallback (default: gateway)")
+     p.add_argument("--allow-sudo", action="store_true",
+@@ -66,7 +72,9 @@ def main(argv=None) -> int:
+     try:
+         backend = select_backend(kind=kind, iface=args.iface,
+                                  allow_sudo=args.allow_sudo,
+-                                 ping_host=args.ping_host)
++                                 ping_host=args.ping_host,
++                                 ignore_bssids=args.ignore_bssid,
++                                 only_connected=args.only_connected)
+     except RuntimeError as e:
+         print(f"  ✗ {e}", file=sys.stderr)
+         return 2
