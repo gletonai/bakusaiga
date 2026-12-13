@@ -81,7 +81,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-video/mp4analyser` — 1.1
 - `net-misc/searxng` — 0_p20261211, 9999
 - `net-wireless/hcxtools` — 8.1.0
-- `net-wireless/raven-scope` — 0.1.0_p20260618-r1, 9999
+- `net-wireless/raven-scope` — 0.1.0_p20260618-r2, 9999
 - `sci-astronomy/spice-meta` — 1
 - `sci-astronomy/swarp` — 2.41.5
 - `sci-ml/heretic-llm` — 2.1.0
