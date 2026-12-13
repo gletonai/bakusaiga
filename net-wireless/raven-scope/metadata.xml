@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription lang="en">
+		RavenScope turns the Wi-Fi radio already present in a laptop into a
+		coarse motion, presence and through-wall radar by watching RSSI
+		fluctuations. It needs no extra hardware and uses only the Python
+		standard library. Native capture requires nmcli or iw; a ping-jitter
+		proxy and a hardware-free simulator are available as fallbacks.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">tmanish/raven-scope</remote-id>
+	</upstream>
+</pkgmetadata>

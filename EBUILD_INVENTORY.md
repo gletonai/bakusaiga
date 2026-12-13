@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-12-12  
-**Total ebuilds:** 177  
-**Distinct packages:** 169  
+**Generated:** 2026-12-13  
+**Total ebuilds:** 178  
+**Distinct packages:** 170  
 **Categories:** 28  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -34,7 +34,7 @@
 | media-video | 2 | Video tools |
 | net-libs | 1 | Network libraries |
 | net-misc | 3 | Network utilities |
-| net-wireless | 1 | Wireless tools |
+| net-wireless | 2 | Wireless tools |
 | sci-astronomy | 6 | Astronomy tools |
 | sci-libs | 1 | Scientific libraries |
 | sci-ml | 19 | ML/AI stack |
@@ -288,11 +288,12 @@
 | curl-impersonate | 2.4.2 | — |
 | searxng | 0_p20261211, 9999 | `dev-python/curl-cffi`, `dev-python/flask-limiter`, `dev-python/whitenoise` |
 
-### net-wireless (1 ebuilds)
+### net-wireless (2 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | hcxtools | 8.1.0 | — |
+| raven-scope | 0.1.0_p20260618, 9999 | — |
 
 ### sci-astronomy (6 ebuilds)
 
