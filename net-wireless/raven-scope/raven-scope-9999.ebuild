@@ -7,7 +7,7 @@ DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_SINGLE_IMPL=1
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit distutils-r1 git-r3
+inherit distutils-r1 git-r3 desktop
 
 DESCRIPTION="Turn an existing Wi-Fi radio into a motion and presence radar"
 HOMEPAGE="https://github.com/tmanish/raven-scope"
@@ -42,11 +42,32 @@ src_prepare() {
 	if grep -q '^license = {' "${S}/pyproject.toml"; then
 		die "pyproject.toml license metadata changed; update src_prepare()"
 	fi
+
+	# Give the dashboard tab the same icon as the desktop entry.
+	if ! grep -q 'rel="icon"' "${S}/ravenscope/web/index.html"; then
+		local icon
+		icon=$(base64 -w0 "${FILESDIR}/raven-scope.svg") || die
+		sed -i \
+			"s~<title>~<link rel=\"icon\" href=\"data:image/svg+xml;base64,${icon}\" />\n<title>~" \
+			"${S}/ravenscope/web/index.html" || die
+	fi
+	grep -q 'rel="icon"' "${S}/ravenscope/web/index.html" \
+		|| die "failed to add the dashboard favicon"
 }
 
 python_install_all() {
 	distutils-r1_python_install_all
 	dodoc README.md
+}
+
+src_install() {
+	distutils-r1_src_install
+
+	exeinto /usr/bin
+	doexe "${FILESDIR}/raven-scope-launcher"
+
+	doicon -s scalable "${FILESDIR}/raven-scope.svg"
+	domenu "${FILESDIR}/raven-scope.desktop"
 }
 
 pkg_postinst() {

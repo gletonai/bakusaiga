@@ -1,0 +1,51 @@
+#!/bin/sh
+# Start RavenScope unless it is already serving; a second launch surfaces
+# the existing dashboard instead of failing to bind port 8731.
+
+open_dashboard() {
+	if command -v python3 >/dev/null 2>&1; then
+		python3 - <<'PY'
+import socket
+import time
+import webbrowser
+
+for _ in range(50):
+    try:
+        socket.create_connection(("127.0.0.1", 8731), timeout=0.25).close()
+        break
+    except OSError:
+        time.sleep(0.1)
+webbrowser.open("http://127.0.0.1:8731/")
+PY
+	else
+		xdg-open "http://127.0.0.1:8731/"
+	fi
+}
+
+# A live /api/state response identifies a running RavenScope even if the
+# process check below misses it (renamed process, different install path).
+if command -v python3 >/dev/null 2>&1; then
+	if python3 - <<'PY'
+import json
+import urllib.request
+
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+try:
+    with opener.open("http://127.0.0.1:8731/api/state", timeout=0.6) as r:
+        snapshot = json.load(r)
+except Exception:
+    raise SystemExit(1)
+raise SystemExit(0 if isinstance(snapshot, dict) and "backend" in snapshot else 1)
+PY
+	then
+		open_dashboard
+		exit 0
+	fi
+fi
+
+if pgrep -u "$(id -u)" -f '(^|[/ ])raven-?scope( |$)' >/dev/null 2>&1; then
+	open_dashboard
+	exit 0
+fi
+
+exec raven-scope "$@"

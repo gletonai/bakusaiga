@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=RavenScope
+GenericName=Wi-Fi Motion Radar
+Comment=Wi-Fi RSSI motion and presence radar
+Exec=raven-scope-launcher
+Icon=raven-scope
+Terminal=false
+Categories=Network;
+Keywords=wifi;radar;motion;presence;rssi;
+StartupNotify=true
