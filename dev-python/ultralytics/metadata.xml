@@ -13,8 +13,4 @@
     <remote-id type="github">ultralytics/ultralytics</remote-id>
     <remote-id type="pypi">ultralytics</remote-id>
   </upstream>
-  <use>
-    <flag name="extra">Install extra dependencies for data analysis (pandas, seaborn)</flag>
-    <flag name="polars">Enable polars-based results export, benchmarking, and plotting</flag>
-  </use>
 </pkgmetadata>
