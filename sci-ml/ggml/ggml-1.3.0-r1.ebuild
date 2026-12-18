@@ -6,9 +6,6 @@ EAPI=8
 PYTHON_COMPAT=( python3_{12..15} )
 ROCM_VERSION=7.2  # controls AMDGPU_TARGETS
 ROCM_MIN_VERSION=6.1  # src/ggml-hip/CMakeList.txt
-# Vulkan backend shader compiler stack (src/ggml-vulkan/cmake/shaderc)
-SHADERC_VERSION=2026.4
-SPIRV_SDK_VERSION=1.4.363.0
 
 inherit cmake cuda flag-o-matic python-any-r1 rocm toolchain-funcs
 
@@ -17,20 +14,11 @@ HOMEPAGE="https://ggml.ai/"
 SRC_URI="https://github.com/ggml-org/${PN}/archive/refs/tags/v${PV}.tar.gz
 	-> ${P}.tar.gz"
 
-# ggml 1.3.0's Vulkan backend builds Shaderc and its dependencies from source
-# through src/ggml-vulkan/cmake/shaderc.  Its FetchContent downloads cannot run
-# under Portage's network sandbox, so fetch the snapshots ::gentoo already uses
-# for media-libs/shaderc and point ggml at them in src_prepare.  Shaderc,
-# glslang and SPIRV-Tools are the exact commits pinned upstream; SPIRV-Headers
-# is taken from the installed dev-util/spirv-headers package.
-SRC_URI+=" vulkan? (
-	https://github.com/google/shaderc/archive/v${SHADERC_VERSION}.tar.gz
-		-> shaderc-${SHADERC_VERSION}.tar.gz
-	https://github.com/KhronosGroup/glslang/archive/vulkan-sdk-${SPIRV_SDK_VERSION}.tar.gz
-		-> glslang-${SPIRV_SDK_VERSION}.tar.gz
-	https://github.com/KhronosGroup/SPIRV-Tools/archive/vulkan-sdk-${SPIRV_SDK_VERSION}.tar.gz
-		-> spirv-tools-${SPIRV_SDK_VERSION}.tar.gz
-)"
+# ggml 1.3.0's Vulkan backend builds a pinned Shaderc via CMake FetchContent,
+# which fails under Portage's network sandbox.  Use the system Shaderc instead.
+PATCHES=(
+	"${FILESDIR}"/${PN}-1.3.0-system-shaderc.patch
+)
 
 LICENSE="MIT"
 SLOT="0/${PV}"
@@ -72,7 +60,11 @@ RDEPEND="
 	opencl? (
 		dev-libs/opencl-icd-loader
 	)
-	vulkan? ( media-libs/vulkan-loader )
+	vulkan? (
+		dev-util/spirv-tools
+		media-libs/shaderc
+		media-libs/vulkan-loader
+	)
 	rocm? (
 		>=dev-util/hip-${ROCM_MIN_VERSION}:=
 		>=sci-libs/hipBLAS-${ROCM_MIN_VERSION}:=
@@ -81,13 +73,11 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}
 	opencl? ( dev-util/opencl-headers )
-	vulkan? (
-		dev-util/spirv-headers
-		dev-util/vulkan-headers
-	)
+	vulkan? ( dev-util/vulkan-headers )
 "
 BDEPEND="
 	opencl? ( ${PYTHON_DEPS} )
+	vulkan? ( virtual/pkgconfig )
 "
 
 DOCS=( AUTHORS CONTRIBUTING.md docs/gguf.md README.md )
@@ -106,31 +96,6 @@ pkg_setup() {
 
 src_prepare() {
 	cmake_src_prepare
-
-	if use vulkan; then
-		# Populate the Shaderc source tree layout that ggml's cmake/shaderc
-		# expects, so it uses these sources instead of downloading them.
-		mv "${WORKDIR}/shaderc-${SHADERC_VERSION}" \
-			"${WORKDIR}/ggml-vulkan-shaderc" || die
-		mkdir -p "${WORKDIR}/ggml-vulkan-shaderc/third_party" || die
-		mv "${WORKDIR}/glslang-vulkan-sdk-${SPIRV_SDK_VERSION}" \
-			"${WORKDIR}/ggml-vulkan-shaderc/third_party/glslang" || die
-		mv "${WORKDIR}/SPIRV-Tools-vulkan-sdk-${SPIRV_SDK_VERSION}" \
-			"${WORKDIR}/ggml-vulkan-shaderc/third_party/spirv-tools" || die
-
-		# Use the installed SPIRV-Headers through a minimal source tree.
-		mkdir -p "${WORKDIR}/ggml-vulkan-shaderc/third_party/spirv-headers" || die
-		ln -s "${ESYSROOT%/}/usr/include" \
-			"${WORKDIR}/ggml-vulkan-shaderc/third_party/spirv-headers/include" || die
-		cat > "${WORKDIR}/ggml-vulkan-shaderc/third_party/spirv-headers/CMakeLists.txt" <<-'EOF' || die
-			cmake_minimum_required(VERSION 3.14)
-			project(SPIRV-Headers LANGUAGES C CXX)
-			add_library(SPIRV-Headers INTERFACE)
-			add_library(SPIRV-Headers::SPIRV-Headers ALIAS SPIRV-Headers)
-			target_include_directories(SPIRV-Headers INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
-			set(SPIRV_HEADERS_SKIP_EXAMPLES ON)
-		EOF
-	fi
 
 	if use cuda; then
 		cuda_src_prepare
@@ -189,12 +154,6 @@ src_configure() {
 				-DBLA_PKGCONFIG_BLAS=cblas
 			)
 		fi
-	fi
-
-	if use vulkan; then
-		mycmakeargs+=(
-			-DGGML_VULKAN_SHADERC_SOURCE_DIR="${WORKDIR}/ggml-vulkan-shaderc"
-		)
 	fi
 
 	if use cuda; then
