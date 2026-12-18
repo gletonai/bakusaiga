@@ -22,7 +22,7 @@ SRC_URI="https://github.com/ggml-org/${PN}/archive/refs/tags/v${PV}.tar.gz
 # under Portage's network sandbox, so fetch the snapshots ::gentoo already uses
 # for media-libs/shaderc and point ggml at them in src_prepare.  Shaderc,
 # glslang and SPIRV-Tools are the exact commits pinned upstream; SPIRV-Headers
-# is one documentation-only commit behind its upstream pin.
+# is taken from the installed dev-util/spirv-headers package.
 SRC_URI+=" vulkan? (
 	https://github.com/google/shaderc/archive/v${SHADERC_VERSION}.tar.gz
 		-> shaderc-${SHADERC_VERSION}.tar.gz
@@ -30,8 +30,6 @@ SRC_URI+=" vulkan? (
 		-> glslang-${SPIRV_SDK_VERSION}.tar.gz
 	https://github.com/KhronosGroup/SPIRV-Tools/archive/vulkan-sdk-${SPIRV_SDK_VERSION}.tar.gz
 		-> spirv-tools-${SPIRV_SDK_VERSION}.tar.gz
-	https://github.com/KhronosGroup/SPIRV-Headers/archive/vulkan-sdk-${SPIRV_SDK_VERSION}.tar.gz
-		-> spirv-headers-${SPIRV_SDK_VERSION}.tar.gz
 )"
 
 LICENSE="MIT"
@@ -83,7 +81,10 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}
 	opencl? ( dev-util/opencl-headers )
-	vulkan? ( dev-util/vulkan-headers )
+	vulkan? (
+		dev-util/spirv-headers
+		dev-util/vulkan-headers
+	)
 "
 BDEPEND="
 	opencl? ( ${PYTHON_DEPS} )
@@ -116,8 +117,19 @@ src_prepare() {
 			"${WORKDIR}/ggml-vulkan-shaderc/third_party/glslang" || die
 		mv "${WORKDIR}/SPIRV-Tools-vulkan-sdk-${SPIRV_SDK_VERSION}" \
 			"${WORKDIR}/ggml-vulkan-shaderc/third_party/spirv-tools" || die
-		mv "${WORKDIR}/SPIRV-Headers-vulkan-sdk-${SPIRV_SDK_VERSION}" \
-			"${WORKDIR}/ggml-vulkan-shaderc/third_party/spirv-headers" || die
+
+		# Use the installed SPIRV-Headers through a minimal source tree.
+		mkdir -p "${WORKDIR}/ggml-vulkan-shaderc/third_party/spirv-headers" || die
+		ln -s "${ESYSROOT%/}/usr/include" \
+			"${WORKDIR}/ggml-vulkan-shaderc/third_party/spirv-headers/include" || die
+		cat > "${WORKDIR}/ggml-vulkan-shaderc/third_party/spirv-headers/CMakeLists.txt" <<-'EOF' || die
+			cmake_minimum_required(VERSION 3.14)
+			project(SPIRV-Headers LANGUAGES C CXX)
+			add_library(SPIRV-Headers INTERFACE)
+			add_library(SPIRV-Headers::SPIRV-Headers ALIAS SPIRV-Headers)
+			target_include_directories(SPIRV-Headers INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+			set(SPIRV_HEADERS_SKIP_EXAMPLES ON)
+		EOF
 	fi
 
 	if use cuda; then
