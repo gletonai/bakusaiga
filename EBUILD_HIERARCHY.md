@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **171**
+- Total distinct packages: **172**
 - Masters: **85**
-- Dependencies: **86**
+- Dependencies: **87**
 
 ## Masters (no other overlay package depends on them)
 
@@ -131,7 +131,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/mcp-types` — 2.3.0 → consumed by: `dev-python/mcp`
 - `dev-python/mdutils` — 1.6.0, 1.8.1 → consumed by: `dev-python/ghidriff`
 - `dev-python/nltk` — 3.10.4 → consumed by: `dev-python/rouge-score`
-- `dev-python/nvidia-ml-py` — 13.620.70 → consumed by: `dev-python/ultralytics`, `sys-process/gputaskman`
+- `dev-python/nvidia-ml-py` — 13.620.70 → consumed by: `sys-process/gputaskman`
 - `dev-python/omegaconf` — 2.3.1 → consumed by: `dev-python/hydra-core`
 - `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
 - `dev-python/pyghidra` — 3.2.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
@@ -163,7 +163,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/openusd` — 26.11.1 → consumed by: `media-libs/tlrender`
 - `media-libs/plutovg` — 1.3.3 → consumed by: `media-libs/lunasvg`
 - `media-libs/tlrender` — 0.29.0 → consumed by: `media-video/djv`
-- `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/blender`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
+- `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/blender`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`, `sci-ml/ggml`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.4.2 → consumed by: `dev-python/curl-cffi`
 - `sci-astronomy/spice-kernels` — 20261211 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-meta`
@@ -176,6 +176,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/comfy-angle` — 0.1.1 → consumed by: `media-gfx/comfyui`
 - `sci-ml/datasets` — 5.1.0-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/evaluate`, `sci-ml/heretic-llm`
 - `sci-ml/evaluate` — 0.4.6-r1 → consumed by: `dev-python/lm-eval`, `sci-ml/accelerate`
+- `sci-ml/ggml` — 1.3.0-r1 → consumed by: `app-accessibility/whisper-cpp`
 - `sci-ml/huggingface_hub` — 1.33.0 → consumed by: `dev-python/lm-eval`, `dev-python/sam2`, `sci-ml/accelerate`, `sci-ml/datasets`, `sci-ml/evaluate`, `sci-ml/heretic-llm`, `sci-ml/kernels`, `sci-ml/ml-fastframes`, `sci-ml/peft`
 - `sci-ml/kernels` — 0.19.1 → consumed by: `sci-ml/heretic-llm`
 - `sci-ml/kornia` — 0.9.2 → consumed by: `media-gfx/comfyui`
@@ -196,6 +197,8 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 ### `app-accessibility/whisper-cpp`
 
 - `media-libs/vulkan-loader`
+- `sci-ml/ggml`
+  - `media-libs/vulkan-loader`
 
 ### `app-misc/OpenLinkHub`
 
@@ -266,7 +269,6 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 
 ### `dev-python/ultralytics`
 
-- `dev-python/nvidia-ml-py`
 - `dev-python/ultralytics-thop`
 
 ### `dev-util/ghidra-emotionengine-reloaded`
