@@ -4,8 +4,8 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **171**
-- Masters: **85**
+- Total distinct packages: **172**
+- Masters: **86**
 - Dependencies: **86**
 
 ## Masters (no other overlay package depends on them)
@@ -89,6 +89,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-ml/llama-cpp-scripts` — 1.1.1
 - `sci-ml/ml-fastframes` — 20261118-r1
 - `sci-ml/netron` — 9.3.9
+- `sci-ml/ollama` — 0.40.25
 - `sci-ml/onnxruntime` — 1.32.0
 - `sci-ml/strata` — 0.2.29
 - `sys-process/gputaskman` — 0.6.0

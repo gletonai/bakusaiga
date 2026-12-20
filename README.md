@@ -55,6 +55,7 @@ deliberately not proposed for GURU.
   upstream's `huggingface_hub<3` bound, relaxed from ::gentoo's `<2`),
   `sci-ml/evaluate`, `sci-ml/huggingface_hub` (1.33.0 ebuild; the 2.x series
   from ::gentoo is selected when `transformers-5.25.1` requires it),
+  `sci-ml/ollama` (0.40.25 ahead of ::gentoo for newer models),
   `dev-python/nvidia-ml-py`
 - Local fixes and other host needs: `app-accessibility/speech-dispatcher`,
   `app-emulation/fs-uae`, `dev-util/breakpad`, `dev-util/kernelshark`,
