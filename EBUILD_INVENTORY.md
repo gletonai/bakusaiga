@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-12-18  
-**Total ebuilds:** 181  
-**Distinct packages:** 172  
+**Generated:** 2026-12-20  
+**Total ebuilds:** 180  
+**Distinct packages:** 171  
 **Categories:** 28  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -37,7 +37,7 @@
 | net-wireless | 3 | Wireless tools |
 | sci-astronomy | 6 | Astronomy tools |
 | sci-libs | 1 | Scientific libraries |
-| sci-ml | 20 | ML/AI stack |
+| sci-ml | 19 | ML/AI stack |
 | sys-libs | 1 | System libraries |
 | sys-process | 1 | Process utilities |
 | www-client | 3 | Web browser Firejail profiles |
@@ -65,7 +65,7 @@
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | speech-dispatcher | 0.12.1-r1 | — |
-| whisper-cpp | 1.9.6 | `media-libs/vulkan-loader`, `sci-ml/ggml` |
+| whisper-cpp | 1.9.6 | `media-libs/vulkan-loader` |
 | whisper-ggml-models | 20250319 | — |
 
 ### app-emulation (1 ebuilds)
@@ -313,7 +313,7 @@
 |---------|---------|-------------------------------|
 | cspice | 67_p20250927 | — |
 
-### sci-ml (20 ebuilds)
+### sci-ml (19 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -322,7 +322,6 @@
 | comfy-angle | 0.1.1 | — |
 | datasets | 5.1.0-r1 | `sci-ml/huggingface_hub` |
 | evaluate | 0.4.6-r1 | `sci-ml/datasets`, `sci-ml/huggingface_hub` |
-| ggml | 1.3.0-r1 | `media-libs/vulkan-loader` |
 | heretic-llm | 2.1.0 | `dev-python/lm-eval`, `dev-python/optuna`, `sci-ml/accelerate`, `sci-ml/bitsandbytes`, `sci-ml/datasets`, `sci-ml/huggingface_hub`, `sci-ml/kernels`, `sci-ml/peft` |
 | hf-transfer | 0.1.9 | — |
 | huggingface_hub | 1.33.0 | — |
@@ -362,15 +361,15 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 181
-- **Distinct packages**: 172
+- **Total ebuilds**: 180
+- **Distinct packages**: 171
 - **Categories**: 28
 - **Largest category**: dev-python (51 ebuilds, 28%)
-- **Masters**: 85; **internal dependencies**: 87
+- **Masters**: 85; **internal dependencies**: 86
 - **Most-depended-on packages**:
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 9 consumer(s)
-  - `media-libs/vulkan-loader` — 8 consumer(s)
+  - `media-libs/vulkan-loader` — 7 consumer(s)
   - `dev-libs/imath` — 6 consumer(s)
   - `media-libs/opencolorio` — 4 consumer(s)
   - `dev-python/antlr4-python3-runtime` — 3 consumer(s)
@@ -390,4 +389,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-18; 181 ebuilds, 172 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-20; 180 ebuilds, 171 packages.*
