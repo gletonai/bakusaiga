@@ -102,7 +102,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `acct-group/calibre` — 0 → consumed by: `acct-user/calibre`
 - `acct-group/openlinkhub` — 0 → consumed by: `acct-user/openlinkhub`, `app-misc/OpenLinkHub`
 - `acct-user/openlinkhub` — 0 → consumed by: `app-misc/OpenLinkHub`
-- `app-misc/crush` — 1.0.0 → consumed by: `app-misc/crush-firejail`
+- `app-misc/crush` — 1.2.1 → consumed by: `app-misc/crush-firejail`
 - `dev-cpp/subprocess-h` — 0.0_p20261105 → consumed by: `media-libs/tlrender`
 - `dev-java/appframework` — 1.0.3 → consumed by: `dev-util/relaunch64`
 - `dev-java/flatlaf` — 3.5.4, 3.8 → consumed by: `dev-util/ghidra`

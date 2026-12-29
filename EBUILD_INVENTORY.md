@@ -1,6 +1,6 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-12-20  
+**Generated:** 2026-12-29  
 **Total ebuilds:** 181  
 **Distinct packages:** 172  
 **Categories:** 28  
@@ -81,7 +81,7 @@
 | OpenLinkHub | 0.9.6 | `acct-group/openlinkhub`, `acct-user/openlinkhub` |
 | ani-cli | 5.2 | — |
 | calibre-mcp | 0.2.0_p20261128, 9999 | `dev-python/mcp` |
-| crush | 1.0.0 | — |
+| crush | 1.2.1 | — |
 | crush-firejail | 1-r3 | `app-misc/crush` |
 | tmog-bin | 1.1.1 | `sys-libs/libsystemd` |
 
@@ -390,4 +390,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-20; 181 ebuilds, 172 packages.*
+*Generated from `metadata/md5-cache` on 2026-12-29; 181 ebuilds, 172 packages.*

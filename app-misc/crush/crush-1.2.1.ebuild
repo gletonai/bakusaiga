@@ -16,10 +16,10 @@ SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="test"
 
-BDEPEND=">=dev-lang/go-1.27.4:="
+BDEPEND=">=dev-lang/go-1.27.5:="
 
 # Keep the build from fetching a toolchain of its own; the eclass sets no
-# GOTOOLCHAIN, and go.mod demands go 1.27.4.
+# GOTOOLCHAIN, and go.mod demands go 1.27.5.
 export GOTOOLCHAIN=local
 
 src_compile() {
