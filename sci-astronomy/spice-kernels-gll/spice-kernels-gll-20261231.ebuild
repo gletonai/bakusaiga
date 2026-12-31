@@ -980,6 +980,7 @@ SRC_URI="
 	https://naif.jpl.nasa.gov/pub/naif/GLL/kernels/ck/prime_mission/unvalidated/rtr/ckg08rtq_rtr.bc
 	https://naif.jpl.nasa.gov/pub/naif/GLL/kernels/ck/prime_mission/unvalidated/rtr/ckj0b_rtr.bc
 	https://naif.jpl.nasa.gov/pub/naif/GLL/kernels/ck/prime_mission/unvalidated/rtr/ckvenus_rtr.bc
+	https://naif.jpl.nasa.gov/pub/naif/GLL/misc/fk/gll_v0.tf
 	https://naif.jpl.nasa.gov/pub/naif/GLL/kernels/ik/gll24001.ti
 	https://naif.jpl.nasa.gov/pub/naif/GLL/kernels/ik/gll25001.ti
 	https://naif.jpl.nasa.gov/pub/naif/GLL/kernels/ik/gll28001.ti
@@ -1997,6 +1998,7 @@ src_install() {
 		"${DISTDIR}"/ckg08rtq_rtr.bc \
 		"${DISTDIR}"/ckj0b_rtr.bc \
 		"${DISTDIR}"/ckvenus_rtr.bc \
+		"${DISTDIR}"/gll_v0.tf \
 		"${DISTDIR}"/gll24001.ti \
 		"${DISTDIR}"/gll25001.ti \
 		"${DISTDIR}"/gll28001.ti \
