@@ -101,14 +101,31 @@ ebuilds in three data packages:
   Saturn, Uranus, Neptune, Mars and Pluto satellite kernels (~6.6 GB)
 - `sci-astronomy/spice-kernels-satellites-extra` — the remaining current
   NAIF satellite kernels (~25 GB); its files do not overlap the curated set
+- `sci-astronomy/spice-kernels-gll` — complete current Galileo mission kernel
+  tree: IK/PCK/LSK/SCLK, all mission SPKs and all current CKs
+- `sci-astronomy/spice-kernels-voyager` — complete current Voyager mission
+  kernel tree: IK/FK/SCLK, all SPKs and all current CKs
+- `sci-astronomy/spice-kernels-generic-extra` — additional generic kernels:
+  high-precision PCKs, FK trees, star catalogs, small-body SPKs and DSK
+  shape models (~0.7 GB)
+- `sci-astronomy/spice-kernels-planets-extra` — current DE430–DE442 planetary
+  ephemeris SPKs (~0.6 GB)
+- `sci-astronomy/spice-kernels-planets-long` — long-span DE431/DE441 planetary
+  ephemerides (~6.6 GB), opt-in via `USE=long-epoch`
+- `sci-astronomy/spice-kernels-tno` — trans-Neptunian object satellite SPK
+  kernels (~2 GB)
 
 `sci-astronomy/spice-kernels-satellites-all` is a meta package that pulls
 both satellite packages, i.e. every current satellite kernel, without any
 file collisions.
 
 All install under `/usr/share/spice/kernels`, so any SPICE-based tool can
-share one copy. `sci-astronomy/spice-meta` pulls in the library, the core
-kernels and `spice-kernels-satellites-all`; the
+share one copy. `sci-astronomy/spice-meta` pulls in the library, the wrapper
+and the core kernels; its USE flags select kernel groups:
+`USE=satellites` pulls `spice-kernels-satellites-all`, `USE=gll` pulls
+`spice-kernels-gll`, `USE=voyager` pulls `spice-kernels-voyager`, and
+`USE=generic-extra` pulls `spice-kernels-generic-extra`,
+`spice-kernels-planets-extra` and `spice-kernels-tno`. The
 `games-simulation/gravbattle` meta package depends on the two specific
 kernel packages at build time. Kernel files are fetched from NAIF and are
 not mirrored.

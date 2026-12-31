@@ -54,6 +54,12 @@ K2.7-code is strong but context-hungry. Keep every turn cheap:
   Update the year for new files if appropriate.
 - Stable releases: add `KEYWORDS="~amd64"` when appropriate. Do not stable-keyword without maintainer confirmation.
 - Live ebuilds (`-9999`, git-r3) generally keep `KEYWORDS=""`.
+- **Never place comments inside ebuild variable lists** (`SRC_URI`, `RDEPEND`,
+  `DEPEND`, `IUSE`, etc.). Keep comments outside the assignment block; comments
+  inside multi-line dependency lists can corrupt Portage parsing/VDB metadata.
+- Package/ebuild names must be valid Portage atoms: do not end package names
+  with `-YYYY`/`-YYYY-MM` date components (they parse as invalid versions);
+  use a trailing letter token such as `-set` (`spice-kernels-mro-2005-2006-set`).
 
 ### 3.2 Manifests and distfiles
 

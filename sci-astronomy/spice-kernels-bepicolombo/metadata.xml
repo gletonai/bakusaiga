@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		JPL/ESA NAIF SPICE BepiColombo operational mission kernels for dataset
+		v434_20261226_003, including the operational metakernel. Installed under
+		/usr/share/spice/kernels.
+	</longdescription>
+</pkgmetadata>

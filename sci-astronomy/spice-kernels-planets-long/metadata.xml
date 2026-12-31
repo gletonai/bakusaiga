@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		JPL NAIF long-span DE431/DE441 planetary ephemeris kernels covering
+		roughly 13200 BCE to 17192 CE; installed under /usr/share/spice/kernels.
+	</longdescription>
+</pkgmetadata>

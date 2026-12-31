@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		Deep Space 1 PDS SPICE kernel set (ds1_v01.tm). Installed under /usr/share/spice/kernels.
+	</longdescription>
+</pkgmetadata>

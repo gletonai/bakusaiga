@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **172**
+- Total distinct packages: **249**
 - Masters: **86**
-- Dependencies: **86**
+- Dependencies: **163**
 
 ## Masters (no other overlay package depends on them)
 
@@ -167,10 +167,87 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `media-libs/vulkan-loader` — 1.4.357.0-r1, 1.4.363.0-r1 → consumed by: `app-accessibility/whisper-cpp`, `games-fps/vkQuake`, `games-simulation/gravbattle`, `media-gfx/blender`, `media-gfx/mandel`, `media-gfx/mandel-rs`, `media-libs/vkdevicechooser`
 - `net-libs/usockets` — 0.8.8 → consumed by: `games-emulation/retrodebugger`
 - `net-misc/curl-impersonate` — 2.4.2 → consumed by: `dev-python/curl-cffi`
-- `sci-astronomy/spice-kernels` — 20261211 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels` — 20261211 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-kernels-apollo`, `sci-astronomy/spice-kernels-artemis`, `sci-astronomy/spice-kernels-bepicolombo`, `sci-astronomy/spice-kernels-cassini-2000-2017-set`, `sci-astronomy/spice-kernels-chandra`, `sci-astronomy/spice-kernels-clementine-v01`, `sci-astronomy/spice-kernels-contour`, `sci-astronomy/spice-kernels-dawn-2011-2015-set`, `sci-astronomy/spice-kernels-deepimpact-2005-2010-set`, `sci-astronomy/spice-kernels-ds1-v01`, `sci-astronomy/spice-kernels-europaclipper-2024-2030-set`, `sci-astronomy/spice-kernels-exomars2016-ops`, `sci-astronomy/spice-kernels-fido`, `sci-astronomy/spice-kernels-generic-extra`, `sci-astronomy/spice-kernels-giotto`, `sci-astronomy/spice-kernels-gll`, `sci-astronomy/spice-kernels-gns-2001-2004-set`, `sci-astronomy/spice-kernels-grail-v03`, `sci-astronomy/spice-kernels-hayabusa-v01`, `sci-astronomy/spice-kernels-helios`, `sci-astronomy/spice-kernels-hst`, `sci-astronomy/spice-kernels-insight-2018-2022-set`, `sci-astronomy/spice-kernels-iue`, `sci-astronomy/spice-kernels-juice-s011`, `sci-astronomy/spice-kernels-juno-2016-2024-set`, `sci-astronomy/spice-kernels-jwst`, `sci-astronomy/spice-kernels-ladee-v03`, `sci-astronomy/spice-kernels-lpm`, `sci-astronomy/spice-kernels-lro-2009-set`, `sci-astronomy/spice-kernels-lucy-2021-2025-set`, `sci-astronomy/spice-kernels-lunarorbiter`, `sci-astronomy/spice-kernels-m01-2001-2002-set`, `sci-astronomy/spice-kernels-m10`, `sci-astronomy/spice-kernels-m2`, `sci-astronomy/spice-kernels-m9`, `sci-astronomy/spice-kernels-mars2020-2020-2021-set`, `sci-astronomy/spice-kernels-maven-2013-2014-set`, `sci-astronomy/spice-kernels-mco`, `sci-astronomy/spice-kernels-mer-2003-2018-set`, `sci-astronomy/spice-kernels-messenger-2015-set`, `sci-astronomy/spice-kernels-mex`, `sci-astronomy/spice-kernels-mgn-1990-1994-set`, `sci-astronomy/spice-kernels-mgs-2006-v02`, `sci-astronomy/spice-kernels-mpl`, `sci-astronomy/spice-kernels-mro-2005-2006-set`, `sci-astronomy/spice-kernels-msl-2011-2012-set`, `sci-astronomy/spice-kernels-msr`, `sci-astronomy/spice-kernels-near-v01`, `sci-astronomy/spice-kernels-newhorizons-v11`, `sci-astronomy/spice-kernels-nozomi`, `sci-astronomy/spice-kernels-orx-2016-2023-set`, `sci-astronomy/spice-kernels-phobos88`, `sci-astronomy/spice-kernels-phoenix`, `sci-astronomy/spice-kernels-phsrm-2011-2012-set`, `sci-astronomy/spice-kernels-pioneer10`, `sci-astronomy/spice-kernels-pioneer11`, `sci-astronomy/spice-kernels-pioneer12`, `sci-astronomy/spice-kernels-pioneer6`, `sci-astronomy/spice-kernels-pioneer8`, `sci-astronomy/spice-kernels-planets-extra`, `sci-astronomy/spice-kernels-planets-long`, `sci-astronomy/spice-kernels-psyche-2023-2030-set`, `sci-astronomy/spice-kernels-rocky7`, `sci-astronomy/spice-kernels-rosetta`, `sci-astronomy/spice-kernels-satellites-extra`, `sci-astronomy/spice-kernels-sdu-v03`, `sci-astronomy/spice-kernels-sirtf-2003-set`, `sci-astronomy/spice-kernels-smap-2015-set`, `sci-astronomy/spice-kernels-stereo`, `sci-astronomy/spice-kernels-tdrss`, `sci-astronomy/spice-kernels-themis-2007-2013-set`, `sci-astronomy/spice-kernels-tno`, `sci-astronomy/spice-kernels-ulysses`, `sci-astronomy/spice-kernels-vega`, `sci-astronomy/spice-kernels-vex-v01`, `sci-astronomy/spice-kernels-viking`, `sci-astronomy/spice-kernels-voyager`, `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-apollo` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-artemis` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-bepicolombo` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-cassini-2000-2017-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-chandra` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-clementine-v01` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-common` — 20261231 → consumed by: `sci-astronomy/spice-kernels-apollo`, `sci-astronomy/spice-kernels-artemis`, `sci-astronomy/spice-kernels-bepicolombo`, `sci-astronomy/spice-kernels-cassini-2000-2017-set`, `sci-astronomy/spice-kernels-chandra`, `sci-astronomy/spice-kernels-clementine-v01`, `sci-astronomy/spice-kernels-contour`, `sci-astronomy/spice-kernels-dawn-2011-2015-set`, `sci-astronomy/spice-kernels-deepimpact-2005-2010-set`, `sci-astronomy/spice-kernels-ds1-v01`, `sci-astronomy/spice-kernels-europaclipper-2024-2030-set`, `sci-astronomy/spice-kernels-exomars2016-ops`, `sci-astronomy/spice-kernels-fido`, `sci-astronomy/spice-kernels-generic-extra`, `sci-astronomy/spice-kernels-giotto`, `sci-astronomy/spice-kernels-gll`, `sci-astronomy/spice-kernels-gns-2001-2004-set`, `sci-astronomy/spice-kernels-grail-v03`, `sci-astronomy/spice-kernels-hayabusa-v01`, `sci-astronomy/spice-kernels-helios`, `sci-astronomy/spice-kernels-hst`, `sci-astronomy/spice-kernels-insight-2018-2022-set`, `sci-astronomy/spice-kernels-iue`, `sci-astronomy/spice-kernels-juice-s011`, `sci-astronomy/spice-kernels-juno-2016-2024-set`, `sci-astronomy/spice-kernels-jwst`, `sci-astronomy/spice-kernels-ladee-v03`, `sci-astronomy/spice-kernels-lpm`, `sci-astronomy/spice-kernels-lro-2009-set`, `sci-astronomy/spice-kernels-lucy-2021-2025-set`, `sci-astronomy/spice-kernels-lunarorbiter`, `sci-astronomy/spice-kernels-m01-2001-2002-set`, `sci-astronomy/spice-kernels-m10`, `sci-astronomy/spice-kernels-m2`, `sci-astronomy/spice-kernels-m9`, `sci-astronomy/spice-kernels-mars2020-2020-2021-set`, `sci-astronomy/spice-kernels-maven-2013-2014-set`, `sci-astronomy/spice-kernels-mco`, `sci-astronomy/spice-kernels-mer-2003-2018-set`, `sci-astronomy/spice-kernels-messenger-2015-set`, `sci-astronomy/spice-kernels-mex`, `sci-astronomy/spice-kernels-mgn-1990-1994-set`, `sci-astronomy/spice-kernels-mgs-2006-v02`, `sci-astronomy/spice-kernels-mpl`, `sci-astronomy/spice-kernels-mro-2005-2006-set`, `sci-astronomy/spice-kernels-msl-2011-2012-set`, `sci-astronomy/spice-kernels-msr`, `sci-astronomy/spice-kernels-near-v01`, `sci-astronomy/spice-kernels-newhorizons-v11`, `sci-astronomy/spice-kernels-nozomi`, `sci-astronomy/spice-kernels-orx-2016-2023-set`, `sci-astronomy/spice-kernels-phobos88`, `sci-astronomy/spice-kernels-phoenix`, `sci-astronomy/spice-kernels-phsrm-2011-2012-set`, `sci-astronomy/spice-kernels-pioneer10`, `sci-astronomy/spice-kernels-pioneer11`, `sci-astronomy/spice-kernels-pioneer12`, `sci-astronomy/spice-kernels-pioneer6`, `sci-astronomy/spice-kernels-pioneer8`, `sci-astronomy/spice-kernels-planets-extra`, `sci-astronomy/spice-kernels-planets-long`, `sci-astronomy/spice-kernels-psyche-2023-2030-set`, `sci-astronomy/spice-kernels-rocky7`, `sci-astronomy/spice-kernels-rosetta`, `sci-astronomy/spice-kernels-satellites-extra`, `sci-astronomy/spice-kernels-sdu-v03`, `sci-astronomy/spice-kernels-sirtf-2003-set`, `sci-astronomy/spice-kernels-smap-2015-set`, `sci-astronomy/spice-kernels-stereo`, `sci-astronomy/spice-kernels-tdrss`, `sci-astronomy/spice-kernels-themis-2007-2013-set`, `sci-astronomy/spice-kernels-tno`, `sci-astronomy/spice-kernels-ulysses`, `sci-astronomy/spice-kernels-vega`, `sci-astronomy/spice-kernels-vex-v01`, `sci-astronomy/spice-kernels-viking`, `sci-astronomy/spice-kernels-voyager`
+- `sci-astronomy/spice-kernels-contour` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-dawn-2011-2015-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-deepimpact-2005-2010-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-ds1-v01` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-europaclipper-2024-2030-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-exomars2016-ops` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-fido` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-generic-extra` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-giotto` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-gll` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-gns-2001-2004-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-grail-v03` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-hayabusa-v01` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-helios` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-hst` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-insight-2018-2022-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-iue` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-juice-s011` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-juno-2016-2024-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-jwst` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-ladee-v03` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-lpm` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-lro-2009-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-lucy-2021-2025-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-lunarorbiter` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-m01-2001-2002-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-m10` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-m2` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-m9` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-mars2020-2020-2021-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-maven-2013-2014-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-mco` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-mer-2003-2018-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-messenger-2015-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-mex` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-mgn-1990-1994-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-mgs-2006-v02` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-mpl` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-mro-2005-2006-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-msl-2011-2012-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-msr` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-near-v01` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-newhorizons-v11` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-nozomi` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-orx-2016-2023-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-phobos88` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-phoenix` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-phsrm-2011-2012-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-pioneer10` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-pioneer11` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-pioneer12` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-pioneer6` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-pioneer8` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-planets-extra` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-planets-long` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-psyche-2023-2030-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-rocky7` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-rosetta` — 20261231 → consumed by: `sci-astronomy/spice-meta`
 - `sci-astronomy/spice-kernels-satellites` — 20261211-r2 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-kernels-satellites-all`
 - `sci-astronomy/spice-kernels-satellites-all` — 20261211 → consumed by: `sci-astronomy/spice-meta`
 - `sci-astronomy/spice-kernels-satellites-extra` — 20261211 → consumed by: `sci-astronomy/spice-kernels-satellites-all`
+- `sci-astronomy/spice-kernels-sdu-v03` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-sirtf-2003-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-smap-2015-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-stereo` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-tdrss` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-themis-2007-2013-set` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-tno` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-ulysses` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-vega` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-vex-v01` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-viking` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-astronomy/spice-kernels-voyager` — 20261231 → consumed by: `sci-astronomy/spice-meta`
 - `sci-libs/cspice` — 67_p20250927 → consumed by: `dev-python/spiceypy`, `sci-astronomy/spice-meta`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
@@ -487,9 +564,239 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `dev-python/spiceypy`
   - `sci-libs/cspice`
 - `sci-astronomy/spice-kernels`
+- `sci-astronomy/spice-kernels-apollo`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-artemis`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-bepicolombo`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-cassini-2000-2017-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-chandra`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-clementine-v01`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-contour`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-dawn-2011-2015-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-deepimpact-2005-2010-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-ds1-v01`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-europaclipper-2024-2030-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-exomars2016-ops`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-fido`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-generic-extra`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-giotto`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-gll`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-gns-2001-2004-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-grail-v03`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-hayabusa-v01`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-helios`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-hst`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-insight-2018-2022-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-iue`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-juice-s011`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-juno-2016-2024-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-jwst`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-ladee-v03`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-lpm`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-lro-2009-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-lucy-2021-2025-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-lunarorbiter`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-m01-2001-2002-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-m10`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-m2`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-m9`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-mars2020-2020-2021-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-maven-2013-2014-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-mco`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-mer-2003-2018-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-messenger-2015-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-mex`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-mgn-1990-1994-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-mgs-2006-v02`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-mpl`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-mro-2005-2006-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-msl-2011-2012-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-msr`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-near-v01`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-newhorizons-v11`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-nozomi`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-orx-2016-2023-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-phobos88`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-phoenix`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-phsrm-2011-2012-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-pioneer10`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-pioneer11`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-pioneer12`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-pioneer6`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-pioneer8`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-planets-extra`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-planets-long`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-psyche-2023-2030-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-rocky7`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-rosetta`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
 - `sci-astronomy/spice-kernels-satellites-all`
   - `sci-astronomy/spice-kernels-satellites`
   - `sci-astronomy/spice-kernels-satellites-extra`
+    - `sci-astronomy/spice-kernels`
+    - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-sdu-v03`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-sirtf-2003-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-smap-2015-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-stereo`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-tdrss`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-themis-2007-2013-set`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-tno`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-ulysses`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-vega`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-vex-v01`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-viking`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
+- `sci-astronomy/spice-kernels-voyager`
+  - `sci-astronomy/spice-kernels`
+  - `sci-astronomy/spice-kernels-common`
 - `sci-libs/cspice`
 
 ### `sci-ml/heretic-llm`

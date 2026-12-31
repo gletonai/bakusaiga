@@ -25,8 +25,9 @@ src_unpack() {
 
 src_install() {
 	insinto /usr/share/spice/kernels
-	doins "${DISTDIR}"/naif0012.tls \
+	doins \
 		"${DISTDIR}"/de440s.bsp \
-		"${DISTDIR}"/pck00011.tpc \
-		"${DISTDIR}"/gm_de440.tpc
+		"${DISTDIR}"/gm_de440.tpc \
+		"${DISTDIR}"/naif0012.tls \
+		"${DISTDIR}"/pck00011.tpc
 }

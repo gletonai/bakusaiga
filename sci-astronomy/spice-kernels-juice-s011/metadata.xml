@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		JPL NAIF SPICE JUICE s011 tr03 scenario metakernel set v474_20261204_001. Installed under /usr/share/spice/kernels.
+	</longdescription>
+</pkgmetadata>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription>
+		JPL NAIF SPICE THEMIS launch and prime/definitive trajectory windows 2007-2013. Installed under /usr/share/spice/kernels.
+	</longdescription>
+</pkgmetadata>
