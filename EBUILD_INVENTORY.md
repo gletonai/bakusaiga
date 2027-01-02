@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
 **Generated:** 2027-01-02  
-**Total ebuilds:** 289  
-**Distinct packages:** 280  
+**Total ebuilds:** 291  
+**Distinct packages:** 282  
 **Categories:** 29  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -21,7 +21,7 @@
 | dev-cpp | 1 | C++ libraries |
 | dev-java | 8 | Java libraries |
 | dev-libs | 2 | Development libraries |
-| dev-python | 80 | Python packages |
+| dev-python | 82 | Python packages |
 | dev-util | 25 | Development tools |
 | dev-vcs | 3 | Version control |
 | games-action | 6 | Action games |
@@ -109,7 +109,7 @@
 | imath | 3.2.3 | — |
 | jolt | 5.7.0-r1 | — |
 
-### dev-python (80 ebuilds)
+### dev-python (82 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
@@ -119,6 +119,7 @@
 | astropy | 8.0.3 | `dev-python/astropy-iers-data`, `dev-python/extension-helpers`, `dev-python/pyerfa` |
 | astropy-healpix | 2.0.1 | `dev-python/astropy`, `dev-python/extension-helpers` |
 | astropy-iers-data | 0.2026.12.28.0.32.20 | — |
+| cligj | 0.7.2-r1 | — |
 | comfy-aimdo | 0.6.2 | — |
 | comfy-kitchen | 0.2.43 | — |
 | comfyui-embedded-docs | 0.5.19 | — |
@@ -133,7 +134,7 @@
 | dustgoggles | 0.7.6 | `dev-python/cytoolz` |
 | einops | 0.8.2 | — |
 | extension-helpers | 1.5.0 | — |
-| fiona | 1.10.1-r1 | — |
+| fiona | 1.10.1-r1 | `dev-python/cligj` |
 | flask-limiter | 4.1.1 | `dev-python/limits` |
 | geom-median | 0.1.0 | — |
 | geopandas | 1.1.4 | `dev-python/pyogrio` |
@@ -169,14 +170,15 @@
 | pyghidra | 3.2.0 | `dev-python/jpype`, `dev-util/ghidra` |
 | pyogrio | 0.13.0 | — |
 | pytablewriter | 1.2.1 | `dev-python/dataproperty`, `dev-python/mbstrdecoder`, `dev-python/tabledata`, `dev-python/typepy` |
-| pyvista | 0.49.3 | `dev-python/pyvista-validation` |
+| pyvista | 0.49.3 | `dev-python/pyvista-validation`, `dev-python/scooby` |
 | pyvista-validation | 0.2.2 | — |
-| rasterstats | 0.23.0 | `dev-python/pyogrio` |
+| rasterstats | 0.23.0 | `dev-python/cligj`, `dev-python/pyogrio` |
 | rioxarray | 0.25.3 | — |
 | rms-vax | 1.1.0 | — |
 | rouge-score | 0.1.2 | `dev-python/nltk` |
 | sacrebleu | 2.6.0 | — |
 | sam2 | 1.1.0 | `dev-python/antlr4-python3-runtime`, `dev-python/hydra-core`, `dev-python/iopath`, `sci-ml/huggingface_hub` |
+| scooby | 0.12.1 | — |
 | spatialpandas | 0.6.0 | — |
 | spherely | 0.1.1 | `sci-geosciences/s2geography` |
 | spiceypy | 8.4.0 | `sci-libs/cspice` |
@@ -476,11 +478,11 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 289
-- **Distinct packages**: 280
+- **Total ebuilds**: 291
+- **Distinct packages**: 282
 - **Categories**: 29
 - **Largest category**: sci-astronomy (83 ebuilds, 29%)
-- **Masters**: 91; **internal dependencies**: 189
+- **Masters**: 91; **internal dependencies**: 191
 - **Most-depended-on packages**:
   - `sci-astronomy/spice-kernels` — 80 consumer(s)
   - `sci-astronomy/spice-kernels-common` — 78 consumer(s)
@@ -504,4 +506,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2027-01-02; 289 ebuilds, 280 packages.*
+*Generated from `metadata/md5-cache` on 2027-01-02; 291 ebuilds, 282 packages.*

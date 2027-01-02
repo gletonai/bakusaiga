@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **280**
+- Total distinct packages: **282**
 - Masters: **91**
-- Dependencies: **189**
+- Dependencies: **191**
 
 ## Masters (no other overlay package depends on them)
 
@@ -122,6 +122,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/astropy` — 8.0.3 → consumed by: `dev-python/astropy-healpix`, `dev-python/planetarypy`
 - `dev-python/astropy-healpix` — 2.0.1 → consumed by: `dev-python/craterstats`
 - `dev-python/astropy-iers-data` — 0.2026.12.28.0.32.20 → consumed by: `dev-python/astropy`
+- `dev-python/cligj` — 0.7.2-r1 → consumed by: `dev-python/fiona`, `dev-python/rasterstats`
 - `dev-python/comfy-aimdo` — 0.6.2 → consumed by: `media-gfx/comfyui`
 - `dev-python/comfy-kitchen` — 0.2.43 → consumed by: `media-gfx/comfyui`
 - `dev-python/comfyui-embedded-docs` — 0.5.19 → consumed by: `media-gfx/comfyui`
@@ -166,6 +167,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/rms-vax` — 1.1.0 → consumed by: `dev-python/pdr`
 - `dev-python/rouge-score` — 0.1.2 → consumed by: `dev-python/lm-eval`
 - `dev-python/sacrebleu` — 2.6.0 → consumed by: `dev-python/lm-eval`
+- `dev-python/scooby` — 0.12.1 → consumed by: `dev-python/pyvista`
 - `dev-python/spatialpandas` — 0.6.0 → consumed by: `dev-python/uxarray`
 - `dev-python/spherely` — 0.1.1 → consumed by: `dev-python/craterstats`
 - `dev-python/spiceypy` — 8.4.0 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-meta`
@@ -342,6 +344,7 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 - `dev-python/h5netcdf`
 - `dev-python/pyvista`
   - `dev-python/pyvista-validation`
+  - `dev-python/scooby`
 - `dev-python/uxarray`
   - `dev-python/antimeridian`
   - `dev-python/geopandas`
@@ -367,7 +370,12 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
   - `dev-python/pvl`
   - `dev-python/rioxarray`
 - `dev-python/rasterstats`
+  - `dev-python/cligj`
   - `dev-python/pyogrio`
+
+### `dev-python/fiona`
+
+- `dev-python/cligj`
 
 ### `dev-python/ghidra-mcp-bridge`
 
