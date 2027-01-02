@@ -35,7 +35,6 @@ RDEPEND="
 		dev-python/scipy[${PYTHON_USEDEP}]
 		>=dev-python/shapely-2.0.6[${PYTHON_USEDEP}]
 		>=dev-python/xarray-2025.11.0[${PYTHON_USEDEP}]
-		>=dev-python/polars-0.20.4[${PYTHON_USEDEP}]
 	')
 	geo? (
 		$(python_gen_cond_dep '
@@ -53,3 +52,8 @@ BDEPEND="
 		dev-python/setuptools-scm[${PYTHON_USEDEP}]
 	')
 "
+
+src_prepare() {
+	eapply "${FILESDIR}"/uxarray-2026.12.0-no-polars.patch
+	distutils-r1_src_prepare
+}

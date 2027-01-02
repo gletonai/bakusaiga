@@ -1,0 +1,258 @@
+--- a/uxarray/grid/integrate.py
++++ b/uxarray/grid/integrate.py
+@@ -1,5 +1,5 @@
+ import numpy as np
+-import polars as pl
++import pandas as pd
+ from numba import njit, prange, types
+ from numba.typed import List
+ 
+@@ -57,7 +57,7 @@
+     face_latlon_bound_candidate: np.ndarray,
+     is_latlonface: bool = False,
+     is_face_GCA_list: np.ndarray | None = None,
+-) -> pl.DataFrame:
++) -> pd.DataFrame:
+     """
+     Utilize the sweep line algorithm to calculate the weight of each face at
+     a constant latitude, returning a Polars DataFrame.
+@@ -79,7 +79,7 @@
+ 
+     Returns
+     -------
+-    weights_df : pl.DataFrame
++    weights_df : pd.DataFrame
+         DataFrame with columns ["face_index", "weight"], containing the per-face weights
+         (as a fraction of the total length of intersection).
+     """
+@@ -91,9 +91,8 @@
+         # Evenly distribute weight among candidate faces
+         n_faces = len(faces_edges_cart_candidate)
+         weights = {face_index: 1.0 / n_faces for face_index in range(n_faces)}
+-        # Convert dict to Polars DataFrame
+-        return pl.DataFrame(
+-            list(weights.items()), schema=["face_index", "weight"], orient="row"
++        return pd.DataFrame(
++            list(weights.items()), columns=["face_index", "weight"]
+         )
+ 
+     intervals_list = []
+@@ -119,20 +118,20 @@
+         )
+ 
+         # Check if there are any null values in face_interval_df
+-        has_null = face_interval_df.select(pl.col("*").is_null().any()).row(0)[0]
++        has_null = face_interval_df.isnull().values.any()
+         if has_null:
+             # Skip this face (only "touched" by the latitude)
+             continue
+ 
+         # Check if all start == 0 and all end == 0
+-        all_start_zero = face_interval_df.select((pl.col("start") == 0).all()).row(0)[0]
+-        all_end_zero = face_interval_df.select((pl.col("end") == 0).all()).row(0)[0]
++        all_start_zero = (face_interval_df["start"] == 0).all()
++        all_end_zero = (face_interval_df["end"] == 0).all()
+         if all_start_zero and all_end_zero:
+             # Skip face being merely touched
+             continue
+ 
+         # Add each interval row to intervals_list
+-        for row in face_interval_df.iter_rows(named=True):
++        for _, row in face_interval_df.iterrows():
+             intervals_list.append(
+                 {
+                     "start": row["start"],
+@@ -141,8 +140,8 @@
+                 }
+             )
+ 
+-    # Build a Polars DataFrame from intervals
+-    intervals_df = pl.DataFrame(intervals_list)
++    # Build a dataframe from intervals
++    intervals_df = pd.DataFrame(intervals_list)
+ 
+     # Process intervals to get overlap contributions
+     overlap_contributions, total_length = _process_overlapped_intervals(intervals_df)
+@@ -154,9 +153,8 @@
+         # fraction of total for this face
+         weights[face_index] = overlap_contributions.get(face_index, 0.0) / total_length
+ 
+-    # Return as Polars DataFrame
+-    weights_df = pl.DataFrame(
+-        list(weights.items()), schema=["face_index", "weight"], orient="row"
++    weights_df = pd.DataFrame(
++        list(weights.items()), columns=["face_index", "weight"]
+     )
+     return weights_df
+ 
+@@ -167,7 +165,7 @@
+     face_latlon_bound: np.ndarray,
+     is_latlonface: bool = False,
+     is_GCA_list: np.ndarray | None = None,
+-) -> pl.DataFrame:
++) -> pd.DataFrame:
+     """
+     Processes a face polygon represented by edges in Cartesian coordinates
+     to find intervals where the face intersects with a given latitude. This
+@@ -199,7 +197,7 @@
+ 
+     Returns
+     -------
+-    Intervals_df : pl.DataFrame
++    Intervals_df : pd.DataFrame
+         a Polars DataFrame with columns ["start", "end"]
+     """
+ 
+@@ -214,7 +212,7 @@
+ 
+         # If there's exactly one intersection, the face is only "touched"
+         if len(unique_intersections) == 1:
+-            return pl.DataFrame({"start": [0.0], "end": [0.0]})
++            return pd.DataFrame({"start": [0.0], "end": [0.0]})
+ 
+         # Convert intersection points to (lon, lat) in radians
+         longitudes = np.array(
+@@ -245,8 +243,8 @@
+         ends = longitudes[1::2]
+ 
+         # Create Polars DataFrame
+-        intervals_df = pl.DataFrame({"start": starts, "end": ends})
+-        intervals_df_sorted = intervals_df.sort("start")
++        intervals_df = pd.DataFrame({"start": starts, "end": ends})
++        intervals_df_sorted = intervals_df.sort_values("start")
+ 
+         return intervals_df_sorted
+ 
+@@ -275,7 +273,7 @@
+             raise
+ 
+ 
+-def _process_overlapped_intervals(intervals_df: pl.DataFrame):
++def _process_overlapped_intervals(intervals_df: pd.DataFrame):
+     """Process the overlapped intervals using the sweep line algorithm.
+ 
+     This function processes multiple intervals per face using a sweep line algorithm,
+@@ -285,7 +283,7 @@
+ 
+     Parameters
+     ----------
+-    intervals_df : pl.DataFrame
++    intervals_df : pd.DataFrame
+         A Polars DataFrame containing the intervals and corresponding face indices.
+         Required columns:
+             - start : numeric
+@@ -306,7 +304,7 @@
+ 
+     events = []
+     # Iterate Polars rows as dictionaries
+-    for row in intervals_df.iter_rows(named=True):
++    for _, row in intervals_df.iterrows():
+         events.append((row["start"], "start", row["face_index"]))
+         events.append((row["end"], "end", row["face_index"]))
+ 
+--- a/uxarray/grid/validation.py
++++ b/uxarray/grid/validation.py
+@@ -1,7 +1,7 @@
+ from warnings import warn
+ 
+ import numpy as np
+-import polars as pl
++import pandas as pd
+ 
+ from uxarray.constants import ERROR_TOLERANCE, INT_DTYPE
+ from uxarray.grid.coordinates import _lonlat_rad_to_xyz
+@@ -17,11 +17,8 @@
+     ``_find_duplicate_nodes``).
+     """
+ 
+-    # Convert face_node_connectivity to a Polars Series and get unique values
+-    nodes_in_conn = pl.Series(grid.face_node_connectivity.values.flatten()).unique()
+-
+-    # Filter out negative values
+-    nodes_in_conn = nodes_in_conn.filter(nodes_in_conn >= 0)
++    nodes_in_conn = np.unique(grid.face_node_connectivity.values.flatten())
++    nodes_in_conn = nodes_in_conn[nodes_in_conn >= 0]
+ 
+     n_duplicate_nodes = len(_find_duplicate_nodes(grid))
+ 
+@@ -40,17 +37,9 @@
+ def _check_duplicate_nodes(grid):
+     """Check if there are duplicate nodes in the mesh."""
+ 
+-    # Convert grid to Polars DataFrame
+-    df = pl.DataFrame({"lon": grid.node_lon.values, "lat": grid.node_lat.values})
+-
+-    # Find unique nodes based on 'lon' and 'lat'
+-    unique_df = df.unique(subset=["lon", "lat"], maintain_order=True)
+-
+-    # Find duplicate nodes using an anti-join
+-    duplicate_df = df.join(unique_df, on=["lon", "lat"], how="anti")
+-
+-    # Print duplicate nodes
+-    if not duplicate_df.is_empty():
++    df = pd.DataFrame({"lon": grid.node_lon.values, "lat": grid.node_lat.values})
++    duplicate_df = df[df.duplicated(subset=["lon", "lat"], keep=False)]
++    if not duplicate_df.empty:
+         warn(
+             f"Duplicate nodes found in the mesh. {duplicate_df.shape[0]} nodes are duplicates.",
+             RuntimeWarning,
+--- a/uxarray/io/_healpix.py
++++ b/uxarray/io/_healpix.py
+@@ -1,7 +1,6 @@
+ from typing import Any
+ 
+ import numpy as np
+-import polars as pl
+ import xarray as xr
+ 
+ from uxarray.constants import INT_DTYPE
+@@ -154,22 +153,9 @@
+     # Normalize
+     nodes[:, 0] = (nodes[:, 0] + 180) % 360 - 180
+ 
+-    nodes_df = pl.DataFrame(nodes)
+-    unique_nodes_df = nodes_df.unique()
+-
+-    # Add a unique index to `unique_nodes_df`
+-    unique_nodes_with_index = unique_nodes_df.with_row_index("unique_index")
+-
+-    # Perform a left join on all columns
+-    merged = nodes_df.join(
+-        unique_nodes_with_index, on=list(nodes_df.columns), how="left"
+-    )
+-
+-    # Extract the inverse indices
+-    inverse_indices_df = merged.select("unique_index")
+-
+-    unique_nodes_df_np = unique_nodes_df.to_numpy()
+-    inverse_indices_df_np = inverse_indices_df.to_numpy()
++    unique_nodes_df_np, inverse_indices_df_np = np.unique(
++        nodes, axis=0, return_inverse=True
++    )
+ 
+     # Extract node longitude and latitude arrays
+     node_lon = unique_nodes_df_np[:, 0]
+--- a/uxarray/io/_scrip.py
++++ b/uxarray/io/_scrip.py
+@@ -3,7 +3,6 @@
+ from typing import Any
+ 
+ import numpy as np
+-import polars as pl
+ import xarray as xr
+ from numba import njit
+ 
+@@ -308,12 +307,7 @@
+     # numbers the nodes exactly as the eager path does. Polars rather than
+     # np.lexsort because it sorts on every core: the same order (NaN last),
+     # 0.12 s against 2.5 s at 8M unique nodes, for no measurable extra peak.
+-    order = (
+-        pl.DataFrame({"lon": unq_lon, "lat": unq_lat})
+-        .select(pl.arg_sort_by("lon", "lat"))
+-        .to_series()
+-        .to_numpy()
+-    )
++    order = np.lexsort((unq_lat, unq_lon))
+     unq_lon = unq_lon[order]
+     unq_lat = unq_lat[order]
+     del order
