@@ -1,8 +1,8 @@
 # bakusaiga Overlay — Complete Ebuild Inventory
 
-**Generated:** 2026-12-31  
-**Total ebuilds:** 258  
-**Distinct packages:** 249  
+**Generated:** 2027-01-02  
+**Total ebuilds:** 259  
+**Distinct packages:** 250  
 **Categories:** 28  
 **Repository:** `ssh://git@github.com/gletonai/bakusaiga.git`  
 **Masters:** gentoo guru (priority 50, quality: experimental, status: unofficial)
@@ -28,7 +28,7 @@
 | games-emulation | 3 | Emulator tools |
 | games-fps | 2 | FPS games |
 | games-simulation | 2 | Simulation games |
-| games-util | 1 | Game utilities |
+| games-util | 2 | Game utilities |
 | media-gfx | 8 | Graphics tools |
 | media-libs | 13 | Media/graphics libraries |
 | media-video | 2 | Video tools |
@@ -233,11 +233,12 @@
 | gravbattle | 0.1.0 | `dev-libs/jolt`, `dev-python/spiceypy`, `media-libs/opencolorio`, `media-libs/vulkan-loader`, `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-satellites` |
 | pioneer | 20260907 | — |
 
-### games-util (1 ebuilds)
+### games-util (2 ebuilds)
 
 | Package | Version | Internal overlay dependencies |
 |---------|---------|-------------------------------|
 | ProtonUp-Qt | 2.16.0 | `dev-python/inputs`, `dev-python/steam` |
+| basis_universal | 3.0.0 | — |
 
 ### media-gfx (8 ebuilds)
 
@@ -366,7 +367,7 @@
 | spice-kernels-psyche-2023-2030-set | 20261231 | `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-common` |
 | spice-kernels-rocky7 | 20261231 | `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-common` |
 | spice-kernels-rosetta | 20261231 | `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-common` |
-| spice-kernels-satellites | 20261211-r2 | — |
+| spice-kernels-satellites | 20261211-r2 | `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-common` |
 | spice-kernels-satellites-all | 20261211 | `sci-astronomy/spice-kernels-satellites`, `sci-astronomy/spice-kernels-satellites-extra` |
 | spice-kernels-satellites-extra | 20261211 | `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-common` |
 | spice-kernels-sdu-v03 | 20261231 | `sci-astronomy/spice-kernels`, `sci-astronomy/spice-kernels-common` |
@@ -439,14 +440,14 @@
 
 ## Summary Statistics
 
-- **Total ebuilds**: 258
-- **Distinct packages**: 249
+- **Total ebuilds**: 259
+- **Distinct packages**: 250
 - **Categories**: 28
 - **Largest category**: sci-astronomy (83 ebuilds, 32%)
-- **Masters**: 86; **internal dependencies**: 163
+- **Masters**: 87; **internal dependencies**: 163
 - **Most-depended-on packages**:
-  - `sci-astronomy/spice-kernels` — 79 consumer(s)
-  - `sci-astronomy/spice-kernels-common` — 77 consumer(s)
+  - `sci-astronomy/spice-kernels` — 80 consumer(s)
+  - `sci-astronomy/spice-kernels-common` — 78 consumer(s)
   - `dev-util/ghidra` — 14 consumer(s)
   - `sci-ml/huggingface_hub` — 9 consumer(s)
   - `media-libs/vulkan-loader` — 7 consumer(s)
@@ -467,4 +468,4 @@
 
 ---
 
-*Generated from `metadata/md5-cache` on 2026-12-31; 258 ebuilds, 249 packages.*
+*Generated from `metadata/md5-cache` on 2027-01-02; 259 ebuilds, 250 packages.*

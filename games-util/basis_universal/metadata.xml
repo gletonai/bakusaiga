@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">BinomialLLC/basis_universal</remote-id>
+		<bugs-to>https://github.com/BinomialLLC/basis_universal/issues</bugs-to>
+	</upstream>
+	<longdescription lang="en">
+		Basis Universal is a GPU texture codec and transcoding library that
+		includes Basis Universal's BC7e scalar encoder (Apache-2.0) for
+		high-quality BC7 output.  The installed command line tools
+		(basisu, basisu_pack, basisu_unpack and basisu_image) encode images
+		and textures to BC7 in DDS or KTX2 containers, as well as to the
+		Basis/UASTC formats.
+	</longdescription>
+	<use>
+		<flag name="cpu_flags_x86_avx2">Enable AVX2 BC7e/encoder kernels for CPUs supporting AVX2</flag>
+		<flag name="cpu_flags_x86_sse4_1">Enable SSE 4.1 encoder kernels</flag>
+		<flag name="opencl">Enable OpenCL acceleration in the encoder</flag>
+		<flag name="zstd">Use the system libzstd instead of the bundled zstd decoder</flag>
+	</use>
+</pkgmetadata>
