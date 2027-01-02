@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">paleolimbot/s2geography</remote-id>
+	</upstream>
+	<longdescription lang="en">Geospatial primitives and algorithms on the sphere using s2geometry.</longdescription>
+</pkgmetadata>

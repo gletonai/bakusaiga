@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<longdescription lang="en">
+		Fiona reads and writes geographic data files and thereby helps Python
+		programmers integrate geographic information systems with other
+		computer systems. This overlay revision fixes the missing Cython
+		build dependency, avoids the /usr/bin/fio collision with sys-block/fio
+		by installing the Fiona CLI as fiona, and updates the deprecated
+		license metadata.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/Toblerity/Fiona/issues</bugs-to>
+		<changelog>https://raw.githubusercontent.com/Toblerity/Fiona/refs/heads/main/CHANGES.txt</changelog>
+		<doc>https://fiona.readthedocs.io/</doc>
+		<remote-id type="github">Toblerity/fiona</remote-id>
+		<remote-id type="pypi">fiona</remote-id>
+	</upstream>
+</pkgmetadata>

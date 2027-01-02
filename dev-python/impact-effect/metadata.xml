@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">ImpactEffect</remote-id>
+	</upstream>
+	<longdescription lang="en">Python port of the Collins et al. Earth Impact Effects model.</longdescription>
+</pkgmetadata>

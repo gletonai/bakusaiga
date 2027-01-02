@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>gletonai@gmail.com</email>
+		<name>Letonai Gáspár</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">MintonGroup/cratermaker</remote-id>
+		<remote-id type="pypi">cratermaker</remote-id>
+	</upstream>
+	<longdescription lang="en">Planetary cratering and landscape evolution modeling framework with a Rust/PyO3 core and the crater analysis ecosystem.</longdescription>
+</pkgmetadata>

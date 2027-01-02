@@ -4,9 +4,9 @@ This page lists every ebuild in the overlay and classifies it as either a **mast
 A package is a *dependency* if another package in this same overlay declares it in `RDEPEND`, `DEPEND`, `BDEPEND`, or `IDEPEND`.  
 Only **overlay-internal** dependency links are considered for this classification.  Derived from the expanded dependency strings in `metadata/md5-cache`, so USE conditionals are collapsed.
 
-- Total distinct packages: **250**
-- Masters: **87**
-- Dependencies: **163**
+- Total distinct packages: **280**
+- Masters: **91**
+- Dependencies: **189**
 
 ## Masters (no other overlay package depends on them)
 
@@ -20,12 +20,16 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `app-misc/calibre-mcp` — 0.2.0_p20261128, 9999
 - `app-misc/crush-firejail` — 1-r3
 - `app-misc/tmog-bin` — 1.1.1
+- `dev-python/cratermaker` — 2026.12.3_alpha0
+- `dev-python/craterpy` — 0.11.2
 - `dev-python/ctranslate2` — 4.9.2
+- `dev-python/fiona` — 1.10.1-r1
 - `dev-python/geom-median` — 0.1.0
 - `dev-python/ghidra-mcp-bridge` — 7.1.0
 - `dev-python/ghidrecomp` — 0.5.9
 - `dev-python/ghidriff` — 1.1.0
 - `dev-python/il2cpp-ghidrah` — 0.2.2
+- `dev-python/impact-effect` — 1.0.0
 - `dev-python/ollama` — 0.6.5
 - `dev-python/openai-whisper` — 20250625
 - `dev-python/pacmap` — 0.9.1
@@ -113,15 +117,26 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-libs/imath` — 3.2.3 → consumed by: `media-gfx/blender`, `media-gfx/openvdb`, `media-libs/opencolorio`, `media-libs/opentimelineio`, `media-libs/openusd`, `media-libs/tlrender`
 - `dev-libs/jolt` — 5.7.0-r1 → consumed by: `games-simulation/gravbattle`
 - `dev-python/annoy` — 1.17.3 → consumed by: `dev-python/pacmap`
+- `dev-python/antimeridian` — 0.5.0 → consumed by: `dev-python/craterpy`, `dev-python/planetarypy`, `dev-python/uxarray`
 - `dev-python/antlr4-python3-runtime` — 4.9.3 → consumed by: `dev-python/hydra-core`, `dev-python/omegaconf`, `dev-python/sam2`
+- `dev-python/astropy` — 8.0.3 → consumed by: `dev-python/astropy-healpix`, `dev-python/planetarypy`
+- `dev-python/astropy-healpix` — 2.0.1 → consumed by: `dev-python/craterstats`
+- `dev-python/astropy-iers-data` — 0.2026.12.28.0.32.20 → consumed by: `dev-python/astropy`
 - `dev-python/comfy-aimdo` — 0.6.2 → consumed by: `media-gfx/comfyui`
 - `dev-python/comfy-kitchen` — 0.2.43 → consumed by: `media-gfx/comfyui`
 - `dev-python/comfyui-embedded-docs` — 0.5.19 → consumed by: `media-gfx/comfyui`
 - `dev-python/comfyui-frontend-package` — 1.61.13 → consumed by: `media-gfx/comfyui`
+- `dev-python/craterstats` — 3.7.1 → consumed by: `dev-python/cratermaker`
 - `dev-python/curl-cffi` — 0.17.1 → consumed by: `net-misc/searxng`
+- `dev-python/cytoolz` — 1.2.0 → consumed by: `dev-python/dustgoggles`
 - `dev-python/dataproperty` — 1.1.1 → consumed by: `dev-python/pytablewriter`, `dev-python/tabledata`
+- `dev-python/dustgoggles` — 0.7.6 → consumed by: `dev-python/pdr`
 - `dev-python/einops` — 0.8.2 → consumed by: `media-gfx/comfyui`, `sci-ml/ml-fastframes`, `sci-ml/spandrel`
+- `dev-python/extension-helpers` — 1.5.0 → consumed by: `dev-python/astropy`, `dev-python/astropy-healpix`
 - `dev-python/flask-limiter` — 4.1.1 → consumed by: `net-misc/searxng`
+- `dev-python/geopandas` — 1.1.4 → consumed by: `dev-python/cratermaker`, `dev-python/craterpy`, `dev-python/uxarray`
+- `dev-python/h5netcdf` — 1.9.0 → consumed by: `dev-python/cratermaker`
+- `dev-python/healpix` — 2025.1 → consumed by: `dev-python/uxarray`
 - `dev-python/hydra-core` — 1.3.8 → consumed by: `dev-python/sam2`
 - `dev-python/inputs` — 0.5 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/iopath` — 0.1.10 → consumed by: `dev-python/sam2`
@@ -136,16 +151,30 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `dev-python/nvidia-ml-py` — 13.620.70 → consumed by: `sys-process/gputaskman`
 - `dev-python/omegaconf` — 2.3.1 → consumed by: `dev-python/hydra-core`
 - `dev-python/optuna` — 5.1.0 → consumed by: `sci-ml/heretic-llm`
+- `dev-python/palettable` — 3.3.3 → consumed by: `dev-python/craterstats`
+- `dev-python/pdr` — 1.4.4 → consumed by: `dev-python/planetarypy`
+- `dev-python/planetarypy` — 0.85.0 → consumed by: `dev-python/craterpy`
+- `dev-python/pvl` — 1.3.2 → consumed by: `dev-python/planetarypy`
+- `dev-python/pyerfa` — 2.0.1.5-r1 → consumed by: `dev-python/astropy`
 - `dev-python/pyghidra` — 3.2.0 → consumed by: `dev-python/ghidrecomp`, `dev-python/ghidriff`
+- `dev-python/pyogrio` — 0.13.0 → consumed by: `dev-python/geopandas`, `dev-python/rasterstats`
 - `dev-python/pytablewriter` — 1.2.1 → consumed by: `dev-python/lm-eval`
+- `dev-python/pyvista` — 0.49.3 → consumed by: `dev-python/cratermaker`
+- `dev-python/pyvista-validation` — 0.2.2 → consumed by: `dev-python/pyvista`
+- `dev-python/rasterstats` — 0.23.0 → consumed by: `dev-python/craterpy`
+- `dev-python/rioxarray` — 0.25.3 → consumed by: `dev-python/planetarypy`
+- `dev-python/rms-vax` — 1.1.0 → consumed by: `dev-python/pdr`
 - `dev-python/rouge-score` — 0.1.2 → consumed by: `dev-python/lm-eval`
 - `dev-python/sacrebleu` — 2.6.0 → consumed by: `dev-python/lm-eval`
+- `dev-python/spatialpandas` — 0.6.0 → consumed by: `dev-python/uxarray`
+- `dev-python/spherely` — 0.1.1 → consumed by: `dev-python/craterstats`
 - `dev-python/spiceypy` — 8.4.0 → consumed by: `games-simulation/gravbattle`, `sci-astronomy/spice-meta`
 - `dev-python/steam` — 2.0.0-r1 → consumed by: `games-util/ProtonUp-Qt`
 - `dev-python/tabledata` — 1.3.5 → consumed by: `dev-python/pytablewriter`
 - `dev-python/trampoline` — 0.1.2 → consumed by: `sci-ml/torchsde`
 - `dev-python/typepy` — 2.0.0 → consumed by: `dev-python/dataproperty`, `dev-python/pytablewriter`, `dev-python/tabledata`
 - `dev-python/ultralytics-thop` — 2.2.5 → consumed by: `dev-python/ultralytics`
+- `dev-python/uxarray` — 2026.12.0 → consumed by: `dev-python/cratermaker`
 - `dev-python/whitenoise` — 6.12.0 → consumed by: `net-misc/searxng`
 - `dev-python/wifi-densepose` — 2.0.0 → consumed by: `net-wireless/raven-scope`
 - `dev-python/word2number` — 1.1 → consumed by: `dev-python/lm-eval`
@@ -249,6 +278,7 @@ Only **overlay-internal** dependency links are considered for this classificatio
 - `sci-astronomy/spice-kernels-vex-v01` — 20261231 → consumed by: `sci-astronomy/spice-meta`
 - `sci-astronomy/spice-kernels-viking` — 20261231 → consumed by: `sci-astronomy/spice-meta`
 - `sci-astronomy/spice-kernels-voyager` — 20261231 → consumed by: `sci-astronomy/spice-meta`
+- `sci-geosciences/s2geography` — 0.4.0 → consumed by: `dev-python/spherely`
 - `sci-libs/cspice` — 67_p20250927 → consumed by: `dev-python/spiceypy`, `sci-astronomy/spice-meta`
 - `sci-ml/accelerate` — 1.16.0 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
 - `sci-ml/bitsandbytes` — 0.50.2 → consumed by: `sci-ml/heretic-llm`, `sci-ml/peft`
@@ -294,6 +324,50 @@ Overlay-internal dependency trees rooted at each master. Only dependencies that 
 ### `app-misc/tmog-bin`
 
 - `sys-libs/libsystemd`
+
+### `dev-python/cratermaker`
+
+- `dev-python/craterstats`
+  - `dev-python/astropy-healpix`
+    - `dev-python/astropy`
+      - `dev-python/astropy-iers-data`
+      - `dev-python/extension-helpers`
+      - `dev-python/pyerfa`
+    - `dev-python/extension-helpers`
+  - `dev-python/palettable`
+  - `dev-python/spherely`
+    - `sci-geosciences/s2geography`
+- `dev-python/geopandas`
+  - `dev-python/pyogrio`
+- `dev-python/h5netcdf`
+- `dev-python/pyvista`
+  - `dev-python/pyvista-validation`
+- `dev-python/uxarray`
+  - `dev-python/antimeridian`
+  - `dev-python/geopandas`
+    - `dev-python/pyogrio`
+  - `dev-python/healpix`
+  - `dev-python/spatialpandas`
+
+### `dev-python/craterpy`
+
+- `dev-python/antimeridian`
+- `dev-python/geopandas`
+  - `dev-python/pyogrio`
+- `dev-python/planetarypy`
+  - `dev-python/antimeridian`
+  - `dev-python/astropy`
+    - `dev-python/astropy-iers-data`
+    - `dev-python/extension-helpers`
+    - `dev-python/pyerfa`
+  - `dev-python/pdr`
+    - `dev-python/dustgoggles`
+      - `dev-python/cytoolz`
+    - `dev-python/rms-vax`
+  - `dev-python/pvl`
+  - `dev-python/rioxarray`
+- `dev-python/rasterstats`
+  - `dev-python/pyogrio`
 
 ### `dev-python/ghidra-mcp-bridge`
 
