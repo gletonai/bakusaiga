@@ -3,6 +3,7 @@
 
 EAPI=8
 
+DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..14} )
 export SETUPTOOLS_SCM_PRETEND_VERSION=${PV}
@@ -17,28 +18,38 @@ SLOT="0"
 KEYWORDS="~amd64"
 IUSE="geo"
 RESTRICT="test"
+REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+
 RDEPEND="
-	>=dev-python/antimeridian-0.3.0[${PYTHON_USEDEP}]
-	>=dev-python/dask-2024.12.0[${PYTHON_USEDEP}]
-	dev-python/pyarrow[${PYTHON_USEDEP}]
-	>=dev-python/netcdf4-1.7.2[${PYTHON_USEDEP}]
-	>=dev-python/numba-0.63[${PYTHON_USEDEP}]
-	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
-	>=dev-python/pandas-2.2.2[${PYTHON_USEDEP}]
-	>=dev-python/scikit-learn-1.4.2[${PYTHON_USEDEP}]
-	dev-python/scipy[${PYTHON_USEDEP}]
-	>=dev-python/shapely-2.0.6[${PYTHON_USEDEP}]
-	>=dev-python/xarray-2025.11.0[${PYTHON_USEDEP}]
-	>=dev-python/polars-0.20.4[${PYTHON_USEDEP}]
+	${PYTHON_DEPS}
+	$(python_gen_cond_dep '
+
+		>=dev-python/antimeridian-0.3.0[${PYTHON_USEDEP}]
+		>=dev-python/dask-2024.12.0[${PYTHON_USEDEP}]
+		dev-python/pyarrow[${PYTHON_USEDEP}]
+		>=dev-python/netcdf4-1.7.2[${PYTHON_USEDEP}]
+		>=dev-python/numba-0.63[${PYTHON_USEDEP}]
+		>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
+		>=dev-python/pandas-2.2.2[${PYTHON_USEDEP}]
+		>=dev-python/scikit-learn-1.4.2[${PYTHON_USEDEP}]
+		dev-python/scipy[${PYTHON_USEDEP}]
+		>=dev-python/shapely-2.0.6[${PYTHON_USEDEP}]
+		>=dev-python/xarray-2025.11.0[${PYTHON_USEDEP}]
+		>=dev-python/polars-0.20.4[${PYTHON_USEDEP}]
+	')
 	geo? (
-		>=sci-libs/cartopy-0.23[${PYTHON_USEDEP}]
-		>=dev-python/geopandas-1.0[${PYTHON_USEDEP}]
-		>=dev-python/healpix-2024.2[${PYTHON_USEDEP}]
-		dev-python/pyproj[${PYTHON_USEDEP}]
-		>=dev-python/spatialpandas-0.4.10[${PYTHON_USEDEP}]
+		$(python_gen_cond_dep '
+			>=dev-python/geopandas-1.0[${PYTHON_USEDEP}]
+			>=dev-python/healpix-2024.2[${PYTHON_USEDEP}]
+			dev-python/pyproj[${PYTHON_USEDEP}]
+			>=dev-python/spatialpandas-0.4.10[${PYTHON_USEDEP}]
+		')
+		>=sci-libs/cartopy-0.23[${PYTHON_SINGLE_USEDEP}]
 	)
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
-	dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	$(python_gen_cond_dep '
+		dev-python/setuptools-scm[${PYTHON_USEDEP}]
+	')
 "

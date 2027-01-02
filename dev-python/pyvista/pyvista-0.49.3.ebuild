@@ -3,6 +3,7 @@
 
 EAPI=8
 
+DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{13..14} )
 inherit distutils-r1
@@ -15,16 +16,22 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="test"
+REQUIRED_USE="${PYTHON_REQUIRED_USE}"
+
 RDEPEND="
-	>=dev-python/cyclopts-4.0.0[${PYTHON_USEDEP}]
-	>=dev-python/matplotlib-3.0.1[${PYTHON_USEDEP}]
-	>=dev-python/numpy-1.21.0[${PYTHON_USEDEP}]
-	dev-python/pillow[${PYTHON_USEDEP}]
-	dev-python/pooch[${PYTHON_USEDEP}]
-	=dev-python/pyvista-validation-0.2.2[${PYTHON_USEDEP}]
-	>=dev-python/scooby-0.5.1[${PYTHON_USEDEP}]
-	dev-python/typing-extensions[${PYTHON_USEDEP}]
-	>=sci-libs/vtk-9.3.1
+	${PYTHON_DEPS}
+	$(python_gen_cond_dep '
+
+		>=dev-python/cyclopts-4.0.0[${PYTHON_USEDEP}]
+		>=dev-python/matplotlib-3.0.1[${PYTHON_USEDEP}]
+		>=dev-python/numpy-1.21.0[${PYTHON_USEDEP}]
+		dev-python/pillow[${PYTHON_USEDEP}]
+		dev-python/pooch[${PYTHON_USEDEP}]
+		=dev-python/pyvista-validation-0.2.2[${PYTHON_USEDEP}]
+		>=dev-python/scooby-0.5.1[${PYTHON_USEDEP}]
+		dev-python/typing-extensions[${PYTHON_USEDEP}]
+	')
+	>=sci-libs/vtk-9.3.1[python,${PYTHON_SINGLE_USEDEP}]
 	<sci-libs/vtk-9.8.0
 	!=sci-libs/vtk-9.4.0
 	!=sci-libs/vtk-9.4.1

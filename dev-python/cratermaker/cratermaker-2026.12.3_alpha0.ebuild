@@ -4,6 +4,7 @@
 EAPI=8
 
 DISTUTILS_EXT=1
+DISTUTILS_SINGLE_IMPL=1
 DISTUTILS_USE_PEP517=maturin
 PYTHON_COMPAT=( python3_{13..14} )
 RUST_MIN_VER="1.85.0"
@@ -622,25 +623,30 @@ LICENSE="GPL-3+ Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD BSD-2 Boost-1.0 C
 SLOT="0"
 KEYWORDS="~amd64"
 RESTRICT="test"
+REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 RDEPEND="
-	>=dev-python/craterstats-3.6.3[${PYTHON_USEDEP}]
-	>=dev-python/geopandas-1.1.4[${PYTHON_USEDEP}]
-	>=dev-python/h5netcdf-1.4[${PYTHON_USEDEP}]
-	>=dev-python/h5py-3.12[${PYTHON_USEDEP}]
-	>=dev-python/matplotlib-3.9[${PYTHON_USEDEP}]
-	>=dev-python/netcdf4-1.7.4[${PYTHON_USEDEP}]
-	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
-	>=dev-python/pandas-2.2.2[${PYTHON_USEDEP}]
-	>=dev-python/pyproj-3.8.0[${PYTHON_USEDEP}]
-	>=dev-python/pyvista-0.47[${PYTHON_USEDEP}]
-	>=dev-python/pyyaml-6.0.2[${PYTHON_USEDEP}]
-	>=sci-geosciences/rasterio-1.5.0[${PYTHON_USEDEP}]
-	>=dev-python/scipy-1.14[${PYTHON_USEDEP}]
-	>=dev-python/shapely-2.1[${PYTHON_USEDEP}]
-	>=dev-python/uxarray-2026.9.1[geo,${PYTHON_USEDEP}]
-	>=sci-libs/vtk-9.6[${PYTHON_USEDEP}]
-	>=dev-python/xarray-2026.1.0[${PYTHON_USEDEP}]
+	${PYTHON_DEPS}
+	$(python_gen_cond_dep '
+
+		>=dev-python/craterstats-3.6.3[${PYTHON_USEDEP}]
+		>=dev-python/geopandas-1.1.4[${PYTHON_USEDEP}]
+		>=dev-python/h5netcdf-1.4[${PYTHON_USEDEP}]
+		>=dev-python/h5py-3.12[${PYTHON_USEDEP}]
+		>=dev-python/matplotlib-3.9[${PYTHON_USEDEP}]
+		>=dev-python/netcdf4-1.7.4[${PYTHON_USEDEP}]
+		>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
+		>=dev-python/pandas-2.2.2[${PYTHON_USEDEP}]
+		>=dev-python/pyproj-3.8.0[${PYTHON_USEDEP}]
+		>=dev-python/pyyaml-6.0.2[${PYTHON_USEDEP}]
+		>=sci-geosciences/rasterio-1.5.0[${PYTHON_USEDEP}]
+		>=dev-python/scipy-1.14[${PYTHON_USEDEP}]
+		>=dev-python/shapely-2.1[${PYTHON_USEDEP}]
+		>=dev-python/xarray-2026.1.0[${PYTHON_USEDEP}]
+	')
+	>=dev-python/pyvista-0.47[${PYTHON_SINGLE_USEDEP}]
+	>=dev-python/uxarray-2026.9.1[geo,${PYTHON_SINGLE_USEDEP}]
+	>=sci-libs/vtk-9.6[python,${PYTHON_SINGLE_USEDEP}]
 	sci-libs/gdal
 "
 DEPEND="${RDEPEND}"
