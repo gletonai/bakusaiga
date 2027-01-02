@@ -1,0 +1,27 @@
+From 8f1eef77be1accab6c536f53a03439b0d732eb84 Mon Sep 17 00:00:00 2001
+From: user27182 <d3q0@protonmail.com>
+Date: Fri, 17 Apr 2026 00:21:16 -0400
+Subject: [PATCH] Use reshape in NumPy support test instead of setting array
+ shape directly
+
+---
+ Common/Core/Testing/Python/TestNumpySupport.py | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/Common/Core/Testing/Python/TestNumpySupport.py b/Common/Core/Testing/Python/TestNumpySupport.py
+index de7e81cc0ad..3189a607fc6 100644
+--- a/Common/Core/Testing/Python/TestNumpySupport.py
++++ b/Common/Core/Testing/Python/TestNumpySupport.py
+@@ -117,8 +117,7 @@ class TestNumpySupport(Testing.vtkTest):
+ 
+     def testNonContiguousArray(self):
+         "Test if the non contiguous array are supported"
+-        a = numpy.array(range(1, 19), 'd')
+-        a.shape = (3, 6)
++        a = numpy.array(range(1, 19), 'd').reshape((3, 6))
+         x = a[::2, ::2]
+         vtk_array = numpy_to_vtk(x)
+         self.assertEqual(vtk_array.GetTuple3(0), (1., 3., 5.))
+-- 
+GitLab
+
